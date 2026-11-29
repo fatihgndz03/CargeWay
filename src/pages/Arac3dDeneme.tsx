@@ -21,8 +21,8 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useSeo } from '../lib/seo';
 import { useDil, useT } from '../i18n';
-import { AKIS_BILGILERI, PARCA_BILGILERI } from '../data/parcaBilgileri';
-import type { AkisTuru, Mod, ParcaAdi, Sahne } from '../arac3d/sahne';
+import { AKIS_BILGILERI, CEKIS_BILGILERI, PARCA_BILGILERI } from '../data/parcaBilgileri';
+import type { AkisTuru, Mod, ParcaAdi, Sahne, Varyant } from '../arac3d/sahne';
 
 /**
  * Lejant renkleri — src/arac3d/bilesenler.ts → PARCA_RENK ile aynı tutulmalı.
@@ -48,6 +48,9 @@ const AKISLAR: { ad: AkisTuru; ikon: typeof Zap }[] = [
   { ad: 'ac', ikon: PlugZap },
   { ad: 'dc', ikon: BatteryCharging },
 ];
+const CEKISLER: Varyant['cekis'][] = ['arka', 'on', 'dortCeker'];
+const SOKETLER: Varyant['soket'][] = ['arkaSol', 'arkaSag', 'onSol', 'onSag'];
+const VARSAYILAN: Varyant = { cekis: 'arka', soket: 'arkaSol' };
 
 /** Küçük seçim düğmesi (segmentli grup içinde). */
 function Secenek({ secili, onClick, children }: { secili: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -94,6 +97,7 @@ export default function Arac3dDenemePage() {
   const [mod, setMod] = useState<Mod>('dis');
   const [secili, setSecili] = useState<ParcaAdi | null>(null);
   const [akis, setAkis] = useState<AkisTuru | null>(null);
+  const [varyant, setVaryant] = useState<Varyant>(VARSAYILAN);
 
   useEffect(() => {
     const kap = kapRef.current;
@@ -149,7 +153,10 @@ export default function Arac3dDenemePage() {
 
   const bilgi = secili ? PARCA_BILGILERI[dil][secili] : null;
   const akisBilgi = akis ? AKIS_BILGILERI[dil][akis] : null;
-
+  const varyantSec = (v: Varyant) => {
+    setVaryant(v);
+    sahneRef.current?.varyant(v);
+  };
 
   return (
     <div className="bg-black min-h-screen flex flex-col overflow-x-clip">
@@ -370,6 +377,29 @@ export default function Arac3dDenemePage() {
                       {m.akisAdlari[ad]}
                     </Secenek>
                   ))}
+                </div>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <h2 className="text-sm font-semibold text-white">{m.yerlesimBaslik}</h2>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {CEKISLER.map((c) => (
+                      <Secenek key={c} secili={varyant.cekis === c} onClick={() => varyantSec({ ...varyant, cekis: c })}>
+                        {m.cekisAdlari[c]}
+                      </Secenek>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-xs text-gray-400">{CEKIS_BILGILERI[dil][varyant.cekis]}</p>
+                </div>
+                <div>
+                  <h2 className="text-sm font-semibold text-white">{m.soketBaslik}</h2>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {SOKETLER.map((k) => (
+                      <Secenek key={k} secili={varyant.soket === k} onClick={() => varyantSec({ ...varyant, soket: k })}>
+                        {m.soketAdlari[k]}
+                      </Secenek>
+                    ))}
+                  </div>
                 </div>
               </div>
             </section>

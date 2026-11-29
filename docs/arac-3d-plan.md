@@ -21,7 +21,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 4. Patlatılmış görünüm: gövde saydamlaşır/ayrılır; batarya paketi (modül/hücre), motor (stator/rotor), inverter, araç içi şarj cihazı (OBC), şarj soketi, redüktör, soğutma hattı.
 - [x] 5. Parça bilgi kartları (tıkla/dokun), "Temsili görsel" etiketi, klavye ile gezinme.
 - [x] 6. Animasyonlar: motor dönüşü; AC şarj akışı (wallbox → OBC → batarya) ve DC hızlı şarj (OBC devre dışı) karşılaştırması.
-- [ ] 7. Varyantlar: tek/çift motor, önden/arkadan/4x4 çekiş, soket konumu — parametreyle değişen sahne.
+- [x] 7. Varyantlar: tek/çift motor, önden/arkadan/4x4 çekiş, soket konumu — parametreyle değişen sahne.
 - [ ] 8. Kaynaklı araç verisi: `src/data/araclar.ts`'e isteğe bağlı alanlar (motorSayisi, cekis, bataryaKwh, acKw, dcKw, soket, kaynaklar[{ad,url,tarih}]); önce Türkiye'de yaygın 3–5 model.
 - [ ] 9. Araç detay sayfası `/araclar/:slug`: temel bilgiler + 3D + "bu araca uygun wallbox → Teklif al" + resmi YouTube videosu (tıklayınca yüklenir, youtube-nocookie; çerez metni güncellenir).
 - [ ] 10. Dayanıklılık: WebGL yok → statik SVG; `prefers-reduced-motion`; düşük güçlü cihazda kalite düşürme; Lighthouse ölçümü.
@@ -211,4 +211,15 @@ Ekran: `arac-3d-ekran/2026-11-27-adim5-batarya.webp`, `…-motor.webp`, `…-red
 **Paket:** ana paket gzip ≈ 92,1 kB (yalnızca kısa düğme metinleri, +0,5 kB); `Arac3dDeneme` gzip 8,5 → 11,4 kB (kart metinleri); `sahne` gzip 165,4 → 168,9 kB (yalnızca deneme sayfasında).
 Ekran: `arac-3d-ekran/2026-11-29-adim6-surus.webp`, `…-ac-sarj.webp`, `…-dc-sarj.webp`, `…-mobil.webp`.
 
-**Sıradaki:** Adım 7 — yerleşim varyantları (sahne tarafı bu adımda hazırlandı: `bilesenlerOlustur(varyant)`, `sahne.varyant()`; sayfadaki seçim düğmeleri adım 7'de).
+### 2026-11-29 (2) — Adım 7: yerleşim varyantları (çekiş türü, soket yeri)
+**Yapılan:**
+- `bilesenlerOlustur(varyant)`: tahrik ünitesi (motor + rotor, redüktör, inverter, aks milleri) tek fonksiyonla arka ya da ön aksa kuruluyor; **Arkadan itiş** (tek motor arka), **Önden çekiş** (tek motor ön), **Çift motor (4x4)** (her aksta bir ünite). Patlak konumlar aracın dışına doğru (ön ünite öne) açılıyor; kablolar, soğutma hattı ve akış yolları varyanta göre yeniden çiziliyor (çift motorda iki inverter → iki motor; önden çekişte batarya devresi yine radyatöre dönüyor).
+- **Şarj soketi:** arka sol / arka sağ (C sütunu altı) / ön sol / ön sağ (ön tekerleğin arkasındaki çamurluk). Sağ taraftaki soketin yüzü +z'ye dönüyor; soket odağı ve şarj akışında kamera, şarj cihazının yeri soket tarafına göre ayarlanıyor.
+- Sahne `varyant(v)`: eski bileşenler temizlenip yenisi kuruluyor; patlatılmış görünümdeyken parçalar 0,9 sn'lik kısa bir açılmayla yeni yerlerine geçiyor ve süren akış (ör. sürüş) yeni yerleşimde devam ediyor.
+- Sayfa: "Yerleşim" ve "Şarj soketi" seçim düğmeleri + seçilen çekiş türünün kısa, genel açıklaması (`CEKIS_BILGILERI`, TR/EN/AZ; belirli bir modeli anlatmaz). Lejant notu "Seçili yerleşim genel bir düzeni temsil eder…" olarak güncellendi.
+**Denenenler / düzeltmeler:** ön soket + arkadaki OBC kablosu ilk denemede bataryanın üstünden çapraz geçip tüm sahneyi kesiyordu → bataryanın yanından, daha alçaktan geçirildi. 4x4 sürüşte iki ünite birden kadraja girsin diye kamera mesafesi ×1,3.
+**Bilinen kusurlar:** ön soketli AC akışında OBC (arkada) kadrajın sol kenarında kalıyor; kullanıcı çevirerek görebiliyor. Varyant seçimi yalnızca patlatılmış görünümde (birleşik araçta parçalar zaten görünmüyor); sayfa yenilenince varsayılana (arkadan itiş, arka sol) döner.
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright 1366 px: 3 çekiş × soket değişimi, varyant değişince akışın sürmesi, ön sağ sokette soket odağı ve AC akışı, birleştir → içeri gir; 390 px TR/EN/AZ; konsol hatası yok, taşma 0.
+Ekran: `arac-3d-ekran/2026-11-29-adim7-cift-motor-surus.webp`, `…-onden-cekis-surus.webp`, `…-on-sag-soket-ac.webp`, `…-soket-odak.webp`, `…-mobil-az.webp`.
+
+**Sıradaki:** Adım 8 — kaynaklı araç verisi (`src/data/araclar.ts`'e isteğe bağlı alanlar + kaynak/tarih; önce Türkiye'de yaygın 3–5 model, yalnızca üretici kaynağıyla). Araç verisi girilince varyant (çekiş, soket yeri) araca göre otomatik seçilebilir — ama soket yeri ve çekiş de yalnızca kaynakla.
