@@ -37,7 +37,16 @@ import {
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { aracOlustur, type KapiAdi, type KapiBilgisi } from './govde';
-import { bilesenlerOlustur, PARCA_ADLARI, type ParcaAdi } from './bilesenler';
+import {
+  type AkisTuru,
+  bilesenlerOlustur,
+  type Bilesenler,
+  PARCA_ADLARI,
+  type ParcaAdi,
+  VARSAYILAN_VARYANT,
+  type Varyant,
+} from './bilesenler';
+import { akisCiz, type AkisCizimi, type AkisTempo } from './akis';
 
 export type SahneSecenekleri = {
   /** Kullanıcı dokunana kadar yavaşça kendi etrafında dönsün mü? */
@@ -48,10 +57,12 @@ export type SahneSecenekleri = {
   modDegisti?: (mod: Mod) => void;
   /** Patlatılmış görünümde bir parça seçilince / seçim kalkınca çağrılır (bilgi kartı için). */
   parcaSecildi?: (ad: ParcaAdi | null) => void;
+  /** Enerji akışı animasyonu başlayınca / bitince çağrılır (akış kartı için). */
+  akisDegisti?: (tur: AkisTuru | null) => void;
 };
 
 export type Mod = 'dis' | 'gecis' | 'ic' | 'parca';
-export type { KapiAdi, ParcaAdi };
+export type { AkisTuru, KapiAdi, ParcaAdi, Varyant };
 
 export type Sahne = {
   /** Kamerayı başlangıç açısına döndürür. */
@@ -66,6 +77,10 @@ export type Sahne = {
   parcaSec: (ad: ParcaAdi | null) => void;
   /** Klavyeyle gezinme: +1 sonraki, −1 önceki parça. */
   parcaKaydir: (adim: number) => void;
+  /** Patlatılmış görünümde enerji akışı animasyonu (sürüş, AC şarj, DC hızlı şarj); null durdurur. */
+  akis: (tur: AkisTuru | null) => void;
+  /** Yerleşim varyantını değiştirir (çekiş türü, soket yeri); sahnedeki bileşenler yeniden kurulur. */
+  varyant: (v: Varyant) => void;
   /** Sahneyi ve GPU kaynaklarını temizler. */
   kapat: () => void;
 };
@@ -94,11 +109,30 @@ const KART_PAYI_PX = (320 + 12) / 2;
  * kablo ve soğutma hattı tüm araca yayılır → genel görünüm (deneme günlüğü: yakın odakta kesiliyordu).
  */
 const ODAK: Partial<Record<ParcaAdi, { yon?: [number, number, number]; mesafe?: number; egim?: number }>> = {
-  soket: { yon: [-0.45, 0.4, -1], mesafe: 1.5 },
+  // Soketin yönü yerleşim varyantına göre değişir (bilesen.soketYonu); burada yalnızca mesafe
+  soket: { mesafe: 1.5 },
   reduktor: { yon: [0.35, 0.45, 1] },
   kablo: { mesafe: 6.6, egim: 0.62 },
   sogutma: { mesafe: 7.2, egim: 0.62 },
 };
+/**
+ * Adım 6 — enerji akışı. Yöntem deneme günlüğünde karşılaştırıldı ('parcacik' seçildi).
+ * Tempo yalnızca görsel karşılaştırmadır: DC hızlı şarj daha yoğun ve hızlı, AC şarj daha seyrek.
+ */
+const AKIS_YONTEMI: 'parcacik' | 'serit' = 'parcacik';
+const AKIS_TEMPO: Record<AkisTuru, AkisTempo> = {
+  surus: { yogunluk: 7, hiz: 0.9 },
+  ac: { yogunluk: 4, hiz: 0.45 },
+  dc: { yogunluk: 10, hiz: 1.3 },
+};
+/** Akışta kamera: odak noktasına hangi yönden ve ne uzaklıktan bakılır. */
+const AKIS_KAMERA: Record<AkisTuru, { egim: number; mesafe: number }> = {
+  surus: { egim: 0.62, mesafe: 5.8 },
+  ac: { egim: 0.55, mesafe: 7.0 },
+  dc: { egim: 0.55, mesafe: 7.2 },
+};
+/** Sürüş animasyonunda rotorun dönüş hızı (rad/sn, görsel). */
+const ROTOR_HIZ = 7;
 
 /**
  * Zemin gölgesi: gerçek gölge haritası yerine tuvalde çizilen yumuşak radyal leke.
@@ -189,7 +223,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   sahne.environmentIntensity = 0.55;
 
   const arac = aracOlustur();
-  const bilesen = bilesenlerOlustur();
+  let bilesen: Bilesenler = bilesenlerOlustur(VARSAYILAN_VARYANT);
   sahne.add(platform(), zeminGolgesi(), arac.kok, bilesen.kok);
 
   const kontrol = new OrbitControls(kamera, renderer.domElement);
@@ -430,10 +464,13 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   const parcalar = (ac: boolean) => {
     if (ac ? mod !== 'dis' : mod !== 'parca') return;
     if (odakta) return;
+    akisDurdur();
     if (seciliParca) {
       seciliParca = null;
       vurguKaldir();
       sec.parcaSecildi?.(null);
+    }
+    if (kayma > 0) {
       kayma = 0;
       kaymaUygula();
     }
@@ -492,7 +529,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     for (const [m, mat] of takas) m.material = mat;
     takas.clear();
   };
-  const vurguUygula = (ad: ParcaAdi) => {
+  const vurguUygula = (ad: ParcaAdi, korunan: Object3D[] = [bilesen.parcalar[ad]]) => {
     vurguKaldir();
     const secili = bilesen.parcalar[ad];
     if (VURGU === 'isik') {
@@ -515,7 +552,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     }
     // Tekerlekler de soluklaşır: yakın odakta seçilen parçanın önünü kapatıyorlardı
     for (const g of [...bilesen.kok.children, ...arac.tekerlekler]) {
-      if (g === secili) continue;
+      if (korunan.includes(g) || g.name.startsWith('cihaz-') || g.name === 'akis') continue;
       for (const m of meshler(g)) {
         takas.set(m, m.material);
         m.material = solukMz;
@@ -536,15 +573,21 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   };
   const parcaKutusu = new Box3();
   const parcaSec = (ad: ParcaAdi | null) => {
-    if (mod !== 'parca' || odakta || ad === seciliParca) return;
+    if (mod !== 'parca' || odakta) return;
+    if (akisTuru) {
+      // Akış sürerken parçaya dokunmak akışı durdurur ve parçayı seçer
+      akisDurdur();
+      if (!ad) {
+        odaklan(new Vector3(0, PARCA_HEDEF_Y, 0), null, genelMesafe(), 0);
+        return;
+      }
+    } else if (ad === seciliParca) return;
     seciliParca = ad;
     if (ad) vurguUygula(ad);
     else vurguKaldir();
     sec.parcaSecildi?.(ad);
     // Kamera: aynı bakış yönünden parçanın merkezine yaklaş (parçaya özel ayar varsa o yönden)
-    const basYon = kamera.position.clone().sub(kontrol.target);
-    const basMesafe = basYon.length();
-    basYon.normalize();
+    const basYon = kamera.position.clone().sub(kontrol.target).normalize();
     let sonYon = basYon.clone();
     let merkez: Vector3;
     let mesafe: number;
@@ -554,7 +597,8 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
       const boyut = parcaKutusu.getSize(new Vector3()).length();
       const ozel = ODAK[ad];
       mesafe = (ozel?.mesafe ?? Math.min(Math.max(boyut * 1.45, 2.1), 7.6)) * (kamera.aspect < 1 ? 1.15 : 1);
-      if (ozel?.yon) sonYon = new Vector3(...ozel.yon).normalize();
+      if (ad === 'soket') sonYon = bilesen.soketYonu.clone();
+      else if (ozel?.yon) sonYon = new Vector3(...ozel.yon).normalize();
       else if (ozel?.egim) {
         // Aynı yatay yönden, sabit yükseklik açısıyla (yayılmış sistemlerin tamamı kadraja girsin)
         sonYon.y = 0;
@@ -563,12 +607,23 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
       }
     } else {
       merkez = new Vector3(0, PARCA_HEDEF_Y, 0);
-      mesafe = new Vector3(PARCA_KAMERA.x, PARCA_KAMERA.y - PARCA_HEDEF_Y, PARCA_KAMERA.z).length();
+      mesafe = genelMesafe();
     }
+    odaklan(merkez, sonYon, mesafe, ad && kartYanda() ? 1 : 0, ad ? 1.2 : 4);
+  };
+  const genelMesafe = () => new Vector3(PARCA_KAMERA.x, PARCA_KAMERA.y - PARCA_HEDEF_Y, PARCA_KAMERA.z).length();
+  /**
+   * Kamerayı aynı bakış yönünden (ya da `sonYonGirdi` yönünden) `merkez`e `mesafe` uzaklığa küresel
+   * bir geçişle götürür; `sonKayma` bilgi kartı payı (0/1).
+   */
+  const odaklan = (merkez: Vector3, sonYonGirdi: Vector3 | null, mesafe: number, sonKayma: number, minMesafe = 4) => {
+    const basYon = kamera.position.clone().sub(kontrol.target);
+    const basMesafe = basYon.length();
+    basYon.normalize();
+    const sonYon = sonYonGirdi ?? basYon.clone();
     const basHedef = kontrol.target.clone();
     const yon = new Vector3();
     const basKayma = kayma;
-    const sonKayma = ad && kartYanda() ? 1 : 0;
     odakta = true;
     kontrol.enabled = false;
     gecisEkle(
@@ -587,7 +642,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
       },
       () => {
         odakta = false;
-        kontrol.minDistance = ad ? 1.2 : 4;
+        kontrol.minDistance = minMesafe;
         kontrol.enabled = true;
         kontrol.update();
       },
@@ -597,6 +652,110 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   const parcaKaydir = (adim: number) => {
     const i = seciliParca ? PARCA_ADLARI.indexOf(seciliParca) : adim > 0 ? -1 : 0;
     parcaSec(PARCA_ADLARI[(i + adim + PARCA_ADLARI.length) % PARCA_ADLARI.length]);
+  };
+
+  // -------------------------------------------------------------------------
+  // Adım 6: enerji akışı animasyonları (patlatılmış görünümde).
+  //  - sürüş: batarya (DC) → inverter → motor (AC); rotor, dişliler, aks milleri ve tekerlekler döner
+  //  - AC şarj: ev tipi şarj ünitesi → soket → OBC (AC→DC) → batarya
+  //  - DC hızlı şarj: istasyon (dönüşüm istasyonda) → soket → doğrudan batarya; OBC devre dışı
+  // -------------------------------------------------------------------------
+  let akisTuru: AkisTuru | null = null;
+  let akisCizimi: AkisCizimi | null = null;
+  const akisCizimiKaldir = () => {
+    if (!akisCizimi) return;
+    akisCizimi.kok.removeFromParent();
+    akisCizimi.temizle();
+    akisCizimi = null;
+  };
+  const cihazGoster = (tur: 'ac' | 'dc' | null) => {
+    for (const t of ['ac', 'dc'] as const) bilesen.sarjCihazi[t].visible = t === tur;
+  };
+  /** Akışı sessizce durdurur (kamera yerinde kalır). */
+  const akisDurdur = () => {
+    if (!akisTuru) return;
+    akisTuru = null;
+    akisCizimiKaldir();
+    cihazGoster(null);
+    vurguKaldir();
+    sec.akisDegisti?.(null);
+  };
+  const akis = (tur: AkisTuru | null) => {
+    if (mod !== 'parca' || odakta || tur === akisTuru) return;
+    if (!tur) {
+      akisDurdur();
+      odaklan(new Vector3(0, PARCA_HEDEF_Y, 0), null, genelMesafe(), 0);
+      return;
+    }
+    if (seciliParca) {
+      seciliParca = null;
+      sec.parcaSecildi?.(null);
+    }
+    akisCizimiKaldir();
+    akisTuru = tur;
+    akisCizimi = akisCiz(bilesen.akisYollari[tur], AKIS_TEMPO[tur], AKIS_YONTEMI);
+    bilesen.kok.add(akisCizimi.kok);
+    cihazGoster(tur === 'surus' ? null : tur);
+    const korunan: Object3D[] = bilesen.akisParcalari[tur].map((p) => bilesen.parcalar[p]);
+    // Sürüşte tekerlekler ve aks milleri de akışın parçası
+    if (tur === 'surus') korunan.push(...arac.tekerlekler, ...bilesen.kok.children.filter((c) => !c.name));
+    vurguUygula(bilesen.akisParcalari[tur][0], korunan);
+    sec.akisDegisti?.(tur);
+    // Kamera: odak noktasına, aynı yatay taraftan (şarjda soket tarafından) sabit eğimle
+    const ayar = AKIS_KAMERA[tur];
+    const merkez = bilesen.akisMerkezi[tur].clone();
+    const yon = kamera.position.clone().sub(kontrol.target);
+    if (tur === 'surus') {
+      // Redüktör dişlileri +z tarafında: o yandan, biraz arkadan/önden
+      yon.set(merkez.x >= 0 ? 0.35 : -0.35, 0, 1);
+    } else {
+      // Soket tarafından ama aracın öbür ucuna doğru kaymış bir açıdan: şarj cihazı kenarda kalır,
+      // önüne geçip soketi ve kabloları örtmez (deneme günlüğü: soketin tam karşısından cihaz her şeyi kapatıyordu)
+      yon.set(-bilesen.soketYonu.x * 1.6, 0, bilesen.soketYonu.z);
+    }
+    yon.y = 0;
+    yon.normalize().multiplyScalar(Math.cos(ayar.egim));
+    yon.y = Math.sin(ayar.egim);
+    const dualMotor = bilesen.varyant.cekis === 'dortCeker' && tur === 'surus';
+    const mesafe = (dualMotor ? ayar.mesafe * 1.3 : ayar.mesafe) * (kamera.aspect < 1 ? 1.12 : 1);
+    odaklan(merkez, yon, mesafe, kartYanda() ? 1 : 0, 2);
+  };
+
+  // -------------------------------------------------------------------------
+  // Adım 7: yerleşim varyantları. Bileşenler yeni parametrelerle baştan kurulur; patlatılmış
+  // görünümdeyken parçalar kısa bir geçişle yeni yerlerine açılır.
+  // -------------------------------------------------------------------------
+  const bilesenTemizle = (b: Bilesenler) => {
+    b.kok.removeFromParent();
+    b.kok.traverse((n) => {
+      if (n instanceof Mesh) n.geometry.dispose();
+    });
+    for (const m of b.malzemeler) m.dispose();
+  };
+  const varyant = (v: Varyant) => {
+    if (mod !== 'dis' && mod !== 'parca') return;
+    if (odakta) return;
+    const eski = bilesen.varyant;
+    if (eski.cekis === v.cekis && eski.soket === v.soket) return;
+    const oncekiAkis = akisTuru;
+    akisDurdur();
+    if (seciliParca) {
+      seciliParca = null;
+      vurguKaldir();
+      sec.parcaSecildi?.(null);
+      kayma = 0;
+      kaymaUygula();
+    }
+    bilesenTemizle(bilesen);
+    bilesen = bilesenlerOlustur(v);
+    sahne.add(bilesen.kok);
+    if (mod === 'parca') {
+      const bas = 0.55;
+      bilesen.patlat(bas);
+      gecisEkle(0.9, (t) => bilesen.patlat(bas + (1 - bas) * t), () => {
+        if (oncekiAkis && mod === 'parca') akis(oncekiAkis);
+      });
+    } else bilesen.patlat(patlatma);
   };
 
   // Tıklama / dokunma: sürükleme ile karışmasın diye yalnızca kısa ve az hareketli basışlar sayılır
@@ -669,7 +828,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     kamera.fov = mod === 'ic' ? icFov() : disFov();
     kamera.updateProjectionMatrix();
     // Bilgi kartı payı: kart yalnızca geniş ekranda sahnenin yanında; dar ekranda altta
-    if (kayma > 0 && !odakta) kayma = seciliParca && kartYanda() ? 1 : 0;
+    if (kayma > 0 && !odakta) kayma = (seciliParca || akisTuru) && kartYanda() ? 1 : 0;
     kaymaUygula();
   };
   boyutla();
@@ -684,9 +843,23 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   io.observe(kap);
 
   let ilkKare = true;
+  let sonKare = performance.now();
   renderer.setAnimationLoop(() => {
+    const simdi = performance.now();
+    // Sekme gizliyken geçen süre animasyonu sıçratmasın
+    const dt = Math.min((simdi - sonKare) / 1000, 0.1);
+    sonKare = simdi;
     if (!gorunur || document.hidden) return;
     gecisleriIlerlet();
+    if (akisCizimi && !azHareket) {
+      akisCizimi.guncelle(dt);
+      if (akisTuru === 'surus') {
+        const a = ROTOR_HIZ * dt;
+        bilesen.donder(a);
+        // Tekerlek: redüktör oranıyla (12/26) — görsel
+        arac.donder(a * (12 / 26));
+      }
+    }
     if (mod !== 'gecis' && !odakta) kontrol.update();
     if (fareKonum) {
       const k =
@@ -707,16 +880,19 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     parcalar,
     parcaSec,
     parcaKaydir,
+    akis,
+    varyant,
     sifirla() {
       if (mod !== 'dis' && mod !== 'parca') return;
       if (odakta) return;
+      akisDurdur();
       if (seciliParca) {
         seciliParca = null;
         vurguKaldir();
         sec.parcaSecildi?.(null);
-        kayma = 0;
-        kaymaUygula();
       }
+      kayma = 0;
+      kaymaUygula();
       kontrol.minDistance = 4;
       const k = mod === 'parca' ? PARCA_KAMERA : KAMERA_BASLANGIC;
       kamera.position.set(k.x, k.y, k.z);
@@ -732,6 +908,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
       tuval.removeEventListener('pointerup', birakildi);
       tuval.removeEventListener('pointermove', fareGezdi);
       gecisler = [];
+      akisCizimiKaldir();
       kontrol.dispose();
       sahne.traverse((n) => {
         if (n instanceof Mesh || n instanceof Line) {

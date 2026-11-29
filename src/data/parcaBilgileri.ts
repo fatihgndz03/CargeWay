@@ -200,3 +200,132 @@ export const PARCA_BILGILERI: Record<Dil, Record<ParcaAdi, ParcaBilgisi>> = {
     },
   },
 };
+
+/**
+ * Adım 6 — enerji akışı kartları (sürüş, AC şarj, DC hızlı şarj). Genel prensip; araca özel güç
+ * ya da süre yok. Animasyondaki hız/yoğunluk farkı yalnızca görsel karşılaştırmadır.
+ */
+export type AkisAdi = 'surus' | 'ac' | 'dc';
+export type AkisBilgisi = { baslik: string; adimlar: string[]; not: string };
+
+export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
+  tr: {
+    surus: {
+      baslik: 'Sürüş: enerji bataryadan tekerleğe',
+      adimlar: [
+        'Batarya, depoladığı enerjiyi doğru akım (DC) olarak verir.',
+        'İnverter DC’yi motorun ihtiyaç duyduğu alternatif akıma (AC) çevirir; akımın frekansıyla motorun hızını, büyüklüğüyle torkunu ayarlar.',
+        'Statordaki döner manyetik alan rotoru döndürür; redüktör devri düşürüp torku artırır, aks milleri tekerlekleri çevirir.',
+        'Yavaşlarken akış tersine dönebilir: motor jeneratör gibi çalışır, inverter üretilen AC’yi DC’ye çevirip bataryaya geri yükler (rejeneratif frenleme).',
+      ],
+      not: 'Çift motorlu araçlarda her aksta ayrı bir inverter ve motor bulunur.',
+    },
+    ac: {
+      baslik: 'AC şarj: ev ya da iş yerindeki şarj ünitesi',
+      adimlar: [
+        'Ev tipi şarj ünitesi (wallbox) şebekeden aldığı alternatif akımı (AC) güvenli biçimde araca iletir; akımı kendisi dönüştürmez.',
+        'Akım soketten araç içi şarj cihazına (OBC) gider.',
+        'OBC, AC’yi bataryanın depolayabileceği doğru akıma (DC) çevirir ve bataryaya yükler.',
+        'Şarj gücünü; wallbox’ın gücü, evin elektrik altyapısı (tek faz / üç faz) ve aracın OBC kapasitesinden en düşük olanı belirler.',
+      ],
+      not: 'Gece boyunca evde şarj için yaygın yöntemdir; wallbox seçerken aracın AC şarj gücüne bakmak gerekir.',
+    },
+    dc: {
+      baslik: 'DC hızlı şarj: istasyon',
+      adimlar: [
+        'Hızlı şarj istasyonu, şebekeden aldığı AC’yi kendi içindeki güçlü dönüştürücülerle doğru akıma (DC) çevirir.',
+        'Doğru akım soketin DC pimlerinden araca girer.',
+        'Araç içi şarj cihazı (OBC) devre dışı kalır; akım doğrudan bataryaya gider. Bu yüzden DC şarj, AC şarjdan çok daha yüksek güçlere çıkabilir.',
+        'Araç ile istasyon sürekli haberleşir; batarya yönetim sistemi gücü bataryanın doluluğuna ve sıcaklığına göre ayarlar, batarya doldukça güç genellikle düşer.',
+      ],
+      not: 'Animasyondaki yoğunluk farkı yalnızca karşılaştırma içindir; gerçek şarj gücü araca ve istasyona göre değişir.',
+    },
+  },
+  en: {
+    surus: {
+      baslik: 'Driving: energy from battery to wheels',
+      adimlar: [
+        'The battery supplies its stored energy as direct current (DC).',
+        'The inverter converts DC into the alternating current (AC) the motor needs; the frequency of the current sets motor speed and its magnitude sets torque.',
+        'The rotating magnetic field in the stator turns the rotor; the reduction gear lowers the speed and raises torque, and the drive shafts turn the wheels.',
+        'When slowing down the flow can reverse: the motor acts as a generator and the inverter converts the AC it produces back into DC for the battery (regenerative braking).',
+      ],
+      not: 'Dual-motor cars have a separate inverter and motor on each axle.',
+    },
+    ac: {
+      baslik: 'AC charging: a charger at home or work',
+      adimlar: [
+        'A home charger (wallbox) safely passes alternating current (AC) from the grid to the car; it does not convert the current itself.',
+        'The current flows from the inlet to the on-board charger (OBC).',
+        'The OBC converts AC into direct current (DC) that the battery can store and charges the battery.',
+        'Charging power is set by the lowest of the wallbox’s rating, the home’s electrical supply (single / three phase) and the car’s OBC capacity.',
+      ],
+      not: 'This is the usual way to charge overnight at home; when choosing a wallbox, check the car’s AC charging power.',
+    },
+    dc: {
+      baslik: 'DC fast charging: a charging station',
+      adimlar: [
+        'A fast-charging station converts AC from the grid into direct current (DC) with powerful converters inside the station.',
+        'Direct current enters the car through the DC pins of the inlet.',
+        'The on-board charger (OBC) is bypassed and the current goes straight to the battery. That is why DC charging can reach much higher power than AC charging.',
+        'The car and station communicate continuously; the battery management system adjusts power to the battery’s state of charge and temperature, and power usually drops as the battery fills.',
+      ],
+      not: 'The difference in density in the animation is only for comparison; actual charging power depends on the car and the station.',
+    },
+  },
+  az: {
+    surus: {
+      baslik: 'Sürüş: enerji batareyadan təkərə',
+      adimlar: [
+        'Batareya topladığı enerjini sabit cərəyan (DC) kimi verir.',
+        'İnverter DC-ni mühərrikin ehtiyac duyduğu dəyişən cərəyana (AC) çevirir; cərəyanın tezliyi ilə mühərrikin sürətini, böyüklüyü ilə fırlanma momentini tənzimləyir.',
+        'Statordakı fırlanan maqnit sahəsi rotoru fırladır; reduktor dövrləri azaldıb momenti artırır, yarımoxlar təkərləri fırladır.',
+        'Yavaşlayanda axın tərsinə dönə bilər: mühərrik generator kimi işləyir, inverter yaranan AC-ni DC-yə çevirib batareyaya qaytarır (rekuperativ əyləc).',
+      ],
+      not: 'İki mühərrikli avtomobillərdə hər oxda ayrıca inverter və mühərrik olur.',
+    },
+    ac: {
+      baslik: 'AC şarj: evdə və ya iş yerində şarj qurğusu',
+      adimlar: [
+        'Ev tipli şarj qurğusu (wallbox) şəbəkədən aldığı dəyişən cərəyanı (AC) təhlükəsiz şəkildə avtomobilə ötürür; cərəyanı özü çevirmir.',
+        'Cərəyan yuvadan avtomobildaxili şarj cihazına (OBC) gedir.',
+        'OBC AC-ni batareyanın saxlaya biləcəyi sabit cərəyana (DC) çevirib batareyanı doldurur.',
+        'Şarj gücünü wallbox-un gücü, evin elektrik təchizatı (bir faza / üç faza) və avtomobilin OBC tutumundan ən aşağı olanı müəyyən edir.',
+      ],
+      not: 'Gecə evdə şarj üçün geniş yayılmış üsuldur; wallbox seçərkən avtomobilin AC şarj gücünə baxmaq lazımdır.',
+    },
+    dc: {
+      baslik: 'DC sürətli şarj: stansiya',
+      adimlar: [
+        'Sürətli şarj stansiyası şəbəkədən aldığı AC-ni öz daxilindəki güclü çeviricilərlə sabit cərəyana (DC) çevirir.',
+        'Sabit cərəyan yuvanın DC kontaktlarından avtomobilə daxil olur.',
+        'Avtomobildaxili şarj cihazı (OBC) işə qoşulmur; cərəyan birbaşa batareyaya gedir. Buna görə DC şarj AC şarjdan xeyli yüksək güclərə çata bilir.',
+        'Avtomobil və stansiya daim əlaqədə olur; batareyanın idarəetmə sistemi gücü batareyanın dolma səviyyəsinə və temperaturuna görə tənzimləyir, batareya doldıqca güc adətən azalır.',
+      ],
+      not: 'Animasiyadakı sıxlıq fərqi yalnız müqayisə üçündür; real şarj gücü avtomobildən və stansiyadan asılıdır.',
+    },
+  },
+};
+
+/** Adım 7 — yerleşim varyantlarının kısa açıklaması (genel; belirli bir modeli anlatmaz). */
+export type CekisAdi = 'arka' | 'on' | 'dortCeker';
+export const CEKIS_BILGILERI: Record<Dil, Record<CekisAdi, string>> = {
+  tr: {
+    arka: 'Tek motor arka aksta: motor, redüktör ve inverter arka tekerlekleri çevirir.',
+    on: 'Tek motor ön aksta: tahrik ünitesi ön tekerlekleri çevirir; arka aks yalnızca taşır.',
+    dortCeker:
+      'Her aksta bir tahrik ünitesi: dört tekerlek de çekiş alır. Ön ve arka motorun türü ya da gücü farklı olabilir; bazı araçlar az yükte motorlardan birini boşta bırakır.',
+  },
+  en: {
+    arka: 'Single motor on the rear axle: the motor, reduction gear and inverter drive the rear wheels.',
+    on: 'Single motor on the front axle: the drive unit turns the front wheels; the rear axle only carries load.',
+    dortCeker:
+      'One drive unit on each axle: all four wheels are driven. The front and rear motors may differ in type or power; some cars let one motor idle under light load.',
+  },
+  az: {
+    arka: 'Tək mühərrik arxa oxda: mühərrik, reduktor və inverter arxa təkərləri fırladır.',
+    on: 'Tək mühərrik ön oxda: ötürücü qurğu ön təkərləri fırladır; arxa ox yalnız yük daşıyır.',
+    dortCeker:
+      'Hər oxda bir ötürücü qurğu: dörd təkər də dartı alır. Ön və arxa mühərrikin növü və ya gücü fərqli ola bilər; bəzi avtomobillər az yükdə mühərriklərdən birini boşda saxlayır.',
+  },
+};

@@ -1,0 +1,172 @@
+/**
+ * Adım 6 — enerji akışı animasyonu: kablolar boyunca ilerleyen ışıklı "enerji" işaretleri.
+ * Renk: sarı = alternatif akım (AC), yeşil = doğru akım (DC). Hız ve yoğunluk yalnızca
+ * görsel karşılaştırma içindir (DC hızlı şarj, AC şarjdan daha yoğun gösterilir); gerçek bir
+ * güç değerini temsil etmez.
+ *
+ * İki yöntem denendi (docs/arac-3d-plan.md → deneme günlüğü):
+ *  - 'parcacik': yol boyunca kayan küçük parlak küreler (InstancedMesh, her renk tek çizim çağrısı)
+ *  - 'serit': kablonun üstünde akan kesikli ışık şeridi (tüp + kayan saydamlık dokusu)
+ */
+import {
+  AdditiveBlending,
+  CanvasTexture,
+  type CatmullRomCurve3,
+  Color,
+  Group,
+  InstancedMesh,
+  Matrix4,
+  Mesh,
+  MeshBasicMaterial,
+  RepeatWrapping,
+  SphereGeometry,
+  TubeGeometry,
+  Vector3,
+} from 'three';
+import type { AkisYolu } from './bilesenler';
+
+export const AKIM_RENGI = { ac: 0xfbbf24, dc: 0x22c55e } as const;
+
+export type AkisYontemi = 'parcacik' | 'serit';
+
+export type AkisCizimi = {
+  kok: Group;
+  /** `dt` saniye ilerletir (azHareket açıksa işaretler yerinde durur). */
+  guncelle: (dt: number) => void;
+  temizle: () => void;
+};
+
+/** Bir yoldaki işaret yoğunluğu (metre başına) ve hızı (m/sn). */
+export type AkisTempo = { yogunluk: number; hiz: number };
+
+export function akisCiz(yollar: AkisYolu[], tempo: AkisTempo, yontem: AkisYontemi): AkisCizimi {
+  return yontem === 'serit' ? seritAkis(yollar, tempo) : parcacikAkis(yollar, tempo);
+}
+
+function parcacikAkis(yollar: AkisYolu[], tempo: AkisTempo): AkisCizimi {
+  const kok = new Group();
+  kok.name = 'akis';
+  const geo = new SphereGeometry(0.03, 12, 8);
+  const haleGeo = new SphereGeometry(0.06, 12, 8);
+  type Isaret = { egri: CatmullRomCurve3; uz: number; u: number };
+  const gruplar: { cekirdek: InstancedMesh; hale: InstancedMesh; isaretler: Isaret[] }[] = [];
+  const malzemeler: MeshBasicMaterial[] = [];
+  for (const akim of ['ac', 'dc'] as const) {
+    const isaretler: Isaret[] = [];
+    for (const y of yollar.filter((y) => y.akim === akim)) {
+      const uz = y.egri.getLength();
+      const n = Math.max(2, Math.round(uz * tempo.yogunluk));
+      for (let i = 0; i < n; i++) isaretler.push({ egri: y.egri, uz, u: i / n });
+    }
+    if (!isaretler.length) continue;
+    const renk = new Color(AKIM_RENGI[akim]);
+    const cekMz = new MeshBasicMaterial({ color: renk.clone().lerp(new Color(0xffffff), 0.35), toneMapped: false });
+    const haleMz = new MeshBasicMaterial({
+      color: renk,
+      transparent: true,
+      opacity: 0.35,
+      blending: AdditiveBlending,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    malzemeler.push(cekMz, haleMz);
+    const cekirdek = new InstancedMesh(geo, cekMz, isaretler.length);
+    const hale = new InstancedMesh(haleGeo, haleMz, isaretler.length);
+    // Işın seçimine karışmasın
+    cekirdek.raycast = () => {};
+    hale.raycast = () => {};
+    kok.add(cekirdek, hale);
+    gruplar.push({ cekirdek, hale, isaretler });
+  }
+  const mt = new Matrix4();
+  const p = new Vector3();
+  const guncelle = (dt: number) => {
+    for (const g of gruplar) {
+      g.isaretler.forEach((s, i) => {
+        s.u = (s.u + (dt * tempo.hiz) / s.uz) % 1;
+        s.egri.getPointAt(s.u, p);
+        // Uçlarda küçülerek belirir / kaybolur
+        const olcek = Math.min(1, s.u / 0.06, (1 - s.u) / 0.06);
+        mt.makeScale(olcek, olcek, olcek).setPosition(p);
+        g.cekirdek.setMatrixAt(i, mt);
+        g.hale.setMatrixAt(i, mt);
+      });
+      g.cekirdek.instanceMatrix.needsUpdate = true;
+      g.hale.instanceMatrix.needsUpdate = true;
+    }
+  };
+  guncelle(0);
+  return {
+    kok,
+    guncelle,
+    temizle() {
+      geo.dispose();
+      haleGeo.dispose();
+      for (const m of malzemeler) m.dispose();
+      for (const g of gruplar) {
+        g.cekirdek.dispose();
+        g.hale.dispose();
+      }
+    },
+  };
+}
+
+function seritAkis(yollar: AkisYolu[], tempo: AkisTempo): AkisCizimi {
+  const kok = new Group();
+  kok.name = 'akis';
+  // Kesikli şerit dokusu: kısa parlak bölüm + uzun boşluk
+  const tuval = document.createElement('canvas');
+  tuval.width = 64;
+  tuval.height = 4;
+  const ctx = tuval.getContext('2d');
+  if (ctx) {
+    const g = ctx.createLinearGradient(0, 0, 64, 0);
+    g.addColorStop(0, 'rgba(255,255,255,0)');
+    g.addColorStop(0.15, 'rgba(255,255,255,1)');
+    g.addColorStop(0.35, 'rgba(255,255,255,0)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 64, 4);
+  }
+  const anaDoku = new CanvasTexture(tuval);
+  const parcalar: { mz: MeshBasicMaterial; geo: TubeGeometry; uz: number }[] = [];
+  for (const y of yollar) {
+    const uz = y.egri.getLength();
+    const doku = anaDoku.clone();
+    doku.wrapS = doku.wrapT = RepeatWrapping;
+    // Bir dönem ≈ 1 / yoğunluk metre
+    doku.repeat.set(Math.max(1, uz * tempo.yogunluk), 1);
+    doku.needsUpdate = true;
+    const mz = new MeshBasicMaterial({
+      color: AKIM_RENGI[y.akim],
+      alphaMap: doku,
+      transparent: true,
+      blending: AdditiveBlending,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    const geo = new TubeGeometry(y.egri, Math.max(32, Math.round(uz * 40)), 0.034, 8, false);
+    const m = new Mesh(geo, mz);
+    m.raycast = () => {};
+    kok.add(m);
+    parcalar.push({ mz, geo, uz });
+  }
+  const guncelle = (dt: number) => {
+    for (const p of parcalar) {
+      const d = p.mz.alphaMap;
+      if (d) d.offset.x -= dt * tempo.hiz * tempo.yogunluk;
+    }
+  };
+  return {
+    kok,
+    guncelle,
+    temizle() {
+      for (const p of parcalar) {
+        p.mz.alphaMap?.dispose();
+        p.mz.dispose();
+        p.geo.dispose();
+      }
+      anaDoku.dispose();
+    },
+  };
+}

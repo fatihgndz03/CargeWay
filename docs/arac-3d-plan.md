@@ -3,7 +3,7 @@
 Kullanıcı kararı (24 Kasım 2026): araç incelemeleri **temsili** bir 3D araçla zenginleşecek.
 Fareyle/parmakla 360° çevrilir, kapıya tıklayınca içeri girilir, patlatılmış görünümde
 batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube videosunu izler.
-**Acele yok:** her çalışmada bu listeden 1 küçük adım yapılır, denenir, ekran görüntüsüyle kaydedilir.
+**Tempo (kullanıcı kararı, 27 Kasım):** her çalışmada sıradaki 2–3 adım, her biri ayrı commit; eskiden 1 küçük adım yapılır, denenir, ekran görüntüsüyle kaydedilir.
 
 ## Değişmez kurallar
 - Model **markasız ve stilize**; gerçek bir aracın tasarımı, logosu, farı/ızgarası taklit edilmez.
@@ -20,7 +20,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 3. Kapı tıklama → kapı açılır, kamera içeri yumuşak geçiş; basit iç mekân (koltuklar, direksiyon, orta ekran, konsol); "Dışarı çık" düğmesi.
 - [x] 4. Patlatılmış görünüm: gövde saydamlaşır/ayrılır; batarya paketi (modül/hücre), motor (stator/rotor), inverter, araç içi şarj cihazı (OBC), şarj soketi, redüktör, soğutma hattı.
 - [x] 5. Parça bilgi kartları (tıkla/dokun), "Temsili görsel" etiketi, klavye ile gezinme.
-- [ ] 6. Animasyonlar: motor dönüşü; AC şarj akışı (wallbox → OBC → batarya) ve DC hızlı şarj (OBC devre dışı) karşılaştırması.
+- [x] 6. Animasyonlar: motor dönüşü; AC şarj akışı (wallbox → OBC → batarya) ve DC hızlı şarj (OBC devre dışı) karşılaştırması.
 - [ ] 7. Varyantlar: tek/çift motor, önden/arkadan/4x4 çekiş, soket konumu — parametreyle değişen sahne.
 - [ ] 8. Kaynaklı araç verisi: `src/data/araclar.ts`'e isteğe bağlı alanlar (motorSayisi, cekis, bataryaKwh, acKw, dcKw, soket, kaynaklar[{ad,url,tarih}]); önce Türkiye'de yaygın 3–5 model.
 - [ ] 9. Araç detay sayfası `/araclar/:slug`: temel bilgiler + 3D + "bu araca uygun wallbox → Teklif al" + resmi YouTube videosu (tıklayınca yüklenir, youtube-nocookie; çerez metni güncellenir).
@@ -184,3 +184,31 @@ Ekran: `arac-3d-ekran/2026-11-27-adim5-batarya.webp`, `…-motor.webp`, `…-red
 - *ILERLEME.md — 2026-11-27, F adım 5:* commit `bb3dc82` (`arac-3d`), PR #5 açıklaması güncellendi, önizleme https://carge-way-git-arac-3d-fatihgndz03-6279s-projects.vercel.app/deneme/arac-3d — ayrıntılar yukarıda.
 - *SORULAR.md — Soru 26 (3D araç — parça bilgi kartları):* "Parçaları göster"den sonra bir parçaya dokunun. (1) Kart metinleri anlaşılır mı, çok mu teknik/uzun? (2) Mobilde kartın sahnenin altında açılması uygun mu, yoksa sahnenin üstünde küçük bir kart mı olsun? (3) OBC ve soket kartlarındaki "wallbox kurulum teklifi al" bağlantısı uygun mu, başka kartlara da eklensin mi? Yanıt yoksa adım 6'ya (motor dönüşü, AC/DC şarj akışı animasyonu) geçilir.
 
+
+**Not:** 27 Kasım'daki notta yazılan ILERLEME/SORULAR kaydı 29 Kasım çalışmasında bilgisayardaki dosyalara taşındı.
+
+### 2026-11-29 — Adım 6: enerji akışı animasyonları (sürüş, AC şarj, DC hızlı şarj)
+**Durum:** SORULAR.md'de 22–25'e yanıt yok; `veriler/` içinde yeni veri yok. Adım 5'in üzerine kuruldu.
+
+**Yapılan:**
+- Patlatılmış görünümde yeni "Nasıl çalışır?" düğmeleri: **Sürüş**, **AC şarj**, **DC hızlı şarj** (`aria-pressed`; aynı düğme ya da Esc durdurur).
+- Yeni `src/arac3d/akis.ts`: kablolar boyunca ilerleyen ışıklı enerji işaretleri. Renk: **sarı = AC, yeşil = DC**. Yoğunluk/hız yalnızca görsel karşılaştırma (DC hızlı şarj daha yoğun ve hızlı, AC daha seyrek); kartta "gerçek güç araca ve istasyona göre değişir" notu var, hiçbir yerde kW/süre yok.
+  - *Sürüş:* batarya → inverter (DC, yeşil) → motor (AC, sarı); rotor (bir çubuğu bakır renkli, dönüş okunsun diye), redüktör dişlileri diş oranlarıyla (12 → 18 → 26), aks milleri ve tekerlekler döner.
+  - *AC şarj:* aracın yanında beliren markasız ev tipi şarj ünitesi (direkli wallbox) → kablo → soket → OBC (sarı) → batarya (yeşil).
+  - *DC hızlı şarj:* markasız istasyon dolabı → soket → doğrudan batarya (yeşil); OBC soluk kalır (devre dışı).
+- Akışta yer almayan parçalar adım 5'teki "soluk" malzemeye geçer; kamera akışa özel odağa ~0,9 sn'de döner; masaüstünde kartın payı kadar görüntü kayar.
+- **Akış kartı** (parça kartıyla aynı yerde): başlık, 4 numaralı adım, AC/DC renk açıklaması, not; AC kartında "wallbox kurulum teklifi al" bağlantısı. Uzun metinler `src/data/parcaBilgileri.ts` → `AKIS_BILGILERI` (TR/EN/AZ, yalnızca deneme sayfasının tembel parçasında); kısa düğme metinleri `messages.ts`.
+- Akış sırasında bir parçaya dokunmak akışı durdurur ve parça kartını açar; parça seçiliyken akış başlatmak kartı kapatır. Esc sırası: akış → kart → birleştir.
+- `prefers-reduced-motion`: işaretler yerinde durur, hiçbir şey dönmez (akış yolu yine görünür).
+- İçerik: wallbox'ın AC'yi dönüştürmediği, OBC'nin AC→DC çevirdiği, AC şarj gücünü wallbox / ev altyapısı / OBC'den en düşüğünün belirlediği, DC'de OBC'nin devre dışı kaldığı, doldukça gücün genellikle düştüğü, rejeneratif frenleme — genel ve yerleşik bilgiler; sayı yok.
+
+**Denenen yaklaşımlar:**
+1. *'serit' — kablonun üstünde akan kesikli ışık şeridi (tüp + kayan saydamlık dokusu):* koyu zeminde zayıf, turuncu kablonun üstünde "çizgili hortum" gibi okunuyor; akış yönü sezilmiyor. Ekran: `arac-3d-ekran/2026-11-29-adim6-deneme-serit.webp`.
+2. *'parcacik' (seçilen) — kayan küçük parlak küreler + hafif hale (`InstancedMesh`, her renk 2 çizim çağrısı):* yön ve yoğunluk farkı (AC/DC) net. `AKIS_YONTEMI` sabitiyle diğeri yeniden denenebilir.
+- *Kamera:* ilk denemede soketin tam karşısından bakılıyordu → şarj cihazı (özellikle DC dolabı) önde kalıp soketi ve kabloları örtüyordu; cihaz aracın çaprazına alındı, kamera soket tarafından ama aracın öbür ucuna kaymış bir açıdan bakıyor. İlk denemede beyaz cihaz da çok parlaktı → açık gri.
+
+**Kontroller:** typecheck, lint, build sorunsuz; sitemap 25 adres; ana sayfa `sahne`/`Arac3dDeneme` parçalarını istemiyor (doğrulandı). Playwright (swiftshader) 1366 px: üç akış, sürüşte ardışık iki karenin farklı olduğu (dönüş/akış çalışıyor), akış sırasında lejanttan parça seçimi, Esc, birleştirip içeri girme; 390 px TR/EN/AZ: AC akışı + kart; konsol hatası yok, yatay taşma 0.
+**Paket:** ana paket gzip ≈ 92,1 kB (yalnızca kısa düğme metinleri, +0,5 kB); `Arac3dDeneme` gzip 8,5 → 11,4 kB (kart metinleri); `sahne` gzip 165,4 → 168,9 kB (yalnızca deneme sayfasında).
+Ekran: `arac-3d-ekran/2026-11-29-adim6-surus.webp`, `…-ac-sarj.webp`, `…-dc-sarj.webp`, `…-mobil.webp`.
+
+**Sıradaki:** Adım 7 — yerleşim varyantları (sahne tarafı bu adımda hazırlandı: `bilesenlerOlustur(varyant)`, `sahne.varyant()`; sayfadaki seçim düğmeleri adım 7'de).

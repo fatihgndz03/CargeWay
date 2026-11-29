@@ -1,13 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Box, Boxes, ChevronLeft, ChevronRight, DoorOpen, Info, LogOut, RotateCcw, X } from 'lucide-react';
+import {
+  ArrowRight,
+  BatteryCharging,
+  Box,
+  Boxes,
+  Car,
+  ChevronLeft,
+  ChevronRight,
+  DoorOpen,
+  Info,
+  LogOut,
+  PlugZap,
+  RotateCcw,
+  X,
+  Zap,
+} from 'lucide-react';
 import { Link } from '../components/DilLink';
 import { KURULUM_YOLU } from '../components/InstallCta';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useSeo } from '../lib/seo';
 import { useDil, useT } from '../i18n';
-import { PARCA_BILGILERI } from '../data/parcaBilgileri';
-import type { Mod, ParcaAdi, Sahne } from '../arac3d/sahne';
+import { AKIS_BILGILERI, PARCA_BILGILERI } from '../data/parcaBilgileri';
+import type { AkisTuru, Mod, ParcaAdi, Sahne } from '../arac3d/sahne';
 
 /**
  * Lejant renkleri — src/arac3d/bilesenler.ts → PARCA_RENK ile aynı tutulmalı.
@@ -26,6 +41,31 @@ const PARCA_SIRASI = [
 const PARCA_RENGI = Object.fromEntries(PARCA_SIRASI) as Record<ParcaAdi, string>;
 /** Bilgi kartında kurulum teklifi bağlantısı gösterilen parçalar (AC şarjla doğrudan ilgili). */
 const TEKLIF_PARCALARI: ParcaAdi[] = ['obc', 'soket'];
+/** Akım renkleri — src/arac3d/akis.ts → AKIM_RENGI ile aynı tutulmalı. */
+const AKIM_RENGI = { ac: '#fbbf24', dc: '#22c55e' } as const;
+const AKISLAR: { ad: AkisTuru; ikon: typeof Zap }[] = [
+  { ad: 'surus', ikon: Car },
+  { ad: 'ac', ikon: PlugZap },
+  { ad: 'dc', ikon: BatteryCharging },
+];
+
+/** Küçük seçim düğmesi (segmentli grup içinde). */
+function Secenek({ secili, onClick, children }: { secili: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={secili}
+      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs sm:text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-green-300 ${
+        secili
+          ? 'border-green-500 bg-green-500 text-black'
+          : 'border-gray-700 text-gray-300 hover:border-green-500 hover:text-green-400'
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
 
 /** three.js'i yüklemeden önce WebGL desteğini kontrol eder. */
 function webglVarMi(): boolean {
@@ -53,6 +93,7 @@ export default function Arac3dDenemePage() {
   const [durum, setDurum] = useState<Durum>('yukleniyor');
   const [mod, setMod] = useState<Mod>('dis');
   const [secili, setSecili] = useState<ParcaAdi | null>(null);
+  const [akis, setAkis] = useState<AkisTuru | null>(null);
 
   useEffect(() => {
     const kap = kapRef.current;
@@ -70,6 +111,7 @@ export default function Arac3dDenemePage() {
           hazir: () => setDurum('hazir'),
           modDegisti: setMod,
           parcaSecildi: setSecili,
+          akisDegisti: setAkis,
         });
       })
       .catch(() => {
@@ -93,6 +135,7 @@ export default function Arac3dDenemePage() {
       if (!s) return;
       if (e.key === 'Escape') {
         if (mod === 'ic') s.disariCik();
+        else if (akis) s.akis(null);
         else if (secili) s.parcaSec(null);
         else s.parcalar(false);
       } else if (mod === 'parca' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
@@ -102,9 +145,11 @@ export default function Arac3dDenemePage() {
     };
     window.addEventListener('keydown', tus);
     return () => window.removeEventListener('keydown', tus);
-  }, [mod, secili]);
+  }, [mod, secili, akis]);
 
   const bilgi = secili ? PARCA_BILGILERI[dil][secili] : null;
+  const akisBilgi = akis ? AKIS_BILGILERI[dil][akis] : null;
+
 
   return (
     <div className="bg-black min-h-screen flex flex-col overflow-x-clip">
@@ -258,7 +303,77 @@ export default function Arac3dDenemePage() {
                 </div>
               </section>
             )}
+
+            {/* Enerji akışı kartı: parça kartıyla aynı yerde */}
+            {mod === 'parca' && akis && akisBilgi && (
+              <section
+                className="mt-4 sm:mt-0 sm:absolute sm:right-3 sm:top-14 sm:w-80 sm:max-h-[calc(100%-8rem)] overflow-y-auto rounded-2xl border border-gray-700 bg-gray-950/90 sm:backdrop-blur-sm p-4 shadow-xl"
+                aria-live="polite"
+                aria-labelledby="akis-karti-baslik"
+              >
+                <div className="flex items-start gap-2">
+                  <Zap className="mt-0.5 h-4 w-4 shrink-0 text-green-400" aria-hidden />
+                  <h2 id="akis-karti-baslik" className="flex-1 text-base font-bold text-white">
+                    {akisBilgi.baslik}
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => sahneRef.current?.akis(null)}
+                    title={m.akisDurdur}
+                    aria-label={m.akisDurdur}
+                    className="-mr-1 -mt-1 rounded-md p-1.5 text-gray-400 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-green-300"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+                <ol className="mt-3 space-y-2 text-sm text-gray-300">
+                  {akisBilgi.adimlar.map((a, i) => (
+                    <li key={a} className="flex gap-2">
+                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gray-800 text-xs font-bold text-green-400">
+                        {i + 1}
+                      </span>
+                      <span>{a}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400">
+                  {(['ac', 'dc'] as const).map((k) => (
+                    <span key={k} className="inline-flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: AKIM_RENGI[k] }} aria-hidden />
+                      {k === 'ac' ? m.akimAc : m.akimDc}
+                    </span>
+                  ))}
+                </p>
+                {akis === 'ac' && (
+                  <Link
+                    to={KURULUM_YOLU}
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-green-400 hover:text-green-300 hover:underline"
+                  >
+                    {m.kartTeklif}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
+                <p className="mt-3 text-xs text-gray-500">{akisBilgi.not}</p>
+              </section>
+            )}
           </div>
+
+          {/* Patlatılmış görünüm: animasyonlar ve yerleşim varyantları */}
+          {mod === 'parca' && (
+            <section className="mt-4 rounded-2xl border border-gray-800 bg-gray-950/60 p-4 space-y-4">
+              <div>
+                <h2 className="text-sm font-semibold text-white">{m.akisBaslik}</h2>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {AKISLAR.map(({ ad, ikon: Ikon }) => (
+                    <Secenek key={ad} secili={akis === ad} onClick={() => sahneRef.current?.akis(akis === ad ? null : ad)}>
+                      <Ikon className="h-4 w-4" aria-hidden />
+                      {m.akisAdlari[ad]}
+                    </Secenek>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
 
           {/* Patlatılmış görünüm lejantı (renkler sahnedeki vurgu renkleriyle aynı); her satır bir seçim düğmesi */}
           {mod === 'parca' && (

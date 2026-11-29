@@ -54,6 +54,19 @@ export const PARCA_RENK: Record<ParcaAdi, string> = {
   kablo: '#f97316',
 };
 
+/** Adım 7 — yerleşim varyantları (parametreyle değişen sahne). */
+export type Cekis = 'arka' | 'on' | 'dortCeker';
+export type SoketYeri = 'arkaSol' | 'arkaSag' | 'onSol' | 'onSag';
+export type Varyant = { cekis: Cekis; soket: SoketYeri };
+export const VARSAYILAN_VARYANT: Varyant = { cekis: 'arka', soket: 'arkaSol' };
+
+/** Adım 6 — enerji akışı animasyonları: AC = alternatif akım, DC = doğru akım. */
+export type AkisTuru = 'surus' | 'ac' | 'dc';
+export type AkisYolu = { egri: CatmullRomCurve3; akim: 'ac' | 'dc' };
+
+/** Sürüş animasyonunda dönen nesne: kendi z ekseni etrafında, rotor hızına göre oranla. */
+type Donen = { nesne: Object3D; oran: number };
+
 export type Bilesenler = {
   kok: Group;
   /** 0 = parçalar araçta yerinde, 1 = tamamen patlatılmış. */
@@ -61,9 +74,23 @@ export type Bilesenler = {
   /** Her parçanın kökü (adım 5'te tıklayınca bilgi kartı için). */
   parcalar: Record<ParcaAdi, Group>;
   malzemeler: Material[];
+  varyant: Varyant;
+  /** Patlatılmış görünümde enerji akışı yolları (adım 6). */
+  akisYollari: Record<AkisTuru, AkisYolu[]>;
+  /** Akışta yer alan parçalar (diğerleri soluklaşır). */
+  akisParcalari: Record<AkisTuru, ParcaAdi[]>;
+  /** Şarj akışında görünen dış cihazlar: ev tipi şarj ünitesi (AC) ve hızlı şarj istasyonu (DC). */
+  sarjCihazi: Record<'ac' | 'dc', Group>;
+  /** Sürüş animasyonu: rotoru `aci` radyan çevirir, dişliler ve aks milleri orantılı döner. */
+  donder: (aci: number) => void;
+  /** Patlatılmış görünümde soketin baktığı yön (kamera odağı için). */
+  soketYonu: Vector3;
+  /** Akış animasyonunda kameranın odaklanacağı nokta. */
+  akisMerkezi: Record<AkisTuru, Vector3>;
 };
 
 const ARKA_AKS = -OLCU.dingilArasi / 2;
+const ON_AKS = OLCU.dingilArasi / 2;
 const AKS_Y = OLCU.tekerYaricap;
 
 /** Batarya paketi ölçüleri: dingiller arasında, kabin tabanının altında. */
@@ -93,6 +120,11 @@ function malzemeler() {
     sogutma: new MeshStandardMaterial({ color: 0x22d3ee, roughness: 0.4, emissive: 0x0e7490, emissiveIntensity: 0.5, transparent: true, opacity: 0 }),
     kablo: new MeshStandardMaterial({ color: 0xf97316, roughness: 0.55, emissive: 0x9a3412, emissiveIntensity: 0.4, transparent: true, opacity: 0 }),
     siyah: new MeshStandardMaterial({ color: 0x111315, roughness: 0.7, metalness: 0.2, side: DoubleSide }),
+    // Dış şarj cihazları (markasız, genel biçim)
+    cihaz: new MeshStandardMaterial({ color: 0xb4bbc1, roughness: 0.5, metalness: 0.3 }),
+    cihazKoyu: new MeshStandardMaterial({ color: 0x1b1f23, roughness: 0.5, metalness: 0.3 }),
+    cihazIsik: new MeshStandardMaterial({ color: 0x22c55e, roughness: 0.4, emissive: 0x22c55e, emissiveIntensity: 0.9 }),
+    sarjKablo: new MeshStandardMaterial({ color: 0x23272b, roughness: 0.6, metalness: 0.1 }),
   };
 }
 type Mz = ReturnType<typeof malzemeler>;
@@ -236,87 +268,87 @@ function batarya(mz: Mz, hareket: Hareketli[]): Group {
 }
 
 // ---------------------------------------------------------------------------
-// Tahrik ünitesi: motor (stator + rotor), redüktör, inverter, aks milleri
+// Tahrik ünitesi: motor (stator + rotor), redüktör, inverter, aks milleri.
+// Adım 7: aynı ünite arka ya da ön aksa (ya da ikisine birden) yerleştirilir.
+// `s` = −1 arka aks, +1 ön aks; patlak konumlar aracın dışına doğru (s yönünde) açılır.
 // ---------------------------------------------------------------------------
-const MOTOR = { x: ARKA_AKS + 0.04, y: AKS_Y + 0.02, z: -0.13, r: 0.16, uz: 0.32 };
+const MOTOR_OLCU = { r: 0.16, uz: 0.32, z: -0.13 };
+type MotorYeri = { x: number; y: number; z: number; s: 1 | -1 };
+const motorYeri = (s: 1 | -1): MotorYeri => ({
+  x: (s > 0 ? ON_AKS : ARKA_AKS) - s * 0.04,
+  y: AKS_Y + 0.02,
+  z: MOTOR_OLCU.z,
+  s,
+});
+/** Patlatılmış görünümde statorun konumu (kablolar ve akış animasyonu buraya bağlanır). */
+const statorPatlak = (M: MotorYeri) => new Vector3(M.x + M.s * 0.55, M.y + 0.42, M.z - 0.12);
 
-function motor(mz: Mz, hareket: Hareketli[]): Group {
-  const grup = new Group();
-  grup.name = 'parca-motor';
-
+function motor(mz: Mz, hareket: Hareketli[], M: MotorYeri, grup: Group, donenler: Donen[]) {
+  const { r, uz } = MOTOR_OLCU;
   // Stator + gövde: z ekseni boyunca açık uçlu silindir, içinde lamine stator paketi ve bakır sargı başları
   const stator = new Group();
-  const kasa = new Mesh(new CylinderGeometry(MOTOR.r, MOTOR.r, MOTOR.uz, 40, 1, true), mz.dokum);
+  const kasa = new Mesh(new CylinderGeometry(r, r, uz, 40, 1, true), mz.dokum);
   kasa.rotation.x = Math.PI / 2;
   // Soğutma kanatçıkları
   for (let i = -3; i <= 3; i++) {
-    const kanat = new Mesh(new TorusGeometry(MOTOR.r + 0.004, 0.006, 6, 40), mz.dokum);
-    kanat.position.z = (i / 3.5) * (MOTOR.uz / 2);
+    const kanat = new Mesh(new TorusGeometry(r + 0.004, 0.006, 6, 40), mz.dokum);
+    kanat.position.z = (i / 3.5) * (uz / 2);
     stator.add(kanat);
   }
-  const lamine = new Mesh(new CylinderGeometry(MOTOR.r - 0.012, MOTOR.r - 0.012, MOTOR.uz * 0.7, 40, 1, true), mz.lamine);
+  const lamine = new Mesh(new CylinderGeometry(r - 0.012, r - 0.012, uz * 0.7, 40, 1, true), mz.lamine);
   lamine.rotation.x = Math.PI / 2;
-  const ic = new Mesh(new CylinderGeometry(MOTOR.r * 0.6, MOTOR.r * 0.6, MOTOR.uz * 0.7, 40, 1, true), mz.lamine);
+  const ic = new Mesh(new CylinderGeometry(r * 0.6, r * 0.6, uz * 0.7, 40, 1, true), mz.siyah);
   ic.rotation.x = Math.PI / 2;
-  ic.material = mz.siyah;
   stator.add(kasa, lamine, ic);
   // Ön/arka yüz halkaları (stator dişleri arası koyu)
   for (const yon of [1, -1]) {
-    const yuz = new Mesh(new TorusGeometry(MOTOR.r * 0.8, MOTOR.r * 0.2, 4, 40), mz.lamine);
+    const yuz = new Mesh(new TorusGeometry(r * 0.8, r * 0.2, 4, 40), mz.lamine);
     yuz.scale.z = 0.08;
-    yuz.position.z = yon * MOTOR.uz * 0.35;
+    yuz.position.z = yon * uz * 0.35;
     stator.add(yuz);
     // Bakır sargı başları
-    const sargi = new Mesh(new TorusGeometry(MOTOR.r * 0.78, 0.028, 10, 40), mz.bakir);
-    sargi.position.z = yon * (MOTOR.uz * 0.35 + 0.022);
+    const sargi = new Mesh(new TorusGeometry(r * 0.78, 0.028, 10, 40), mz.bakir);
+    sargi.position.z = yon * (uz * 0.35 + 0.022);
     stator.add(sargi);
   }
-  stator.position.set(MOTOR.x, MOTOR.y, MOTOR.z);
+  stator.position.set(M.x, M.y, M.z);
   grup.add(stator);
-  hareket.push({
-    nesne: stator,
-    yerinde: stator.position.clone(),
-    patlak: new Vector3(MOTOR.x - 0.55, MOTOR.y + 0.42, MOTOR.z - 0.12),
-    gecikme: 0.1,
-  });
+  hareket.push({ nesne: stator, yerinde: stator.position.clone(), patlak: statorPatlak(M), gecikme: 0.1 });
 
-  // Rotor: stator içinden eksen boyunca dışarı kayar
+  // Rotor: stator içinden eksen boyunca dışarı kayar; sürüş animasyonunda kendi ekseni (z) etrafında döner
   const rotor = new Group();
-  const rotorGovde = new Mesh(new CylinderGeometry(MOTOR.r * 0.56, MOTOR.r * 0.56, MOTOR.uz * 0.68, 32), mz.lamine);
+  const rotorGovde = new Mesh(new CylinderGeometry(r * 0.56, r * 0.56, uz * 0.68, 32), mz.lamine);
   rotorGovde.rotation.x = Math.PI / 2;
-  const mil = new Mesh(new CylinderGeometry(0.022, 0.022, MOTOR.uz + 0.22, 16), mz.celik);
+  const mil = new Mesh(new CylinderGeometry(0.022, 0.022, uz + 0.22, 16), mz.celik);
   mil.rotation.x = Math.PI / 2;
   rotor.add(rotorGovde, mil);
-  // Rotor üzerinde mıknatıs/çubuk izleri
+  // Rotor üzerinde mıknatıs/çubuk izleri (dönüş bunlardan okunur)
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2;
-    const cubuk = new Mesh(new BoxGeometry(0.014, 0.03, MOTOR.uz * 0.66), mz.celik);
-    cubuk.position.set(Math.cos(a) * MOTOR.r * 0.53, Math.sin(a) * MOTOR.r * 0.53, 0);
+    const cubuk = new Mesh(new BoxGeometry(0.014, 0.03, uz * 0.66), i === 0 ? mz.bakir : mz.celik);
+    cubuk.position.set(Math.cos(a) * r * 0.53, Math.sin(a) * r * 0.53, 0);
     cubuk.rotation.z = a + Math.PI / 2;
     rotor.add(cubuk);
   }
-  rotor.position.set(MOTOR.x, MOTOR.y, MOTOR.z);
+  rotor.position.set(M.x, M.y, M.z);
   grup.add(rotor);
   hareket.push({
     nesne: rotor,
     yerinde: rotor.position.clone(),
-    patlak: new Vector3(MOTOR.x - 0.55, MOTOR.y + 0.42, MOTOR.z - 0.62),
+    patlak: new Vector3(M.x + M.s * 0.55, M.y + 0.42, M.z - 0.62),
     gecikme: 0.25,
   });
-  grup.userData.rotor = rotor;
-  return grup;
+  donenler.push({ nesne: rotor, oran: 1 });
 }
 
-function reduktor(mz: Mz, hareket: Hareketli[]): Group {
-  const grup = new Group();
-  grup.name = 'parca-reduktor';
-  const z0 = MOTOR.z + MOTOR.uz / 2 + 0.1;
+function reduktor(mz: Mz, hareket: Hareketli[], M: MotorYeri, grup: Group, donenler: Donen[]) {
+  const z0 = M.z + MOTOR_OLCU.uz / 2 + 0.1;
   // Kasa: motorun yanında, aks hizasında
   const kasa = new Mesh(new RoundedBoxGeometry(0.34, 0.36, 0.16, 3, 0.04), mz.dokum);
-  kasa.position.set(MOTOR.x + 0.03, MOTOR.y + 0.02, z0);
+  kasa.position.set(M.x - M.s * 0.03, M.y + 0.02, z0);
   grup.add(kasa);
-  hareket.push({ nesne: kasa, yerinde: kasa.position.clone(), patlak: new Vector3(MOTOR.x + 0.03, MOTOR.y + 0.3, z0 + 0.5), gecikme: 0.12 });
-  // Dişliler: küçük (motor milinde) → büyük (diferansiyel/aks); kapak açılmış gibi kasanın yanında
+  hareket.push({ nesne: kasa, yerinde: kasa.position.clone(), patlak: new Vector3(kasa.position.x, M.y + 0.3, z0 + 0.5), gecikme: 0.12 });
+  // Dişliler: küçük (motor milinde) → ara → büyük (diferansiyel/aks); kapak açılmış gibi kasanın yanında
   const dis = new Group();
   const kucuk = disli(mz.celik, 0.06, 12, 0.04);
   kucuk.position.set(0, 0.07, 0);
@@ -325,16 +357,14 @@ function reduktor(mz: Mz, hareket: Hareketli[]): Group {
   const ara = disli(mz.celik, 0.085, 18, 0.035);
   ara.position.set(0.1, -0.0, -0.045);
   dis.add(kucuk, buyuk, ara);
-  dis.position.set(MOTOR.x + 0.03, MOTOR.y + 0.02, z0 + 0.1);
+  dis.position.set(kasa.position.x, M.y + 0.02, z0 + 0.1);
   grup.add(dis);
-  hareket.push({ nesne: dis, yerinde: dis.position.clone(), patlak: new Vector3(MOTOR.x + 0.03, MOTOR.y + 0.3, z0 + 0.82), gecikme: 0.2 });
-  grup.userData.disliler = [kucuk, buyuk, ara];
-  return grup;
+  hareket.push({ nesne: dis, yerinde: dis.position.clone(), patlak: new Vector3(kasa.position.x, M.y + 0.3, z0 + 0.82), gecikme: 0.2 });
+  // Sürüş animasyonu: diş sayısı oranlarıyla (küçük 12 → ara 18 → büyük 26), görsel amaçlı
+  donenler.push({ nesne: kucuk, oran: 1 }, { nesne: ara, oran: -12 / 18 }, { nesne: buyuk, oran: 12 / 26 });
 }
 
-function inverter(mz: Mz, hareket: Hareketli[]): Group {
-  const grup = new Group();
-  grup.name = 'parca-inverter';
+function inverter(mz: Mz, hareket: Hareketli[], M: MotorYeri, grup: Group): Vector3 {
   const kutu = new Group();
   const govde = new Mesh(new RoundedBoxGeometry(0.34, 0.1, 0.3, 3, 0.02), mz.inverter);
   const serit = new Mesh(new BoxGeometry(0.3, 0.012, 0.012), mz.inverterSerit);
@@ -345,27 +375,35 @@ function inverter(mz: Mz, hareket: Hareketli[]): Group {
   for (const yon of [1, -1]) {
     const rakor = new Mesh(new CylinderGeometry(0.014, 0.014, 0.05, 10), mz.celik);
     rakor.rotation.z = Math.PI / 2;
-    rakor.position.set(0.19, 0, yon * 0.07);
+    rakor.position.set(-M.s * 0.19, 0, yon * 0.07);
     kutu.add(rakor);
   }
   kutu.add(govde, serit, kapak);
-  const p = new Vector3(MOTOR.x - 0.02, MOTOR.y + MOTOR.r + 0.07, MOTOR.z + 0.06);
+  const p = new Vector3(M.x + M.s * 0.02, M.y + MOTOR_OLCU.r + 0.07, M.z + 0.06);
   kutu.position.copy(p);
   grup.add(kutu);
-  hareket.push({ nesne: kutu, yerinde: p.clone(), patlak: new Vector3(p.x - 0.35, p.y + 0.95, p.z + 0.15), gecikme: 0.05 });
-  return grup;
+  const patlak = new Vector3(p.x + M.s * 0.35, p.y + 0.95, p.z + 0.15);
+  hareket.push({ nesne: kutu, yerinde: p.clone(), patlak, gecikme: 0.05 });
+  return patlak;
 }
 
-/** Arka aks milleri (motor/redüktörden tekerleklere). Hareket etmez. */
-function aksMilleri(mz: Mz): Group {
+/** Tahrikli aksın milleri (redüktörden tekerleklere). Hareket etmez; sürüşte döner. */
+function aksMilleri(mz: Mz, M: MotorYeri, donenler: Donen[]): Group {
   const grup = new Group();
+  const aksX = M.s > 0 ? ON_AKS : ARKA_AKS;
   const tekerZ = OLCU.genislik / 2 - OLCU.tekerGenislik / 2;
   for (const yon of [1, -1]) {
     const uz = tekerZ - 0.2;
-    const mil = new Mesh(new CylinderGeometry(0.018, 0.018, uz, 10), mz.celik);
-    mil.rotation.x = Math.PI / 2;
-    mil.position.set(ARKA_AKS, AKS_Y, yon * (0.1 + uz / 2));
+    const mil = new Group();
+    const g = new Mesh(new CylinderGeometry(0.018, 0.018, uz, 10), mz.celik);
+    g.rotation.x = Math.PI / 2;
+    // Dönüşün görünmesi için milin üzerinde küçük bir mafsal çıkıntısı
+    const mafsal = new Mesh(new BoxGeometry(0.05, 0.012, 0.05), mz.dokum);
+    mafsal.position.set(0, 0.022, yon * (uz / 2 - 0.05));
+    mil.add(g, mafsal);
+    mil.position.set(aksX, AKS_Y, yon * (0.1 + uz / 2));
     grup.add(mil);
+    donenler.push({ nesne: mil, oran: -12 / 26 });
   }
   return grup;
 }
@@ -374,8 +412,16 @@ function aksMilleri(mz: Mz): Group {
 // Şarj: OBC ve soket
 // ---------------------------------------------------------------------------
 const OBC_P = new Vector3(-1.98, 0.52, 0.18);
-/** Şarj soketi: arka sol çeyrek panel (temsili konum; araçtan araca değişir). */
-const SOKET_P = new Vector3(-1.82, 0.86, -0.93);
+/**
+ * Şarj soketinin araçtaki yeri (temsili; araçtan araca değişir). Arkada C sütunu altındaki
+ * çeyrek panel, önde ön tekerleğin arkasındaki çamurluk. Yüzü aracın dışına bakar.
+ */
+const SOKET_YERI: Record<SoketYeri, Vector3> = {
+  arkaSol: new Vector3(-1.82, 0.86, -0.93),
+  arkaSag: new Vector3(-1.82, 0.86, 0.93),
+  onSol: new Vector3(0.98, 0.84, -0.94),
+  onSag: new Vector3(0.98, 0.84, 0.94),
+};
 
 function obc(mz: Mz, hareket: Hareketli[]): Group {
   const grup = new Group();
@@ -397,7 +443,7 @@ function obc(mz: Mz, hareket: Hareketli[]): Group {
   return grup;
 }
 
-function soket(mz: Mz, hareket: Hareketli[]): Group {
+function soket(mz: Mz, hareket: Hareketli[], yer: SoketYeri): { grup: Group; patlak: Vector3 } {
   const grup = new Group();
   grup.name = 'parca-soket';
   const kutu = new Group();
@@ -425,10 +471,16 @@ function soket(mz: Mz, hareket: Hareketli[]): Group {
   const arka = new Mesh(new BoxGeometry(0.12, 0.12, 0.08), mz.soketGovde);
   arka.position.z = 0.07;
   kutu.add(arka);
-  kutu.position.copy(SOKET_P);
+  const p = SOKET_YERI[yer];
+  const sz = Math.sign(p.z);
+  // Sağ taraftaki soketin yüzü +z'ye baksın
+  if (sz > 0) kutu.rotation.y = Math.PI;
+  kutu.position.copy(p);
   grup.add(kutu);
-  hareket.push({ nesne: kutu, yerinde: SOKET_P.clone(), patlak: new Vector3(SOKET_P.x - 0.35, SOKET_P.y + 0.5, SOKET_P.z - 0.55), gecikme: 0 });
-  return grup;
+  const sx = p.x < 0 ? -1 : 1;
+  const patlak = new Vector3(p.x + sx * 0.35, p.y + 0.5, p.z + sz * 0.55);
+  hareket.push({ nesne: kutu, yerinde: p.clone(), patlak, gecikme: 0 });
+  return { grup, patlak };
 }
 
 // ---------------------------------------------------------------------------
@@ -472,60 +524,224 @@ function sogutma(mz: Mz, hareket: Hareketli[]): Group {
 }
 
 /** Patlak konumlar arasında boru/kablo (yalnızca görünüm tamamen açıkken görünür). */
-function boru(m: Material, noktalar: Vector3[], r: number): Mesh {
-  const egri = new CatmullRomCurve3(noktalar, false, 'centripetal');
-  return new Mesh(new TubeGeometry(egri, Math.max(24, noktalar.length * 12), r, 8, false), m);
+function boru(m: Material, egri: CatmullRomCurve3, r: number): Mesh {
+  return new Mesh(new TubeGeometry(egri, Math.max(24, egri.points.length * 12), r, 8, false), m);
+}
+const egri = (noktalar: Vector3[]) => new CatmullRomCurve3(noktalar, false, 'centripetal');
+
+/**
+ * Dış şarj cihazları (adım 6). Markasız, genel biçim: AC için direğe asılı küçük ev tipi ünite
+ * (wallbox), DC için daha büyük bir istasyon dolabı. Yalnızca şarj akışı animasyonunda görünür.
+ * `cikis`: kablonun cihazdan çıktığı nokta (cihazın yerel koordinatında).
+ */
+function sarjCihazlari(mz: Mz): Record<'ac' | 'dc', Group> {
+  const ac = new Group();
+  ac.name = 'cihaz-ac';
+  const taban = new Mesh(new CylinderGeometry(0.16, 0.18, 0.03, 24), mz.cihazKoyu);
+  taban.position.y = 0.015;
+  const direk = new Mesh(new RoundedBoxGeometry(0.1, 1.05, 0.1, 2, 0.02), mz.cihaz);
+  direk.position.y = 0.55;
+  const kutu = new Mesh(new RoundedBoxGeometry(0.3, 0.4, 0.13, 3, 0.04), mz.cihaz);
+  kutu.position.set(0, 0.98, 0.1);
+  const on = new Mesh(new RoundedBoxGeometry(0.24, 0.32, 0.01, 2, 0.004), mz.cihazKoyu);
+  on.position.set(0, 0.99, 0.168);
+  const isik = new Mesh(new BoxGeometry(0.12, 0.012, 0.006), mz.cihazIsik);
+  isik.position.set(0, 1.08, 0.175);
+  // Kablo askısı (kablo kutunun altından çıkar)
+  const aski = new Mesh(new TorusGeometry(0.06, 0.012, 8, 20, Math.PI), mz.cihazKoyu);
+  aski.rotation.z = Math.PI;
+  aski.position.set(0, 0.62, 0.08);
+  ac.add(taban, direk, kutu, on, isik, aski);
+  ac.userData.cikis = new Vector3(0, 0.78, 0.13);
+
+  const dc = new Group();
+  dc.name = 'cihaz-dc';
+  const dolap = new Mesh(new RoundedBoxGeometry(0.62, 1.75, 0.4, 3, 0.05), mz.cihaz);
+  dolap.position.y = 0.875;
+  const ekran = new Mesh(new RoundedBoxGeometry(0.4, 0.3, 0.012, 2, 0.006), mz.cihazKoyu);
+  ekran.position.set(0, 1.3, 0.2);
+  const serit = new Mesh(new BoxGeometry(0.5, 0.016, 0.006), mz.cihazIsik);
+  serit.position.set(0, 1.62, 0.205);
+  const kilif = new Mesh(new RoundedBoxGeometry(0.12, 0.2, 0.08, 2, 0.02), mz.cihazKoyu);
+  kilif.position.set(0.22, 0.9, 0.22);
+  const altBant = new Mesh(new BoxGeometry(0.64, 0.08, 0.42), mz.cihazKoyu);
+  altBant.position.y = 0.04;
+  dc.add(dolap, ekran, serit, kilif, altBant);
+  dc.userData.cikis = new Vector3(0.22, 0.82, 0.24);
+  for (const g of [ac, dc]) g.visible = false;
+  return { ac, dc };
 }
 
-export function bilesenlerOlustur(): Bilesenler {
+export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilesenler {
   const mz = malzemeler();
   const kok = new Group();
   kok.name = 'bilesenler';
   const hareket: Hareketli[] = [];
+  const donenler: Donen[] = [];
+
+  // Tahrik üniteleri: çekiş türüne göre arka, ön ya da her iki aks
+  const motorlar: MotorYeri[] =
+    varyant.cekis === 'arka' ? [motorYeri(-1)] : varyant.cekis === 'on' ? [motorYeri(1)] : [motorYeri(-1), motorYeri(1)];
+  const motorG = new Group();
+  motorG.name = 'parca-motor';
+  const reduktorG = new Group();
+  reduktorG.name = 'parca-reduktor';
+  const inverterG = new Group();
+  inverterG.name = 'parca-inverter';
+  const invPatlak: Vector3[] = [];
+  const aks = new Group();
+  for (const M of motorlar) {
+    motor(mz, hareket, M, motorG, donenler);
+    reduktor(mz, hareket, M, reduktorG, donenler);
+    invPatlak.push(inverter(mz, hareket, M, inverterG));
+    aks.add(aksMilleri(mz, M, donenler));
+  }
+  const sok = soket(mz, hareket, varyant.soket);
 
   const parcalar: Record<ParcaAdi, Group> = {
     batarya: batarya(mz, hareket),
-    motor: motor(mz, hareket),
-    reduktor: reduktor(mz, hareket),
-    inverter: inverter(mz, hareket),
+    motor: motorG,
+    reduktor: reduktorG,
+    inverter: inverterG,
     obc: obc(mz, hareket),
-    soket: soket(mz, hareket),
+    soket: sok.grup,
     sogutma: sogutma(mz, hareket),
     kablo: new Group(),
   };
   parcalar.kablo.name = 'parca-kablo';
   for (const g of Object.values(parcalar)) kok.add(g);
-  kok.add(aksMilleri(mz));
+  kok.add(aks);
 
   // Patlak konumlara göre kablolar ve soğutma hattı
   const patlak = (n: Object3D) => hareket.find((h) => h.nesne === n)?.patlak.clone() ?? new Vector3();
   const batArkaP = new Vector3(BAT.xArka * 1.18 + 0.05, BAT.yUst + 0.28, 0.2);
   const batOnP = new Vector3(BAT.xOn * 1.12, BAT.yUst + 0.26, -0.3);
-  const [soketG, obcG, invG] = [parcalar.soket.children[0], parcalar.obc.children[0], parcalar.inverter.children[0]];
-  const soketP = patlak(soketG);
-  const obcP = patlak(obcG);
-  const invP = patlak(invG);
-  const statorP = new Vector3(MOTOR.x - 0.55, MOTOR.y + 0.42, MOTOR.z - 0.12);
+  const soketP = sok.patlak;
+  const sz = Math.sign(SOKET_YERI[varyant.soket].z);
+  const soketOnde = SOKET_YERI[varyant.soket].x > 0;
+  const obcP = patlak(parcalar.obc.children[0]);
+  /** İki nokta arasında yukarı kavisli yol (ara nokta yükseltilir, isteğe bağlı yana kaydırılır). */
+  const kavis = (a: Vector3, b: Vector3, yuk: number, yan = new Vector3()) =>
+    egri([a, a.clone().lerp(b, 0.5).add(new Vector3(0, yuk, 0)).add(yan), b]);
+
   // Yüksek gerilim (turuncu): soket → OBC (AC), soket → batarya (DC), OBC → batarya, batarya → inverter → motor
+  const soketCikis = soketP.clone().add(new Vector3(0, -0.02, -sz * 0.1));
+  const soketBatHedef = soketOnde ? batOnP.clone().add(new Vector3(0, 0, sz * 0.45 + 0.3)) : batArkaP.clone().add(new Vector3(0, 0, sz * 0.45 - 0.2));
+  const yollar = {
+    soketObc: soketOnde
+      ? // Ön soketten arkadaki OBC'ye: bataryanın üstünden değil, yanından
+        egri([soketCikis, new Vector3(0.5, 1.0, sz * 1.2), new Vector3(-1.5, 1.05, sz * 1.1), obcP.clone().add(new Vector3(0.12, 0, sz * 0.1))])
+      : egri([soketCikis, new Vector3(-2.3, 1.25, sz * 0.6), obcP.clone().add(new Vector3(-0.05, 0, sz * 0.1))]),
+    soketBat: soketOnde
+      ? kavis(soketCikis.clone().add(new Vector3(-0.02, -0.04, 0)), soketBatHedef, 0.05)
+      : egri([soketCikis.clone().add(new Vector3(0.02, -0.04, 0)), new Vector3(-1.75, 0.95, sz * 0.9), soketBatHedef]),
+    obcBat: egri([obcP.clone().add(new Vector3(0.12, -0.03, 0)), new Vector3(-1.75, 0.95, 0.3), batArkaP]),
+    batInv: invPatlak.map((p) => {
+      const on = p.x > 0;
+      const bas = on ? batOnP.clone().add(new Vector3(0, 0, 0.12)) : batArkaP.clone().add(new Vector3(0, 0, 0.12));
+      return on
+        ? egri([bas, new Vector3(1.35, 1.1, 0.35), p.clone().add(new Vector3(-0.12, 0, 0.1))])
+        : egri([bas, new Vector3(-1.5, 1.05, 0.35), p.clone().add(new Vector3(0.12, 0, 0.1))]);
+    }),
+    invMotor: motorlar.map((M, i) => {
+      const p = invPatlak[i];
+      return egri([p.clone().add(new Vector3(M.s * 0.05, -0.04, -0.12)), new Vector3(p.x + M.s * 0.1, 1.05, -0.2), statorPatlak(M).add(new Vector3(0, 0.15, 0))]);
+    }),
+  };
   const k = 0.022;
   parcalar.kablo.add(
-    boru(mz.kablo, [soketP.clone().add(new Vector3(0.05, 0, 0.08)), new Vector3(-2.3, 1.25, -0.6), obcP.clone().add(new Vector3(-0.05, 0, -0.1))], k),
-    boru(mz.kablo, [soketP.clone().add(new Vector3(0.06, -0.05, 0.08)), new Vector3(-1.75, 0.95, -0.9), batArkaP.clone().add(new Vector3(0, 0, -0.45))], k),
-    boru(mz.kablo, [obcP.clone().add(new Vector3(0.12, -0.03, 0)), new Vector3(-1.75, 0.95, 0.3), batArkaP], k),
-    boru(mz.kablo, [batArkaP.clone().add(new Vector3(0, 0, 0.12)), new Vector3(-1.5, 1.05, 0.35), invP.clone().add(new Vector3(0.12, 0, 0.1))], k),
-    boru(mz.kablo, [invP.clone().add(new Vector3(-0.05, -0.04, -0.12)), new Vector3(-1.95, 1.05, -0.2), statorP.clone().add(new Vector3(0, 0.15, 0))], k * 0.8),
+    boru(mz.kablo, yollar.soketObc, k),
+    boru(mz.kablo, yollar.soketBat, k),
+    boru(mz.kablo, yollar.obcBat, k),
+    ...yollar.batInv.map((e) => boru(mz.kablo, e, k)),
+    ...yollar.invMotor.map((e) => boru(mz.kablo, e, k * 0.8)),
   );
-  // Soğutma (camgöbeği): radyatör → pompa → batarya altı → inverter/motor → radyatör
+  // Soğutma (camgöbeği): radyatör → pompa → batarya altı → inverter(ler) → radyatör
   const radP = patlak(parcalar.sogutma.children[0]);
   const pompaP = patlak(parcalar.sogutma.children[1]);
   const s = 0.018;
-  parcalar.sogutma.add(
-    boru(mz.sogutma, [radP.clone().add(new Vector3(-0.03, -0.1, 0.4)), new Vector3(2.1, 0.75, 0.6), pompaP.clone().add(new Vector3(0.05, 0, 0))], s),
-    boru(mz.sogutma, [pompaP.clone().add(new Vector3(-0.06, 0, 0)), new Vector3(1.3, 0.62, 0.55), batOnP.clone().add(new Vector3(0, -0.05, 0.85))], s),
-    boru(mz.sogutma, [batOnP.clone().add(new Vector3(-0.2, -0.05, 0.85)), new Vector3(-0.3, 0.5, 0.86), batArkaP.clone().add(new Vector3(0, -0.08, 0.66))], s),
-    boru(mz.sogutma, [batArkaP.clone().add(new Vector3(-0.05, -0.08, 0.66)), new Vector3(-1.75, 1.1, 0.55), invP.clone().add(new Vector3(0.2, 0, 0.07))], s),
-    boru(mz.sogutma, [invP.clone().add(new Vector3(0.2, 0, -0.07)), new Vector3(-1.2, 1.25, -0.75), new Vector3(0.6, 1.0, -0.8), radP.clone().add(new Vector3(-0.03, 0.1, -0.4))], s),
-  );
+  const arkaInv = invPatlak.find((p) => p.x < 0);
+  const onInv = invPatlak.find((p) => p.x > 0);
+  const sogutmaYollari = [
+    egri([radP.clone().add(new Vector3(-0.03, -0.1, 0.4)), new Vector3(2.1, 0.75, 0.6), pompaP.clone().add(new Vector3(0.05, 0, 0))]),
+    egri([pompaP.clone().add(new Vector3(-0.06, 0, 0)), new Vector3(1.3, 0.62, 0.55), batOnP.clone().add(new Vector3(0, -0.05, 0.85))]),
+    egri([batOnP.clone().add(new Vector3(-0.2, -0.05, 0.85)), new Vector3(-0.3, 0.5, 0.86), batArkaP.clone().add(new Vector3(0, -0.08, 0.66))]),
+  ];
+  if (arkaInv) {
+    sogutmaYollari.push(
+      egri([batArkaP.clone().add(new Vector3(-0.05, -0.08, 0.66)), new Vector3(-1.75, 1.1, 0.55), arkaInv.clone().add(new Vector3(0.2, 0, 0.07))]),
+      egri([arkaInv.clone().add(new Vector3(0.2, 0, -0.07)), new Vector3(-1.2, 1.25, -0.75), new Vector3(0.6, 1.0, -0.8), radP.clone().add(new Vector3(-0.03, 0.1, -0.4))]),
+    );
+  }
+  if (onInv) {
+    sogutmaYollari.push(
+      egri([pompaP.clone().add(new Vector3(0, 0.05, 0.02)), new Vector3(1.95, 1.2, 0.45), onInv.clone().add(new Vector3(0.2, 0, 0.07))]),
+      egri([onInv.clone().add(new Vector3(-0.2, 0, -0.07)), new Vector3(2.05, 1.3, -0.5), radP.clone().add(new Vector3(-0.03, 0.1, -0.4))]),
+    );
+  }
+  if (!arkaInv) {
+    // Önden çekişte de batarya devresi radyatöre dönsün
+    sogutmaYollari.push(egri([batArkaP.clone().add(new Vector3(-0.05, -0.08, -0.4)), new Vector3(-0.2, 1.0, -0.85), new Vector3(1.4, 0.95, -0.7), radP.clone().add(new Vector3(-0.03, 0.1, -0.4))]));
+  }
+  parcalar.sogutma.add(...sogutmaYollari.map((e) => boru(mz.sogutma, e, s)));
+
+  // Dış şarj cihazları: soket tarafında, aracın çaprazında (platformun içinde)
+  const cihazlar = sarjCihazlari(mz);
+  const cihazYer = new Vector3(soketOnde ? 2.3 : -2.3, 0, sz * 1.75);
+  const sarjYollari = {} as Record<'ac' | 'dc', CatmullRomCurve3>;
+  for (const tur of ['ac', 'dc'] as const) {
+    const c = cihazlar[tur];
+    c.position.copy(cihazYer);
+    // Ön yüzü aracın merkezine baksın
+    c.rotation.y = Math.atan2(-cihazYer.x, -cihazYer.z);
+    c.updateMatrixWorld(true);
+    const cikis = (c.userData.cikis as Vector3).clone().applyMatrix4(c.matrix);
+    const fis = soketP.clone().add(new Vector3(0, 0, sz * 0.06));
+    // Kablo yere doğru sarkar, sonra sokete yükselir
+    const orta = cikis.clone().lerp(fis, 0.5);
+    orta.y = 0.25;
+    const yol = egri([cikis, cikis.clone().lerp(orta, 0.55).setY(0.4), orta, fis.clone().add(new Vector3(0, -0.25, sz * 0.25)), fis]);
+    sarjYollari[tur] = yol;
+    const kablo = boru(mz.sarjKablo, yol, 0.02);
+    // Fiş: soketin önünde
+    const fisG = new Mesh(new CylinderGeometry(0.07, 0.06, 0.12, 20), mz.cihazKoyu);
+    fisG.rotation.x = Math.PI / 2;
+    fisG.position.copy(fis.clone().add(new Vector3(0, 0, sz * 0.02)));
+    // Kablo ve fiş cihaz grubuna, dünya koordinatında eklensin
+    const ters = c.matrix.clone().invert();
+    kablo.applyMatrix4(ters);
+    fisG.applyMatrix4(ters);
+    c.add(kablo, fisG);
+    kok.add(c);
+  }
+
+  // Akış yolları ve akışta yer alan parçalar
+  const akisYollari: Record<AkisTuru, AkisYolu[]> = {
+    surus: [
+      ...yollar.batInv.map((e) => ({ egri: e, akim: 'dc' as const })),
+      ...yollar.invMotor.map((e) => ({ egri: e, akim: 'ac' as const })),
+    ],
+    ac: [
+      { egri: sarjYollari.ac, akim: 'ac' },
+      { egri: yollar.soketObc, akim: 'ac' },
+      { egri: yollar.obcBat, akim: 'dc' },
+    ],
+    dc: [
+      { egri: sarjYollari.dc, akim: 'dc' },
+      { egri: yollar.soketBat, akim: 'dc' },
+    ],
+  };
+  const akisParcalari: Record<AkisTuru, ParcaAdi[]> = {
+    surus: ['batarya', 'inverter', 'motor', 'reduktor', 'kablo'],
+    ac: ['batarya', 'obc', 'soket', 'kablo'],
+    dc: ['batarya', 'soket', 'kablo'],
+  };
+  const tahrikMerkezi = motorlar.reduce((t, M) => t.add(statorPatlak(M)), new Vector3()).divideScalar(motorlar.length);
+  const akisMerkezi: Record<AkisTuru, Vector3> = {
+    surus: new Vector3(motorlar.length > 1 ? 0 : tahrikMerkezi.x * 0.75, 0.75, 0.1),
+    ac: new Vector3(cihazYer.x * 0.5, 0.75, sz * 0.7),
+    dc: new Vector3(cihazYer.x * 0.5, 0.8, sz * 0.7),
+  };
 
   // Patlatma: her parça kendi gecikmesiyle; kablolar/borular sonda belirir
   const yumusat = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -552,5 +768,21 @@ export function bilesenlerOlustur(): Bilesenler {
   };
   patlat(0);
 
-  return { kok, patlat, parcalar, malzemeler: Object.values(mz) };
+  const donder = (aci: number) => {
+    for (const d of donenler) d.nesne.rotation.z += aci * d.oran;
+  };
+
+  return {
+    kok,
+    patlat,
+    parcalar,
+    malzemeler: Object.values(mz),
+    varyant,
+    akisYollari,
+    akisParcalari,
+    sarjCihazi: cihazlar,
+    donder,
+    soketYonu: new Vector3(soketOnde ? 0.45 : -0.45, 0.4, sz).normalize(),
+    akisMerkezi,
+  };
 }
