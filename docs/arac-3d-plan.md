@@ -288,3 +288,14 @@ Not: deneme sayfasında 3D ilk ekranda; bu ortamda WebGL yazılımla (swiftshade
 Ekran: `arac-3d-ekran/2026-11-30-adim10-webgl-yok-masaustu.webp`, `…-webgl-yok-mobil.webp`, `…-arac-sayfasi-mobil-az.webp`, `…-surus-uyarlanir-kalite.webp`.
 
 **Sıradaki:** Adım 11 yalnızca kullanıcı `veriler/arac-turlari/<slug>/` altına kendi 360 çekimlerini koyarsa. Onay bekleyenler: araç sayfalarının yayına bağlanması (noindex kaldırma, `/araclar` listesinden bağlantı, sitemap), resmi video bağlantıları, daha fazla model.
+
+### 2026-11-30 — ILERLEME / SORULAR notu (bilgisayara ulaşılamadı)
+Çalışma sonunda bilgisayardaki klasöre bağlantı kesildi; aşağıdakiler bir sonraki çalışmada `ILERLEME.md` ve `SORULAR.md`'ye taşınacak.
+
+**ILERLEME (2026-11-30 — F bölümü, adım 8, 9 ve 10):** SORULAR.md'de yeni yanıt yoktu (26–27 dahil), `veriler/` içinde yeni veri yoktu. Adım 8: 5 model için üretici kaynaklı şarj verisi (`f1bd21e`). Adım 9: `/araclar/:slug` detay sayfası (`0b82aab`). Adım 10: WebGL yedeği, tembel yükleme, gerektiğinde çizim, uyarlanır kalite, Lighthouse (`db88d56`). PR #5 açıklaması güncellendi. Önizleme: https://carge-way-git-arac-3d-fatihgndz03-6279s-projects.vercel.app/deneme/arac-3d (altta araç sayfaları listesi), ör. …/araclar/byd-atto-3. Sıradaki: kullanıcı onayları (aşağıdaki soru 28); adım 11 yalnızca 360 çekim gelirse.
+
+**SORULAR — 28. Araç sayfaları (YENİ — 30 Kasım):**
+- Önizlemede 5 araç sayfası var (BYD Atto 3, Renault Megane E-Tech, Hyundai Kona Electric, Togg T10X V2, Tesla Model Y). Değerler yalnızca üreticinin Türkiye sayfası / broşürü / kılavuzundan; kaynakta olmayan alan "Kaynakta yok". Togg ve Tesla'da çoğu alan boş (Togg sayfalarında batarya/AC yok; Tesla'nın teknik tablosu okunamadı). Bu modeller için elinizde üreticinin teknik broşürü (PDF) varsa `veriler/araclar/` klasörüne koyun.
+- (a) Sayfalar bu hâliyle `/araclar` listesine bağlansın, noindex kalksın ve sitemap'e girsin mi? (b) Önce 3D'yi ve sayfayı biraz daha geliştireyim mi? Yanıt yoksa noindex kalır.
+- Resmi video: üreticinin resmi YouTube kanalındaki video bağlantılarını yazarsanız eklerim (yalnızca tıklayınca yüklenir).
+- Hangi modeller eklensin? (Yanıt yoksa kaynağı bulunabilen başka yaygın modellerle devam ederim.)
