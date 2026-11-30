@@ -57,7 +57,67 @@ export interface AracDetayi {
   kaynaklar: AracKaynagi[];
   /** Kaynağa dair açıklamalar (hangi pakete ait, kaynakta ne yok vb.). */
   notlar?: Ceviri[];
+  /**
+   * YALNIZCA üreticinin resmi YouTube kanalındaki video (kimliği, ör. "dQw4w9WgXcQ" biçiminde 11 karakter).
+   * Sayfada tıklanınca youtube-nocookie.com'dan yüklenir. Kanalın resmî olduğu doğrulanmadan eklenmez.
+   */
+  video?: { id: string; baslik: string; kanal: string };
 }
+
+/**
+ * Araç detay sayfasının uzun metinleri (kısa etiketler messages.ts → aracDetay).
+ * Ana paket büyümesin diye burada: bu dosya yalnızca detay / deneme sayfasıyla yüklenir.
+ */
+export const DETAY_METINLERI: Record<Dil, Record<'bilgiAciklama' | 'uc3dAciklama' | 'yerlesimKaynakli' | 'yerlesimGenel' | 'wallboxAc' | 'wallboxAcYok' | 'videoAciklama', string>> = {
+  tr: {
+    bilgiAciklama:
+      'Yalnızca üreticinin kendi kaynağında yazan değerler. Kaynakta olmayan alanı boş bırakıyoruz.',
+    uc3dAciklama:
+      'Aşağıdaki araç markasız, temsili bir modeldir; bu aracın görünümünü ya da parçalarını birebir göstermez. Elektrikli araçlardaki sistemler benzer prensiple çalışır.',
+    yerlesimKaynakli:
+      'Yerleşim kaynaktaki bilgiye göre seçildi: {ozellik}. Parçaların konumu ve boyutu temsilidir.',
+    yerlesimGenel:
+      'Kaynakta çekiş türü ve soket yeri birlikte yer almadığı için eksik olan kısım genel bir yerleşimle gösteriliyor.',
+    wallboxAc:
+      "Üretici kaynağına göre bu araç AC ile en fazla {kw} şarj olur. Wallbox'ın gücü bunun üstündeyse araç yine bu sınırda şarj olur. Uygun gücü evinizin elektrik altyapısı da (tek faz / üç faz, sigorta) belirler.",
+    wallboxAcYok:
+      "Bu aracın AC şarj gücü üretici kaynağında yok. Uygun wallbox gücü, aracın AC şarj sınırına ve evinizin elektrik altyapısına (tek faz / üç faz, sigorta) bağlıdır; kurulum firması bunları birlikte değerlendirir.",
+    videoAciklama:
+      "Video, yalnızca oynat düğmesine bastığınızda YouTube'un gizlilik geliştirilmiş modundan (youtube-nocookie.com) yüklenir.",
+  },
+  en: {
+    bilgiAciklama:
+      "Only values stated in the manufacturer's own source. Fields the source does not cover are left blank.",
+    uc3dAciklama:
+      "The car below is an unbranded, representative model; it does not depict this vehicle's design or parts exactly. Systems in electric cars work on similar principles.",
+    yerlesimKaynakli:
+      'Layout chosen from the source: {ozellik}. Part positions and sizes are representative.',
+    yerlesimGenel:
+      'The source does not give both the drive layout and the charge port location, so the missing part is shown with a generic layout.',
+    wallboxAc:
+      "According to the manufacturer's source, this car charges at up to {kw} on AC. A more powerful wallbox will still charge it at this limit. Your home's electrical supply (single / three phase, fuses) also determines the right power.",
+    wallboxAcYok:
+      "This car's AC charging power is not in the manufacturer's source. The right wallbox power depends on the car's AC limit and your home's electrical supply (single / three phase, fuses); the installer assesses both together.",
+    videoAciklama:
+      "The video loads from YouTube's privacy-enhanced mode (youtube-nocookie.com) only when you press play.",
+  },
+  az: {
+    bilgiAciklama:
+      'Yalnız istehsalçının öz mənbəyində yazılan dəyərlər. Mənbədə olmayan sahəni boş saxlayırıq.',
+    uc3dAciklama:
+      'Aşağıdakı avtomobil markasız, təmsili modeldir; bu avtomobilin görünüşünü və ya hissələrini olduğu kimi göstərmir. Elektrik avtomobillərindəki sistemlər oxşar prinsiplə işləyir.',
+    yerlesimKaynakli:
+      'Yerləşmə mənbədəki məlumata görə seçildi: {ozellik}. Hissələrin yeri və ölçüsü təmsilidir.',
+    yerlesimGenel:
+      'Mənbədə çəkiş növü və soketin yeri birlikdə olmadığı üçün çatışmayan hissə ümumi yerləşmə ilə göstərilir.',
+    wallboxAc:
+      'İstehsalçının mənbəyinə görə bu avtomobil AC ilə ən çox {kw} şarj olur. Wallbox-un gücü bundan yüksəkdirsə, avtomobil yenə bu həddə şarj olur. Uyğun gücü evinizin elektrik təchizatı da (bir faza / üç faza, qoruyucu) müəyyən edir.',
+    wallboxAcYok:
+      'Bu avtomobilin AC şarj gücü istehsalçının mənbəyində yoxdur. Uyğun wallbox gücü avtomobilin AC həddindən və evinizin elektrik təchizatından (bir faza / üç faza, qoruyucu) asılıdır; quraşdırma şirkəti bunları birlikdə qiymətləndirir.',
+    videoAciklama:
+      "Video yalnız oynat düyməsinə basdığınız zaman YouTube-un məxfiliyi gücləndirilmiş rejimindən (youtube-nocookie.com) yüklənir.",
+  },
+};
 
 export const ARAC_DETAYLARI: AracDetayi[] = [
   {

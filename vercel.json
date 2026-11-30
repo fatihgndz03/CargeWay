@@ -9,6 +9,9 @@
   "headers": [
     { "source": "/deneme/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     { "source": "/en/deneme/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
-    { "source": "/az/deneme/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    { "source": "/az/deneme/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/araclar/(.+)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/en/araclar/(.+)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/az/araclar/(.+)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]
 }

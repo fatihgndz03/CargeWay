@@ -23,7 +23,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 6. Animasyonlar: motor dönüşü; AC şarj akışı (wallbox → OBC → batarya) ve DC hızlı şarj (OBC devre dışı) karşılaştırması.
 - [x] 7. Varyantlar: tek/çift motor, önden/arkadan/4x4 çekiş, soket konumu — parametreyle değişen sahne.
 - [x] 8. Kaynaklı araç verisi: `src/data/aracDetaylari.ts` (ilk plan `araclar.ts` idi; ana paket büyümesin diye ayrı dosya) — isteğe bağlı alanlar (motorSayisi, cekis, bataryaKwh, acKw, dcKw, soket, kaynaklar[{ad,url,tarih}]); önce Türkiye'de yaygın 3–5 model.
-- [ ] 9. Araç detay sayfası `/araclar/:slug`: temel bilgiler + 3D + "bu araca uygun wallbox → Teklif al" + resmi YouTube videosu (tıklayınca yüklenir, youtube-nocookie; çerez metni güncellenir).
+- [x] 9. Araç detay sayfası `/araclar/:slug`: temel bilgiler + 3D + "bu araca uygun wallbox → Teklif al" + resmi YouTube videosu (tıklayınca yüklenir, youtube-nocookie; çerez metni güncellenir).
 - [ ] 10. Dayanıklılık: WebGL yok → statik SVG; `prefers-reduced-motion`; düşük güçlü cihazda kalite düşürme; Lighthouse ölçümü.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
@@ -243,3 +243,21 @@ Ekran: `arac-3d-ekran/2026-11-29-adim7-cift-motor-surus.webp`, `…-onden-cekis-
 
 **Bilerek yapılmayanlar:** ev-database, Wikipedia, auto-data gibi üçüncü taraf sitelerdeki değerler kullanılmadı (kural: yalnızca üretici kaynağı). Menzil, hız, fiyat alınmadı (kapsam dışı ve sık değişiyor). Kona'nın sayfadaki başlangıç fiyatı da yazılmadı.
 **Kontroller:** typecheck, lint, build sorunsuz; sitemap 25 adres. Görünür değişiklik yok (veri henüz hiçbir sayfada kullanılmıyor) → ekran görüntüsü adım 9'da.
+
+### 2026-11-30 (2) — Adım 9: araç detay sayfası `/araclar/:slug`
+**Yapılan:**
+- 3D görünüm sayfadan ayrılıp yeniden kullanılabilir bileşen oldu: `src/components/Arac3dGorunum.tsx` (özellikler: `varyant` başlangıç yerleşimi, `varyantSecimi`). `sahneKur` artık `varyant` seçeneği alıyor (bileşenler ilk kurulumda doğru yerleşimle; iki kez kurulmuyor). `/deneme/arac-3d` aynen çalışıyor + altta "Araç sayfaları (deneme)" bağlantı listesi.
+- Yeni `src/pages/AracDetay.tsx` → `/araclar/:slug` (ve `/en/…`, `/az/…`): geri bağlantısı; **Şarj bilgileri** tablosu (7 alan; kaynakta olmayan alan soluk "Kaynakta yok"); **wallbox kartı** (AC değeri varsa "bu araç AC ile en fazla X kW şarj olur; daha güçlü wallbox bu sınırı aşmaz; ev altyapısı da belirler", yoksa genel açıklama) + "Kurulum teklifi al"; **Kaynaklar** (üretici bağlantısı, belge tarihi, okunma tarihi, hangi alanlar) ve **kaynak notları**; **Temsili 3D** — kaynakta çekiş / soket yeri varsa sahne o yerleşimle açılıyor (ör. BYD ve Kona önden çekiş, Tesla sol arka soket), olmayan yarı genel yerleşim; altında bunu söyleyen not. Varyant düğmeleri detay sayfasında gizli (araç sayfasında kullanıcıyı yanıltmasın).
+- **Video:** `src/components/YoutubeVideo.tsx` — oynat'a basılana kadar YouTube'a hiçbir istek yok (önizleme görseli de çekilmiyor), basınca `youtube-nocookie.com/embed/<id>`; kimlik 11 karakter deseniyle denetleniyor. Veride `video` alanı var ama **hiçbir araca video eklenmedi**: üreticinin resmi kanalı doğrulanmadan kimlik yazılmıyor (SORULAR'a soruldu). Bölüm, video yoksa hiç görünmüyor.
+- **Çerez bilgilendirmesi** (`/cerezler`, Türkçe): "Üçüncü taraf içerikler"e YouTube paragrafı eklendi (tıklayınca yüklenir, IP/tarayıcı bilgisi Google'a gider, oynatma sırasında veri saklanabilir) + `[Hukuki kontrol]` notu.
+- **Görünürlük:** sayfalar `noindex` (meta + `vercel.json` ve `public/_headers` → `/araclar/(.+)` X-Robots-Tag; `/araclar` listesi etkilenmez), sitemap'te yok, `/araclar` listesinden bağlantı yok. Bilinmeyen slug → "Sayfa bulunamadı".
+- **Metinler:** kısa etiketler `messages.ts` → `aracDetay` (TR/EN/AZ); uzun paragraflar `aracDetaylari.ts` → `DETAY_METINLERI` (tembel parça).
+
+**Denenen / düzeltilen:**
+1. Tüm metinler `messages.ts`'de → ana paket gzip 92,07 → 94,12 kB. Uzun paragraflar tembel veri dosyasına taşındı → **92,96 kB** (+0,9 kB, yalnızca kısa etiketler).
+2. Yerleşim açıklaması önce hem patlatılmış görünümdeki varyant yerinde hem sahnenin altında gösteriliyordu (iki kez) → yalnızca altta, her modda görünür.
+3. Renault'da wallbox metni "en fazla 7,4 / 22 kW" diye okunuyordu → "7,4 / 22 kW (donanıma göre)".
+- Paylaşılan tembel parça (`aracDetaylari-*.js`, gzip 14,8 kB) 3D bileşeni + parça metinleri + araç verisini içeriyor; three.js yine ayrı `sahne` parçasında, yalnızca 3D ekrana gelince.
+
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25 adres). Playwright (swiftshader): BYD 1366 (+ patlatılmış görünüm: motor önde — önden çekiş doğru), Renault 390, Tesla EN 390, Togg AZ 1366, Kona 1366, olmayan slug, deneme sayfası 1366 (varyant düğmeleri hâlâ çalışıyor) ve 390 — konsol hatası 0, yatay taşma 0, `robots=noindex`, YouTube'a istek 0.
+Ekran: `arac-3d-ekran/2026-11-30-adim9-byd-masaustu.webp`, `…-byd-onden-cekis-parca.webp`, `…-renault-mobil.webp`, `…-tesla-mobil-en.webp`, `…-deneme-liste.webp`.

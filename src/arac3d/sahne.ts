@@ -51,6 +51,8 @@ import { akisCiz, type AkisCizimi, type AkisTempo } from './akis';
 export type SahneSecenekleri = {
   /** Kullanıcı dokunana kadar yavaşça kendi etrafında dönsün mü? */
   otomatikDonus?: boolean;
+  /** Başlangıç yerleşimi (araç detay sayfasında kaynaktaki çekiş / soket yeri). */
+  varyant?: Varyant;
   /** Sahne ilk kez çizildiğinde çağrılır (yükleniyor göstergesini kapatmak için). */
   hazir?: () => void;
   /** Dışarıda / geçişte / içeride durumu değişince çağrılır (düğmeleri göstermek için). */
@@ -223,7 +225,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   sahne.environmentIntensity = 0.55;
 
   const arac = aracOlustur();
-  let bilesen: Bilesenler = bilesenlerOlustur(VARSAYILAN_VARYANT);
+  let bilesen: Bilesenler = bilesenlerOlustur(sec.varyant ?? VARSAYILAN_VARYANT);
   sahne.add(platform(), zeminGolgesi(), arac.kok, bilesen.kok);
 
   const kontrol = new OrbitControls(kamera, renderer.domElement);

@@ -27,6 +27,7 @@ const VehiclesPage = lazy(() => import('./pages/Vehicles'));
 const NotFoundPage = lazy(() => import('./pages/NotFound'));
 // Deneme: temsili 3D araç (three.js yalnızca bu sayfada yüklenir; noindex, menüde/sitemap'te yok)
 const Arac3dDenemePage = lazy(() => import('./pages/Arac3dDeneme'));
+const AracDetayPage = lazy(() => import('./pages/AracDetay'));
 const KvkkPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.KvkkPage })));
 const PrivacyPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.PrivacyPage })));
 const ContactPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.ContactPage })));
@@ -118,6 +119,8 @@ function DilSayfalari({ dil }: { dil: Dil }) {
             <Route path="sarj-haritasi" element={<MapRoute />} />
             <Route path="istasyon/:slug" element={<StationDetailPage />} />
             <Route path="araclar" element={<VehiclesPage />} />
+            {/* F adım 9: araç detay sayfaları — onaylanana kadar noindex, listeden bağlantı yok */}
+            <Route path="araclar/:slug" element={<AracDetayPage />} />
             <Route path="sarj-unitesi-kurulumu" element={<InstallationPage />} />
             <Route path="is-ortagi-ol" element={<PartnerPage />} />
             <Route path="rehber" element={<GuidesIndexPage />} />
