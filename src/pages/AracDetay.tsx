@@ -101,7 +101,7 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
                   return (
                     <div key={alan} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2.5">
                       <dt className="text-sm text-gray-400">{a.alanlar[alan]}</dt>
-                      <dd className={d ? 'text-sm font-semibold text-white' : 'text-sm text-gray-600'}>
+                      <dd className={d ? 'text-sm font-semibold text-white' : 'text-sm italic text-gray-400'}>
                         {d ?? a.kaynaktaYok}
                       </dd>
                     </div>
@@ -149,7 +149,7 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
                     <span className="min-w-0">{k.ad}</span>
                     <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
                   </a>
-                  <p className="mt-0.5 text-xs text-gray-500">
+                  <p className="mt-0.5 text-xs text-gray-400">
                     {[k.tarih && bicim(a.belgeTarihi, { t: tarih(k.tarih) }), bicim(a.okunma, { t: tarih(k.erisim) })]
                       .filter(Boolean)
                       .join(' · ')}
@@ -178,7 +178,7 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
             </h2>
             <p className="mt-2 max-w-3xl text-sm text-gray-400">{u.uc3dAciklama}</p>
             <Arac3dGorunum varyant={varyant} varyantSecimi={false} />
-            <p className="mt-3 flex gap-2 text-xs text-gray-500 max-w-3xl">
+            <p className="mt-3 flex gap-2 text-xs text-gray-400 max-w-3xl">
               <Info className="h-4 w-4 shrink-0" />
               {yerlesimAciklamasi}
             </p>

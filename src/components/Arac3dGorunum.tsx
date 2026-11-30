@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BatteryCharging,
-  Box,
   Boxes,
   Car,
   ChevronLeft,
@@ -16,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Link } from './DilLink';
 import { KURULUM_YOLU } from './InstallCta';
+import Arac3dYedek from './Arac3dYedek';
 import { useDil, useT } from '../i18n';
 import { AKIS_BILGILERI, CEKIS_BILGILERI, PARCA_BILGILERI } from '../data/parcaBilgileri';
 import type { AkisTuru, Mod, ParcaAdi, Sahne, Varyant } from '../arac3d/sahne';
@@ -114,23 +114,39 @@ export default function Arac3dGorunum({ varyant: baslangic, varyantSecimi = true
       return;
     }
     let iptal = false;
-    // three.js ayrı bir parça olarak yalnızca burada yüklenir
-    import('../arac3d/sahne')
-      .then(({ sahneKur }) => {
-        if (iptal) return;
-        sahneRef.current = sahneKur(kap, {
-          varyant: ilkVaryant.current,
-          hazir: () => setDurum('hazir'),
-          modDegisti: setMod,
-          parcaSecildi: setSecili,
-          akisDegisti: setAkis,
+    // three.js ayrı bir parça olarak yalnızca burada yüklenir — adım 10: sahne ekrana girince
+    // (araç sayfasında 3D sayfanın altında; ilk açılışta ~170 kB gzip indirilmesin)
+    const yukle = () =>
+      import('../arac3d/sahne')
+        .then(({ sahneKur }) => {
+          if (iptal) return;
+          sahneRef.current = sahneKur(kap, {
+            varyant: ilkVaryant.current,
+            hazir: () => setDurum('hazir'),
+            modDegisti: setMod,
+            parcaSecildi: setSecili,
+            akisDegisti: setAkis,
+          });
+        })
+        .catch(() => {
+          if (!iptal) setDurum('hata');
         });
-      })
-      .catch(() => {
-        if (!iptal) setDurum('hata');
-      });
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver === 'undefined') yukle();
+    else {
+      io = new IntersectionObserver(
+        ([g]) => {
+          if (!g.isIntersecting) return;
+          io?.disconnect();
+          yukle();
+        },
+        { rootMargin: '0px' },
+      );
+      io.observe(kap);
+    }
     return () => {
       iptal = true;
+      io?.disconnect();
       sahneRef.current?.kapat();
       sahneRef.current = null;
     };
@@ -233,9 +249,11 @@ export default function Arac3dGorunum({ varyant: baslangic, varyantSecimi = true
         )}
 
         {(durum === 'webglYok' || durum === 'hata') && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
-            <Box className="h-12 w-12 text-gray-600" />
-            <p className="text-gray-300 max-w-sm">{durum === 'webglYok' ? m.webglYok : m.hata}</p>
+          <div className="absolute inset-0 flex flex-col items-center justify-center overflow-y-auto">
+            <Arac3dYedek varyant={varyant} etiketler={m.parcaAdlari} />
+            <p className="mt-4 mb-4 px-6 text-center text-sm text-gray-300 max-w-md">
+              {durum === 'webglYok' ? m.webglYok : m.hata}
+            </p>
           </div>
         )}
 

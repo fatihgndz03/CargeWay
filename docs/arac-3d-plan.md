@@ -24,7 +24,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 7. Varyantlar: tek/çift motor, önden/arkadan/4x4 çekiş, soket konumu — parametreyle değişen sahne.
 - [x] 8. Kaynaklı araç verisi: `src/data/aracDetaylari.ts` (ilk plan `araclar.ts` idi; ana paket büyümesin diye ayrı dosya) — isteğe bağlı alanlar (motorSayisi, cekis, bataryaKwh, acKw, dcKw, soket, kaynaklar[{ad,url,tarih}]); önce Türkiye'de yaygın 3–5 model.
 - [x] 9. Araç detay sayfası `/araclar/:slug`: temel bilgiler + 3D + "bu araca uygun wallbox → Teklif al" + resmi YouTube videosu (tıklayınca yüklenir, youtube-nocookie; çerez metni güncellenir).
-- [ ] 10. Dayanıklılık: WebGL yok → statik SVG; `prefers-reduced-motion`; düşük güçlü cihazda kalite düşürme; Lighthouse ölçümü.
+- [x] 10. Dayanıklılık: WebGL yok → statik SVG; `prefers-reduced-motion`; düşük güçlü cihazda kalite düşürme; Lighthouse ölçümü.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -261,3 +261,30 @@ Ekran: `arac-3d-ekran/2026-11-29-adim7-cift-motor-surus.webp`, `…-onden-cekis-
 
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25 adres). Playwright (swiftshader): BYD 1366 (+ patlatılmış görünüm: motor önde — önden çekiş doğru), Renault 390, Tesla EN 390, Togg AZ 1366, Kona 1366, olmayan slug, deneme sayfası 1366 (varyant düğmeleri hâlâ çalışıyor) ve 390 — konsol hatası 0, yatay taşma 0, `robots=noindex`, YouTube'a istek 0.
 Ekran: `arac-3d-ekran/2026-11-30-adim9-byd-masaustu.webp`, `…-byd-onden-cekis-parca.webp`, `…-renault-mobil.webp`, `…-tesla-mobil-en.webp`, `…-deneme-liste.webp`.
+
+### 2026-11-30 (3) — Adım 10: dayanıklılık ve performans
+**Yapılan:**
+- **WebGL yok / 3D yüklenemedi → statik SVG** (`src/components/Arac3dYedek.tsx`): kodla çizilmiş markasız yan görünüm; alt gövdede batarya modülleri, seçili yerleşime göre motor(lar) + inverter, OBC, soket (ön/arka), yüksek gerilim kabloları + renk lejantı (3D'deki renklerle aynı). Araç sayfasında kaynaktaki yerleşimle çiziliyor. Bu durumda three.js hiç indirilmiyor (doğrulandı).
+- **Tembel yükleme:** `Arac3dGorunum` three.js'i (`sahne` parçası, gzip ≈169 kB) artık sahne **ekrana girince** indiriyor (IntersectionObserver). Araç sayfasında 3D sayfanın altında olduğu için ilk açılışta indirilmiyor.
+- **Gerektiğinde çizim:** geçiş, akış animasyonu, kamera hareketi (sönümleme / otomatik dönüş, `OrbitControls.update()` dönüşü), dokunma ya da dışarıdan bir çağrı (düğme, klavye, boyut değişimi, görünürlük) yoksa kare çizilmiyor → hareketsiz sahnede GPU boşta. Tüm `Sahne` yöntemleri sarmalanıp "kirli" işaretliyor; geçiş bitince de birkaç kare çiziliyor.
+- **Uyarlanır kalite:** art arda çizilen karelerin süresi ölçülüyor (45 kare ya da yavaş cihazda ≥5 kare ve ≥2 sn); ortalama 36 ms'yi (~28 fps) aşarsa piksel oranı 2 → 1,5 → 1. En az 1 (kenarlar bulanıklaşmasın). Tuvalde `data-piksel-orani` / `data-kare` (test için).
+- **`prefers-reduced-motion`:** (adım 1/6'dan) otomatik dönüş yok, geçişler ¼ süre, akış işaretleri duruyor; artık akış açıkken de sahne sürekli çizilmiyor.
+
+**Denenen yaklaşımlar:**
+1. *Tembel yükleme eşiği:* `rootMargin: 300px` → Lighthouse masaüstünde (1350×940) 3D bölümü eşiğin içinde kaldı, three.js + gölgelendirici derleme ilk yüklemede çalıştı: performans **70**, TBT 1 110 ms. `0px` → **100**, TBT 0 ms. Kaydırınca kısa bir yükleniyor göstergesi çıkıyor; kabul edildi.
+2. *Kalite ölçümü:* önce "60 kare" şartı vardı; swiftshader'da (~5 fps) 12 sn'de bile karar verilemedi → "45 kare ya da ≥5 kare + ≥2 sn". DPR 2'de 2 → 1,5 → 1 indi; sürüş akışında 1,5 sn'de çizilen kare 7 → 11–12.
+3. *Kontrast:* "Kaynakta yok" (gray-600) ve kaynak tarih satırları (gray-500) Lighthouse kontrast uyarısı verdi → gray-400 (+ italik "Kaynakta yok").
+
+**Lighthouse (12.8.2, yerel `vite preview`, Playwright Chromium):**
+| Sayfa | Profil | Perf. | Erişil. | En iyi uyg. | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| /araclar/byd-atto-3 | mobil | 98 | 96 | 100 | 2,3 sn | 30 ms | 0 |
+| /araclar/byd-atto-3 | masaüstü | 100 | 96 | 100 | 0,5 sn | 0 ms | 0 |
+| /araclar | masaüstü | 100 | 95 | 100 | 0,4 sn | 0 ms | 0 |
+| /deneme/arac-3d | mobil | 56 | 96 | 100 | 3,1 sn | (ölçülemez) | 0 |
+Not: deneme sayfasında 3D ilk ekranda; bu ortamda WebGL yazılımla (swiftshader) ve 4× CPU kısıtlamasıyla çalıştığı için TBT gerçek dışı yüksek çıkıyor (her kare ana iş parçacığını bloke ediyor) — gerçek cihazda GPU ile ölçülmeli. Kalan erişilebilirlik uyarısı sitenin **altbilgisindeki** gri metinlerin kontrastı (`text-gray-500/600`, tüm sayfalarda; bu adımın dışında, ayrı düzeltilebilir).
+
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25). Playwright: WebGL kapalı (1366/390) SVG + `sahne` istenmiyor; mobil araç sayfasında `sahne` ilk açılışta yok, kaydırınca geliyor; azaltılmış harekette boşta kare sayısı sabit (5→5), "Parçaları göster" sonrası çizim başlıyor ve geçiş bitince duruyor (9→9), sürükleyince çiziliyor; normal harekette sürüş akışı sürekli çiziliyor; adım 9 testleri (5 araç, 3 dil, 404, deneme) yeniden geçti — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-11-30-adim10-webgl-yok-masaustu.webp`, `…-webgl-yok-mobil.webp`, `…-arac-sayfasi-mobil-az.webp`, `…-surus-uyarlanir-kalite.webp`.
+
+**Sıradaki:** Adım 11 yalnızca kullanıcı `veriler/arac-turlari/<slug>/` altına kendi 360 çekimlerini koyarsa. Onay bekleyenler: araç sayfalarının yayına bağlanması (noindex kaldırma, `/araclar` listesinden bağlantı, sitemap), resmi video bağlantıları, daha fazla model.

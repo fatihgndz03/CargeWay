@@ -193,7 +193,9 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     alpha: false,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  // Adım 10: piksel oranı en fazla 2; kare süresi ölçülerek yavaş cihazda kademeli düşürülür (aşağıda)
+  let pikselOrani = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(pikselOrani);
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.setClearColor(0x000000, 1);
@@ -252,6 +254,12 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   // Adım 3: kapıya tıklayınca kapı açılır, kamera koltuğa yumuşakça geçer.
   // -------------------------------------------------------------------------
   let mod: Mod = 'dis';
+  /** Adım 10: hareketsiz sahnede çizim durur; bir şey değişince kaç kare daha çizileceği. */
+  let kirli = 3;
+  const isaretle = () => {
+    kirli = Math.max(kirli, 3);
+  };
+
   const modAyarla = (m: Mod) => {
     mod = m;
     sec.modDegisti?.(m);
@@ -286,6 +294,8 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     if (bitenler.length) {
       gecisler = gecisler.filter((g) => !bitenler.includes(g));
       for (const g of bitenler) g.bitti?.();
+      // Bitiş geri çağrıları durumu değiştirebilir (kapı kapanır, kart açılır) → birkaç kare daha çiz
+      isaretle();
     }
   };
 
@@ -814,6 +824,10 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     if (e.pointerType === 'mouse' && e.buttons === 0) fareKonum = { x: e.clientX, y: e.clientY };
   };
   const tuval = renderer.domElement;
+  // Dokunma/tıklama seçim ya da vurguyu anında değiştirebilir → sonraki birkaç kare çizilsin
+  const isaretleOlay = () => isaretle();
+  tuval.addEventListener('pointerdown', isaretleOlay);
+  tuval.addEventListener('pointerup', isaretleOlay);
   tuval.addEventListener('pointerdown', basildi);
   tuval.addEventListener('pointerup', birakildi);
   tuval.addEventListener('pointermove', fareGezdi);
@@ -834,24 +848,59 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     kaymaUygula();
   };
   boyutla();
-  const ro = new ResizeObserver(boyutla);
+  const ro = new ResizeObserver(() => {
+    boyutla();
+    isaretle();
+  });
   ro.observe(kap);
 
   // Ekranda değilse çizme (pil/ısı)
   let gorunur = true;
   const io = new IntersectionObserver(([g]) => {
     gorunur = g.isIntersecting;
+    isaretle();
   });
   io.observe(kap);
 
   let ilkKare = true;
   let sonKare = performance.now();
+  // Adım 10 — uyarlanır kalite: art arda çizilen karelerin süresi ölçülür; ortalama ~28 fps'in altındaysa
+  // piksel oranı 2 → 1,5 → 1 düşürülür (her düşüşten sonra yeniden ölçülür). En az 1 (yazılar/kenarlar bulanıklaşmasın).
+  const KALITE_ORNEK = 45;
+  const KALITE_ESIK_MS = 36;
+  let olcumToplam = 0;
+  let olcumSayi = 0;
+  const kaliteOlc = (araMs: number, artArda: boolean) => {
+    if (!artArda || pikselOrani <= 1) return;
+    olcumToplam += araMs;
+    olcumSayi++;
+    // En az KALITE_ORNEK kare ya da (çok yavaş cihazda) en az 5 kare ve 2 sn ölç
+    if (olcumSayi < KALITE_ORNEK && !(olcumSayi >= 5 && olcumToplam >= 2000)) return;
+    const ort = olcumToplam / olcumSayi;
+    olcumToplam = 0;
+    olcumSayi = 0;
+    if (ort > KALITE_ESIK_MS) {
+      pikselOrani = Math.max(1, pikselOrani - 0.5);
+      renderer.setPixelRatio(pikselOrani);
+      boyutla();
+      tuval.dataset.pikselOrani = String(pikselOrani);
+    }
+  };
+  tuval.dataset.pikselOrani = String(pikselOrani);
+  let oncekiCizildi = false;
   renderer.setAnimationLoop(() => {
     const simdi = performance.now();
     // Sekme gizliyken geçen süre animasyonu sıçratmasın
-    const dt = Math.min((simdi - sonKare) / 1000, 0.1);
+    const araMs = simdi - sonKare;
+    const dt = Math.min(araMs / 1000, 0.1);
     sonKare = simdi;
-    if (!gorunur || document.hidden) return;
+    if (!gorunur || document.hidden) {
+      oncekiCizildi = false;
+      return;
+    }
+    // Adım 10 — gerektiğinde çiz: geçiş, akış, kamera hareketi (sönümleme / otomatik dönüş dahil) ya da
+    // dışarıdan bir değişiklik (isaretle) yoksa kare atlanır → hareketsiz sahnede GPU boşta (pil/ısı).
+    const gecisVar = gecisler.length > 0;
     gecisleriIlerlet();
     if (akisCizimi && !azHareket) {
       akisCizimi.guncelle(dt);
@@ -862,21 +911,30 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
         arac.donder(a * (12 / 26));
       }
     }
-    if (mod !== 'gecis' && !odakta) kontrol.update();
+    const kameraDegisti = mod !== 'gecis' && !odakta ? kontrol.update() : false;
     if (fareKonum) {
       const k =
         mod === 'dis' ? kapiBul(fareKonum.x, fareKonum.y) : mod === 'parca' ? parcaBul(fareKonum.x, fareKonum.y) : null;
       tuval.style.cursor = k ? 'pointer' : '';
       fareKonum = null;
     }
+    const akisVar = !!akisCizimi && !azHareket;
+    if (!gecisVar && !akisVar && !kameraDegisti && !odakta && mod !== 'gecis' && kirli <= 0) {
+      oncekiCizildi = false;
+      return;
+    }
+    if (kirli > 0) kirli--;
+    kaliteOlc(araMs, oncekiCizildi);
+    oncekiCizildi = true;
     renderer.render(sahne, kamera);
+    tuval.dataset.kare = String((Number(tuval.dataset.kare) || 0) + 1);
     if (ilkKare) {
       ilkKare = false;
       sec.hazir?.();
     }
   });
 
-  return {
+  const api: Sahne = {
     iceriGir,
     disariCik,
     parcalar,
@@ -906,6 +964,8 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
       ro.disconnect();
       io.disconnect();
       kontrol.removeEventListener('start', dokunuldu);
+      tuval.removeEventListener('pointerdown', isaretleOlay);
+      tuval.removeEventListener('pointerup', isaretleOlay);
       tuval.removeEventListener('pointerdown', basildi);
       tuval.removeEventListener('pointerup', birakildi);
       tuval.removeEventListener('pointermove', fareGezdi);
@@ -936,4 +996,13 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
       renderer.domElement.remove();
     },
   };
+  // Dışarıdan her çağrı (düğmeler, klavye) sahneyi değiştirebilir → çizim yeniden başlasın
+  for (const ad of Object.keys(api) as (keyof Sahne)[]) {
+    const f = api[ad] as (...a: unknown[]) => void;
+    (api as Record<keyof Sahne, unknown>)[ad] = (...a: unknown[]) => {
+      isaretle();
+      f(...a);
+    };
+  }
+  return api;
 }
