@@ -22,7 +22,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 5. Parça bilgi kartları (tıkla/dokun), "Temsili görsel" etiketi, klavye ile gezinme.
 - [x] 6. Animasyonlar: motor dönüşü; AC şarj akışı (wallbox → OBC → batarya) ve DC hızlı şarj (OBC devre dışı) karşılaştırması.
 - [x] 7. Varyantlar: tek/çift motor, önden/arkadan/4x4 çekiş, soket konumu — parametreyle değişen sahne.
-- [ ] 8. Kaynaklı araç verisi: `src/data/araclar.ts`'e isteğe bağlı alanlar (motorSayisi, cekis, bataryaKwh, acKw, dcKw, soket, kaynaklar[{ad,url,tarih}]); önce Türkiye'de yaygın 3–5 model.
+- [x] 8. Kaynaklı araç verisi: `src/data/aracDetaylari.ts` (ilk plan `araclar.ts` idi; ana paket büyümesin diye ayrı dosya) — isteğe bağlı alanlar (motorSayisi, cekis, bataryaKwh, acKw, dcKw, soket, kaynaklar[{ad,url,tarih}]); önce Türkiye'de yaygın 3–5 model.
 - [ ] 9. Araç detay sayfası `/araclar/:slug`: temel bilgiler + 3D + "bu araca uygun wallbox → Teklif al" + resmi YouTube videosu (tıklayınca yüklenir, youtube-nocookie; çerez metni güncellenir).
 - [ ] 10. Dayanıklılık: WebGL yok → statik SVG; `prefers-reduced-motion`; düşük güçlü cihazda kalite düşürme; Lighthouse ölçümü.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
@@ -223,3 +223,23 @@ Ekran: `arac-3d-ekran/2026-11-29-adim6-surus.webp`, `…-ac-sarj.webp`, `…-dc-
 Ekran: `arac-3d-ekran/2026-11-29-adim7-cift-motor-surus.webp`, `…-onden-cekis-surus.webp`, `…-on-sag-soket-ac.webp`, `…-soket-odak.webp`, `…-mobil-az.webp`.
 
 **Sıradaki:** Adım 8 — kaynaklı araç verisi (`src/data/araclar.ts`'e isteğe bağlı alanlar + kaynak/tarih; önce Türkiye'de yaygın 3–5 model, yalnızca üretici kaynağıyla). Araç verisi girilince varyant (çekiş, soket yeri) araca göre otomatik seçilebilir — ama soket yeri ve çekiş de yalnızca kaynakla.
+
+
+### 2026-11-30 — Adım 8: kaynaklı araç verisi
+**Durum:** SORULAR.md'de yeni yanıt yok (26–27 dahil); `veriler/` içinde yeni veri yok. Soru 27'ye yanıt gelmediği için Türkiye'de yaygın, üretici kaynağı bulunabilen 5 modelle başlandı.
+
+**Yapılan:** yeni `src/data/aracDetaylari.ts` — `AracDetayi` (marka, model, slug, motorSayisi?, cekis?, bataryaKwh?, bataryaTuru?, acKw?[], dcKw?, soket?, soketYeri?, kaynaklar[{ad, url, tarih?, erisim, alanlar[]}], notlar?[TR/EN/AZ]). Her kaynak hangi alanları desteklediğini `alanlar` ile söyler; belgede düzenleme tarihi varsa `tarih`, her durumda okuma tarihi `erisim`. `cekis` ve `soketYeri` 3D sahnedeki varyant adlarıyla aynı → adım 9'da sahne araca göre kurulabilir.
+- İlk denemede alanlar `src/data/araclar.ts` içindeki `Model`'e eklendi → ana paket gzip 92,1 → 94,4 kB (araç listesi sayfası ana pakette, notlar 3 dilde). **Ayrı dosyaya taşındı**, yalnızca detay sayfası yükleyecek; ana paket yeniden 92,07 kB.
+- Tek seferlik tutarlılık denetimi (esbuild ile paketleyip node'da): her araç katalogda var, değeri olan her alan bir kaynağın `alanlar` listesinde, kaynağı olup değeri olmayan alan yok, notlar 3 dilde — 5 araç, 0 hata.
+
+**Kaynaklar ve okunuş (30 Kasım 2026'da okundu; yalnızca belgede yazanlar):**
+| Model | Kaynak | Alınan | Boş bırakılan (neden) |
+|---|---|---|---|
+| BYD Atto 3 | BYD Türkiye teknik tablo PDF, düzenleme 21 Mayıs 2025 | önden çekiş; 60,48 kWh; AC 11 kW; DC 110 kW; "Mod 3 tip 2" kablo + "CCS2 DC çıkışlı şarj ünitesi" → "Tip 2 / CCS2" | motor sayısı (yalnızca motor tipi yazıyor), soket yeri |
+| Renault Megane E-Tech (EV60 220 hp) | Renault Türkiye teknik broşür PDF (içinde tarih yok; dosya adı 06012025) | 60 kWh **net**; AC 7,4 (techno) / 22 (iconic) kW; DC 130 kW | çekiş, motor sayısı, soket türü/yeri (broşürde yok) |
+| Hyundai Kona Electric (Standart Menzilli) | Hyundai Türkiye KONA Elektrik performans sayfası | önden çekiş; 48,6 kWh; AC 10,5 kW (OBC) | **DC** (sayfa bir yerde 100 kW, başka yerde 101 kW istasyon değeri veriyor, en yüksek DC gücünü yazmıyor → çelişkili, boş); motor sayısı, soket |
+| Togg T10X V2 | Togg Medya Merkezi T10X + togg.com.tr T10X | DC 180 kW (sayfalarda "180 kW DC ile %20–80" koşulu olarak) | batarya, AC (togg.com.tr'deki "22 kW AC" Trugo ağı tanıtımında, araç teknik bilgisi değil → alınmadı), çekiş (V2 için yazmıyor; katalogdaki "RWD" eski kaynaktan, notta belirtildi), motor sayısı, soket |
+| Tesla Model Y | Tesla Türkçe kullanım kılavuzu, Şarj Talimatları (model_y_2025) | soket yeri: sol arka (far grubunda) | diğer hepsi — Tesla Türkiye Model Y sayfasındaki teknik tablo JS ile yükleniyor, okunamadı |
+
+**Bilerek yapılmayanlar:** ev-database, Wikipedia, auto-data gibi üçüncü taraf sitelerdeki değerler kullanılmadı (kural: yalnızca üretici kaynağı). Menzil, hız, fiyat alınmadı (kapsam dışı ve sık değişiyor). Kona'nın sayfadaki başlangıç fiyatı da yazılmadı.
+**Kontroller:** typecheck, lint, build sorunsuz; sitemap 25 adres. Görünür değişiklik yok (veri henüz hiçbir sayfada kullanılmıyor) → ekran görüntüsü adım 9'da.
