@@ -344,3 +344,11 @@ Ekran: `arac-3d-ekran/2026-12-01-adim13-volvo-ex30-masaustu.webp`, `…-byd-dolp
 Ekran: `arac-3d-ekran/2026-12-01-adim14-adresten-geri-yukleme.webp` (yenileme sonrası ön sağ soket + önden çekiş + AC akışı; adım 12 kadrajıyla OBC görünür).
 
 **Sıradaki:** soru 28–29 yanıtları (yayına bağlama, video, modeller). Yanıt yoksa: kaynağı bulunabilen başka modeller (IONIQ 5 için resmî Türkçe broşür, Tesla teknik tablo), altbilgi kontrast düzeltmesi (`gelistirme`), adım 11 yalnızca 360 çekim gelirse.
+
+### 2026-12-01 — ILERLEME / SORULAR notu (bilgisayara ulaşılamadı)
+Çalışmanın başında bilgisayara ulaşıldı (30 Kasım kaydı ve yeni soru hazırlandı), ama sonunda bağlantı kesildi; aşağıdakiler bir sonraki çalışmada `ILERLEME.md` ve `SORULAR.md`'ye taşınacak (30 Kasım notu dahil — o da hâlâ yazılamadı).
+
+**ILERLEME (2026-12-01 — F bölümü, adım 12, 13 ve 14):** SORULAR.md'de yeni yanıt yok (26–28 dahil), `veriler/` içinde yeni veri yok. Adım 12: akışta otomatik kadraj (`94b5d46`). Adım 13: BYD Seal, BYD Dolphin, Volvo EX30 kaynaklı sayfaları (`b26609e`). Adım 14: görünüm adreste saklanıyor (`6e99671`). PR #5 açıklaması güncellendi, Vercel önizlemesi başarılı. Önizleme: https://carge-way-git-arac-3d-fatihgndz03-6279s-projects.vercel.app/deneme/arac-3d?gorunum=parcalar&akis=ac&cekis=on&soket=onSag
+
+**SORULAR — 28** (30 Kasım notundaki metin; model sayısı artık 8: + BYD Seal, BYD Dolphin, Volvo EX30).
+**SORULAR — 29. 3D araç — yeni kadraj ve paylaşılabilir görünüm (YENİ — 1 Aralık):** (1) Ön sağ soket + AC şarjda kamera artık her şeyi sığdırıyor; telefonda yeterince büyük mü? (2) Yukarıdaki bağlantı doğrudan önden çekişli araçta AC animasyonunu açıyor — işe yarıyor mu? (3) BYD Seal değerleri PDF'ten okundu; sütunlar (Design ↔ AWD Excellence) düz metinde iç içe geçtiği için yayından önce sayfadaki kaynak bağlantısından PDF'e bir göz atılması önerilir.
