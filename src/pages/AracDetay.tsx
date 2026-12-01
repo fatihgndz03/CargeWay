@@ -177,7 +177,7 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
               {a.uc3dBaslik}
             </h2>
             <p className="mt-2 max-w-3xl text-sm text-gray-400">{u.uc3dAciklama}</p>
-            <Arac3dGorunum varyant={varyant} varyantSecimi={false} />
+            <Arac3dGorunum varyant={varyant} varyantSecimi={false} adresteSakla />
             <p className="mt-3 flex gap-2 text-xs text-gray-400 max-w-3xl">
               <Info className="h-4 w-4 shrink-0" />
               {yerlesimAciklamasi}

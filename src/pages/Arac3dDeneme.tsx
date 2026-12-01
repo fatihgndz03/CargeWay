@@ -25,7 +25,7 @@ export default function Arac3dDenemePage() {
           <h1 className="text-3xl sm:text-5xl font-black text-white mt-2">{m.baslik}</h1>
           <p className="mt-4 text-gray-400 max-w-2xl">{m.aciklama}</p>
 
-          <Arac3dGorunum />
+          <Arac3dGorunum adresteSakla />
 
           <p className="mt-4 flex gap-2 text-sm text-gray-500 max-w-3xl">
             <Info className="h-4 w-4 shrink-0 mt-0.5" />

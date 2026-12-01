@@ -85,14 +85,45 @@ type Ozellikler = {
   varyantSecimi?: boolean;
   /** Varyant seçimi kapalıyken düğmelerin yerine gösterilecek açıklama. */
   yerlesimAciklamasi?: string;
+  /** Adım 14: görünüm / akış / parça / yerleşim seçimi adres çubuğunda saklansın (yenileyince, paylaşınca aynı görünüm). */
+  adresteSakla?: boolean;
 };
+
+const PARCALAR = PARCA_SIRASI.map(([ad]) => ad) as ParcaAdi[];
+type AdresDurumu = { gorunum?: 'parcalar' | 'ic'; akis?: AkisTuru; parca?: ParcaAdi; varyant?: Varyant };
+const icinde = <T extends string>(liste: readonly T[], d: string | null): T | undefined =>
+  d !== null && (liste as readonly string[]).includes(d) ? (d as T) : undefined;
+
+/** Adresteki ?gorunum=parcalar&akis=ac&parca=obc&cekis=on&soket=onSag değerlerini okur; geçersizleri yok sayar. */
+function adresiOku(varyantSecimi: boolean, varsayilan: Varyant): AdresDurumu {
+  if (typeof window === 'undefined') return {};
+  const p = new URLSearchParams(window.location.search);
+  const d: AdresDurumu = { gorunum: icinde(['parcalar', 'ic'] as const, p.get('gorunum')) };
+  if (d.gorunum === 'parcalar') {
+    d.akis = icinde(AKISLAR.map((a) => a.ad), p.get('akis'));
+    if (!d.akis) d.parca = icinde(PARCALAR, p.get('parca'));
+  }
+  if (varyantSecimi) {
+    const cekis = icinde(CEKISLER, p.get('cekis'));
+    const soket = icinde(SOKETLER, p.get('soket'));
+    if (cekis || soket) d.varyant = { cekis: cekis ?? varsayilan.cekis, soket: soket ?? varsayilan.soket };
+  }
+  return d;
+}
+
+const ADRES_ANAHTARLARI = ['gorunum', 'akis', 'parca', 'cekis', 'soket'];
 
 /**
  * Temsili 3D araç görünümü: 360° çevirme, içeri girme, patlatılmış görünüm, parça kartları,
  * enerji akışı animasyonları. three.js yalnızca bu bileşen ekrana gelince ayrı parça olarak yüklenir.
  * Kullanıldığı yerler: /deneme/arac-3d, /araclar/:slug. Yol haritası: docs/arac-3d-plan.md.
  */
-export default function Arac3dGorunum({ varyant: baslangic, varyantSecimi = true, yerlesimAciklamasi }: Ozellikler) {
+export default function Arac3dGorunum({
+  varyant: baslangic,
+  varyantSecimi = true,
+  yerlesimAciklamasi,
+  adresteSakla = false,
+}: Ozellikler) {
   const t = useT();
   const m = t.arac3d;
   const dil = useDil();
@@ -102,9 +133,12 @@ export default function Arac3dGorunum({ varyant: baslangic, varyantSecimi = true
   const [mod, setMod] = useState<Mod>('dis');
   const [secili, setSecili] = useState<ParcaAdi | null>(null);
   const [akis, setAkis] = useState<AkisTuru | null>(null);
-  const [varyant, setVaryant] = useState<Varyant>(baslangic ?? VARSAYILAN);
+  // Adım 14: adresten geri yüklenecek görünüm (yalnızca ilk açılışta okunur)
+  const [adres] = useState<AdresDurumu>(() => (adresteSakla ? adresiOku(varyantSecimi, baslangic ?? VARSAYILAN) : {}));
+  const bekleyen = useRef<AdresDurumu | null>(adres.gorunum ? adres : null);
+  const [varyant, setVaryant] = useState<Varyant>(adres.varyant ?? baslangic ?? VARSAYILAN);
   // Sahne yalnızca bir kez kurulur; başlangıç yerleşimi o anki değerle verilir
-  const ilkVaryant = useRef(baslangic ?? VARSAYILAN);
+  const ilkVaryant = useRef(adres.varyant ?? baslangic ?? VARSAYILAN);
 
   useEffect(() => {
     const kap = kapRef.current;
@@ -174,6 +208,44 @@ export default function Arac3dGorunum({ varyant: baslangic, varyantSecimi = true
     window.addEventListener('keydown', tus);
     return () => window.removeEventListener('keydown', tus);
   }, [mod, secili, akis]);
+
+  // Adım 14: adresteki görünüme sırayla geç (sahne hazır → parçaları aç → akış / parça seç)
+  useEffect(() => {
+    const b = bekleyen.current;
+    const s = sahneRef.current;
+    if (!b || !s || durum !== 'hazir') return;
+    if (b.gorunum === 'ic') {
+      if (mod === 'dis') s.iceriGir();
+      bekleyen.current = null;
+    } else if (mod === 'dis') s.parcalar(true);
+    else if (mod === 'parca') {
+      if (b.akis) s.akis(b.akis);
+      else if (b.parca) s.parcaSec(b.parca);
+      bekleyen.current = null;
+    }
+  }, [durum, mod]);
+
+  // Adım 14: seçimleri adres çubuğuna yaz (geçmişe yeni kayıt eklemeden; diğer parametreler korunur)
+  useEffect(() => {
+    if (!adresteSakla || durum !== 'hazir' || bekleyen.current || mod === 'gecis') return;
+    const p = new URLSearchParams(window.location.search);
+    for (const k of ADRES_ANAHTARLARI) p.delete(k);
+    if (mod === 'ic') p.set('gorunum', 'ic');
+    if (mod === 'parca') {
+      p.set('gorunum', 'parcalar');
+      if (akis) p.set('akis', akis);
+      else if (secili) p.set('parca', secili);
+    }
+    if (varyantSecimi && (varyant.cekis !== VARSAYILAN.cekis || varyant.soket !== VARSAYILAN.soket)) {
+      p.set('cekis', varyant.cekis);
+      p.set('soket', varyant.soket);
+    }
+    const q = p.toString();
+    const yeni = `${window.location.pathname}${q ? `?${q}` : ''}${window.location.hash}`;
+    if (yeni !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+      window.history.replaceState(window.history.state, '', yeni);
+    }
+  }, [adresteSakla, durum, mod, akis, secili, varyant, varyantSecimi]);
 
   const bilgi = secili ? PARCA_BILGILERI[dil][secili] : null;
   const akisBilgi = akis ? AKIS_BILGILERI[dil][akis] : null;

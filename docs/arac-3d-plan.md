@@ -27,7 +27,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 10. Dayanıklılık: WebGL yok → statik SVG; `prefers-reduced-motion`; düşük güçlü cihazda kalite düşürme; Lighthouse ölçümü.
 - [x] 12. Akışta otomatik kadraj: akış parçaları, şarj cihazı ve akış yollarının tamamı etiket / düğme / kart dışındaki alana sığar; dikey ekranda en büyük gösteren açı seçilir.
 - [x] 13. Daha fazla model (soru 28'e yanıt gelene kadar): Türkiye'de satılan, üretici Türkiye kaynağı bulunabilen modeller; yalnızca kaynakta yazan alanlar.
-- [ ] 14. Seçimlerin bağlantıda saklanması (`?gorunum=parcalar&akis=ac&cekis=on&soket=onSag`): sayfa yenilenince / paylaşılınca aynı görünüm açılır.
+- [x] 14. Seçimlerin bağlantıda saklanması (`?gorunum=parcalar&akis=ac&cekis=on&soket=onSag`): sayfa yenilenince / paylaşılınca aynı görünüm açılır.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -336,3 +336,11 @@ Ekran: `arac-3d-ekran/2026-12-01-adim12-once-on-sag-ac.webp` ↔ `…-sonra-on-s
 **Paket:** ana paket gzip 92,97 kB (değişmedi); tembel `aracDetaylari` parçası 14,8 → 16,7 kB.
 **Kontroller:** typecheck, lint, build sorunsuz; tutarlılık denetimi (değeri olan her alan bir kaynağın `alanlar`'ında, notlar 3 dilde): 8 araç, 0 hata. Playwright: Seal 1366, Dolphin AZ 390, EX30 EN 390 ve TR 1366 — konsol hatası 0, taşma 0, `robots=noindex`, YouTube isteği 0. (Not: headless Chromium'da AZ tarih biçimi "2026 M01 27" görünüyor — test tarayıcısının sınırlı yerel veri paketinden; masaüstü Chrome'da "27 yanvar 2026" olmalı, gerçek cihazda bakılmalı.)
 Ekran: `arac-3d-ekran/2026-12-01-adim13-volvo-ex30-masaustu.webp`, `…-byd-dolphin-mobil-az.webp`, `…-byd-seal-masaustu.webp`.
+
+### 2026-12-01 (3) — Adım 14: seçimler adres çubuğunda
+**Yapılan:** `Arac3dGorunum`'a `adresteSakla` özelliği (deneme ve araç sayfalarında açık). Görünüm adreste saklanıyor: `?gorunum=parcalar|ic`, `akis=surus|ac|dc`, `parca=<parça>`, deneme sayfasında ayrıca `cekis` + `soket` (yalnızca varsayılandan farklıysa). Yazarken `history.replaceState` (geri düğmesi geçmişi şişmez), başka parametreler (ör. `utm_*`) korunur, geçersiz değerler yok sayılıp adresten silinir. Açılışta sahne hazır olunca sırayla: parçaları aç → akışı başlat ya da parçayı seç; ya da kapıdan içeri gir. Araç sayfasında yerleşim kaynaktan geldiği için `cekis`/`soket` okunmuyor (adresle kaynaktaki yerleşim değiştirilemesin).
+**Denenen:** önce sahne kurulurken tüm adımların tek seferde (geçişleri atlayarak) uygulanması düşünüldü; sahne yöntemleri geçiş sürerken (`odakta`) çağrıyı yok saydığı için kırılgandı → React tarafında `mod` değişimini izleyen sıralı geri yükleme seçildi (kullanıcı da geçişi görüyor).
+**Kontroller:** typecheck, lint, build sorunsuz (ana paket gzip 92,96 kB). Playwright: etkileşim → adres (`?utm=x&gorunum=parcalar&akis=ac&cekis=on&soket=onSag`), yenile → aynı akış kartı + aynı yerleşim düğmeleri seçili, Esc → `akis` siliniyor; mobil 390 `?gorunum=parcalar&parca=obc` → OBC kartı açık, taşma 0; geçersiz değerler temizlendi; `/araclar/byd-seal?gorunum=ic&cekis=on` → iç mekân, `cekis` silindi. Konsol hatası 0.
+Ekran: `arac-3d-ekran/2026-12-01-adim14-adresten-geri-yukleme.webp` (yenileme sonrası ön sağ soket + önden çekiş + AC akışı; adım 12 kadrajıyla OBC görünür).
+
+**Sıradaki:** soru 28–29 yanıtları (yayına bağlama, video, modeller). Yanıt yoksa: kaynağı bulunabilen başka modeller (IONIQ 5 için resmî Türkçe broşür, Tesla teknik tablo), altbilgi kontrast düzeltmesi (`gelistirme`), adım 11 yalnızca 360 çekim gelirse.
