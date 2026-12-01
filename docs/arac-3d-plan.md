@@ -26,7 +26,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 9. Araç detay sayfası `/araclar/:slug`: temel bilgiler + 3D + "bu araca uygun wallbox → Teklif al" + resmi YouTube videosu (tıklayınca yüklenir, youtube-nocookie; çerez metni güncellenir).
 - [x] 10. Dayanıklılık: WebGL yok → statik SVG; `prefers-reduced-motion`; düşük güçlü cihazda kalite düşürme; Lighthouse ölçümü.
 - [x] 12. Akışta otomatik kadraj: akış parçaları, şarj cihazı ve akış yollarının tamamı etiket / düğme / kart dışındaki alana sığar; dikey ekranda en büyük gösteren açı seçilir.
-- [ ] 13. Daha fazla model (soru 28'e yanıt gelene kadar): Türkiye'de satılan, üretici Türkiye kaynağı bulunabilen modeller; yalnızca kaynakta yazan alanlar.
+- [x] 13. Daha fazla model (soru 28'e yanıt gelene kadar): Türkiye'de satılan, üretici Türkiye kaynağı bulunabilen modeller; yalnızca kaynakta yazan alanlar.
 - [ ] 14. Seçimlerin bağlantıda saklanması (`?gorunum=parcalar&akis=ac&cekis=on&soket=onSag`): sayfa yenilenince / paylaşılınca aynı görünüm açılır.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
@@ -318,3 +318,21 @@ Ekran: `arac-3d-ekran/2026-11-30-adim10-webgl-yok-masaustu.webp`, `…-webgl-yok
 
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader, azaltılmış hareket) 1366 ve 390 px: ön sağ AC, ön sol DC, arka sol AC, 4x4 sürüş, önden çekiş sürüş — konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-01-adim12-once-on-sag-ac.webp` ↔ `…-sonra-on-sag-ac.webp`, `…-sonra-onden-cekis-surus.webp`, `…-once-mobil-dc.webp` ↔ `…-sonra-mobil-dc.webp`, `…-sonra-mobil-4x4.webp`.
+
+### 2026-12-01 (2) — Adım 13: üç yeni model (kaynaklı)
+**Yapılan:** `aracDetaylari.ts`'e BYD Seal, BYD Dolphin, Volvo EX30 eklendi (toplam 8). Hepsi `araclar.ts` kataloğunda zaten vardı. Sayfalar `/araclar/byd-seal`, `/araclar/byd-dolphin`, `/araclar/volvo-ex30` (noindex, listeden bağlantı yok; deneme sayfasının altındaki listede).
+**Kaynaklar ve okunuş (1 Aralık 2026'da okundu):**
+| Model | Kaynak | Alınan | Boş bırakılan (neden) |
+|---|---|---|---|
+| BYD Seal (Design) | BYD Türkiye teknik tablo PDF, düzenleme 21 Ocak 2026 | arkadan itiş; 61,4 kWsa; AC 11; DC 110; CCS2 | motor sayısı (yalnızca motor tipi — Atto 3 ile aynı kural), soket yeri. AWD Excellence (4x4, 82,5 kWsa, DC 150) notta |
+| BYD Dolphin (Comfort) | BYD Türkiye teknik tablo PDF, düzenleme 27 Ocak 2026 | önden çekiş; 60,4 kWsa; AC 11; DC 110; CCS2 | motor sayısı, soket yeri |
+| Volvo EX30 (P8 AWD) | Volvo Car Türkiye EX30 teknik özellikler sayfası (tarihsiz) | 4x4; 69 kWh (nominal — brüt/net alanı boş); AC 22 kW OBC; DC 175 kW (şarj süresi koşulu) | motor sayısı, soket türü/yeri. AC'nin standart/opsiyonel olduğu yazmıyor → notta |
+
+**Denenen / bilerek yapılmayan:**
+- Peugeot e-2008 (Türkiye broşürü Ocak 2025: 50/54 kWh, OBC "7,4/11 kW", DC 100 kW) eklenmedi: broşür donanım ↔ motor eşleşmesini vermiyor, AC süre satırları kendi içinde çelişkili, çekiş yazmıyor; ayrıca 2026 broşürü bulunamadı → güncelliği belirsiz.
+- Hyundai IONIQ 5 eklenmedi: Türkiye sayfalarında AC/DC kW ve soket yok; bir sayfa "arkadan itişli ya da dört tekerlekten çekişli" derken performans sayfası yalnızca arkadan itiş anlatıyor (çelişki). Resmî Türkçe broşür PDF'i bu ortamdan açılamadı.
+- PDF'ler bu ortamdan doğrudan indirilemedi (vekil sunucu engeli); BYD tabloları iki ayrı okumayla (biri yalnızca sütun eşleşmesini doğrulamak için) okundu, iki okuma aynı değerleri verdi. Seal tablosunda sütunlar düz metinde iç içe geçtiği için eşleşme dipnot ve alt bilgiyle ("160kW 61,4kWsa / 390kW 82,5kWsa AWD") doğrulandı — **yayına almadan önce PDF'e bir göz atılması önerilir** (SORULAR 29).
+- Hiçbir modelde soket yeri üretici Türkiye kaynağında bulunamadı.
+**Paket:** ana paket gzip 92,97 kB (değişmedi); tembel `aracDetaylari` parçası 14,8 → 16,7 kB.
+**Kontroller:** typecheck, lint, build sorunsuz; tutarlılık denetimi (değeri olan her alan bir kaynağın `alanlar`'ında, notlar 3 dilde): 8 araç, 0 hata. Playwright: Seal 1366, Dolphin AZ 390, EX30 EN 390 ve TR 1366 — konsol hatası 0, taşma 0, `robots=noindex`, YouTube isteği 0. (Not: headless Chromium'da AZ tarih biçimi "2026 M01 27" görünüyor — test tarayıcısının sınırlı yerel veri paketinden; masaüstü Chrome'da "27 yanvar 2026" olmalı, gerçek cihazda bakılmalı.)
+Ekran: `arac-3d-ekran/2026-12-01-adim13-volvo-ex30-masaustu.webp`, `…-byd-dolphin-mobil-az.webp`, `…-byd-seal-masaustu.webp`.

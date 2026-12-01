@@ -246,6 +246,82 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
       },
     ],
   },
+  {
+    marka: "byd",
+    model: "Seal",
+    slug: "byd-seal",
+    cekis: "arka",
+    bataryaKwh: 61.4,
+    acKw: [11],
+    dcKw: 110,
+    soket: "CCS2",
+    kaynaklar: [
+      {
+        ad: "BYD Türkiye — SEAL teknik özellikler ve donanım tablosu",
+        url: "https://www.bydauto.com.tr/storage/pdf/teknik/byd-seal-teknik-ozellikler-ve-donanim-tablosu-23-01-26.pdf",
+        tarih: "2026-01-21",
+        erisim: "2026-12-01",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler tablodaki \"Design\" donanımına (arkadan itiş, tek arka motor) ait. Aynı tablodaki \"AWD Excellence\" dört tekerlekten çekişli (ön ve arka motor), 82,5 kWsa bataryalı ve en yüksek DC şarjı 150 kW; AC iki donanımda da 11 kW. Tabloda soketin yeri yazmıyor.",
+        en: "Values are for the \"Design\" trim in the table (rear-wheel drive, single rear motor). The \"AWD Excellence\" trim in the same table is all-wheel drive (front and rear motor), has an 82.5 kWh battery and charges at up to 150 kW DC; AC is 11 kW for both. The table does not give the charge port location.",
+        az: "Dəyərlər cədvəldəki \"Design\" komplektasiyasına (arxa çəkiş, tək arxa mühərrik) aiddir. Eyni cədvəldəki \"AWD Excellence\" dörd təkər çəkişli (ön və arxa mühərrik), 82,5 kWs batareyalı və ən yüksək DC şarjı 150 kW-dır; AC hər ikisində 11 kW. Cədvəldə soketin yeri yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "byd",
+    model: "Dolphin",
+    slug: "byd-dolphin",
+    cekis: "on",
+    bataryaKwh: 60.4,
+    acKw: [11],
+    dcKw: 110,
+    soket: "CCS2",
+    kaynaklar: [
+      {
+        ad: "BYD Türkiye — DOLPHIN teknik özellikler ve donanım tablosu",
+        url: "https://www.bydauto.com.tr/storage/pdf/teknik/byd-dolphin-teknik-ozellikler-ve-donanim-tablosu-01-02-26.pdf",
+        tarih: "2026-01-27",
+        erisim: "2026-12-01",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Tabloda tek donanım (\"Comfort\") var. Motor sayısı ayrıca yazmıyor (yalnızca motor tipi); soketin yeri belirtilmemiş.",
+        en: "The table lists a single trim (\"Comfort\"). The motor count is not stated separately (only the motor type); the charge port location is not given.",
+        az: "Cədvəldə tək komplektasiya (\"Comfort\") var. Mühərrik sayı ayrıca yazılmayıb (yalnız mühərrik tipi); soketin yeri göstərilməyib.",
+      },
+    ],
+  },
+  {
+    marka: "volvo",
+    model: "EX30 Twin",
+    slug: "volvo-ex30",
+    cekis: "dortCeker",
+    bataryaKwh: 69,
+    acKw: [22],
+    dcKw: 175,
+    kaynaklar: [
+      {
+        ad: "Volvo Car Türkiye — EX30 teknik özellikler sayfası",
+        url: "https://www.volvocars.com/tr/cars/ex30-electric/specifications/",
+        erisim: "2026-12-01",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler sayfadaki \"P8 AWD\" sürümüne ait (çift motorlu sürüm; sayfa motor sayısını ayrıca yazmıyor). Batarya değeri sayfada \"nominal\" olarak geçiyor. AC değeri şarj özellikleri listesindeki \"22 kW yerleşik şarj cihazı (OBC)\"; sayfa bunun standart mı opsiyonel mi olduğunu belirtmiyor. DC değeri şarj süresinin koşulu olarak yazılı (\"%10–80, DC 175 kW\"). Soket türü ve yeri sayfada yok.",
+        en: "Values are for the \"P8 AWD\" version on the page (the twin-motor version; the page does not state the motor count separately). The battery figure is given as \"nominal\". The AC figure is the \"22 kW on-board charger (OBC)\" in the charging feature list; the page does not say whether it is standard or optional. The DC figure is the condition for the charging time (\"10–80%, DC 175 kW\"). Connector type and port location are not on the page.",
+        az: "Dəyərlər səhifədəki \"P8 AWD\" versiyasına aiddir (iki mühərrikli versiya; səhifə mühərrik sayını ayrıca yazmır). Batareya dəyəri səhifədə \"nominal\" kimi verilir. AC dəyəri şarj xüsusiyyətləri siyahısındakı \"22 kW daxili şarj cihazı (OBC)\"-dir; səhifə bunun standart, yoxsa əlavə olduğunu göstərmir. DC dəyəri şarj müddətinin şərti kimi yazılıb (\"%10–80, DC 175 kW\"). Soket növü və yeri səhifədə yoxdur.",
+      },
+    ],
+  },
 ];
 
 export function aracBul(slug: string | undefined) {
