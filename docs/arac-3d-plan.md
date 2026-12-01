@@ -25,6 +25,9 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 8. Kaynaklı araç verisi: `src/data/aracDetaylari.ts` (ilk plan `araclar.ts` idi; ana paket büyümesin diye ayrı dosya) — isteğe bağlı alanlar (motorSayisi, cekis, bataryaKwh, acKw, dcKw, soket, kaynaklar[{ad,url,tarih}]); önce Türkiye'de yaygın 3–5 model.
 - [x] 9. Araç detay sayfası `/araclar/:slug`: temel bilgiler + 3D + "bu araca uygun wallbox → Teklif al" + resmi YouTube videosu (tıklayınca yüklenir, youtube-nocookie; çerez metni güncellenir).
 - [x] 10. Dayanıklılık: WebGL yok → statik SVG; `prefers-reduced-motion`; düşük güçlü cihazda kalite düşürme; Lighthouse ölçümü.
+- [x] 12. Akışta otomatik kadraj: akış parçaları, şarj cihazı ve akış yollarının tamamı etiket / düğme / kart dışındaki alana sığar; dikey ekranda en büyük gösteren açı seçilir.
+- [ ] 13. Daha fazla model (soru 28'e yanıt gelene kadar): Türkiye'de satılan, üretici Türkiye kaynağı bulunabilen modeller; yalnızca kaynakta yazan alanlar.
+- [ ] 14. Seçimlerin bağlantıda saklanması (`?gorunum=parcalar&akis=ac&cekis=on&soket=onSag`): sayfa yenilenince / paylaşılınca aynı görünüm açılır.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -299,3 +302,19 @@ Ekran: `arac-3d-ekran/2026-11-30-adim10-webgl-yok-masaustu.webp`, `…-webgl-yok
 - (a) Sayfalar bu hâliyle `/araclar` listesine bağlansın, noindex kalksın ve sitemap'e girsin mi? (b) Önce 3D'yi ve sayfayı biraz daha geliştireyim mi? Yanıt yoksa noindex kalır.
 - Resmi video: üreticinin resmi YouTube kanalındaki video bağlantılarını yazarsanız eklerim (yalnızca tıklayınca yüklenir).
 - Hangi modeller eklensin? (Yanıt yoksa kaynağı bulunabilen başka yaygın modellerle devam ederim.)
+
+### 2026-12-01 — Adım 12: akışta otomatik kadraj
+**Durum:** SORULAR.md'de yeni yanıt yok (26–28 dahil); `veriler/` içinde yeni veri yok (`arac-turlari/` yok → adım 11 bekliyor). 30 Kasım'ın ILERLEME/SORULAR notu bu çalışmada bilgisayardaki dosyalara taşındı. Plan adımları 1–10 bittiği için soru 28'deki "yanıt yoksa geliştirmeye devam" seçeneğiyle 12–14 eklendi.
+
+**Sorun:** akış kamerası sabit uzaklık + sabit odak noktası kullanıyordu → ön soketli AC akışında OBC ve kablonun yarısı kadrajın solunda kalıyordu (adım 7 "bilinen kusur"), önden çekişte sürüş akışı da kenara taşıyordu; mobilde (390 px) her akışta parçalar kesiliyordu.
+
+**Yapılan:** yeni `src/arac3d/kadraj.ts` → `kadrajHesapla(noktalar, yon, fov, alan)`: bakış yönü sabitken noktaların izdüşümü, ekranın boş bölgesine (üstte "Temsili görsel" etiketi, altta düğmeler, masaüstünde sağda bilgi kartı payı) sığacak en küçük uzaklık ikili aramayla bulunur; izdüşüm kutusu bölgenin ortasına gelecek şekilde hedef ekran düzleminde kaydırılır (4 yineleme). Noktalar: akıştaki parçaların kutu köşeleri (kablolar hariç — tüm araca yayıldıkları için), şarj cihazı (AC/DC) ya da tekerlekler (sürüş) ve akış eğrilerinden 17'şer örnek. `AKIS_KAMERA`'da yalnızca eğim kaldı; 4x4 için elle verilen ×1,3 ve mobil ×1,12 çarpanları kalktı. Patlatılmış görünümde en uzak mesafe 14 → 16.
+
+**Denenen yaklaşımlar:**
+1. *Sınırlayıcı küre* (r / sin(fov/2)): basit ama dikdörtgen ekranda fazla uzak — masaüstünde araç ~%30 küçülüyordu. Kullanılmadı.
+2. *İzdüşüm + ikili arama, sabit yön* (seçilen, masaüstü): ön sağ AC'de OBC, kablo ve wallbox birlikte kadrajda; kart altında kalan bir şey yok.
+3. *Dikey ekranda yön araması:* (2) mobilde her şeyi sığdırıyor ama araç enlemesine sığmaya çalıştığı için çok küçülüyordu (sahnenin üst %40'ı). Yatayda ±0,2/0,45/0,7 rad sapma × eğim +0/+0,25 adayları arasından en yakın uzaklığı veren seçiliyor; şarjda soket kameraya dönük olmayan adaylar eleniyor. Mobilde parçalar belirgin büyüdü, kesilme yok. Masaüstünde yön değiştirilmedi (kullanıcının alıştığı açı korunuyor).
+**Bilinen sınır:** kablolar kadraj hesabında yok; önden çekişte öne giden kablonun ucu kenardan çıkabiliyor (bilerek: dahil edilince tüm sahne küçülüyordu).
+
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader, azaltılmış hareket) 1366 ve 390 px: ön sağ AC, ön sol DC, arka sol AC, 4x4 sürüş, önden çekiş sürüş — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-01-adim12-once-on-sag-ac.webp` ↔ `…-sonra-on-sag-ac.webp`, `…-sonra-onden-cekis-surus.webp`, `…-once-mobil-dc.webp` ↔ `…-sonra-mobil-dc.webp`, `…-sonra-mobil-4x4.webp`.

@@ -36,6 +36,7 @@ import {
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { kadrajHesapla, kutuNoktalari } from './kadraj';
 import { aracOlustur, type KapiAdi, type KapiBilgisi } from './govde';
 import {
   type AkisTuru,
@@ -127,11 +128,12 @@ const AKIS_TEMPO: Record<AkisTuru, AkisTempo> = {
   ac: { yogunluk: 4, hiz: 0.45 },
   dc: { yogunluk: 10, hiz: 1.3 },
 };
-/** Akışta kamera: odak noktasına hangi yönden ve ne uzaklıktan bakılır. */
-const AKIS_KAMERA: Record<AkisTuru, { egim: number; mesafe: number }> = {
-  surus: { egim: 0.62, mesafe: 5.8 },
-  ac: { egim: 0.55, mesafe: 7.0 },
-  dc: { egim: 0.55, mesafe: 7.2 },
+/** Akışta kamera: hangi yükseklik açısından bakılır (uzaklık adım 12 kadrajıyla hesaplanır). */
+const YUKARI = new Vector3(0, 1, 0);
+const AKIS_KAMERA: Record<AkisTuru, { egim: number }> = {
+  surus: { egim: 0.62 },
+  ac: { egim: 0.55 },
+  dc: { egim: 0.55 },
 };
 /** Sürüş animasyonunda rotorun dönüş hızı (rad/sn, görsel). */
 const ROTOR_HIZ = 7;
@@ -506,7 +508,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
       () => {
         kontrol.target.set(0, hedefY, 0);
         disAyarlari();
-        if (ac) kontrol.maxDistance = 14;
+        if (ac) kontrol.maxDistance = 16;
         kontrol.enabled = true;
         kontrol.update();
         modAyarla(ac ? 'parca' : 'dis');
@@ -715,7 +717,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     sec.akisDegisti?.(tur);
     // Kamera: odak noktasına, aynı yatay taraftan (şarjda soket tarafından) sabit eğimle
     const ayar = AKIS_KAMERA[tur];
-    const merkez = bilesen.akisMerkezi[tur].clone();
+    const merkez = bilesen.akisMerkezi[tur];
     const yon = kamera.position.clone().sub(kontrol.target);
     if (tur === 'surus') {
       // Redüktör dişlileri +z tarafında: o yandan, biraz arkadan/önden
@@ -728,9 +730,51 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     yon.y = 0;
     yon.normalize().multiplyScalar(Math.cos(ayar.egim));
     yon.y = Math.sin(ayar.egim);
-    const dualMotor = bilesen.varyant.cekis === 'dortCeker' && tur === 'surus';
-    const mesafe = (dualMotor ? ayar.mesafe * 1.3 : ayar.mesafe) * (kamera.aspect < 1 ? 1.12 : 1);
-    odaklan(merkez, yon, mesafe, kartYanda() ? 1 : 0, 2);
+    // Adım 12: akıştaki parçalar, şarj cihazı ve akış yollarının tamamı ekranın boş bölgesine sığsın
+    // (eski sabit uzaklık ön soketli AC akışında OBC'yi, önden çekişte kabloları kadraj dışında bırakıyordu)
+    let secim = { yon, ...akisKadraji(tur, yon) };
+    if (kamera.aspect < 1) {
+      // Dikey ekranda araç yatay olarak sığmaya çalışırken küçülüyor: biraz daha uçtan ve yukarıdan
+      // bakan adaylar arasından nesneleri en büyük gösteren (en yakın) açı seçilir
+      for (const sapma of [-0.7, -0.45, -0.2, 0.2, 0.45, 0.7]) {
+        for (const egimEk of [0, 0.25]) {
+          const y = yon.clone().setY(0).normalize().applyAxisAngle(YUKARI, sapma);
+          const egim = ayar.egim + egimEk;
+          y.multiplyScalar(Math.cos(egim)).setY(Math.sin(egim));
+          // Şarjda soket kameraya dönük kalsın
+          if (tur !== 'surus' && y.x * bilesen.soketYonu.x + y.z * bilesen.soketYonu.z <= 0.15) continue;
+          const k = akisKadraji(tur, y);
+          if (k.mesafe < secim.mesafe * 0.97) secim = { yon: y, ...k };
+        }
+      }
+    }
+    odaklan(secim.merkez, secim.yon, secim.mesafe, kartYanda() ? 1 : 0, 2);
+  };
+  const akisKadraji = (tur: AkisTuru, yon: Vector3) => {
+    bilesen.kok.updateWorldMatrix(true, true);
+    const nesneler: Object3D[] = bilesen.akisParcalari[tur]
+      // Kablolar ve soğutma tüm araca yayılır; kadrajı akış yolları belirlesin
+      .filter((p) => p !== 'kablo')
+      .map((p) => bilesen.parcalar[p]);
+    if (tur !== 'surus') nesneler.push(bilesen.sarjCihazi[tur]);
+    else nesneler.push(...arac.tekerlekler);
+    const noktalar = kutuNoktalari(nesneler);
+    for (const y of bilesen.akisYollari[tur]) {
+      for (const n of y.egri.getSpacedPoints(16)) noktalar.push(bilesen.kok.localToWorld(n));
+    }
+    const w = Math.max(kap.clientWidth, 1);
+    const h = Math.max(kap.clientHeight, 1);
+    const yanda = kartYanda();
+    // Kart payı: görüntü kaydırması (KART_PAYI_PX) sonrası kart sağda kalır → kaydırma öncesi iki yanda yarım pay
+    const kart = yanda ? KART_PAYI_PX : 0;
+    return kadrajHesapla(noktalar, yon, disFov(), {
+      genislik: w,
+      yukseklik: h,
+      sol: 14 + kart,
+      sag: 14 + kart,
+      ust: 52,
+      alt: yanda ? 58 : 112,
+    }, 2.5, 16);
   };
 
   // -------------------------------------------------------------------------
