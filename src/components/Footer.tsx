@@ -90,8 +90,8 @@ export default function Footer() {
         </div>
 
         <div className="py-6 border-t border-gray-800">
-          <p className="text-gray-500 text-sm">&copy; {new Date().getFullYear()} CargeWay. {t.ortak.telif}</p>
-          <p className="text-gray-600 text-xs mt-2">{t.ortak.sorumluluk}</p>
+          <p className="text-gray-400 text-sm">&copy; {new Date().getFullYear()} CargeWay. {t.ortak.telif}</p>
+          <p className="text-gray-400 text-xs mt-2">{t.ortak.sorumluluk}</p>
         </div>
       </div>
     </footer>
