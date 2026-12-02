@@ -31,6 +31,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 15. Araç sayfasından teklif formuna araç bilgisi: "Kurulum teklifi al" (sayfadaki ve 3D kartlarındaki) `?arac=<slug>` ile gider; form araç adını önceden doldurur, kaynaktaki AC sınırını ipucu olarak gösterir.
 - [x] 16. Araç sayfasındaki 3D akış kartlarında o aracın kaynaklı değerleri (AC/DC kW, batarya; kaynak adıyla).
 - [x] 17. İki yeni kaynaklı model: Kia EV6 ve Renault Scenic E-Tech (üretici Türkiye sayfası / broşürü); belge tarihi yalnızca ay olarak yazılıysa ay-yıl gösterimi.
+- [x] 18. Kaynaklı araçların karşılaştırma tablosu (deneme sayfasında; batarya / AC / DC'ye göre sıralanır, kaynakta olmayan değer boş ve en sonda). Yayına bağlanınca `/araclar`'da da kullanılabilir.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -388,3 +389,14 @@ Ekran: `arac-3d-ekran/2026-12-02-adim16-volvo-ex30-ac-masaustu.webp`, `…-byd-a
 - Scenic broşüründe tarih yalnızca ay ("Nisan 2026"): `tarih` alanı artık `YYYY-AA` de kabul ediyor; sayfada "Belge tarihi: Nisan 2026" / "April 2026" (gün uydurulmuyor).
 **Kontroller:** typecheck, lint, build sorunsuz (ana paket gzip 93,28 kB, değişmedi; tembel `aracDetaylari` 6,25 kB gzip). Playwright: Kia TR 1366/390, Scenic EN/AZ 1366/390, Kia DC akışı mobil, Scenic AC akışı masaüstü (swiftshader) — konsol hatası 0, taşma 0; akış kutusunda kaynaklı değer ve kaynak adı görünüyor. (AZ tarih biçimi headless Chromium'da yine "2026 M04" — bilinen test tarayıcısı sınırı.)
 Ekran: `arac-3d-ekran/2026-12-02-adim17-renault-scenic-ac-masaustu.webp`, `…-kia-ev6-dc-mobil.webp`.
+
+### 2026-12-02 (4) — Adım 18: kaynaklı araçların karşılaştırma tablosu
+**Neden:** 10 araç sayfası oldu; deneme sayfasındaki ad düğmeleri araçlar arasındaki farkı (ör. AC sınırı → hangi wallbox) göstermiyordu. Soru 28'deki "yayına bağlansın mı" kararı için de tüm kaynaklı değerleri tek bakışta görmek işe yarar.
+**Yapılan:** `src/components/AracKarsilastirma.tsx` (deneme sayfasında ad listesinin yerine). Sütunlar: araç (sayfaya bağlantı), çekiş, batarya, AC en fazla, DC en fazla. Başlığa basınca sıralanır (sayılar önce azalan, ad önce artan; ikinci basış ters); kaynakta olmayan değer "—" + ekran okuyucuya "Kaynakta yok", sıralamada her iki yönde en sonda. AC'si donanıma göre değişen araç (Megane 7,4 / 22) en yüksek değere göre sıralanır. `aria-sort`, satır başlığı `th scope="row"`. Telefonda tablo kendi kutusunda yatay kayar, araç adı solda sabit. Yalnızca `aracDetaylari.ts`'deki kaynaklı değerler — yeni veri yok. TR/EN/AZ.
+**Denenen / yakalanan:**
+1. Başlık hücresi önce iç bileşen (`<Baslik/>`) olarak yazıldı → her çizimde yeni bileşen türü oluştuğu için sıralayınca düğme yeniden takılıyor ve klavye odağı kayboluyordu → JSX döndüren işleve çevrildi; Playwright'ta tıklama sonrası odak aynı düğmede.
+2. Mobilde sayfa 111 px yatay taşıyordu, oysa tablo `overflow-x-auto` kutusundaydı: `sr-only` metinler `position:absolute` olduğu ve kutu konumlandırılmış olmadığı için kaydırma kutusunun dışına çıkıp sayfayı genişletiyordu → kutuya `relative`. (Sitenin başka yerlerinde kaydırma kutusu + `sr-only` birlikte kullanılırsa aynı tuzak.)
+3. Telefonda "60,48 kWh" ve "7,4 / 22 kW" iki satıra kırılıyordu → sayı hücrelerine `whitespace-nowrap`; kaydırırken hangi satırın hangi araç olduğu kayboluyordu → ilk sütun `sticky`.
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright: TR 1366, TR 390, AZ 390 — DC'ye göre azalan sıralama doğru (Kia 195 → … → kaynakta yok olanlar sonda), `aria-sort="descending"`, odak korunuyor, konsol hatası 0, taşma 0.
+Ekran: `arac-3d-ekran/2026-12-02-adim18-karsilastirma-masaustu.webp`, `…-mobil-az.webp` (sağa kaydırılmış, ad sütunu sabit).
+**Fark edilen (değiştirilmedi):** Tesla satırı katalog adını ("Model Y Long Range") gösteriyor; adım 16'daki kurala göre "Long Range" kaynakta geçiyor mu bakılmalı — bir sonraki çalışmada kaynakla karşılaştırılacak.

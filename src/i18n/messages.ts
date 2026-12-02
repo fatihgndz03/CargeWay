@@ -276,6 +276,12 @@ const tr = {
   },
   aracDetay: {
     denemeListeBaslik: 'Araç sayfaları (deneme)',
+    karsilastirmaAciklama:
+      'Yalnızca üreticinin kaynağında yazan değerler; boş hücre kaynakta olmadığı anlamına gelir. Başlığa basarak sıralayın.',
+    karsilastirmaArac: 'Araç',
+    kisaAlanlar: { cekis: 'Çekiş', bataryaKwh: 'Batarya', acKw: 'AC en fazla', dcKw: 'DC en fazla' },
+    siralaArtan: 'artan sıralı',
+    siralaAzalan: 'azalan sıralı',
     seoBaslik: '{ad} — şarj bilgileri ve 3D inceleme | CargeWay',
     seoAciklama:
       '{ad} için üretici kaynaklı şarj bilgileri (batarya, AC / DC şarj gücü, soket) ve temsili 3D inceleme.',
@@ -600,6 +606,12 @@ const en: Mesajlar = {
   },
   aracDetay: {
     denemeListeBaslik: 'Vehicle pages (preview)',
+    karsilastirmaAciklama:
+      "Only values stated in the manufacturer's source; an empty cell means the source does not give it. Press a heading to sort.",
+    karsilastirmaArac: 'Vehicle',
+    kisaAlanlar: { cekis: 'Drive', bataryaKwh: 'Battery', acKw: 'AC max', dcKw: 'DC max' },
+    siralaArtan: 'sorted ascending',
+    siralaAzalan: 'sorted descending',
     seoBaslik: '{ad} — charging facts and 3D view | CargeWay',
     seoAciklama:
       'Manufacturer-sourced charging facts for the {ad} (battery, AC / DC charging power, connector) and a representative 3D view.',
@@ -921,6 +933,12 @@ const az: Mesajlar = {
   },
   aracDetay: {
     denemeListeBaslik: 'Avtomobil səhifələri (sınaq)',
+    karsilastirmaAciklama:
+      'Yalnız istehsalçının mənbəyində yazılan dəyərlər; boş xana mənbədə olmadığı deməkdir. Sıralamaq üçün başlığa basın.',
+    karsilastirmaArac: 'Avtomobil',
+    kisaAlanlar: { cekis: 'Çəkiş', bataryaKwh: 'Batareya', acKw: 'AC ən çox', dcKw: 'DC ən çox' },
+    siralaArtan: 'artan sıra ilə',
+    siralaAzalan: 'azalan sıra ilə',
     seoBaslik: '{ad} — şarj məlumatları və 3D baxış | CargeWay',
     seoAciklama:
       '{ad} üçün istehsalçı mənbəli şarj məlumatları (batareya, AC / DC şarj gücü, soket) və təmsili 3D baxış.',

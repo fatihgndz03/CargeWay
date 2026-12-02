@@ -2,10 +2,9 @@ import { Info } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Arac3dGorunum from '../components/Arac3dGorunum';
-import { Link } from '../components/DilLink';
+import AracKarsilastirma from '../components/AracKarsilastirma';
 import { useSeo } from '../lib/seo';
 import { useT } from '../i18n';
-import { ARAC_DETAYLARI, aracAdi } from '../data/aracDetaylari';
 
 /**
  * Deneme sayfası: /deneme/arac-3d — noindex, menüde ve sitemap'te yok.
@@ -32,22 +31,8 @@ export default function Arac3dDenemePage() {
             {m.denemeNotu}
           </p>
 
-          {/* Adım 9: araç sayfaları da henüz deneme (noindex; araç listesinden bağlantı yok) */}
-          <section className="mt-8 rounded-2xl border border-gray-800 bg-gray-950/60 p-4">
-            <h2 className="text-sm font-semibold text-white">{t.aracDetay.denemeListeBaslik}</h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {ARAC_DETAYLARI.map((a) => (
-                <li key={a.slug}>
-                  <Link
-                    to={`/araclar/${a.slug}`}
-                    className="inline-flex rounded-lg border border-gray-700 px-3 py-1.5 text-sm text-gray-200 hover:border-green-500 hover:text-green-400"
-                  >
-                    {aracAdi(a)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {/* Adım 9 / 18: araç sayfaları da henüz deneme (noindex; araç listesinden bağlantı yok) — kaynaklı karşılaştırma tablosu */}
+          <AracKarsilastirma />
         </div>
       </main>
       <Footer />
