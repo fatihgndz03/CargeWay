@@ -89,6 +89,8 @@ type Ozellikler = {
   adresteSakla?: boolean;
   /** Kartlardaki "teklif al" bağlantısının hedefi (araç sayfasında araç bilgisiyle). */
   teklifYolu?: string;
+  /** F adım 16: araç sayfasında akış kartına eklenen, o araca ait kaynaklı bilgi (yalnızca kaynakta olan akışlar). */
+  akisEki?: Partial<Record<AkisTuru, { metin: string; kaynak?: string }>>;
 };
 
 const PARCALAR = PARCA_SIRASI.map(([ad]) => ad) as ParcaAdi[];
@@ -126,6 +128,7 @@ export default function Arac3dGorunum({
   yerlesimAciklamasi,
   adresteSakla = false,
   teklifYolu = KURULUM_YOLU,
+  akisEki,
 }: Ozellikler) {
   const t = useT();
   const m = t.arac3d;
@@ -437,6 +440,12 @@ export default function Arac3dGorunum({
               </li>
             ))}
           </ol>
+          {akisEki?.[akis] && (
+            <p className="mt-3 rounded-lg border border-green-500/30 bg-green-500/5 p-2.5 text-xs text-gray-200" data-akis-eki>
+              {akisEki[akis]?.metin}
+              {akisEki[akis]?.kaynak && <span className="mt-1 block text-gray-400">{akisEki[akis]?.kaynak}</span>}
+            </p>
+          )}
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400">
             {(['ac', 'dc'] as const).map((k) => (
               <span key={k} className="inline-flex items-center gap-1.5">

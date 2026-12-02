@@ -90,10 +90,10 @@ export default function InstallationPage() {
     let iptal = false;
     // Araç verisi yalnızca bu durumda (tembel) yüklenir; araç sayfasından gelindiyse zaten önbellektedir
     import('../data/aracDetaylari')
-      .then(({ aracBul, markaAdi }) => {
+      .then(({ aracAdi, aracBul }) => {
         const a = aracBul(slug);
         if (!a || iptal) return;
-        const adi = `${markaAdi(a.marka)} ${a.model}`;
+        const adi = aracAdi(a);
         setArac((onceki) => onceki || adi);
         const yerel = dil === 'az' ? 'az-Latn-AZ' : dil === 'en' ? 'en-GB' : 'tr-TR';
         const ac = a.acKw?.map((n) => n.toLocaleString(yerel, { maximumFractionDigits: 2 })).join(' / ');

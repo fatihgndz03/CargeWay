@@ -8,8 +8,8 @@ import { Link } from '../components/DilLink';
 import { KURULUM_YOLU } from '../components/InstallCta';
 import { useSeo } from '../lib/seo';
 import { bicim, useDil, useT, type Dil } from '../i18n';
-import { aracBul, DETAY_METINLERI, markaAdi, type AracAlani, type AracDetayi } from '../data/aracDetaylari';
-import type { Varyant } from '../arac3d/sahne';
+import { aracAdi, aracBul, DETAY_METINLERI, type AracAlani, type AracDetayi } from '../data/aracDetaylari';
+import type { AkisTuru, Varyant } from '../arac3d/sahne';
 import NotFoundPage from './NotFound';
 
 const YEREL: Record<Dil, string> = { tr: 'tr-TR', en: 'en-GB', az: 'az-Latn-AZ' };
@@ -34,7 +34,7 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
   const a = t.aracDetay;
   const dil = useDil();
   const u = DETAY_METINLERI[dil];
-  const ad = `${markaAdi(arac.marka)} ${arac.model}`;
+  const ad = aracAdi(arac);
   // F adım 15: form araç adını (ve kaynaklı AC sınırını) önceden doldurur
   const teklifYolu = `${KURULUM_YOLU}?arac=${encodeURIComponent(arac.slug)}`;
   useSeo(bicim(a.seoBaslik, { ad }), bicim(a.seoAciklama, { ad }), { noindex: true });
@@ -49,7 +49,7 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
       case 'motorSayisi':
         return arac.motorSayisi != null ? sayi(arac.motorSayisi) : null;
       case 'cekis':
-        return arac.cekis ? t.arac3d.cekisAdlari[arac.cekis] : null;
+        return arac.cekis ? a.cekisAdlari[arac.cekis] : null;
       case 'bataryaKwh':
         return arac.bataryaKwh != null
           ? `${sayi(arac.bataryaKwh)} kWh${arac.bataryaTuru ? ` (${a[arac.bataryaTuru]})` : ''}`
@@ -68,7 +68,7 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
   // 3D: kaynakta olan çekiş / soket yeri kullanılır, olmayan yarı genel yerleşimle
   const varyant: Varyant = { cekis: arac.cekis ?? GENEL.cekis, soket: arac.soketYeri ?? GENEL.soket };
   const kaynakli = [
-    arac.cekis && t.arac3d.cekisAdlari[arac.cekis],
+    arac.cekis && a.cekisAdlari[arac.cekis],
     arac.soketYeri && bicim(a.soketYeriEtiket, { yer: t.arac3d.soketAdlari[arac.soketYeri].toLocaleLowerCase(YEREL[dil]) }),
   ].filter(Boolean);
   const yerlesimAciklamasi = [
@@ -77,6 +77,23 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
   ]
     .filter(Boolean)
     .join(' ');
+
+  // F adım 16: akış kartlarında bu aracın kaynaklı değerleri (kaynakta yoksa o akışta ek yok)
+  const kaynakAdi = (alan: AracAlani) => {
+    const k = arac.kaynaklar.find((x) => x.alanlar.includes(alan));
+    return k ? bicim(u.akisKaynak, { kaynak: k.ad }) : undefined;
+  };
+  const surusDegeri = [deger('cekis'), arac.motorSayisi != null ? `${a.alanlar.motorSayisi}: ${deger('motorSayisi')}` : null]
+    .filter(Boolean)
+    .join(', ');
+  const akisEki: Partial<Record<AkisTuru, { metin: string; kaynak?: string }>> = {};
+  if (surusDegeri)
+    akisEki.surus = {
+      metin: bicim(u.akisSurus, { ad, deger: surusDegeri.charAt(0).toLocaleLowerCase(YEREL[dil]) + surusDegeri.slice(1) }),
+      kaynak: kaynakAdi(arac.cekis ? 'cekis' : 'motorSayisi'),
+    };
+  if (acMetni) akisEki.ac = { metin: bicim(u.akisAc, { ad, kw: deger('acKw') ?? '' }), kaynak: kaynakAdi('acKw') };
+  if (arac.dcKw != null) akisEki.dc = { metin: bicim(u.akisDc, { ad, kw: deger('dcKw') ?? '' }), kaynak: kaynakAdi('dcKw') };
 
   return (
     <div className="bg-black min-h-screen flex flex-col overflow-x-clip">
@@ -179,7 +196,7 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
               {a.uc3dBaslik}
             </h2>
             <p className="mt-2 max-w-3xl text-sm text-gray-400">{u.uc3dAciklama}</p>
-            <Arac3dGorunum varyant={varyant} varyantSecimi={false} adresteSakla teklifYolu={teklifYolu} />
+            <Arac3dGorunum varyant={varyant} varyantSecimi={false} adresteSakla teklifYolu={teklifYolu} akisEki={akisEki} />
             <p className="mt-3 flex gap-2 text-xs text-gray-400 max-w-3xl">
               <Info className="h-4 w-4 shrink-0" />
               {yerlesimAciklamasi}

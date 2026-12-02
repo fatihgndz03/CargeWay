@@ -41,6 +41,11 @@ export interface AracDetayi {
   model: string;
   /** Adres: /araclar/:slug */
   slug: string;
+  /**
+   * Sayfada gösterilen model adı, katalog adı kaynakta olmayan bir iddia içeriyorsa (ör. "RWD", "Twin").
+   * Yoksa `model` kullanılır.
+   */
+  gorunenModel?: string;
   motorSayisi?: number;
   cekis?: AracCekis;
   /** Batarya kapasitesi (kWh). */
@@ -68,7 +73,7 @@ export interface AracDetayi {
  * Araç detay sayfasının uzun metinleri (kısa etiketler messages.ts → aracDetay).
  * Ana paket büyümesin diye burada: bu dosya yalnızca detay / deneme sayfasıyla yüklenir.
  */
-export const DETAY_METINLERI: Record<Dil, Record<'bilgiAciklama' | 'uc3dAciklama' | 'yerlesimKaynakli' | 'yerlesimGenel' | 'wallboxAc' | 'wallboxAcYok' | 'videoAciklama', string>> = {
+export const DETAY_METINLERI: Record<Dil, Record<'bilgiAciklama' | 'uc3dAciklama' | 'yerlesimKaynakli' | 'yerlesimGenel' | 'wallboxAc' | 'wallboxAcYok' | 'videoAciklama' | 'akisSurus' | 'akisAc' | 'akisDc' | 'akisKaynak', string>> = {
   tr: {
     bilgiAciklama:
       'Yalnızca üreticinin kendi kaynağında yazan değerler. Kaynakta olmayan alanı boş bırakıyoruz.',
@@ -84,6 +89,10 @@ export const DETAY_METINLERI: Record<Dil, Record<'bilgiAciklama' | 'uc3dAciklama
       "Bu aracın AC şarj gücü üretici kaynağında yok. Uygun wallbox gücü, aracın AC şarj sınırına ve evinizin elektrik altyapısına (tek faz / üç faz, sigorta) bağlıdır; kurulum firması bunları birlikte değerlendirir.",
     videoAciklama:
       "Video, yalnızca oynat düğmesine bastığınızda YouTube'un gizlilik geliştirilmiş modundan (youtube-nocookie.com) yüklenir.",
+    akisSurus: '{ad} için üretici kaynağında: {deger}.',
+    akisAc: '{ad}, üretici kaynağına göre AC ile en fazla {kw} şarj olur. Daha güçlü bir wallbox bu sınırı aşmaz.',
+    akisDc: '{ad}, üretici kaynağına göre DC ile en fazla {kw} şarj olur. Bu en yüksek değerdir; batarya doldukça ve istasyona göre güç düşer.',
+    akisKaynak: 'Kaynak: {kaynak}',
   },
   en: {
     bilgiAciklama:
@@ -100,6 +109,10 @@ export const DETAY_METINLERI: Record<Dil, Record<'bilgiAciklama' | 'uc3dAciklama
       "This car's AC charging power is not in the manufacturer's source. The right wallbox power depends on the car's AC limit and your home's electrical supply (single / three phase, fuses); the installer assesses both together.",
     videoAciklama:
       "The video loads from YouTube's privacy-enhanced mode (youtube-nocookie.com) only when you press play.",
+    akisSurus: "The manufacturer's source for the {ad} states: {deger}.",
+    akisAc: "According to the manufacturer's source, the {ad} charges at up to {kw} on AC. A more powerful wallbox won't exceed this limit.",
+    akisDc: "According to the manufacturer's source, the {ad} charges at up to {kw} on DC. This is the peak value; power drops as the battery fills and depends on the station.",
+    akisKaynak: 'Source: {kaynak}',
   },
   az: {
     bilgiAciklama:
@@ -116,6 +129,10 @@ export const DETAY_METINLERI: Record<Dil, Record<'bilgiAciklama' | 'uc3dAciklama
       'Bu avtomobilin AC şarj gücü istehsalçının mənbəyində yoxdur. Uyğun wallbox gücü avtomobilin AC həddindən və evinizin elektrik təchizatından (bir faza / üç faza, qoruyucu) asılıdır; quraşdırma şirkəti bunları birlikdə qiymətləndirir.',
     videoAciklama:
       "Video yalnız oynat düyməsinə basdığınız zaman YouTube-un məxfiliyi gücləndirilmiş rejimindən (youtube-nocookie.com) yüklənir.",
+    akisSurus: '{ad} üçün istehsalçının mənbəyində: {deger}.',
+    akisAc: 'İstehsalçının mənbəyinə görə {ad} AC ilə ən çox {kw} şarj olur. Daha güclü wallbox bu həddi aşmır.',
+    akisDc: 'İstehsalçının mənbəyinə görə {ad} DC ilə ən çox {kw} şarj olur. Bu ən yüksək dəyərdir; batareya doldukca və stansiyadan asılı olaraq güc azalır.',
+    akisKaynak: 'Mənbə: {kaynak}',
   },
 };
 
@@ -123,6 +140,7 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   {
     marka: "togg",
     model: "T10X V2 RWD",
+    gorunenModel: "T10X V2",
     slug: "togg-t10x-v2",
     dcKw: 180,
     kaynaklar: [
@@ -146,9 +164,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         az: "DC dəyəri istehsalçının səhifələrində şarj müddətinin şərti kimi yazılıb: \"180 kW DC ilə %20–80\". Batareya tutumu, AC şarj gücü, mühərrik sayı və soket növü bu səhifələrdə yoxdur.",
       },
       {
-        tr: "Model adındaki \"RWD\" eski katalogdan geliyor; çekiş türü üretici kaynağında V2 için ayrıca belirtilmediği için aşağıda boş.",
-        en: "\"RWD\" in the model name comes from our earlier catalogue; the manufacturer's source does not state the drive layout for V2, so it is left blank below.",
-        az: "Model adındakı \"RWD\" köhnə kataloqdan gəlir; istehsalçı mənbəyində V2 üçün çəkiş növü ayrıca göstərilmədiyi üçün aşağıda boşdur.",
+        tr: "Eski kataloğumuzdaki \"RWD\" ibaresi üretici kaynağında V2 için yazmadığından bu sayfada kullanılmıyor; çekiş türü boş.",
+        en: "The \"RWD\" label from our earlier catalogue is not stated for V2 in the manufacturer's source, so it is not used on this page; the drive layout is left blank.",
+        az: "Köhnə kataloqumuzdakı \"RWD\" ifadəsi istehsalçı mənbəyində V2 üçün yazılmadığından bu səhifədə istifadə olunmur; çəkiş növü boşdur.",
       },
     ],
   },
@@ -301,6 +319,7 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   {
     marka: "volvo",
     model: "EX30 Twin",
+    gorunenModel: "EX30",
     slug: "volvo-ex30",
     cekis: "dortCeker",
     bataryaKwh: 69,
@@ -330,4 +349,9 @@ export function aracBul(slug: string | undefined) {
 
 export function markaAdi(slug: string) {
   return MARKALAR.find((b) => b.slug === slug)?.ad ?? slug;
+}
+
+/** Sayfada ve teklif formunda gösterilen ad: "BYD Atto 3". */
+export function aracAdi(a: AracDetayi) {
+  return `${markaAdi(a.marka)} ${a.gorunenModel ?? a.model}`;
 }

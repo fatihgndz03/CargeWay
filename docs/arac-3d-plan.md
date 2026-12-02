@@ -29,7 +29,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 13. Daha fazla model (soru 28'e yanıt gelene kadar): Türkiye'de satılan, üretici Türkiye kaynağı bulunabilen modeller; yalnızca kaynakta yazan alanlar.
 - [x] 14. Seçimlerin bağlantıda saklanması (`?gorunum=parcalar&akis=ac&cekis=on&soket=onSag`): sayfa yenilenince / paylaşılınca aynı görünüm açılır.
 - [x] 15. Araç sayfasından teklif formuna araç bilgisi: "Kurulum teklifi al" (sayfadaki ve 3D kartlarındaki) `?arac=<slug>` ile gider; form araç adını önceden doldurur, kaynaktaki AC sınırını ipucu olarak gösterir.
-- [ ] 16. Araç sayfasındaki 3D akış kartlarında o aracın kaynaklı değerleri (AC/DC kW, batarya; kaynak adıyla).
+- [x] 16. Araç sayfasındaki 3D akış kartlarında o aracın kaynaklı değerleri (AC/DC kW, batarya; kaynak adıyla).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -362,4 +362,13 @@ Ekran: `arac-3d-ekran/2026-12-01-adim14-adresten-geri-yukleme.webp` (yenileme so
 **Denenen:** (1) yardımcı işlevi `InstallCta.tsx`'ten dışa aktarmak → lint uyarısı (react-refresh: bileşen dosyasından işlev dışa aktarımı) → bağlantı araç sayfasında kuruluyor. (2) Araç adını `araclar.ts` kataloğundan çözmek düşünüldü; slug'lar yalnızca `aracDetaylari`'nda olduğu için tembel içe aktarma seçildi (ana sayfa/form paketi büyümüyor; araç sayfasından gelindiğinde parça zaten önbellekte).
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25). Playwright (test derlemesi sahte Supabase adresiyle — form açık görünsün diye; gönderim yapılmadı): TR 1366 ve AZ 390 → araç sayfası düğmesi `?arac=byd-atto-3`, formda "BYD Atto 3" + 11 kW ipucu; bilinmeyen slug → alan boş; konsol hatası 0, taşma 0.
 Ekran: `arac-3d-ekran/2026-12-02-adim15-form-onceden-dolu-mobil-az.webp`, `…-masaustu.webp`.
+
+### 2026-12-02 (2) — Adım 16: akış kartlarında aracın kaynaklı değerleri
+**Yapılan:** `Arac3dGorunum`'a `akisEki` özelliği. Araç sayfasında akış kartının adımlarının altında yeşil çerçeveli kutu: AC → "{ad}, üretici kaynağına göre AC ile en fazla {kw} şarj olur. Daha güçlü bir wallbox bu sınırı aşmaz."; DC → "… DC ile en fazla {kw} … Bu en yüksek değerdir; batarya doldukça ve istasyona göre güç düşer."; sürüş → kaynakta çekiş/motor sayısı varsa o. Altında o alanı veren kaynağın adı. Kaynakta değer yoksa o akışta kutu yok (ör. Tesla'da hiç yok, Togg'da yalnızca DC). Deneme sayfası değişmedi. Uzun metinler tembel `DETAY_METINLERI`'nde (ana paket +0 kB).
+**Bu adımda yakalanan iki doğruluk sorunu (düzeltildi):**
+1. Araç sayfası çekiş alanı 3D varyant adlarını kullanıyordu → Volvo EX30 için "Çift motor (4x4)" yazıyordu; oysa kaynakta motor sayısı yok (bilerek boş). Araç verisi için ayrı etiketler: `aracDetay.cekisAdlari` ("Dört tekerlekten çekiş (4x4)" / "All-wheel drive (AWD)" / "Tam ötürücü (4x4)"); 3D düğmeleri eski adları korudu.
+2. Sayfa başlığı ve yeni kutular katalog adını kullanıyordu: "Togg T10X V2 **RWD**" (çekiş kaynakta yok) ve "Volvo EX30 **Twin**". `gorunenModel` alanı + `aracAdi()` → "Togg T10X V2", "Volvo EX30" (başlık, kutular, teklif formu, deneme listesi). Togg notu buna göre güncellendi.
+**Denenen:** (a) değeri kartın başlığına eklemek ("AC şarj — en fazla 11 kW") → başlık iki satıra taşıyordu ve kaynak gösterilemiyordu; (b) kartın altına ayrı bir bölüm → mobilde karttan kopuk duruyordu; (c) adımların altında çerçeveli kutu + kaynak satırı → seçildi.
+**Kontroller:** typecheck, lint, build sorunsuz (ana paket gzip 93,29 kB; adım 15–16 metinleri dahil +0,3 kB). Playwright (swiftshader): Volvo AC + sürüş 1366 ve 390, Togg EN DC 1366, Tesla AC (kutu yok), BYD DC 390, Renault AZ AC 390 ("7.4 / 22 kW (komplektasiyaya görə)"), deneme sayfası 1366/390 (kutu yok, teklif bağlantısı parametresiz) — konsol hatası 0, taşma 0; kart içindeki AC teklif bağlantısı `?arac=<slug>`.
+Ekran: `arac-3d-ekran/2026-12-02-adim16-volvo-ex30-ac-masaustu.webp`, `…-byd-atto-3-dc-mobil.webp`.
 

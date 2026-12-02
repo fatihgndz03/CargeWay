@@ -5,7 +5,7 @@ import Arac3dGorunum from '../components/Arac3dGorunum';
 import { Link } from '../components/DilLink';
 import { useSeo } from '../lib/seo';
 import { useT } from '../i18n';
-import { ARAC_DETAYLARI, markaAdi } from '../data/aracDetaylari';
+import { ARAC_DETAYLARI, aracAdi } from '../data/aracDetaylari';
 
 /**
  * Deneme sayfası: /deneme/arac-3d — noindex, menüde ve sitemap'te yok.
@@ -42,7 +42,7 @@ export default function Arac3dDenemePage() {
                     to={`/araclar/${a.slug}`}
                     className="inline-flex rounded-lg border border-gray-700 px-3 py-1.5 text-sm text-gray-200 hover:border-green-500 hover:text-green-400"
                   >
-                    {markaAdi(a.marka)} {a.model}
+                    {aracAdi(a)}
                   </Link>
                 </li>
               ))}
