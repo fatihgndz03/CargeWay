@@ -192,6 +192,10 @@ const tr = {
     uniteYer: 'Örn. 4',
     aracEtiket: 'Aracınız (isteğe bağlı)',
     aracYer: 'Örn. Togg T10X',
+    aracSayfasindan: '{ad} sayfasından geldiniz; isterseniz değiştirebilirsiniz.',
+    aracSayfasindanAc:
+      '{ad} sayfasından geldiniz. Üretici kaynağına göre bu araç AC ile en fazla {kw} şarj olur; kurulum firması wallbox gücünü buna ve evinizin altyapısına göre önerir.',
+    donanimaGore: 'donanıma göre',
     soru2: 'Kurulum nerede yapılacak?',
     ulke: 'Ülke',
     ulkeler: { TR: 'Türkiye', AZ: 'Azerbaycan' },
@@ -510,6 +514,10 @@ const en: Mesajlar = {
     uniteYer: 'e.g. 4',
     aracEtiket: 'Your car (optional)',
     aracYer: 'e.g. Tesla Model Y',
+    aracSayfasindan: 'You came from the {ad} page; you can change this.',
+    aracSayfasindanAc:
+      "You came from the {ad} page. According to the manufacturer's source, this car charges at up to {kw} on AC; the installer recommends a wallbox power based on this and your home's electrical supply.",
+    donanimaGore: 'depending on trim',
     soru2: 'Where will the installation be?',
     ulke: 'Country',
     ulkeler: { TR: 'Türkiye', AZ: 'Azerbaijan' },
@@ -826,6 +834,10 @@ const az: Mesajlar = {
     uniteYer: 'Məs. 4',
     aracEtiket: 'Avtomobiliniz (istəyə bağlı)',
     aracYer: 'Məs. BYD Song Plus',
+    aracSayfasindan: '{ad} səhifəsindən gəldiniz; istəsəniz dəyişə bilərsiniz.',
+    aracSayfasindanAc:
+      '{ad} səhifəsindən gəldiniz. İstehsalçının mənbəyinə görə bu avtomobil AC ilə ən çox {kw} gücündə şarj olur; quraşdırma şirkəti wallbox gücünü buna və evinizin elektrik təchizatına görə tövsiyə edir.',
+    donanimaGore: 'komplektasiyaya görə',
     soru2: 'Quraşdırma harada olacaq?',
     ulke: 'Ölkə',
     ulkeler: { TR: 'Türkiyə', AZ: 'Azərbaycan' },

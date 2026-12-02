@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from '../components/DilLink';
 import {
   ArrowLeft,
@@ -71,6 +71,8 @@ export default function InstallationPage() {
   const [mesafe, setMesafe] = useState<string>('');
   const [unite, setUnite] = useState('');
   const [arac, setArac] = useState('');
+  // F adım 15: araç sayfasından gelindiyse (?arac=<slug>) araç adı ve kaynaklı AC sınırı
+  const [aracIpucu, setAracIpucu] = useState('');
   const [il, setIl] = useState('');
   const [ilce, setIlce] = useState('');
   const [ad, setAd] = useState('');
@@ -81,6 +83,33 @@ export default function InstallationPage() {
   const [kvkk, setKvkk] = useState(false);
   const [paylasim, setPaylasim] = useState(false);
   const [hataMesaji, setHataMesaji] = useState('');
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('arac');
+    if (!slug || !/^[a-z0-9-]{1,60}$/.test(slug)) return;
+    let iptal = false;
+    // Araç verisi yalnızca bu durumda (tembel) yüklenir; araç sayfasından gelindiyse zaten önbellektedir
+    import('../data/aracDetaylari')
+      .then(({ aracBul, markaAdi }) => {
+        const a = aracBul(slug);
+        if (!a || iptal) return;
+        const adi = `${markaAdi(a.marka)} ${a.model}`;
+        setArac((onceki) => onceki || adi);
+        const yerel = dil === 'az' ? 'az-Latn-AZ' : dil === 'en' ? 'en-GB' : 'tr-TR';
+        const ac = a.acKw?.map((n) => n.toLocaleString(yerel, { maximumFractionDigits: 2 })).join(' / ');
+        setAracIpucu(
+          ac
+            ? bicim(k.aracSayfasindanAc, { ad: adi, kw: `${ac} kW${(a.acKw?.length ?? 0) > 1 ? ` (${k.donanimaGore})` : ''}` })
+            : bicim(k.aracSayfasindan, { ad: adi }),
+        );
+      })
+      .catch(() => {
+        /* araç bilgisi isteğe bağlı; yüklenemezse form olduğu gibi çalışır */
+      });
+    return () => {
+      iptal = true;
+    };
+  }, [dil, k.aracSayfasindan, k.aracSayfasindanAc, k.donanimaGore]);
 
   const telefonGecerli = /^[0-9 +()-]{10,20}$/.test(telefon.trim());
   const epostaGecerli = !eposta.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(eposta.trim());
@@ -255,7 +284,7 @@ export default function InstallationPage() {
                             />
                           </Alan>
                         )}
-                        <Alan etiket={k.aracEtiket}>
+                        <Alan etiket={k.aracEtiket} ipucu={aracIpucu || undefined}>
                           <input
                             value={arac}
                             onChange={(e) => setArac(e.target.value)}

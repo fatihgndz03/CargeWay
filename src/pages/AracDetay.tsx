@@ -35,6 +35,8 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
   const dil = useDil();
   const u = DETAY_METINLERI[dil];
   const ad = `${markaAdi(arac.marka)} ${arac.model}`;
+  // F adım 15: form araç adını (ve kaynaklı AC sınırını) önceden doldurur
+  const teklifYolu = `${KURULUM_YOLU}?arac=${encodeURIComponent(arac.slug)}`;
   useSeo(bicim(a.seoBaslik, { ad }), bicim(a.seoAciklama, { ad }), { noindex: true });
 
   const sayi = (n: number) => n.toLocaleString(YEREL[dil], { maximumFractionDigits: 2 });
@@ -123,7 +125,7 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
                 {acMetni ? bicim(u.wallboxAc, { kw: deger('acKw') ?? '' }) : u.wallboxAcYok}
               </p>
               <Link
-                to={KURULUM_YOLU}
+                to={teklifYolu}
                 className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-green-500 px-5 py-3 font-bold text-black hover:bg-green-400"
               >
                 {a.teklifAl}
@@ -177,7 +179,7 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
               {a.uc3dBaslik}
             </h2>
             <p className="mt-2 max-w-3xl text-sm text-gray-400">{u.uc3dAciklama}</p>
-            <Arac3dGorunum varyant={varyant} varyantSecimi={false} adresteSakla />
+            <Arac3dGorunum varyant={varyant} varyantSecimi={false} adresteSakla teklifYolu={teklifYolu} />
             <p className="mt-3 flex gap-2 text-xs text-gray-400 max-w-3xl">
               <Info className="h-4 w-4 shrink-0" />
               {yerlesimAciklamasi}

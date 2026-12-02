@@ -87,6 +87,8 @@ type Ozellikler = {
   yerlesimAciklamasi?: string;
   /** Adım 14: görünüm / akış / parça / yerleşim seçimi adres çubuğunda saklansın (yenileyince, paylaşınca aynı görünüm). */
   adresteSakla?: boolean;
+  /** Kartlardaki "teklif al" bağlantısının hedefi (araç sayfasında araç bilgisiyle). */
+  teklifYolu?: string;
 };
 
 const PARCALAR = PARCA_SIRASI.map(([ad]) => ad) as ParcaAdi[];
@@ -123,6 +125,7 @@ export default function Arac3dGorunum({
   varyantSecimi = true,
   yerlesimAciklamasi,
   adresteSakla = false,
+  teklifYolu = KURULUM_YOLU,
 }: Ozellikler) {
   const t = useT();
   const m = t.arac3d;
@@ -373,7 +376,7 @@ export default function Arac3dGorunum({
           </ul>
           {TEKLIF_PARCALARI.includes(secili) && (
             <Link
-              to={KURULUM_YOLU}
+              to={teklifYolu}
               className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-green-400 hover:text-green-300 hover:underline"
             >
               {m.kartTeklif}
@@ -444,7 +447,7 @@ export default function Arac3dGorunum({
           </p>
           {akis === 'ac' && (
             <Link
-              to={KURULUM_YOLU}
+              to={teklifYolu}
               className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-green-400 hover:text-green-300 hover:underline"
             >
               {m.kartTeklif}

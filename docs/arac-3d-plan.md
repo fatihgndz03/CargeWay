@@ -28,6 +28,8 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 12. Akışta otomatik kadraj: akış parçaları, şarj cihazı ve akış yollarının tamamı etiket / düğme / kart dışındaki alana sığar; dikey ekranda en büyük gösteren açı seçilir.
 - [x] 13. Daha fazla model (soru 28'e yanıt gelene kadar): Türkiye'de satılan, üretici Türkiye kaynağı bulunabilen modeller; yalnızca kaynakta yazan alanlar.
 - [x] 14. Seçimlerin bağlantıda saklanması (`?gorunum=parcalar&akis=ac&cekis=on&soket=onSag`): sayfa yenilenince / paylaşılınca aynı görünüm açılır.
+- [x] 15. Araç sayfasından teklif formuna araç bilgisi: "Kurulum teklifi al" (sayfadaki ve 3D kartlarındaki) `?arac=<slug>` ile gider; form araç adını önceden doldurur, kaynaktaki AC sınırını ipucu olarak gösterir.
+- [ ] 16. Araç sayfasındaki 3D akış kartlarında o aracın kaynaklı değerleri (AC/DC kW, batarya; kaynak adıyla).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -352,3 +354,12 @@ Ekran: `arac-3d-ekran/2026-12-01-adim14-adresten-geri-yukleme.webp` (yenileme so
 
 **SORULAR — 28** (30 Kasım notundaki metin; model sayısı artık 8: + BYD Seal, BYD Dolphin, Volvo EX30).
 **SORULAR — 29. 3D araç — yeni kadraj ve paylaşılabilir görünüm (YENİ — 1 Aralık):** (1) Ön sağ soket + AC şarjda kamera artık her şeyi sığdırıyor; telefonda yeterince büyük mü? (2) Yukarıdaki bağlantı doğrudan önden çekişli araçta AC animasyonunu açıyor — işe yarıyor mu? (3) BYD Seal değerleri PDF'ten okundu; sütunlar (Design ↔ AWD Excellence) düz metinde iç içe geçtiği için yayından önce sayfadaki kaynak bağlantısından PDF'e bir göz atılması önerilir.
+
+### 2026-12-02 — Adım 15: araç sayfasından teklif formuna araç bilgisi
+**Durum:** SORULAR.md'de yeni yanıt yok (26–29 dahil); `veriler/` içinde yeni veri yok (`arac-turlari/` yok). 30 Kasım ve 1 Aralık'ın ILERLEME/SORULAR notları bu çalışmanın başında bilgisayardaki dosyalara taşındı (soru 28 ve 29 eklendi).
+**Neden:** iş modelinin geliri kurulum talepleri; araç sayfasından gelen ziyaretçinin aracını yeniden yazması gerekiyordu ve kurulumcu, aracın AC sınırını bilmeden wallbox önerisi yapıyordu.
+**Yapılan:** araç sayfasındaki "Kurulum teklifi al" ve 3D kartlarındaki (OBC, soket, AC akışı) teklif bağlantıları `/sarj-unitesi-kurulumu?arac=<slug>` (dil öneki korunuyor). Form `arac` değeri `[a-z0-9-]` desenine uyuyorsa `aracDetaylari`'nı **yalnızca o durumda** tembel yükleyip araç adını (kullanıcı bir şey yazmadıysa) "Aracınız" alanına koyuyor; alanın altında "{ad} sayfasından geldiniz. Üretici kaynağına göre bu araç AC ile en fazla {kw} şarj olur…" ipucu (AC kaynakta yoksa yalnızca "… sayfasından geldiniz; isterseniz değiştirebilirsiniz"). Alan düzenlenebilir; kayda yine yalnızca mevcut `arac_modeli` sütunu gidiyor → **migration gerekmiyor**. Bilinmeyen/geçersiz slug yok sayılıyor. TR/EN/AZ.
+**Denenen:** (1) yardımcı işlevi `InstallCta.tsx`'ten dışa aktarmak → lint uyarısı (react-refresh: bileşen dosyasından işlev dışa aktarımı) → bağlantı araç sayfasında kuruluyor. (2) Araç adını `araclar.ts` kataloğundan çözmek düşünüldü; slug'lar yalnızca `aracDetaylari`'nda olduğu için tembel içe aktarma seçildi (ana sayfa/form paketi büyümüyor; araç sayfasından gelindiğinde parça zaten önbellekte).
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25). Playwright (test derlemesi sahte Supabase adresiyle — form açık görünsün diye; gönderim yapılmadı): TR 1366 ve AZ 390 → araç sayfası düğmesi `?arac=byd-atto-3`, formda "BYD Atto 3" + 11 kW ipucu; bilinmeyen slug → alan boş; konsol hatası 0, taşma 0.
+Ekran: `arac-3d-ekran/2026-12-02-adim15-form-onceden-dolu-mobil-az.webp`, `…-masaustu.webp`.
+
