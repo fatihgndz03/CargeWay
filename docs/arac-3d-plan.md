@@ -399,4 +399,4 @@ Ekran: `arac-3d-ekran/2026-12-02-adim17-renault-scenic-ac-masaustu.webp`, `…-k
 3. Telefonda "60,48 kWh" ve "7,4 / 22 kW" iki satıra kırılıyordu → sayı hücrelerine `whitespace-nowrap`; kaydırırken hangi satırın hangi araç olduğu kayboluyordu → ilk sütun `sticky`.
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright: TR 1366, TR 390, AZ 390 — DC'ye göre azalan sıralama doğru (Kia 195 → … → kaynakta yok olanlar sonda), `aria-sort="descending"`, odak korunuyor, konsol hatası 0, taşma 0.
 Ekran: `arac-3d-ekran/2026-12-02-adim18-karsilastirma-masaustu.webp`, `…-mobil-az.webp` (sağa kaydırılmış, ad sütunu sabit).
-**Fark edilen (değiştirilmedi):** Tesla satırı katalog adını ("Model Y Long Range") gösteriyor; adım 16'daki kurala göre "Long Range" kaynakta geçiyor mu bakılmalı — bir sonraki çalışmada kaynakla karşılaştırılacak.
+**Fark edilen → düzeltildi (ayrı commit):** Tesla satırı katalog adını ("Model Y Long Range") gösteriyordu; tek kaynak tüm Model Y'leri kapsayan Türkçe kullanıcı kılavuzu ve "Long Range" geçmiyor → adım 16 kuralıyla `gorunenModel: "Model Y"` (başlık, tablo, akış kutuları, teklif formu). Diğer 9 araçta görünen ad kaynakla uyumlu.

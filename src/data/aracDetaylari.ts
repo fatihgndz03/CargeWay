@@ -173,6 +173,8 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   {
     marka: "tesla",
     model: "Model Y Long Range",
+    // Kaynak (kılavuz) tüm Model Y'ler için; katalogdaki "Long Range" kaynakta geçmiyor (adım 16 kuralı)
+    gorunenModel: "Model Y",
     slug: "tesla-model-y",
     soketYeri: "arkaSol",
     kaynaklar: [
