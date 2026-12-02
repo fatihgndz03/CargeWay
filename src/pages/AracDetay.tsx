@@ -40,8 +40,11 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
   useSeo(bicim(a.seoBaslik, { ad }), bicim(a.seoAciklama, { ad }), { noindex: true });
 
   const sayi = (n: number) => n.toLocaleString(YEREL[dil], { maximumFractionDigits: 2 });
+  // Belgede yalnızca ay yazıyorsa (YYYY-AA) gün gösterilmez
   const tarih = (s: string) =>
-    new Date(`${s}T12:00:00Z`).toLocaleDateString(YEREL[dil], { day: 'numeric', month: 'long', year: 'numeric' });
+    s.length === 7
+      ? new Date(`${s}-15T12:00:00Z`).toLocaleDateString(YEREL[dil], { month: 'long', year: 'numeric' })
+      : new Date(`${s}T12:00:00Z`).toLocaleDateString(YEREL[dil], { day: 'numeric', month: 'long', year: 'numeric' });
   const acMetni = arac.acKw?.map(sayi).join(' / ');
 
   const deger = (alan: AracAlani): string | null => {

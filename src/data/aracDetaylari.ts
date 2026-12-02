@@ -22,7 +22,7 @@ export interface AracKaynagi {
   ad: string;
   /** Üreticinin (ya da Türkiye distribütörünün) kendi adresi. */
   url: string;
-  /** Belgenin üzerinde yazan düzenleme tarihi (YYYY-AA-GG); belgede tarih yoksa boş. */
+  /** Belgenin üzerinde yazan düzenleme tarihi (YYYY-AA-GG; belgede yalnızca ay varsa YYYY-AA); belgede tarih yoksa boş. */
   tarih?: string;
   /** Bizim kaynağı okuduğumuz tarih (YYYY-AA-GG). */
   erisim: string;
@@ -338,6 +338,56 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         tr: "Değerler sayfadaki \"P8 AWD\" sürümüne ait (çift motorlu sürüm; sayfa motor sayısını ayrıca yazmıyor). Batarya değeri sayfada \"nominal\" olarak geçiyor. AC değeri şarj özellikleri listesindeki \"22 kW yerleşik şarj cihazı (OBC)\"; sayfa bunun standart mı opsiyonel mi olduğunu belirtmiyor. DC değeri şarj süresinin koşulu olarak yazılı (\"%10–80, DC 175 kW\"). Soket türü ve yeri sayfada yok.",
         en: "Values are for the \"P8 AWD\" version on the page (the twin-motor version; the page does not state the motor count separately). The battery figure is given as \"nominal\". The AC figure is the \"22 kW on-board charger (OBC)\" in the charging feature list; the page does not say whether it is standard or optional. The DC figure is the condition for the charging time (\"10–80%, DC 175 kW\"). Connector type and port location are not on the page.",
         az: "Dəyərlər səhifədəki \"P8 AWD\" versiyasına aiddir (iki mühərrikli versiya; səhifə mühərrik sayını ayrıca yazmır). Batareya dəyəri səhifədə \"nominal\" kimi verilir. AC dəyəri şarj xüsusiyyətləri siyahısındakı \"22 kW daxili şarj cihazı (OBC)\"-dir; səhifə bunun standart, yoxsa əlavə olduğunu göstərmir. DC dəyəri şarj müddətinin şərti kimi yazılıb (\"%10–80, DC 175 kW\"). Soket növü və yeri səhifədə yoxdur.",
+      },
+    ],
+  },
+  {
+    marka: "kia",
+    model: "EV6 GT-Line",
+    gorunenModel: "EV6",
+    slug: "kia-ev6",
+    cekis: "arka",
+    bataryaKwh: 63,
+    acKw: [11],
+    dcKw: 195,
+    kaynaklar: [
+      {
+        ad: "Kia Türkiye — Yeni EV6 teknik özellikler sayfası",
+        url: "https://www.kia.com/tr/modeller/yeni-ev6/teknik-ozellikler.html",
+        erisim: "2026-12-02",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Sayfada tek sürüm var: \"Elegance RWD\" (arkadan itiş sürüm adından). AC değeri şarj süresi satırının koşulu (\"AC 11 kW (3 faz) %10-%100\"); DC değeri \"Maksimum şarj gücü (kW)\" satırı. Sayfada motor sayısı, brüt/net batarya ayrımı, soket türü ve yeri ile tarih yok. Katalogdaki \"GT-Line\" donanımı bu sayfada yer almadığı için başlıkta yalnızca \"EV6\" yazıyor.",
+        en: "The page lists a single version: \"Elegance RWD\" (rear-wheel drive per the version name). The AC figure is the condition in the charging-time row (\"AC 11 kW (3 phase) 10–100%\"); the DC figure is the \"Maximum charging power (kW)\" row. The page gives no motor count, gross/net battery split, connector type or location, and no date. The catalogue's \"GT-Line\" trim is not on this page, so the title shows only \"EV6\".",
+        az: "Səhifədə tək versiya var: \"Elegance RWD\" (arxa çəkiş versiya adından). AC dəyəri şarj müddəti sətirinin şərtidir (\"AC 11 kW (3 faza) %10-%100\"); DC dəyəri \"Maksimum şarj gücü (kW)\" sətiridir. Səhifədə mühərrik sayı, brüt/net batareya ayrımı, soket növü və yeri, tarix yoxdur. Kataloqdakı \"GT-Line\" komplektasiyası bu səhifədə olmadığı üçün başlıqda yalnız \"EV6\" yazılır.",
+      },
+    ],
+  },
+  {
+    marka: "renault",
+    model: "Scenic E-Tech",
+    slug: "renault-scenic-e-tech",
+    bataryaKwh: 87,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 150,
+    kaynaklar: [
+      {
+        ad: "Renault Türkiye — Scenic E-Tech teknik broşür (EV87 220 hp)",
+        url: "https://cdn.group.renault.com/ren/tr/brochures/scenic-hcb-ph1/SCENIC-HCB-PH1-TEKNIK-BROSUR-22042026.pdf.asset.pdf/edfe067b52.pdf",
+        tarih: "2026-04",
+        erisim: "2026-12-02",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Broşürde tek donanım var (esprit Alpine, EV87 220 hp). AC ve DC değerleri \"maksimum şarj gücü\" başlığı altında; broşüre göre ılıman hava (20°C) temel alınmıştır. Broşürde çekiş türü, motor sayısı, soket türü ve yeri yazmıyor; tarih yalnızca ay olarak verilmiş (Nisan 2026).",
+        en: "The brochure lists a single trim (esprit Alpine, EV87 220 hp). AC and DC figures are under \"maximum charging power\"; per the brochure they assume mild weather (20°C). The brochure does not give the drive layout, motor count, connector type or port location; it is dated by month only (April 2026).",
+        az: "Broşürdə tək komplektasiya var (esprit Alpine, EV87 220 hp). AC və DC dəyərləri \"maksimum şarj gücü\" başlığı altındadır; broşürə görə mülayim hava (20°C) əsas götürülüb. Broşürdə çəkiş növü, mühərrik sayı, soket növü və yeri yazılmayıb; tarix yalnız ay kimi verilib (Aprel 2026).",
       },
     ],
   },

@@ -30,6 +30,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 14. Seçimlerin bağlantıda saklanması (`?gorunum=parcalar&akis=ac&cekis=on&soket=onSag`): sayfa yenilenince / paylaşılınca aynı görünüm açılır.
 - [x] 15. Araç sayfasından teklif formuna araç bilgisi: "Kurulum teklifi al" (sayfadaki ve 3D kartlarındaki) `?arac=<slug>` ile gider; form araç adını önceden doldurur, kaynaktaki AC sınırını ipucu olarak gösterir.
 - [x] 16. Araç sayfasındaki 3D akış kartlarında o aracın kaynaklı değerleri (AC/DC kW, batarya; kaynak adıyla).
+- [x] 17. İki yeni kaynaklı model: Kia EV6 ve Renault Scenic E-Tech (üretici Türkiye sayfası / broşürü); belge tarihi yalnızca ay olarak yazılıysa ay-yıl gösterimi.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -372,3 +373,18 @@ Ekran: `arac-3d-ekran/2026-12-02-adim15-form-onceden-dolu-mobil-az.webp`, `…-m
 **Kontroller:** typecheck, lint, build sorunsuz (ana paket gzip 93,29 kB; adım 15–16 metinleri dahil +0,3 kB). Playwright (swiftshader): Volvo AC + sürüş 1366 ve 390, Togg EN DC 1366, Tesla AC (kutu yok), BYD DC 390, Renault AZ AC 390 ("7.4 / 22 kW (komplektasiyaya görə)"), deneme sayfası 1366/390 (kutu yok, teklif bağlantısı parametresiz) — konsol hatası 0, taşma 0; kart içindeki AC teklif bağlantısı `?arac=<slug>`.
 Ekran: `arac-3d-ekran/2026-12-02-adim16-volvo-ex30-ac-masaustu.webp`, `…-byd-atto-3-dc-mobil.webp`.
 
+
+### 2026-12-02 (3) — Adım 17: Kia EV6 ve Renault Scenic E-Tech (kaynaklı)
+**Durum:** SORULAR.md'de yeni yanıt yok (26–30 dahil); `veriler/` içinde yeni veri yok (`arac-turlari/`, `araclar/` yok). Bu çalışmanın başında `gelistirme`'ye altbilgi kontrast düzeltmesi (`8370cdf`; telif ve sorumluluk satırları gray-500/600 → gray-400, adım 10'daki Lighthouse uyarısı) gönderildi ve `arac-3d`'ye alındı.
+**Yapılan:** `aracDetaylari.ts`'e iki model (toplam 10), ikisi de `araclar.ts` kataloğunda vardı. `/araclar/kia-ev6`, `/araclar/renault-scenic-e-tech` (noindex, sitemap'te yok).
+| Model | Kaynak | Alınan | Boş bırakılan (neden) |
+|---|---|---|---|
+| Kia EV6 | Kia Türkiye "Yeni EV6" teknik özellikler sayfası (tarihsiz) | arkadan itiş (tek sürüm adı "Elegance RWD"); 63 kWh; AC 11 (şarj süresi koşulu "AC 11 kW (3 faz)"); DC 195 ("Maksimum şarj gücü (kW)") | motor sayısı (yalnızca motor tipi PMSM), brüt/net, soket türü ve yeri. Katalogdaki "GT-Line" sayfada yok → `gorunenModel: "EV6"` |
+| Renault Scenic E-Tech | Renault Türkiye teknik broşür (EV87 220 hp, esprit Alpine), "Nisan 2026" | net 87 kWh; AC 11; DC 150 ("maksimum şarj gücü", 20°C koşulu) | çekiş, motor sayısı, soket türü ve yeri (broşürde geçmiyor) |
+**Okuma:** her kaynak iki ayrı okumayla (biri yalnızca satırları kelimesi kelimesine listeleme) okundu; iki okuma aynı değerleri verdi.
+**Denenen / bilerek yapılmayan:**
+- Kia EV9 eklenmedi: Türkiye sayfasında iki sütun (Prestige RWD / GT-Line AWD) var, batarya/şarj tablosunda değerler yalnızca bir sütunda görünüyor; hangi sürüme ait olduğu metinden kesinleşmedi.
+- VW ID.4 için aramada Türkiye kaynağı çıkmadı (yalnızca küresel basın sitesi ve üçüncü taraf veritabanları) → kural gereği eklenmedi.
+- Scenic broşüründe tarih yalnızca ay ("Nisan 2026"): `tarih` alanı artık `YYYY-AA` de kabul ediyor; sayfada "Belge tarihi: Nisan 2026" / "April 2026" (gün uydurulmuyor).
+**Kontroller:** typecheck, lint, build sorunsuz (ana paket gzip 93,28 kB, değişmedi; tembel `aracDetaylari` 6,25 kB gzip). Playwright: Kia TR 1366/390, Scenic EN/AZ 1366/390, Kia DC akışı mobil, Scenic AC akışı masaüstü (swiftshader) — konsol hatası 0, taşma 0; akış kutusunda kaynaklı değer ve kaynak adı görünüyor. (AZ tarih biçimi headless Chromium'da yine "2026 M04" — bilinen test tarayıcısı sınırı.)
+Ekran: `arac-3d-ekran/2026-12-02-adim17-renault-scenic-ac-masaustu.webp`, `…-kia-ev6-dc-mobil.webp`.
