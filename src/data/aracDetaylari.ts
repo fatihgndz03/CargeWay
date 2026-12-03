@@ -217,6 +217,37 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "hyundai",
+    model: "Ioniq 6",
+    gorunenModel: "IONIQ 6",
+    slug: "hyundai-ioniq-6",
+    cekis: "arka",
+    bataryaKwh: 84,
+    acKw: [11],
+    kaynaklar: [
+      {
+        ad: "Hyundai Türkiye — IONIQ 6 broşürü (teknik özellikler tablosu)",
+        url: "https://dmassets.hyundai.com/is/content/hyundaiautoever/ioniq-6-digital-brosurpdf",
+        tarih: "2026-07",
+        erisim: "2026-12-03",
+        alanlar: ["bataryaKwh", "acKw"],
+      },
+      {
+        ad: "Hyundai Türkiye — IONIQ 6 menzil ve şarj sayfası",
+        url: "https://www.hyundai.com/tr/tr/modeller/ioniq-6/menzil-ve-sarj.html",
+        erisim: "2026-12-03",
+        alanlar: ["cekis"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler broşürdeki \"84 kWh Batarya\" sütununa ait; broşürde bir de 63 kWh sütunu var (AC şarj ikisinde de 11 kW). AC değeri \"Dâhili AC Şarj (OBC) Gücü\" satırı. Broşürde çekiş yalnızca \"4x2\" yazıyor; arkadan itiş, menzil ve şarj sayfasında 84 kWh'lik sürüm için yazılı. Broşürdeki \"DC 350 kW\" ve \"DC 50 kW\" şarj süresi satırlarında geçen değerler istasyonun gücü; aracın en yüksek DC şarj gücü yazılmadığı için DC alanı boş. Motor sayısı, brüt/net ayrımı, soket türü ve yeri iki kaynakta da yok.",
+        en: "Values are for the brochure's \"84 kWh Batarya\" column; the brochure also has a 63 kWh column (AC charging is 11 kW in both). The AC figure is the \"Built-in AC charging (OBC) power\" row. The brochure gives the drive only as \"4x2\"; rear-wheel drive is stated for the 84 kWh version on the range and charging page. The \"DC 350 kW\" and \"DC 50 kW\" charging-time rows give the station's power; the car's maximum DC charging power is not stated, so the DC field is blank. Motor count, gross/net split, connector type and port location are in neither source.",
+        az: "Dəyərlər broşürdəki \"84 kWh Batarya\" sütununa aiddir; broşürdə 63 kWh sütunu da var (AC şarj hər ikisində 11 kW). AC dəyəri \"Daxili AC şarj (OBC) gücü\" sətiridir. Broşürdə çəkiş yalnız \"4x2\" kimi yazılıb; arxa çəkiş menzil və şarj səhifəsində 84 kWh-lıq versiya üçün yazılıb. Broşürdəki \"DC 350 kW\" və \"DC 50 kW\" şarj müddəti sətirlərindəki dəyərlər stansiyanın gücüdür; avtomobilin ən yüksək DC şarj gücü yazılmadığı üçün DC sahəsi boşdur. Mühərrik sayı, brüt/net ayrımı, soket növü və yeri heç bir mənbədə yoxdur.",
+      },
+    ],
+  },
+  {
     marka: "byd",
     model: "Atto 3",
     slug: "byd-atto-3",

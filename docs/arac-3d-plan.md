@@ -33,6 +33,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 17. İki yeni kaynaklı model: Kia EV6 ve Renault Scenic E-Tech (üretici Türkiye sayfası / broşürü); belge tarihi yalnızca ay olarak yazılıysa ay-yıl gösterimi.
 - [x] 18. Kaynaklı araçların karşılaştırma tablosu (deneme sayfasında; batarya / AC / DC'ye göre sıralanır, kaynakta olmayan değer boş ve en sonda). Yayına bağlanınca `/araclar`'da da kullanılabilir.
 - [x] 19. Şarj soketi Tip 2 + CCS2 düzeninde (3D) ve kartlarda pim grupları şeması: soket kartında genel, AC/DC akış kartlarında o şarjda kullanılan pimler renkli.
+- [x] 20. Hyundai IONIQ 6 kaynaklı araç sayfası (Hyundai Türkiye broşürü + menzil/şarj sayfası; toplam 11 araç).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -422,4 +423,19 @@ Ekran: `arac-3d-ekran/2026-12-02-adim18-karsilastirma-masaustu.webp`, `…-mobil
 3. Karttaki 2D şema + doğru biçimli 3D soket → seçildi. Şema önce soket kartının sonundaydı; masaüstünde kartın kaydırma alanının dışında kalıyordu → özetin hemen altına alındı.
 **Kontroller:** typecheck, lint, build sorunsuz. Ana paket gzip 93,58 kB (değişmedi; şema tembel `Arac3dGorunum` parçasında), 3D parçası 170,5 kB. Playwright (swiftshader): soket kartı TR 1366 / TR 390 / EN 390, AC akışı TR 1366, DC akışı TR 390 ve 1366, araç sayfası AZ 390 AC (BYD Atto 3) — konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-03-adim19-soket-karti-masaustu.webp`, `…-dc-pimleri-mobil.webp`, `…-ac-pimleri-mobil-az.webp`.
+
+### 2026-12-03 (2) — Adım 20: Hyundai IONIQ 6 (kaynaklı)
+**Aranan:** Toyota bZ4X, Mercedes EQB, BMW i4 için Türkiye kaynağı → aramada yalnızca yabancı pazar sayfaları (İngiltere, Tayland, Endonezya vb.) ve üçüncü taraf veritabanları çıktı → kural gereği eklenmedi. IONIQ 5'in Hyundai Türkiye dosya sayfası bu çalışmada okunamadı (erişim izni zaman aşımı) → sonraki çalışmaya.
+**Yapılan:** `/araclar/hyundai-ioniq-6` (noindex, sitemap'te yok; katalogdaki "Ioniq 6"; görünen ad üreticinin yazımıyla "IONIQ 6").
+| Alan | Değer | Kaynak |
+|---|---|---|
+| Batarya | 84 kWh (brüt/net yazmıyor) | Broşür, "84 kWh Batarya" sütunu, "Temmuz 2026" |
+| AC | 11 kW | Broşür, "Dâhili AC Şarj (OBC) Gücü (kW)" (iki sütunda tek değer) |
+| Çekiş | arkadan itiş | Menzil ve şarj sayfası ("arkadan itişli ve 84 kWh uzun menzilli bataryaya sahip versiyonuyla"); broşürde yalnızca "4x2" |
+| DC | boş | Broşürde yalnızca "DC 50 kW / DC 350 kW Hızlı Şarj (%10-%80)" süre satırları: bunlar istasyon gücü, aracın en yüksek DC gücü değil |
+| Motor sayısı, soket | boş | İki kaynakta da yok |
+**Okuma:** broşür iki ayrı okumayla (biri yalnızca satırları kelimesi kelimesine kopyalama) okundu; değerler aynı. Kabuktan PDF indirme proxy'de engelli (403), okuma WebFetch ile.
+**Denenen / bilerek yapılmayan:** 63 kWh sütununu ayrı bir sayfa yapmak → aynı kaynak, iki ayrı sayfa listeyi kalabalıklaştırır; not alanında belirtildi. "DC 350 kW"ı aracın DC değeri saymak → reddedildi (Volvo/Togg'da değer aracın kendi şarj koşuluydu; burada istasyon sınıfı).
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25, ana paket gzip 93,57 kB; tembel `aracDetaylari` 6,88 kB). Playwright: TR 1366, EN 390 araç sayfası (noindex, taşma 0, konsol hatası 0), deneme sayfası karşılaştırma tablosunda IONIQ 6 satırı (DC "—", sıralamada sonda).
+Ekran: `arac-3d-ekran/2026-12-03-adim20-ioniq6-masaustu.webp`, `…-mobil-en.webp`.
 
