@@ -116,6 +116,7 @@ function malzemeler() {
     soketGovde: new MeshStandardMaterial({ color: 0x15171a, roughness: 0.6, metalness: 0.2 }),
     soketHalka: new MeshStandardMaterial({ color: 0xf472b6, roughness: 0.5, emissive: 0x9d174d, emissiveIntensity: 0.45 }),
     pin: new MeshStandardMaterial({ color: 0xd4af6a, roughness: 0.3, metalness: 0.95 }),
+    soketYuva: new MeshStandardMaterial({ color: 0x07080a, roughness: 0.9, metalness: 0 }),
     radyator: new MeshStandardMaterial({ color: 0x9aa3ab, roughness: 0.5, metalness: 0.7 }),
     sogutma: new MeshStandardMaterial({ color: 0x22d3ee, roughness: 0.4, emissive: 0x0e7490, emissiveIntensity: 0.5, transparent: true, opacity: 0 }),
     kablo: new MeshStandardMaterial({ color: 0xf97316, roughness: 0.55, emissive: 0x9a3412, emissiveIntensity: 0.4, transparent: true, opacity: 0 }),
@@ -443,33 +444,102 @@ function obc(mz: Mz, hareket: Hareketli[]): Group {
   return grup;
 }
 
+/** Üstü düz kesilmiş daire (Tip 2 girişinin dış hattı); merkez (0, cy), düz kenar y = cy + duz. */
+function duzUstluDaire(r: number, duz: number, cy: number, adim = 40): Shape {
+  const sekil = new Shape();
+  const a = Math.asin(duz / r);
+  // Düz kenarın sağ ucundan başlayıp alttan dolanarak sol uca; kapanış düz kenarı çizer
+  for (let i = 0; i <= adim; i++) {
+    const t = a - (i / adim) * (Math.PI + 2 * a);
+    const x = r * Math.cos(t);
+    const y = cy + r * Math.sin(t);
+    if (i === 0) sekil.moveTo(x, y);
+    else sekil.lineTo(x, y);
+  }
+  sekil.closePath();
+  return sekil;
+}
+
+/** Köşeleri yuvarlatılmış dikdörtgen (CCS2'nin alttaki DC bölümü); merkez (0, cy). */
+function yuvarlakDikdortgen(g: number, y: number, r: number, cy: number): Shape {
+  const s = new Shape();
+  const x0 = -g / 2, x1 = g / 2, y0 = cy - y / 2, y1 = cy + y / 2;
+  s.moveTo(x0 + r, y0);
+  s.lineTo(x1 - r, y0);
+  s.quadraticCurveTo(x1, y0, x1, y0 + r);
+  s.lineTo(x1, y1 - r);
+  s.quadraticCurveTo(x1, y1, x1 - r, y1);
+  s.lineTo(x0 + r, y1);
+  s.quadraticCurveTo(x0, y1, x0, y1 - r);
+  s.lineTo(x0, y0 + r);
+  s.quadraticCurveTo(x0, y0, x0 + r, y0);
+  return s;
+}
+
+/**
+ * Adım 19: şarj girişi, Tip 2 (IEC 62196-2) + CCS2 / Combo 2 (IEC 62196-3) düzeninde:
+ * üstte düz kenarlı yuvarlak Tip 2 bölümü — en üst sırada iki küçük sinyal pimi (PP, CP),
+ * ortada üç pim (ortadaki koruyucu toprak PE, yanlardakiler AC güç), altta iki AC güç pimi —
+ * ve altında iki büyük DC pimli bölüm. Pimlerin satır düzeni standarttaki gibidir; ölçüler
+ * ve L1/L2/L3/N'nin tek tek yeri birebir değildir (temsili).
+ */
 function soket(mz: Mz, hareket: Hareketli[], yer: SoketYeri): { grup: Group; patlak: Vector3 } {
   const grup = new Group();
   grup.name = 'parca-soket';
   const kutu = new Group();
-  // Yüzü dışarı (−z) bakan genel bir soket: koyu yuva, renkli halka, pimler. Belirli bir
-  // standardın pim dizilimini birebir göstermez.
-  const yuva = new Mesh(new CylinderGeometry(0.075, 0.08, 0.08, 32), mz.soketGovde);
-  yuva.rotation.x = Math.PI / 2;
-  const halka = new Mesh(new TorusGeometry(0.072, 0.008, 8, 36), mz.soketHalka);
-  halka.position.z = -0.041;
-  kutu.add(yuva, halka);
-  const pinler: [number, number, number][] = [
-    [0, 0.035, 0.012],
-    [-0.032, 0.012, 0.012],
-    [0.032, 0.012, 0.012],
-    [-0.022, -0.022, 0.009],
-    [0.022, -0.022, 0.009],
-  ];
-  for (const [x, y, r] of pinler) {
-    const pin = new Mesh(new CylinderGeometry(r, r, 0.02, 10), mz.pin);
-    pin.rotation.x = Math.PI / 2;
-    pin.position.set(x, y, -0.045);
-    kutu.add(pin);
+  const ON = -0.04; // plakanın ön yüzü (yüz −z'ye bakar)
+  const T2_Y = 0.032; // Tip 2 bölümünün merkezi
+  const T2_R = 0.046;
+  const DC_Y = -0.058; // DC bölümünün merkezi
+
+  // Taban plaka
+  const plaka = new Mesh(new RoundedBoxGeometry(0.14, 0.2, 0.05, 3, 0.02), mz.soketGovde);
+  plaka.position.set(0, -0.01, ON + 0.025);
+  kutu.add(plaka);
+
+  // Pembe çerçeveler (parça rengi): Tip 2 ve DC bölümlerinin ağız kenarları
+  const kenar = (dis: Shape, ic: Shape, derinlik: number) => {
+    dis.holes.push(ic);
+    const geo = new ExtrudeGeometry(dis, { depth: derinlik, bevelEnabled: false, curveSegments: 8 });
+    const m = new Mesh(geo, mz.soketHalka);
+    // Extrude +z yönünde; ön yüz −z'de olsun diye çevrilir
+    m.rotation.y = Math.PI;
+    m.position.z = ON;
+    return m;
+  };
+  const DUZ = 0.034;
+  kutu.add(kenar(duzUstluDaire(T2_R + 0.006, DUZ + 0.006, T2_Y), duzUstluDaire(T2_R, DUZ, T2_Y), 0.016));
+  kutu.add(kenar(yuvarlakDikdortgen(0.096, 0.05, 0.016, DC_Y), yuvarlakDikdortgen(0.084, 0.038, 0.011, DC_Y), 0.016));
+  // Ağızların dibi (koyu): pimler buradan çıkar
+  const dip1 = new Mesh(new ExtrudeGeometry(duzUstluDaire(T2_R, DUZ, T2_Y), { depth: 0.001, bevelEnabled: false }), mz.soketYuva);
+  const dip2 = new Mesh(new ExtrudeGeometry(yuvarlakDikdortgen(0.084, 0.038, 0.011, DC_Y), { depth: 0.001, bevelEnabled: false }), mz.soketYuva);
+  for (const d of [dip1, dip2]) {
+    d.rotation.y = Math.PI;
+    d.position.z = ON - 0.0005;
+    kutu.add(d);
   }
+
+  const pim = (x: number, y: number, r: number, uzunluk: number) => {
+    const p = new Mesh(new CylinderGeometry(r, r, uzunluk, 14), mz.pin);
+    p.rotation.x = Math.PI / 2;
+    p.position.set(x, y, ON - uzunluk / 2);
+    kutu.add(p);
+  };
+  // Tip 2: üst sıra sinyal (PP, CP) — küçük; orta sıra AC · PE · AC; alt sıra AC · AC
+  pim(-0.017, T2_Y + 0.025, 0.0042, 0.01);
+  pim(0.017, T2_Y + 0.025, 0.0042, 0.01);
+  pim(-0.027, T2_Y + 0.002, 0.0068, 0.012);
+  pim(0, T2_Y + 0.002, 0.0068, 0.012);
+  pim(0.027, T2_Y + 0.002, 0.0068, 0.012);
+  pim(-0.0155, T2_Y - 0.022, 0.0068, 0.012);
+  pim(0.0155, T2_Y - 0.022, 0.0068, 0.012);
+  // CCS2: iki büyük DC pimi
+  pim(-0.022, DC_Y, 0.0095, 0.012);
+  pim(0.022, DC_Y, 0.0095, 0.012);
+
   // Arka kutu (bağlantı)
-  const arka = new Mesh(new BoxGeometry(0.12, 0.12, 0.08), mz.soketGovde);
-  arka.position.z = 0.07;
+  const arka = new Mesh(new BoxGeometry(0.11, 0.16, 0.07), mz.soketGovde);
+  arka.position.set(0, -0.01, 0.08);
   kutu.add(arka);
   const p = SOKET_YERI[yer];
   const sz = Math.sign(p.z);
@@ -771,6 +841,7 @@ export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilese
   const donder = (aci: number) => {
     for (const d of donenler) d.nesne.rotation.z += aci * d.oran;
   };
+
 
   return {
     kok,

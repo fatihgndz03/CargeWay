@@ -16,6 +16,7 @@ import {
 import { Link } from './DilLink';
 import { KURULUM_YOLU } from './InstallCta';
 import Arac3dYedek from './Arac3dYedek';
+import SoketPimleri from './SoketPimleri';
 import { useDil, useT } from '../i18n';
 import { AKIS_BILGILERI, CEKIS_BILGILERI, PARCA_BILGILERI } from '../data/parcaBilgileri';
 import type { AkisTuru, Mod, ParcaAdi, Sahne, Varyant } from '../arac3d/sahne';
@@ -372,6 +373,7 @@ export default function Arac3dGorunum({
             </button>
           </div>
           <p className="mt-2 text-sm text-gray-200">{bilgi.ozet}</p>
+          {secili === 'soket' && <SoketPimleri />}
           <ul className="mt-3 space-y-1.5 text-sm text-gray-400 list-disc pl-5 marker:text-green-500">
             {bilgi.maddeler.map((md) => (
               <li key={md}>{md}</li>
@@ -440,6 +442,7 @@ export default function Arac3dGorunum({
               </li>
             ))}
           </ol>
+          {(akis === 'ac' || akis === 'dc') && <SoketPimleri akim={akis} />}
           {akisEki?.[akis] && (
             <p className="mt-3 rounded-lg border border-green-500/30 bg-green-500/5 p-2.5 text-xs text-gray-200" data-akis-eki>
               {akisEki[akis]?.metin}

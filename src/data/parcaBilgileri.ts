@@ -55,7 +55,7 @@ export const PARCA_BILGILERI: Record<Dil, Record<ParcaAdi, ParcaBilgisi>> = {
       maddeler: [
         'Türkiye’de ve Avrupa’da AC şarj için Tip 2, DC hızlı şarj için CCS2 (Tip 2’nin altına iki DC pimi eklenmiş hâli) yaygındır.',
         'Kablo takılınca araç ile şarj cihazı haberleşir; şarj başlamadan önce kablo kilitlenir.',
-        'Sahnedeki soket genel bir çizimdir; belirli bir standardın pim dizilimini birebir göstermez.',
+        'Sahnedeki ve karttaki çizim Tip 2 + CCS2 girişinin pim gruplarını satır düzeniyle gösterir; ölçüler temsilidir. Aracınızın soket türünü üreticinin belgesinden doğrulayın.',
       ],
     },
     sogutma: {
@@ -118,7 +118,7 @@ export const PARCA_BILGILERI: Record<Dil, Record<ParcaAdi, ParcaBilgisi>> = {
       maddeler: [
         'In Türkiye and Europe, Type 2 is common for AC charging and CCS2 (Type 2 with two DC pins added below) for DC fast charging.',
         'Once the cable is plugged in, the car and the charger communicate, and the cable is locked before charging starts.',
-        'The inlet in the scene is a generic drawing and does not reproduce the pin layout of a specific standard.',
+        'The drawing in the scene and on this card shows the pin groups of a Type 2 + CCS2 inlet in their rows; sizes are illustrative. Check your car’s inlet type in the manufacturer’s documents.',
       ],
     },
     sogutma: {
@@ -181,7 +181,7 @@ export const PARCA_BILGILERI: Record<Dil, Record<ParcaAdi, ParcaBilgisi>> = {
       maddeler: [
         'Türkiyədə və Avropada AC şarj üçün Tip 2, DC sürətli şarj üçün CCS2 (Tip 2-nin altına iki DC pini əlavə olunmuş variantı) geniş yayılıb.',
         'Kabel taxılanda avtomobil və şarj cihazı əlaqə qurur; şarj başlamazdan əvvəl kabel kilidlənir.',
-        'Səhnədəki yuva ümumi təsvirdir; konkret standartın pin düzülüşünü olduğu kimi göstərmir.',
+        'Səhnədəki və kartdakı təsvir Tip 2 + CCS2 girişinin kontakt qruplarını sıra düzülüşü ilə göstərir; ölçülər təxminidir. Avtomobilinizin yuva növünü istehsalçının sənədindən yoxlayın.',
       ],
     },
     sogutma: {
@@ -327,5 +327,74 @@ export const CEKIS_BILGILERI: Record<Dil, Record<CekisAdi, string>> = {
     on: 'Tək mühərrik ön oxda: ötürücü qurğu ön təkərləri fırladır; arxa ox yalnız yük daşıyır.',
     dortCeker:
       'Hər oxda bir ötürücü qurğu: dörd təkər də dartı alır. Ön və arxa mühərrikin növü və ya gücü fərqli ola bilər; bəzi avtomobillər az yükdə mühərriklərdən birini boşda saxlayır.',
+  },
+};
+
+/**
+ * Adım 19 — şarj girişinin pim grupları (Tip 2 / IEC 62196-2 ve CCS2 / Combo 2, IEC 62196-3).
+ * Satır düzeni: en üstte iki küçük sinyal pimi (PP, CP); ortada üç pim — ortadaki koruyucu
+ * toprak (PE), yanlardakiler güç; altta iki güç pimi; CCS2'de tabanda iki ek DC pimi.
+ * DC şarjda üst bölümden yalnızca PE, CP ve PP kullanılır.
+ */
+export type PimGrubu = 'sinyal' | 'pe' | 'ac' | 'dc';
+export type SoketPimMetinleri = {
+  baslik: string;
+  sekilAdi: string;
+  gruplar: Record<PimGrubu, string>;
+  kullanilan: string;
+  kullanilmayan: string;
+  not: Record<'genel' | 'ac' | 'dc', string>;
+};
+export const SOKET_PIM_METINLERI: Record<Dil, SoketPimMetinleri> = {
+  tr: {
+    baslik: 'Soketin pimleri',
+    sekilAdi: 'Tip 2 + CCS2 şarj girişi, önden temsili çizim',
+    gruplar: {
+      sinyal: 'Sinyal (PP, CP): kablonun takılı olduğunu ve izin verilen akımı bildirir',
+      pe: 'Koruyucu toprak (PE)',
+      ac: 'AC güç: fazlar ve nötr (L1, L2, L3, N)',
+      dc: 'DC güç (DC+, DC−): yalnızca CCS2 bölümü',
+    },
+    kullanilan: 'bu şarjda kullanılır',
+    kullanilmayan: 'bu şarjda kullanılmaz',
+    not: {
+      genel: 'Pim grupları satır düzeniyle gösterilir; L1, L2, L3 ve N’nin tek tek yeri ayrıca işaretlenmemiştir.',
+      ac: 'Tek fazlı şarjda dört AC piminden yalnızca bir faz ve nötr kullanılır; üç fazlıda dördü de.',
+      dc: 'DC şarjda üstteki AC güç pimleri boşta kalır; koruyucu toprak ve sinyal pimleri yine kullanılır.',
+    },
+  },
+  en: {
+    baslik: 'Inlet pins',
+    sekilAdi: 'Type 2 + CCS2 charging inlet, illustrative front view',
+    gruplar: {
+      sinyal: 'Signal (PP, CP): reports that the cable is plugged in and the current allowed',
+      pe: 'Protective earth (PE)',
+      ac: 'AC power: phases and neutral (L1, L2, L3, N)',
+      dc: 'DC power (DC+, DC−): CCS2 section only',
+    },
+    kullanilan: 'used in this charge',
+    kullanilmayan: 'not used in this charge',
+    not: {
+      genel: 'Pin groups are shown by row; the individual positions of L1, L2, L3 and N are not marked.',
+      ac: 'Single-phase charging uses only one phase and neutral of the four AC pins; three-phase uses all four.',
+      dc: 'In DC charging the upper AC power pins stay idle; the protective earth and signal pins are still used.',
+    },
+  },
+  az: {
+    baslik: 'Yuvanın kontaktları',
+    sekilAdi: 'Tip 2 + CCS2 şarj girişi, öndən təxmini təsvir',
+    gruplar: {
+      sinyal: 'Siqnal (PP, CP): kabelin taxıldığını və icazə verilən cərəyanı bildirir',
+      pe: 'Qoruyucu torpaqlama (PE)',
+      ac: 'AC güc: fazalar və neytral (L1, L2, L3, N)',
+      dc: 'DC güc (DC+, DC−): yalnız CCS2 hissəsi',
+    },
+    kullanilan: 'bu şarjda istifadə olunur',
+    kullanilmayan: 'bu şarjda istifadə olunmur',
+    not: {
+      genel: 'Kontakt qrupları sıra düzülüşü ilə göstərilir; L1, L2, L3 və N-in ayrı-ayrı yeri qeyd olunmayıb.',
+      ac: 'Tək fazalı şarjda dörd AC kontaktından yalnız bir faza və neytral istifadə olunur; üç fazalıda dördü də.',
+      dc: 'DC şarjda yuxarıdakı AC güc kontaktları boş qalır; qoruyucu torpaqlama və siqnal kontaktları yenə istifadə olunur.',
+    },
   },
 };

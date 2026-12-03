@@ -32,6 +32,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 16. Araç sayfasındaki 3D akış kartlarında o aracın kaynaklı değerleri (AC/DC kW, batarya; kaynak adıyla).
 - [x] 17. İki yeni kaynaklı model: Kia EV6 ve Renault Scenic E-Tech (üretici Türkiye sayfası / broşürü); belge tarihi yalnızca ay olarak yazılıysa ay-yıl gösterimi.
 - [x] 18. Kaynaklı araçların karşılaştırma tablosu (deneme sayfasında; batarya / AC / DC'ye göre sıralanır, kaynakta olmayan değer boş ve en sonda). Yayına bağlanınca `/araclar`'da da kullanılabilir.
+- [x] 19. Şarj soketi Tip 2 + CCS2 düzeninde (3D) ve kartlarda pim grupları şeması: soket kartında genel, AC/DC akış kartlarında o şarjda kullanılan pimler renkli.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -407,3 +408,18 @@ Ekran: `arac-3d-ekran/2026-12-02-adim18-karsilastirma-masaustu.webp`, `…-mobil
 **ILERLEME (2026-12-02 — F bölümü, adım 15–18 + altbilgi kontrastı):** SORULAR'da yeni yanıt yok (26–30), `veriler/`'de yeni veri yok. Adım 15 (`db5bf87`) teklif formu araç adıyla; adım 16 (`e4e3e5d`) akış kartlarında kaynaklı değer; altbilgi kontrastı `gelistirme`'de (`8370cdf`, PR #4 güncellendi); adım 17 (`dc46afd`) Kia EV6 + Renault Scenic E-Tech (toplam 10 araç); adım 18 (`7234e14`) deneme sayfasında sıralanabilir karşılaştırma tablosu; Tesla adı "Model Y" (`c03701f`). PR #5 açıklaması güncellendi. Önizleme: https://carge-way-git-arac-3d-fatihgndz03-6279s-projects.vercel.app/deneme/arac-3d . Sıradaki: soru 28–31 yanıtları; yoksa yeni kaynaklı modeller (Kia EV9 netleşirse, Toyota bZ4X, Mercedes EQB).
 
 **SORULAR — 31. Araç karşılaştırma tablosu ve iki yeni araç (YENİ — 2 Aralık, akşam):** (1) Deneme sayfasının altındaki 10 araçlık karşılaştırma tablosu, araçlar yayına bağlanırsa `/araclar`'a da konsun mu? (2) Kia EV6'nın Türkiye sayfası yalnızca "Elegance RWD"yi gösterdiği için katalogdaki "GT-Line" sayfada "Kia EV6" olarak geçiyor — uygun mu? (3) Tesla sayfasının adı "Model Y" oldu (kaynakta "Long Range" yok); `/araclar` listesindeki eski katalog adları da düzeltilsin mi?
+
+### 2026-12-03 — Adım 19: şarj soketinin pimleri (Tip 2 + CCS2)
+**Durum:** SORULAR.md'de yeni yanıt yok (26–30); `veriler/` içinde yeni veri yok (`arac-turlari/`, `araclar/` yok). 2 Aralık'ın ILERLEME/SORULAR notu bu çalışmanın başında bilgisayardaki dosyalara taşındı (soru 31 eklendi).
+**Neden:** soket kartı "genel çizim, pim dizilimini göstermez" diyordu; AC ve DC şarj arasındaki farkın en somut yeri soketin hangi pimlerinin kullanıldığı. Ziyaretçinin wallbox/istasyon kablosunu tanıması da kurulum talebine yardımcı.
+**Kaynak (satır düzeni):** Wikipedia "Type 2 connector" (IEC 62196-2): yedi temas — üst sırada iki küçük sinyal pimi (PP, CP), ortada üç pim (ortadaki koruyucu toprak, yanlardakiler güç), altta iki güç pimi; CCS Combo 2 tabanda iki ek DC pimi ekler. Kaynakta L1/L2/L3/N ve DC+/DC−'nin sol/sağ yeri yok → çizimde pimler **grup olarak** renklendirildi, tek tek etiketlenmedi; kartta bu açıkça yazıyor.
+**Yapılan:**
+- 3D soket (`bilesenler.ts → soket`): üstü düz kesilmiş Tip 2 ağzı + altında yuvarlak köşeli DC bölümü (ExtrudeGeometry, pembe parça renginde çerçeve), 7 + 2 pim satır düzeninde; ölçüler temsili.
+- `SoketPimleri.tsx` (SVG + lejant): soket kartında tüm gruplar renkli; AC akış kartında AC güç (sarı) + PE + sinyal, DC kartında DC güç (yeşil) + PE + sinyal; kullanılmayan grup soluk ve ekran okuyucuya "bu şarjda kullanılmaz". Notlar: tek fazlıda yalnızca bir faz + nötr; DC'de AC pimleri boşta. Kart içi `relative` (adım 18'deki sr-only taşma tuzağı). Metinler `parcaBilgileri.ts`'de TR/EN/AZ; soket kartının "pim dizilimini göstermez" maddesi güncellendi.
+**Denenen:**
+1. Pimleri 3D'de akış sırasında akım renginde parlatmak → yazıldı, ama AC/DC akışında şarj cihazının fişi soketin içinde, pimler hiç görünmüyor (yakın kırpımda doğrulandı) → kaldırıldı.
+2. Akış başında kamerayı sokete yaklaştırmak → adım 12'deki "tüm akış kadraja sığsın" kuralını bozuyor; denenmedi.
+3. Karttaki 2D şema + doğru biçimli 3D soket → seçildi. Şema önce soket kartının sonundaydı; masaüstünde kartın kaydırma alanının dışında kalıyordu → özetin hemen altına alındı.
+**Kontroller:** typecheck, lint, build sorunsuz. Ana paket gzip 93,58 kB (değişmedi; şema tembel `Arac3dGorunum` parçasında), 3D parçası 170,5 kB. Playwright (swiftshader): soket kartı TR 1366 / TR 390 / EN 390, AC akışı TR 1366, DC akışı TR 390 ve 1366, araç sayfası AZ 390 AC (BYD Atto 3) — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-03-adim19-soket-karti-masaustu.webp`, `…-dc-pimleri-mobil.webp`, `…-ac-pimleri-mobil-az.webp`.
+
