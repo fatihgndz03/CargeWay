@@ -248,6 +248,31 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "hyundai",
+    model: "Ioniq 5 Long Range",
+    gorunenModel: "IONIQ 5",
+    slug: "hyundai-ioniq-5",
+    cekis: "arka",
+    bataryaKwh: 84,
+    acKw: [11],
+    kaynaklar: [
+      {
+        ad: "Hyundai Türkiye — IONIQ 5 broşürü (teknik özellikler tablosu)",
+        url: "https://dmassets.hyundai.com/is/content/hyundaiautoever/ioniq5-digital-brosur",
+        tarih: "2025-06",
+        erisim: "2026-12-04",
+        alanlar: ["cekis", "bataryaKwh", "acKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler broşürdeki \"84 kWh Batarya\" sütununa ait (katalogdaki \"Long Range\"); broşürde bir de 63 kWh sütunu var (AC şarj ikisinde de 11 kW). AC değeri \"Dahili AC Şarj (OBC) Gücü\" satırı. Çekiş broşürde \"4x2 (Arkadan İtişli)\" olarak yazılı; broşürde dört çeker sürüm yer almıyor. Broşürdeki \"DC 50 kW\" ve \"DC 350 kW\" şarj süresi satırlarında geçen değerler istasyonun gücü; aracın en yüksek DC şarj gücü yazılmadığı için DC alanı boş. Motor sayısı, brüt/net ayrımı, soket türü ve yeri broşürde yok.",
+        en: "Values are for the brochure's \"84 kWh Batarya\" column (the catalogue's \"Long Range\"); the brochure also has a 63 kWh column (AC charging is 11 kW in both). The AC figure is the \"Built-in AC charging (OBC) power\" row. The drive is given as \"4x2 (rear-wheel drive)\"; no all-wheel-drive version appears in the brochure. The \"DC 50 kW\" and \"DC 350 kW\" charging-time rows give the station's power; the car's maximum DC charging power is not stated, so the DC field is blank. Motor count, gross/net split, connector type and port location are not in the brochure.",
+        az: "Dəyərlər broşürdəki \"84 kWh Batarya\" sütununa aiddir (kataloqdakı \"Long Range\"); broşürdə 63 kWh sütunu da var (AC şarj hər ikisində 11 kW). AC dəyəri \"Daxili AC şarj (OBC) gücü\" sətiridir. Çəkiş broşürdə \"4x2 (arxa çəkiş)\" kimi yazılıb; broşürdə tam ötürücülü versiya yoxdur. Broşürdəki \"DC 50 kW\" və \"DC 350 kW\" şarj müddəti sətirlərindəki dəyərlər stansiyanın gücüdür; avtomobilin ən yüksək DC şarj gücü yazılmadığı üçün DC sahəsi boşdur. Mühərrik sayı, brüt/net ayrımı, soket növü və yeri broşürdə yoxdur.",
+      },
+    ],
+  },
+  {
     marka: "byd",
     model: "Atto 3",
     slug: "byd-atto-3",

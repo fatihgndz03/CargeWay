@@ -34,6 +34,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 18. Kaynaklı araçların karşılaştırma tablosu (deneme sayfasında; batarya / AC / DC'ye göre sıralanır, kaynakta olmayan değer boş ve en sonda). Yayına bağlanınca `/araclar`'da da kullanılabilir.
 - [x] 19. Şarj soketi Tip 2 + CCS2 düzeninde (3D) ve kartlarda pim grupları şeması: soket kartında genel, AC/DC akış kartlarında o şarjda kullanılan pimler renkli.
 - [x] 20. Hyundai IONIQ 6 kaynaklı araç sayfası (Hyundai Türkiye broşürü + menzil/şarj sayfası; toplam 11 araç).
+- [x] 21. Hyundai IONIQ 5 kaynaklı araç sayfası (Hyundai Türkiye broşürü, Haziran 2025; toplam 12 araç).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -439,3 +440,18 @@ Ekran: `arac-3d-ekran/2026-12-03-adim19-soket-karti-masaustu.webp`, `…-dc-piml
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25, ana paket gzip 93,57 kB; tembel `aracDetaylari` 6,88 kB). Playwright: TR 1366, EN 390 araç sayfası (noindex, taşma 0, konsol hatası 0), deneme sayfası karşılaştırma tablosunda IONIQ 6 satırı (DC "—", sıralamada sonda).
 Ekran: `arac-3d-ekran/2026-12-03-adim20-ioniq6-masaustu.webp`, `…-mobil-en.webp`.
 
+
+### 2026-12-04 — Adım 21: Hyundai IONIQ 5 (kaynaklı)
+**Durum:** SORULAR.md'de yeni yanıt yok (26–31); `veriler/` içinde yeni veri yok (`arac-turlari/` yok). 3 Aralık'ın ILERLEME kaydı bilgisayardaki dosyaya bu çalışmada eklendi.
+**Kaynak:** Hyundai Türkiye'nin Türkçe IONIQ 5 broşürü (`dmassets.hyundai.com/.../ioniq5-digital-brosur`, künyede "Haziran 2025"). İki ayrı okuma (biri yalnızca satırları kelimesi kelimesine kopyalama) aynı değerleri verdi.
+| Alan | Değer | Broşürdeki satır |
+|---|---|---|
+| Batarya | 84 kWh (brüt/net yazmıyor) | "Lityum İyon Batarya Kapasitesi (kWh) 63 84" — katalogdaki "Long Range" = 84 kWh sütunu |
+| AC | 11 kW | "Dahili AC Şarj (OBC) Gücü (kW) 11 11" |
+| Çekiş | arkadan itiş | "Çekiş Sistemi 4x2 (Arkadan İtişli)"; broşürde "4x4 / HTRAC / dört tekerlekten / çift motor" geçmiyor |
+| DC | boş | Yalnızca "DC 50 kW / DC 350 kW Hızlı Şarj (%10-%80)" süre satırları — istasyon gücü (IONIQ 6 ile aynı kural) |
+| Motor sayısı, soket, yeri | boş | Broşürde yok ("Motor Tipi … PMSM" sayı değil) |
+**Önceki engel çözüldü:** 1 Aralık'ta IONIQ 5 web sayfalarında çekiş çelişkiliydi; broşür (teknik tablo) tek ve açık değer veriyor, bu yüzden kaynak olarak yalnızca broşür kullanıldı. Görünen ad "IONIQ 5" ("Long Range" broşürde yok).
+**Not (sonraki adım için):** broşürde üreticinin "Şarj Süresi - AC" satırı da var (84 kWh: 7 sa 35 dk; başlangıç/bitiş yüzdesi yazmıyor) → başka alanlara taşınmadı.
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25 — araç sayfaları sitemap'te yok). Playwright: TR 1366 ve AZ 390 araç sayfası (noindex, konsol hatası 0, taşma 0), 3D sahne çiziliyor (arkadan itiş yerleşimi), deneme sayfası tablosunda IONIQ 5 satırı.
+Ekran: `arac-3d-ekran/2026-12-04-adim21-ioniq5-masaustu.webp`, `…-mobil-az.webp`.
