@@ -35,6 +35,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 19. Şarj soketi Tip 2 + CCS2 düzeninde (3D) ve kartlarda pim grupları şeması: soket kartında genel, AC/DC akış kartlarında o şarjda kullanılan pimler renkli.
 - [x] 20. Hyundai IONIQ 6 kaynaklı araç sayfası (Hyundai Türkiye broşürü + menzil/şarj sayfası; toplam 11 araç).
 - [x] 21. Hyundai IONIQ 5 kaynaklı araç sayfası (Hyundai Türkiye broşürü, Haziran 2025; toplam 12 araç).
+- [x] 22. Araç sayfasında yaklaşık ev (AC) şarj süresi hesabı: kaynaklı batarya kWh ve AC kW ile, başlangıç/hedef yüzdesi seçilebilir; varsayımlar açıkça yazılı.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -455,3 +456,14 @@ Ekran: `arac-3d-ekran/2026-12-03-adim20-ioniq6-masaustu.webp`, `…-mobil-en.web
 **Not (sonraki adım için):** broşürde üreticinin "Şarj Süresi - AC" satırı da var (84 kWh: 7 sa 35 dk; başlangıç/bitiş yüzdesi yazmıyor) → başka alanlara taşınmadı.
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25 — araç sayfaları sitemap'te yok). Playwright: TR 1366 ve AZ 390 araç sayfası (noindex, konsol hatası 0, taşma 0), 3D sahne çiziliyor (arkadan itiş yerleşimi), deneme sayfası tablosunda IONIQ 5 satırı.
 Ekran: `arac-3d-ekran/2026-12-04-adim21-ioniq5-masaustu.webp`, `…-mobil-az.webp`.
+
+### 2026-12-04 (2) — Adım 22: yaklaşık ev şarjı süresi
+**Neden:** ziyaretçinin wallbox kararındaki en somut soru "evde kaç saatte dolar?". İki kaynaklı değer (batarya kWh, en yüksek AC kW) olan 11 araçta (Tesla hariç) bu, yeni veri üretmeden basit bir hesapla gösterilebilir; teklif çağrısına da bağlanır.
+**Yapılan:** `src/components/SarjSuresi.tsx` (yalnızca tembel araç sayfasında; ana paket gzip 93,57 kB değişmedi). Süre ≈ batarya × (hedef − başlangıç) ÷ AC gücü, 5 dakikaya yuvarlanır; formül kutuda açıkça yazılı. Başlangıç / hedef kaydırıcıları (%5 adım, aralarında en az %5), donanıma göre birden fazla AC değeri varsa (Megane 7,4 / 22) seçim düğmeleri. Notlar: kayıplar/sıcaklık/şarj yönetimi dahil değil (gerçek süre daha uzun); kapasitenin brüt/net durumu kaynağa göre (net / brüt / yazmıyor); bağlantı bu gücü vermezse süre uzar. "Bu güç için kurulum teklifi al" → `?arac=` ile teklif formu. TR/EN/AZ; yüzde TR/AZ'de "%80", EN'de "80%".
+**Denenen / bilerek yapılmayan:**
+1. 3,7 / 7,4 / 11 / 22 kW wallbox seçenekleri ve "araç ile wallbox'tan küçüğü" hesabı → reddedildi: üç fazlı OBC'li bir araç tek fazlı 7,4 kW wallbox'ta çoğu zaman 7,4 kW alamaz, tek fazlı OBC'li araç da 11 kW (üç faz 16 A) wallbox'ta 11 kW'ın çok altında kalır; aracın tek faz / faz başı akım sınırı kaynaklarda yok → yanlış süre göstermemek için yalnızca aracın kendi AC sınırı. Bu durum sayfadaki notta yazıyor.
+2. Kayıp için sabit bir yüzde (ör. %10) eklemek → kaynaksız sayı olurdu; yerine "gerçek süre genellikle biraz daha uzun" notu.
+3. Sağlama: IONIQ 5 broşüründe üreticinin "Şarj Süresi - AC" satırı 84 kWh için 7 sa 35 dk; bizim hesap %0→%100 için ≈ 7 sa 40 dk — tutarlı.
+**Yakalanan:** EN'de yüzde "%90" görünüyordu → dile göre biçim. AZ'de "donanıma görə" yerine "komplektasiyaya görə".
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright: Megane TR 1366 (7,4 kW seçilince %10→%80 ≈ 5 sa 40 dk; 42 kWh ÷ 7,4 kW = 5,68 sa), IONIQ 5 EN 390 (başlangıç %90'a çekilince hedef otomatik %95, ≈ 25 dk), Megane AZ 390 — konsol hatası 0, taşma 0. (Headless Chromium'da AZ sayı biçimi "7.4" görünüyor; tarayıcının az yerel verisi eksikliği, sitenin geri kalanında da aynı.)
+Ekran: `arac-3d-ekran/2026-12-04-adim22-sarj-suresi-masaustu.webp`, `…-mobil-en.webp`.

@@ -4,6 +4,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Arac3dGorunum from '../components/Arac3dGorunum';
 import YoutubeVideo from '../components/YoutubeVideo';
+import SarjSuresi from '../components/SarjSuresi';
 import { Link } from '../components/DilLink';
 import { KURULUM_YOLU } from '../components/InstallCta';
 import { useSeo } from '../lib/seo';
@@ -153,6 +154,11 @@ function AracDetayIcerik({ arac }: { arac: AracDetayi }) {
               </Link>
             </section>
           </div>
+
+          {/* F adım 22: kaynaklı batarya + AC gücüyle yaklaşık ev şarjı süresi */}
+          {arac.bataryaKwh != null && arac.acKw && arac.acKw.length > 0 && (
+            <SarjSuresi bataryaKwh={arac.bataryaKwh} bataryaTuru={arac.bataryaTuru} acKw={arac.acKw} teklifYolu={teklifYolu} />
+          )}
 
           {/* Kaynaklar ve notlar */}
           <section className="mt-6 rounded-2xl border border-gray-800 bg-gray-950/60 p-5" aria-labelledby="kaynak-baslik">
