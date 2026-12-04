@@ -17,6 +17,7 @@
  */
 import {
   BoxGeometry,
+  Color,
   CatmullRomCurve3,
   CylinderGeometry,
   DoubleSide,
@@ -87,11 +88,19 @@ export type Bilesenler = {
   soketYonu: Vector3;
   /** Akış animasyonunda kameranın odaklanacağı nokta. */
   akisMerkezi: Record<AkisTuru, Vector3>;
+  /**
+   * Adım 23: şarj akışında batarya doluluğu (0–1); null = gizli. Paketteki modüller birbirine bağlı
+   * olduğu için hepsi AYNI ANDA dolar — şeritler birlikte uzar (sırayla dolma yanlış izlenim verirdi).
+   */
+  dolumGoster: (oran: number | null) => void;
 };
 
 const ARKA_AKS = -OLCU.dingilArasi / 2;
 const ON_AKS = OLCU.dingilArasi / 2;
 const AKS_Y = OLCU.tekerYaricap;
+
+const DOLUM_ZEMIN = new Color(0x1d2a22);
+const DOLUM_ZEMIN_ISIK = new Color(0x000000);
 
 /** Batarya paketi ölçüleri: dingiller arasında, kabin tabanının altında. */
 const BAT = { xArka: -1.22, xOn: 1.0, hw: 0.7, yAlt: 0.19, yUst: 0.335 };
@@ -102,6 +111,8 @@ function malzemeler() {
     kapak: new MeshStandardMaterial({ color: 0x2f3439, roughness: 0.55, metalness: 0.6 }),
     modul: new MeshStandardMaterial({ color: 0x1c2023, roughness: 0.6, metalness: 0.3 }),
     modulUst: new MeshStandardMaterial({ color: 0x22c55e, roughness: 0.5, metalness: 0.1, emissive: 0x0d4f25, emissiveIntensity: 0.6 }),
+    // Adım 23: şarj akışında modül üstündeki doluluk şeridi
+    dolum: new MeshStandardMaterial({ color: 0x86efac, roughness: 0.4, emissive: 0x22c55e, emissiveIntensity: 1.1 }),
     hucre: new MeshStandardMaterial({ color: 0x2b3a31, roughness: 0.35, metalness: 0.6 }),
     hucreUc: new MeshStandardMaterial({ color: 0xc9d1d6, roughness: 0.3, metalness: 0.9 }),
     aluminyum: new MeshStandardMaterial({ color: 0xa7adb3, roughness: 0.38, metalness: 0.85 }),
@@ -162,7 +173,7 @@ function disli(m: Material, r: number, dis: number, kalinlik: number): Mesh {
 // ---------------------------------------------------------------------------
 // Batarya paketi
 // ---------------------------------------------------------------------------
-function batarya(mz: Mz, hareket: Hareketli[]): Group {
+function batarya(mz: Mz, hareket: Hareketli[], dolumSeritleri: Mesh[]): Group {
   const grup = new Group();
   grup.name = 'parca-batarya';
   const uz = BAT.xOn - BAT.xArka;
@@ -196,6 +207,10 @@ function batarya(mz: Mz, hareket: Hareketli[]): Group {
   const mH = h * 0.72;
   const modulGeo = new RoundedBoxGeometry(mUz, mH, mGen, 2, 0.012);
   const ustGeo = new BoxGeometry(mUz * 0.86, 0.006, mGen * 0.86);
+  // Doluluk şeridi: modülün uzun kenarı boyunca (pil simgesi gibi) bir ucundan büyür; geometri yarım boy
+  // kaydırılır, scale.z = doluluk oranı. (İlk deneme kısa kenar boyunca büyüyordu → genişleyen bir bant gibi okunuyordu.)
+  const dolumGeo = new BoxGeometry(mUz * 0.6, 0.008, mGen * 0.86);
+  dolumGeo.translate(0, 0, (mGen * 0.86) / 2);
   for (let i = 0; i < sutun; i++) {
     for (const yon of [1, -1]) {
       const x = BAT.xArka + 0.05 + (i + 0.5) * ((uz - 0.1) / sutun);
@@ -241,6 +256,14 @@ function batarya(mz: Mz, hareket: Hareketli[]): Group {
           d.position.set(0, -mH / 2 + mH * 0.275, s * (mGen / 2));
           modul.add(d);
         }
+      }
+      if (!ornek) {
+        const serit = new Mesh(dolumGeo, mz.dolum);
+        serit.name = 'dolum';
+        serit.position.set(0, mH / 2 + 0.006, (-mGen * 0.86) / 2);
+        serit.visible = false;
+        modul.add(serit);
+        dolumSeritleri.push(serit);
       }
       const y = BAT.yAlt + 0.025 + mH / 2 + 0.004;
       modul.position.set(x, y, z);
@@ -647,6 +670,18 @@ export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilese
   const kok = new Group();
   kok.name = 'bilesenler';
   const hareket: Hareketli[] = [];
+  const dolumSeritleri: Mesh[] = [];
+  const ustRenk = mz.modulUst.color.clone();
+  const ustIsik = mz.modulUst.emissive.clone();
+  const dolumGoster = (oran: number | null) => {
+    // Şarjda modül üstleri koyulaşır ki parlak şerit (doluluk) seçilsin
+    mz.modulUst.color.copy(oran == null ? ustRenk : DOLUM_ZEMIN);
+    mz.modulUst.emissive.copy(oran == null ? ustIsik : DOLUM_ZEMIN_ISIK);
+    for (const s of dolumSeritleri) {
+      s.visible = oran != null;
+      s.scale.z = Math.max(0.02, Math.min(1, oran ?? 0));
+    }
+  };
   const donenler: Donen[] = [];
 
   // Tahrik üniteleri: çekiş türüne göre arka, ön ya da her iki aks
@@ -669,7 +704,7 @@ export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilese
   const sok = soket(mz, hareket, varyant.soket);
 
   const parcalar: Record<ParcaAdi, Group> = {
-    batarya: batarya(mz, hareket),
+    batarya: batarya(mz, hareket, dolumSeritleri),
     motor: motorG,
     reduktor: reduktorG,
     inverter: inverterG,
@@ -855,5 +890,6 @@ export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilese
     donder,
     soketYonu: new Vector3(soketOnde ? 0.45 : -0.45, 0.4, sz).normalize(),
     akisMerkezi,
+    dolumGoster,
   };
 }

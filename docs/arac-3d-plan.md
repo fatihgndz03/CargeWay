@@ -36,6 +36,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 20. Hyundai IONIQ 6 kaynaklı araç sayfası (Hyundai Türkiye broşürü + menzil/şarj sayfası; toplam 11 araç).
 - [x] 21. Hyundai IONIQ 5 kaynaklı araç sayfası (Hyundai Türkiye broşürü, Haziran 2025; toplam 12 araç).
 - [x] 22. Araç sayfasında yaklaşık ev (AC) şarj süresi hesabı: kaynaklı batarya kWh ve AC kW ile, başlangıç/hedef yüzdesi seçilebilir; varsayımlar açıkça yazılı.
+- [x] 23. Şarj akışlarında batarya doluluk şeridi: tüm modüller aynı anda dolar (%10 → %80 döngü); DC daha hızlı ve sona doğru yavaşlar, AC düz.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -467,3 +468,13 @@ Ekran: `arac-3d-ekran/2026-12-04-adim21-ioniq5-masaustu.webp`, `…-mobil-az.web
 **Yakalanan:** EN'de yüzde "%90" görünüyordu → dile göre biçim. AZ'de "donanıma görə" yerine "komplektasiyaya görə".
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright: Megane TR 1366 (7,4 kW seçilince %10→%80 ≈ 5 sa 40 dk; 42 kWh ÷ 7,4 kW = 5,68 sa), IONIQ 5 EN 390 (başlangıç %90'a çekilince hedef otomatik %95, ≈ 25 dk), Megane AZ 390 — konsol hatası 0, taşma 0. (Headless Chromium'da AZ sayı biçimi "7.4" görünüyor; tarayıcının az yerel verisi eksikliği, sitenin geri kalanında da aynı.)
 Ekran: `arac-3d-ekran/2026-12-04-adim22-sarj-suresi-masaustu.webp`, `…-mobil-en.webp`.
+
+### 2026-12-04 (3) — Adım 23: şarjda batarya doluluk şeridi
+**Neden:** AC/DC akışlarında enerji bataryaya "giriyordu" ama bataryada hiçbir şey değişmiyordu; ziyaretçi şarjın sonucunu (doluluğun artması) ve AC/DC farkını görmüyordu.
+**Yapılan:** `bilesenler.ts → dolumGoster(oran)`: 11 modülün (hücreleri açık örnek modül hariç) üstünde parlak yeşil şerit, modülün uzun kenarı boyunca büyür; şarj sırasında modül üstleri koyulaşır ki şerit seçilsin, akış bitince eski renk geri gelir. `sahne.ts`: AC 8 sn, DC 3,2 sn'lik döngüde %10 → %80; DC "ease-out" (sona doğru yavaşlar — kartta zaten yazan "batarya doldukça güç düşer"), AC düz. `prefers-reduced-motion` → şerit %80'de sabit. Sürüş akışında gizli. AC/DC kartlarının notuna (TR/EN/AZ) şeridin anlamı eklendi: "modüller aynı anda dolar; hız temsilidir". Yeni sayı / iddia yok; süreler görsel.
+**Denenen:**
+1. Modülleri sırayla (biri dolunca öbürü) yakmak → düşünüldü, yazılmadı: paketteki modüller birbirine bağlı ve birlikte şarj olur; sırayla dolma yanlış bir fikir verirdi → hepsi aynı oranda.
+2. Şerit kısa kenar boyunca büyüyordu → genişleyen bir bant gibi okunuyordu; uzun kenar boyunca (pil simgesi gibi) çevrildi (ekran görüntüleriyle karşılaştırıldı).
+3. Mevcut yeşil modül üstüne yeşil şerit → seçilmiyordu; şarj sırasında üstler koyulaştırıldı (paylaşılan `modulUst` malzemesi yalnızca modül üstlerinde, "soluk" vurgu yöntemi bataryayı korunan parça saydığı için çakışma yok).
+**Kontroller:** typecheck, lint, build sorunsuz; ana paket gzip 93,57 kB (değişmedi), 3D parçası tembel. Playwright (swiftshader): `?gorunum=parcalar&akis=ac` 1366 ve `akis=dc` 390, iki ayrı anda ekran görüntüsü (şerit uzunluğu değişiyor) — konsol hatası 0, taşma 0.
+Ekran: `arac-3d-ekran/2026-12-04-adim23-ac-dolum-masaustu.webp`, `…-dc-dolum-mobil.webp`.

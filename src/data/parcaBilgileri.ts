@@ -228,7 +228,7 @@ export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
         'OBC, AC’yi bataryanın depolayabileceği doğru akıma (DC) çevirir ve bataryaya yükler.',
         'Şarj gücünü; wallbox’ın gücü, evin elektrik altyapısı (tek faz / üç faz) ve aracın OBC kapasitesinden en düşük olanı belirler.',
       ],
-      not: 'Gece boyunca evde şarj için yaygın yöntemdir; wallbox seçerken aracın AC şarj gücüne bakmak gerekir.',
+      not: 'Gece boyunca evde şarj için yaygın yöntemdir; wallbox seçerken aracın AC şarj gücüne bakmak gerekir. Modüllerin üstündeki parlak şerit doluluğu gösterir: paketteki modüller aynı anda dolar; hız temsilidir.',
     },
     dc: {
       baslik: 'DC hızlı şarj: istasyon',
@@ -238,7 +238,7 @@ export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
         'Araç içi şarj cihazı (OBC) devre dışı kalır; akım doğrudan bataryaya gider. Bu yüzden DC şarj, AC şarjdan çok daha yüksek güçlere çıkabilir.',
         'Araç ile istasyon sürekli haberleşir; batarya yönetim sistemi gücü bataryanın doluluğuna ve sıcaklığına göre ayarlar, batarya doldukça güç genellikle düşer.',
       ],
-      not: 'Animasyondaki yoğunluk farkı yalnızca karşılaştırma içindir; gerçek şarj gücü araca ve istasyona göre değişir.',
+      not: 'Animasyondaki yoğunluk farkı yalnızca karşılaştırma içindir; gerçek şarj gücü araca ve istasyona göre değişir. Modüllerin üstündeki şerit doluluğu gösterir; sona doğru yavaşlaması, gücün batarya doldukça düşmesini anlatır.',
     },
   },
   en: {
@@ -260,7 +260,7 @@ export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
         'The OBC converts AC into direct current (DC) that the battery can store and charges the battery.',
         'Charging power is set by the lowest of the wallbox’s rating, the home’s electrical supply (single / three phase) and the car’s OBC capacity.',
       ],
-      not: 'This is the usual way to charge overnight at home; when choosing a wallbox, check the car’s AC charging power.',
+      not: 'This is the usual way to charge overnight at home; when choosing a wallbox, check the car’s AC charging power. The bright strip on the modules shows the charge level: all modules in the pack charge at the same time; the speed is representative.',
     },
     dc: {
       baslik: 'DC fast charging: a charging station',
@@ -270,7 +270,7 @@ export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
         'The on-board charger (OBC) is bypassed and the current goes straight to the battery. That is why DC charging can reach much higher power than AC charging.',
         'The car and station communicate continuously; the battery management system adjusts power to the battery’s state of charge and temperature, and power usually drops as the battery fills.',
       ],
-      not: 'The difference in density in the animation is only for comparison; actual charging power depends on the car and the station.',
+      not: 'The difference in density in the animation is only for comparison; actual charging power depends on the car and the station. The strip on the modules shows the charge level; it slows towards the end because power drops as the battery fills.',
     },
   },
   az: {
@@ -292,7 +292,7 @@ export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
         'OBC AC-ni batareyanın saxlaya biləcəyi sabit cərəyana (DC) çevirib batareyanı doldurur.',
         'Şarj gücünü wallbox-un gücü, evin elektrik təchizatı (bir faza / üç faza) və avtomobilin OBC tutumundan ən aşağı olanı müəyyən edir.',
       ],
-      not: 'Gecə evdə şarj üçün geniş yayılmış üsuldur; wallbox seçərkən avtomobilin AC şarj gücünə baxmaq lazımdır.',
+      not: 'Gecə evdə şarj üçün geniş yayılmış üsuldur; wallbox seçərkən avtomobilin AC şarj gücünə baxmaq lazımdır. Modulların üstündəki parlaq zolaq dolumu göstərir: paketdəki modullar eyni anda dolur; sürət təmsilidir.',
     },
     dc: {
       baslik: 'DC sürətli şarj: stansiya',
@@ -302,7 +302,7 @@ export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
         'Avtomobildaxili şarj cihazı (OBC) işə qoşulmur; cərəyan birbaşa batareyaya gedir. Buna görə DC şarj AC şarjdan xeyli yüksək güclərə çata bilir.',
         'Avtomobil və stansiya daim əlaqədə olur; batareyanın idarəetmə sistemi gücü batareyanın dolma səviyyəsinə və temperaturuna görə tənzimləyir, batareya doldıqca güc adətən azalır.',
       ],
-      not: 'Animasiyadakı sıxlıq fərqi yalnız müqayisə üçündür; real şarj gücü avtomobildən və stansiyadan asılıdır.',
+      not: 'Animasiyadakı sıxlıq fərqi yalnız müqayisə üçündür; real şarj gücü avtomobildən və stansiyadan asılıdır. Modulların üstündəki zolaq dolumu göstərir; sona doğru yavaşlaması gücün batareya doldukca azalmasını göstərir.',
     },
   },
 };

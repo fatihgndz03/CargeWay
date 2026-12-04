@@ -123,6 +123,8 @@ const ODAK: Partial<Record<ParcaAdi, { yon?: [number, number, number]; mesafe?: 
  * Tempo yalnızca görsel karşılaştırmadır: DC hızlı şarj daha yoğun ve hızlı, AC şarj daha seyrek.
  */
 const AKIS_YONTEMI: 'parcacik' | 'serit' = 'parcacik';
+/** Adım 23: doluluk şeridinin bir döngüsü (saniye; temsili). */
+const DOLUM_DONGU: Record<'ac' | 'dc', { sure: number }> = { ac: { sure: 8 }, dc: { sure: 3.2 } };
 const AKIS_TEMPO: Record<AkisTuru, AkisTempo> = {
   surus: { yogunluk: 7, hiz: 0.9 },
   ac: { yogunluk: 4, hiz: 0.45 },
@@ -676,6 +678,15 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   // -------------------------------------------------------------------------
   let akisTuru: AkisTuru | null = null;
   let akisCizimi: AkisCizimi | null = null;
+  // Adım 23: şarjda batarya doluluk şeridi (%10 → %80 döngü). Süreler yalnızca görsel karşılaştırma:
+  // DC daha hızlı ve sona doğru yavaşlar (güç batarya doldukça düşer), AC düz ilerler.
+  let dolumZamani = 0;
+  const dolumOrani = (tur: 'ac' | 'dc', t: number) => {
+    const ayar = DOLUM_DONGU[tur];
+    const p = Math.min(1, (t % ayar.sure) / (ayar.sure * 0.82));
+    const e = tur === 'dc' ? 1 - (1 - p) * (1 - p) : p;
+    return 0.1 + 0.7 * e;
+  };
   const akisCizimiKaldir = () => {
     if (!akisCizimi) return;
     akisCizimi.kok.removeFromParent();
@@ -691,6 +702,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     akisTuru = null;
     akisCizimiKaldir();
     cihazGoster(null);
+    bilesen.dolumGoster(null);
     vurguKaldir();
     sec.akisDegisti?.(null);
   };
@@ -710,6 +722,9 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     akisCizimi = akisCiz(bilesen.akisYollari[tur], AKIS_TEMPO[tur], AKIS_YONTEMI);
     bilesen.kok.add(akisCizimi.kok);
     cihazGoster(tur === 'surus' ? null : tur);
+    dolumZamani = 0;
+    // Hareket azaltılmışsa şerit sabit (%80'de) durur
+    bilesen.dolumGoster(tur === 'surus' ? null : azHareket ? 0.8 : dolumOrani(tur, 0));
     const korunan: Object3D[] = bilesen.akisParcalari[tur].map((p) => bilesen.parcalar[p]);
     // Sürüşte tekerlekler ve aks milleri de akışın parçası
     if (tur === 'surus') korunan.push(...arac.tekerlekler, ...bilesen.kok.children.filter((c) => !c.name));
@@ -953,6 +968,9 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
         bilesen.donder(a);
         // Tekerlek: redüktör oranıyla (12/26) — görsel
         arac.donder(a * (12 / 26));
+      } else if (akisTuru) {
+        dolumZamani += dt;
+        bilesen.dolumGoster(dolumOrani(akisTuru, dolumZamani));
       }
     }
     const kameraDegisti = mod !== 'gecis' && !odakta ? kontrol.update() : false;
