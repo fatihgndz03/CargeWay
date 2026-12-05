@@ -154,6 +154,12 @@ export default function Arac3dGorunum({
   const [oynuyor, setOynuyor] = useState(false);
   const bekleyenAdim = useRef<number | null>(null);
   const akisKartiRef = useRef<HTMLElement>(null);
+  // Adım 27: sahnedeki parça etiketleri seçili dilde
+  const kisaAdlarRef = useRef(m.kisaAdlar);
+  kisaAdlarRef.current = m.kisaAdlar;
+  useEffect(() => {
+    sahneRef.current?.etiketAdlari(m.kisaAdlar);
+  }, [m.kisaAdlar, durum]);
   // Adım 14: adresten geri yüklenecek görünüm (yalnızca ilk açılışta okunur)
   const [adres] = useState<AdresDurumu>(() => (adresteSakla ? adresiOku(varyantSecimi, baslangic ?? VARSAYILAN) : {}));
   const bekleyen = useRef<AdresDurumu | null>(adres.gorunum ? adres : null);
@@ -177,6 +183,7 @@ export default function Arac3dGorunum({
           if (iptal) return;
           sahneRef.current = sahneKur(kap, {
             varyant: ilkVaryant.current,
+            etiketAdlari: kisaAdlarRef.current,
             hazir: () => setDurum('hazir'),
             modDegisti: setMod,
             parcaSecildi: setSecili,

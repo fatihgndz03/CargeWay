@@ -818,6 +818,9 @@ export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilese
     fisG.rotation.x = Math.PI / 2;
     fisG.position.copy(fis.clone().add(new Vector3(0, 0, sz * 0.02)));
     // Kablo ve fiş cihaz grubuna, dünya koordinatında eklensin
+    // Adım 27: cihazın etiketi kablo / fişe değil gövdeye bağlansın
+    kablo.userData.etiketDisi = true;
+    fisG.userData.etiketDisi = true;
     const ters = c.matrix.clone().invert();
     kablo.applyMatrix4(ters);
     fisG.applyMatrix4(ters);

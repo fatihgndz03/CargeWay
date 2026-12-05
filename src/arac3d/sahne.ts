@@ -44,13 +44,27 @@ import {
   bilesenlerOlustur,
   type Bilesenler,
   PARCA_ADLARI,
+  PARCA_RENK,
   type ParcaAdi,
   VARSAYILAN_VARYANT,
   type Varyant,
 } from './bilesenler';
 import { akisCiz, type AkisCizimi, type AkisTempo } from './akis';
+import { type Etiket, etiketKatmani } from './etiketler';
+
+/** Adım 27: sahnedeki kısa etiket adları (parçalar ve şarj cihazları). */
+export type EtiketAdlari = Record<EtiketliParca | 'cihazAc' | 'cihazDc', string>;
+type EtiketliParca = 'batarya' | 'motor' | 'reduktor' | 'inverter' | 'obc' | 'soket';
+/**
+ * Adım 27: etiketlenen parçalar, çakışmada öncelik sırasıyla. Kablo ve soğutma hattı tüm araca yayıldığı
+ * için tek bir noktaya bağlanan etiket yanıltıcı olurdu → etiketsiz (parça listesinde var).
+ */
+const ETIKETLI: EtiketliParca[] = ['batarya', 'motor', 'inverter', 'obc', 'soket', 'reduktor'];
+const etiketli = (a: string): a is EtiketliParca => (ETIKETLI as string[]).includes(a);
 
 export type SahneSecenekleri = {
+  /** Adım 27: patlatılmış görünümdeki parça etiketlerinin metinleri (yoksa etiket gösterilmez). */
+  etiketAdlari?: EtiketAdlari;
   /** Kullanıcı dokunana kadar yavaşça kendi etrafında dönsün mü? */
   otomatikDonus?: boolean;
   /** Başlangıç yerleşimi (araç detay sayfasında kaynaktaki çekiş / soket yeri). */
@@ -88,6 +102,8 @@ export type Sahne = {
    * diğerleri soluklaşır; null tüm akışı yeniden eşit gösterir. Kamera yerinde kalır.
    */
   akisAdimi: (i: number | null) => void;
+  /** Adım 27: etiket metinlerini değiştirir (dil değişince). */
+  etiketAdlari: (adlar: EtiketAdlari) => void;
   /** Yerleşim varyantını değiştirir (çekiş türü, soket yeri); sahnedeki bileşenler yeniden kurulur. */
   varyant: (v: Varyant) => void;
   /** Sahneyi ve GPU kaynaklarını temizler. */
@@ -725,6 +741,8 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   //  - DC hızlı şarj: istasyon (dönüşüm istasyonda) → soket → doğrudan batarya; OBC devre dışı
   // -------------------------------------------------------------------------
   let akisTuru: AkisTuru | null = null;
+  /** Adım 26: akış kartında seçili madde (null = tüm akış). */
+  let akisAdimNo: number | null = null;
   let akisCizimi: AkisCizimi | null = null;
   // Adım 23: şarjda batarya doluluk şeridi (%10 → %80 döngü). Süreler yalnızca görsel karşılaştırma:
   // DC daha hızlı ve sona doğru yavaşlar (güç batarya doldukça düşer), AC düz ilerler.
@@ -814,6 +832,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   };
   /** Akışın tamamını (adim null) ya da yalnızca kartın `adim`. maddesini öne çıkarır (adım 26). */
   const akisVurgusu = (tur: AkisTuru, adim: number | null) => {
+    akisAdimNo = adim;
     const v = adim === null ? null : AKIS_ADIMLARI[tur][adim];
     const adlar: (ParcaAdi | 'tekerlek')[] = v ? v.parcalar : [...bilesen.akisParcalari[tur], ...(tahrikAkisi(tur) ? (['tekerlek'] as const) : [])];
     const korunan: Object3D[] = [];
@@ -1014,6 +1033,81 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     }
   };
   tuval.dataset.pikselOrani = String(pikselOrani);
+  // -------------------------------------------------------------------------
+  // Adım 27: patlatılmış görünümde parça etiketleri. Hangi etiketlerin görüneceği duruma göre:
+  // parça seçiliyse yalnızca o; akışta akışın (ya da seçili maddenin) parçaları ve şarj cihazı;
+  // aksi hâlde tüm etiketli parçalar. Durum imzası değişince ya da geçiş sürerken yeniden kurulur.
+  // -------------------------------------------------------------------------
+  const etiketler = etiketKatmani(kap);
+  let etiketMetinleri: EtiketAdlari | null = sec.etiketAdlari ?? null;
+  let etiketImzasi = '';
+  const etiketKutusu = new Box3();
+  const ustOrta = (nesneler: Object3D[]) => {
+    etiketKutusu.makeEmpty();
+    for (const n of nesneler) {
+      // Şarj cihazında kablo ve fiş hariç (bkz. bilesenler.ts → etiketDisi)
+      if (n.children.some((c) => c.userData.etiketDisi)) {
+        for (const c of n.children) if (!c.userData.etiketDisi) etiketKutusu.expandByObject(c);
+      } else etiketKutusu.expandByObject(n);
+    }
+    const c = etiketKutusu.getCenter(new Vector3());
+    c.y = etiketKutusu.max.y;
+    return c;
+  };
+  const etiketListesi = (): Etiket[] => {
+    const adlar = etiketMetinleri;
+    if (!adlar || mod !== 'parca') return [];
+    let parcalar: EtiketliParca[];
+    let cihaz = false;
+    if (seciliParca) parcalar = etiketli(seciliParca) ? [seciliParca] : [];
+    else if (akisTuru) {
+      const v = akisAdimNo === null ? null : AKIS_ADIMLARI[akisTuru][akisAdimNo];
+      const liste = v ? v.parcalar : bilesen.akisParcalari[akisTuru];
+      parcalar = ETIKETLI.filter((a) => (liste as string[]).includes(a));
+      cihaz = !tahrikAkisi(akisTuru) && (!v || v.bolumler.includes('sarj'));
+    } else parcalar = ETIKETLI;
+    bilesen.kok.updateWorldMatrix(true, true);
+    const sonuc: Etiket[] = [];
+    for (const a of parcalar) {
+      const g = bilesen.parcalar[a];
+      // Çift motorda motor, redüktör ve inverter iki aksta: her birine ayrı etiket (ön / arka)
+      const ikili = (a === 'motor' || a === 'reduktor' || a === 'inverter') && bilesen.varyant.cekis === 'dortCeker';
+      const kumeler: Object3D[][] = ikili ? [[], []] : [[g]];
+      if (ikili) {
+        for (const c of g.children) {
+          etiketKutusu.setFromObject(c);
+          kumeler[etiketKutusu.getCenter(new Vector3()).x >= 0 ? 0 : 1].push(c);
+        }
+      }
+      kumeler
+        .filter((k) => k.length)
+        .forEach((k, i) =>
+          sonuc.push({
+            anahtar: `${a}-${i}`,
+            metin: adlar[a],
+            renk: PARCA_RENK[a],
+            nokta: ustOrta(k),
+            tikla: seciliParca === a ? undefined : () => parcaSec(a),
+          }),
+        );
+    }
+    // Şarj cihazı etiketi en düşük öncelikte: çakışırsa soket ve parça etiketleri kalır
+    if (cihaz && (akisTuru === 'ac' || akisTuru === 'dc')) {
+      sonuc.push({
+        anahtar: `cihaz-${akisTuru}`,
+        metin: akisTuru === 'ac' ? adlar.cihazAc : adlar.cihazDc,
+        renk: '#e5e7eb',
+        nokta: ustOrta([bilesen.sarjCihazi[akisTuru]]),
+      });
+    }
+    return sonuc;
+  };
+  const etiketBolgesi = () => {
+    const yanda = kartYanda();
+    const kartAcik = !!(seciliParca || akisTuru);
+    // Üstte uyarı etiketi / sıfırla düğmesi; altta ipucu ve düğmeler; masaüstünde sağda bilgi kartı
+    return { sol: 8, sag: yanda && kartAcik ? 344 : 8, ust: yanda ? 50 : 84, alt: yanda ? 56 : 104 };
+  };
   let oncekiCizildi = false;
   renderer.setAnimationLoop(() => {
     const simdi = performance.now();
@@ -1029,6 +1123,12 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     // dışarıdan bir değişiklik (isaretle) yoksa kare atlanır → hareketsiz sahnede GPU boşta (pil/ısı).
     const gecisVar = gecisler.length > 0;
     gecisleriIlerlet();
+    const imza = `${mod}|${seciliParca}|${akisTuru}|${akisAdimNo}|${bilesen.varyant.cekis}|${bilesen.varyant.soket}|${etiketMetinleri?.batarya}|${kartYanda()}`;
+    if (imza !== etiketImzasi || (gecisVar && mod === 'parca')) {
+      etiketImzasi = imza;
+      etiketler.ayarla(etiketListesi());
+      isaretle();
+    }
     if (akisCizimi && !azHareket) {
       akisCizimi.guncelle(dt);
       if (akisTuru === 'surus') {
@@ -1065,6 +1165,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     kaliteOlc(araMs, oncekiCizildi);
     oncekiCizildi = true;
     renderer.render(sahne, kamera);
+    etiketler.guncelle(kamera, etiketBolgesi());
     tuval.dataset.kare = String((Number(tuval.dataset.kare) || 0) + 1);
     if (ilkKare) {
       ilkKare = false;
@@ -1080,6 +1181,9 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     parcaKaydir,
     akis,
     akisAdimi,
+    etiketAdlari(adlar) {
+      etiketMetinleri = adlar;
+    },
     varyant,
     sifirla() {
       if (mod !== 'dis' && mod !== 'parca') return;
@@ -1100,6 +1204,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     },
     kapat() {
       renderer.setAnimationLoop(null);
+      etiketler.temizle();
       ro.disconnect();
       io.disconnect();
       kontrol.removeEventListener('start', dokunuldu);
