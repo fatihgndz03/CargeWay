@@ -216,6 +216,13 @@ export function CookiesPage() {
         Harita görselleri CARTO sunucularından yüklenir; bu sırada IP adresiniz ve tarayıcı bilgileriniz bu sağlayıcıya
         iletilir.
       </p>
+      <p>
+        Bazı araç sayfalarında üreticinin resmi YouTube videosu yer alabilir. Video, siz oynat düğmesine basana kadar
+        yüklenmez ve YouTube'a hiçbir istek gönderilmez. Bastığınızda video YouTube'un gizlilik geliştirilmiş modundan
+        (youtube-nocookie.com, Google) yüklenir; bu sırada IP adresiniz ve tarayıcı bilgileriniz Google'a iletilir ve
+        YouTube oynatma sırasında tarayıcınızda veri saklayabilir. Ayrıntılar için Google'ın gizlilik politikasına bakın.
+        [Hukuki kontrol: bu üçüncü taraf içerik için ayrıca onay gerekip gerekmediği değerlendirilmeli.]
+      </p>
       <h2>Değişiklikler</h2>
       <p>
         İleride analiz veya benzeri çerezler eklenirse, bu sayfa güncellenecek ve gerekli durumlarda açık rızanız

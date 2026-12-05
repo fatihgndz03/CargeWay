@@ -1,0 +1,13 @@
+# Netlify: deneme sayfaları ve (onaylanana kadar) araç detay sayfaları arama motorlarında listelenmesin
+/deneme/*
+  X-Robots-Tag: noindex
+/en/deneme/*
+  X-Robots-Tag: noindex
+/az/deneme/*
+  X-Robots-Tag: noindex
+/araclar/*
+  X-Robots-Tag: noindex
+/en/araclar/*
+  X-Robots-Tag: noindex
+/az/araclar/*
+  X-Robots-Tag: noindex
