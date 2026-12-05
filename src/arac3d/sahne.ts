@@ -39,6 +39,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { kadrajHesapla, kutuNoktalari } from './kadraj';
 import { aracOlustur, type KapiAdi, type KapiBilgisi } from './govde';
 import {
+  type AkisBolumu,
   type AkisTuru,
   bilesenlerOlustur,
   type Bilesenler,
@@ -82,6 +83,11 @@ export type Sahne = {
   parcaKaydir: (adim: number) => void;
   /** Patlatılmış görünümde enerji akışı animasyonu (sürüş, AC şarj, DC hızlı şarj); null durdurur. */
   akis: (tur: AkisTuru | null) => void;
+  /**
+   * Adım 26 — adım adım anlatım: akış kartındaki `i`. adımın (0'dan) parçaları ve akış yolları öne çıkar,
+   * diğerleri soluklaşır; null tüm akışı yeniden eşit gösterir. Kamera yerinde kalır.
+   */
+  akisAdimi: (i: number | null) => void;
   /** Yerleşim varyantını değiştirir (çekiş türü, soket yeri); sahnedeki bileşenler yeniden kurulur. */
   varyant: (v: Varyant) => void;
   /** Sahneyi ve GPU kaynaklarını temizler. */
@@ -138,6 +144,38 @@ const AKIS_KAMERA: Record<AkisTuru, { egim: number }> = {
   geri: { egim: 0.62 },
   ac: { egim: 0.55 },
   dc: { egim: 0.55 },
+};
+/**
+ * Adım 26 — akış kartındaki 4 maddenin (src/data/parcaBilgileri.ts → AKIS_BILGILERI) sahnedeki karşılığı:
+ * hangi parçalar ve hangi akış yolları öne çıkar. 'tekerlek' = tekerlekler ve aks milleri.
+ * Şarj cihazı (wallbox / istasyon) hiçbir zaman soluklaşmaz; 1. maddede zaten konu odur.
+ */
+type AdimVurgusu = { parcalar: (ParcaAdi | 'tekerlek')[]; bolumler: AkisBolumu[] };
+const AKIS_ADIMLARI: Record<AkisTuru, AdimVurgusu[]> = {
+  surus: [
+    { parcalar: ['batarya'], bolumler: ['batInv'] },
+    { parcalar: ['inverter', 'kablo'], bolumler: ['batInv', 'invMotor'] },
+    { parcalar: ['motor', 'reduktor', 'tekerlek'], bolumler: ['invMotor'] },
+    { parcalar: ['motor', 'inverter', 'batarya', 'kablo'], bolumler: ['invMotor', 'batInv'] },
+  ],
+  geri: [
+    { parcalar: ['tekerlek', 'reduktor', 'motor'], bolumler: [] },
+    { parcalar: ['motor'], bolumler: ['invMotor'] },
+    { parcalar: ['inverter', 'batarya', 'kablo'], bolumler: ['batInv'] },
+    { parcalar: ['batarya'], bolumler: ['batInv'] },
+  ],
+  ac: [
+    { parcalar: [], bolumler: ['sarj'] },
+    { parcalar: ['soket', 'obc', 'kablo'], bolumler: ['soketObc'] },
+    { parcalar: ['obc', 'batarya', 'kablo'], bolumler: ['obcBat'] },
+    { parcalar: ['obc'], bolumler: ['sarj', 'soketObc'] },
+  ],
+  dc: [
+    { parcalar: [], bolumler: ['sarj'] },
+    { parcalar: ['soket', 'kablo'], bolumler: ['sarj', 'soketBat'] },
+    { parcalar: ['batarya', 'kablo'], bolumler: ['soketBat'] },
+    { parcalar: ['batarya', 'sogutma'], bolumler: ['soketBat', 'sogutma'] },
+  ],
 };
 /** Sürüş animasyonunda rotorun dönüş hızı (rad/sn, görsel). */
 const ROTOR_HIZ = 7;
@@ -737,10 +775,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     bilesen.dolumGoster(
       tur === 'surus' ? null : tur === 'geri' ? (azHareket ? GERI_DOLUM.son : GERI_DOLUM.bas) : azHareket ? 0.8 : dolumOrani(tur, 0),
     );
-    const korunan: Object3D[] = bilesen.akisParcalari[tur].map((p) => bilesen.parcalar[p]);
-    // Sürüşte tekerlekler ve aks milleri de akışın parçası
-    if (tahrikAkisi(tur)) korunan.push(...arac.tekerlekler, ...bilesen.kok.children.filter((c) => !c.name));
-    vurguUygula(bilesen.akisParcalari[tur][0], korunan);
+    akisVurgusu(tur, null);
     sec.akisDegisti?.(tur);
     // Kamera: odak noktasına, aynı yatay taraftan (şarjda soket tarafından) sabit eğimle
     const ayar = AKIS_KAMERA[tur];
@@ -776,6 +811,26 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
       }
     }
     odaklan(secim.merkez, secim.yon, secim.mesafe, kartYanda() ? 1 : 0, 2);
+  };
+  /** Akışın tamamını (adim null) ya da yalnızca kartın `adim`. maddesini öne çıkarır (adım 26). */
+  const akisVurgusu = (tur: AkisTuru, adim: number | null) => {
+    const v = adim === null ? null : AKIS_ADIMLARI[tur][adim];
+    const adlar: (ParcaAdi | 'tekerlek')[] = v ? v.parcalar : [...bilesen.akisParcalari[tur], ...(tahrikAkisi(tur) ? (['tekerlek'] as const) : [])];
+    const korunan: Object3D[] = [];
+    for (const a of adlar) {
+      // Tekerlekler ve aks milleri (adsız alt gruplar)
+      if (a === 'tekerlek') korunan.push(...arac.tekerlekler, ...bilesen.kok.children.filter((c) => !c.name));
+      else korunan.push(bilesen.parcalar[a]);
+    }
+    const ilk = adlar.find((a): a is ParcaAdi => a !== 'tekerlek') ?? bilesen.akisParcalari[tur][0];
+    vurguUygula(ilk, korunan);
+    akisCizimi?.vurgula(v ? v.bolumler : null);
+    isaretle();
+  };
+  const akisAdimi = (i: number | null) => {
+    if (!akisTuru || mod !== 'parca') return;
+    const n = AKIS_ADIMLARI[akisTuru].length;
+    akisVurgusu(akisTuru, i === null || i < 0 || i >= n ? null : i);
   };
   const akisKadraji = (tur: AkisTuru, yon: Vector3) => {
     bilesen.kok.updateWorldMatrix(true, true);
@@ -1024,6 +1079,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     parcaSec,
     parcaKaydir,
     akis,
+    akisAdimi,
     varyant,
     sifirla() {
       if (mod !== 'dis' && mod !== 'parca') return;

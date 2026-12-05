@@ -8,6 +8,8 @@ import {
   ChevronRight,
   DoorOpen,
   LogOut,
+  Pause,
+  Play,
   PlugZap,
   Recycle,
   RotateCcw,
@@ -97,7 +99,9 @@ type Ozellikler = {
 };
 
 const PARCALAR = PARCA_SIRASI.map(([ad]) => ad) as ParcaAdi[];
-type AdresDurumu = { gorunum?: 'parcalar' | 'ic'; akis?: AkisTuru; parca?: ParcaAdi; varyant?: Varyant };
+type AdresDurumu = { gorunum?: 'parcalar' | 'ic'; akis?: AkisTuru; adim?: number; parca?: ParcaAdi; varyant?: Varyant };
+/** Adım 26: adım adım anlatımda bir adımın ekranda kalma süresi (ms). */
+const ADIM_SURESI = 4500;
 const icinde = <T extends string>(liste: readonly T[], d: string | null): T | undefined =>
   d !== null && (liste as readonly string[]).includes(d) ? (d as T) : undefined;
 
@@ -108,6 +112,9 @@ function adresiOku(varyantSecimi: boolean, varsayilan: Varyant): AdresDurumu {
   const d: AdresDurumu = { gorunum: icinde(['parcalar', 'ic'] as const, p.get('gorunum')) };
   if (d.gorunum === 'parcalar') {
     d.akis = icinde(AKISLAR.map((a) => a.ad), p.get('akis'));
+    // Adım 26: ?adim=2 → kartın 2. maddesi (adreste 1'den başlar)
+    const adim = Number(p.get('adim'));
+    if (d.akis && Number.isInteger(adim) && adim >= 1 && adim <= 4) d.adim = adim - 1;
     if (!d.akis) d.parca = icinde(PARCALAR, p.get('parca'));
   }
   if (varyantSecimi) {
@@ -118,7 +125,7 @@ function adresiOku(varyantSecimi: boolean, varsayilan: Varyant): AdresDurumu {
   return d;
 }
 
-const ADRES_ANAHTARLARI = ['gorunum', 'akis', 'parca', 'cekis', 'soket'];
+const ADRES_ANAHTARLARI = ['gorunum', 'akis', 'adim', 'parca', 'cekis', 'soket'];
 
 /**
  * Temsili 3D araç görünümü: 360° çevirme, içeri girme, patlatılmış görünüm, parça kartları,
@@ -142,6 +149,11 @@ export default function Arac3dGorunum({
   const [mod, setMod] = useState<Mod>('dis');
   const [secili, setSecili] = useState<ParcaAdi | null>(null);
   const [akis, setAkis] = useState<AkisTuru | null>(null);
+  // Adım 26: akış kartında seçili madde (0'dan; null = tüm akış) ve otomatik ilerleme
+  const [adim, setAdim] = useState<number | null>(null);
+  const [oynuyor, setOynuyor] = useState(false);
+  const bekleyenAdim = useRef<number | null>(null);
+  const akisKartiRef = useRef<HTMLElement>(null);
   // Adım 14: adresten geri yüklenecek görünüm (yalnızca ilk açılışta okunur)
   const [adres] = useState<AdresDurumu>(() => (adresteSakla ? adresiOku(varyantSecimi, baslangic ?? VARSAYILAN) : {}));
   const bekleyen = useRef<AdresDurumu | null>(adres.gorunum ? adres : null);
@@ -168,7 +180,13 @@ export default function Arac3dGorunum({
             hazir: () => setDurum('hazir'),
             modDegisti: setMod,
             parcaSecildi: setSecili,
-            akisDegisti: setAkis,
+            akisDegisti: (t) => {
+              setAkis(t);
+              // Yeni akış (ya da yerleşim değişince yeniden kurulan akış) tümüyle başlar
+              setAdim(t ? bekleyenAdim.current : null);
+              bekleyenAdim.current = null;
+              setOynuyor(false);
+            },
           });
         })
         .catch(() => {
@@ -228,8 +246,10 @@ export default function Arac3dGorunum({
       bekleyen.current = null;
     } else if (mod === 'dis') s.parcalar(true);
     else if (mod === 'parca') {
-      if (b.akis) s.akis(b.akis);
-      else if (b.parca) s.parcaSec(b.parca);
+      if (b.akis) {
+        bekleyenAdim.current = b.adim ?? null;
+        s.akis(b.akis);
+      } else if (b.parca) s.parcaSec(b.parca);
       bekleyen.current = null;
     }
   }, [durum, mod]);
@@ -242,8 +262,10 @@ export default function Arac3dGorunum({
     if (mod === 'ic') p.set('gorunum', 'ic');
     if (mod === 'parca') {
       p.set('gorunum', 'parcalar');
-      if (akis) p.set('akis', akis);
-      else if (secili) p.set('parca', secili);
+      if (akis) {
+        p.set('akis', akis);
+        if (adim !== null) p.set('adim', String(adim + 1));
+      } else if (secili) p.set('parca', secili);
     }
     if (varyantSecimi && (varyant.cekis !== VARSAYILAN.cekis || varyant.soket !== VARSAYILAN.soket)) {
       p.set('cekis', varyant.cekis);
@@ -254,10 +276,50 @@ export default function Arac3dGorunum({
     if (yeni !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
       window.history.replaceState(window.history.state, '', yeni);
     }
-  }, [adresteSakla, durum, mod, akis, secili, varyant, varyantSecimi]);
+  }, [adresteSakla, durum, mod, akis, adim, secili, varyant, varyantSecimi]);
 
   const bilgi = secili ? PARCA_BILGILERI[dil][secili] : null;
   const akisBilgi = akis ? AKIS_BILGILERI[dil][akis] : null;
+  const adimSayisi = akisBilgi?.adimlar.length ?? 0;
+
+  // Adım 26: seçili adımı sahneye ilet (parçalar ve akış yolları öne çıkar)
+  useEffect(() => {
+    if (akis) sahneRef.current?.akisAdimi(adim);
+  }, [akis, adim]);
+
+  // Adım 26: masaüstünde kart kendi içinde kayar → seçili madde kartın görünen alanına gelsin
+  // (yalnızca kartın içi kaydırılır; mobilde sayfa kaydırılmaz, ziyaretçi sahneye bakıyor olabilir)
+  useEffect(() => {
+    const kart = akisKartiRef.current;
+    if (adim === null || !kart || !window.matchMedia('(min-width: 640px)').matches) return;
+    const d = kart.querySelectorAll<HTMLElement>('[data-akis-adimi]')[adim];
+    if (!d) return;
+    const ust = d.getBoundingClientRect().top - kart.getBoundingClientRect().top + kart.scrollTop;
+    if (ust < kart.scrollTop || ust + d.offsetHeight > kart.scrollTop + kart.clientHeight) {
+      kart.scrollTo({ top: Math.max(0, ust - 12), behavior: 'smooth' });
+    }
+  }, [adim]);
+
+  // Adım 26: "Adım adım izle" — maddeler sırayla öne çıkar, sondan başa sarar
+  useEffect(() => {
+    if (!oynuyor || !adimSayisi) return;
+    const z = window.setTimeout(() => setAdim((a) => (a === null ? 0 : (a + 1) % adimSayisi)), ADIM_SURESI);
+    return () => window.clearTimeout(z);
+  }, [oynuyor, adim, adimSayisi]);
+  const adimAdimDegistir = () => {
+    if (oynuyor) setOynuyor(false);
+    else {
+      setOynuyor(true);
+      // Başlarken ilk adım (ya da seçili adım) hemen görünsün
+      setAdim((a) => a ?? 0);
+      // Mobilde kart sahnenin altında: izlemek için sahneye kaydır (kart yanda değilse)
+      const kap = kapRef.current?.parentElement;
+      if (kap && window.matchMedia('(max-width: 639px)').matches) {
+        const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        kap.scrollIntoView({ block: 'start', behavior: azHareket ? 'auto' : 'smooth' });
+      }
+    }
+  };
   const varyantSec = (v: Varyant) => {
     setVaryant(v);
     sahneRef.current?.varyant(v);
@@ -266,7 +328,7 @@ export default function Arac3dGorunum({
   return (
     <>
     <div className="relative mt-8">
-      <div className="relative rounded-2xl border border-gray-800 bg-black overflow-hidden aspect-[4/5] sm:aspect-[16/9]">
+      <div className="relative scroll-mt-20 rounded-2xl border border-gray-800 bg-black overflow-hidden aspect-[4/5] sm:aspect-[16/9]">
         <div
           ref={kapRef}
           className="absolute inset-0 cursor-grab active:cursor-grabbing"
@@ -338,9 +400,25 @@ export default function Arac3dGorunum({
           </div>
         )}
 
+        {/* Adım 26: mobilde akış kartı sahnenin altında kalır → seçili adım sahnenin içinde de yazılı */}
+        {durum === 'hazir' && mod === 'parca' && akisBilgi && adim !== null && (
+          <p
+            className="sm:hidden pointer-events-none absolute bottom-3 left-3 right-3 rounded-xl border border-green-500/40 bg-black/80 px-3 py-1.5 text-xs text-gray-200"
+            aria-hidden
+            data-adim-yazisi
+          >
+            {/* İç öğe kırpılır: dış öğenin dolgusunda 3. satırın ucu görünmesin */}
+            <span className="line-clamp-2">
+              <span className="font-bold text-green-400">
+                {adim + 1}/{adimSayisi}
+              </span>{' '}
+              {akisBilgi.adimlar[adim]}
+            </span>
+          </p>
+        )}
         {durum === 'hazir' && mod !== 'gecis' && (
           <p
-            className="pointer-events-none absolute bottom-3 left-3 sm:left-1/2 sm:-translate-x-1/2 right-3 sm:right-auto sm:w-max sm:max-w-[60%] text-center rounded-full bg-black/70 px-3 py-1 text-xs text-gray-400 border border-gray-800"
+            className={`${mod === 'parca' && akis && adim !== null ? 'hidden sm:block ' : ''}pointer-events-none absolute bottom-3 left-3 sm:left-1/2 sm:-translate-x-1/2 right-3 sm:right-auto sm:w-max sm:max-w-[60%] text-center rounded-full bg-black/70 px-3 py-1 text-xs text-gray-400 border border-gray-800`}
             aria-live="polite"
           >
             {mod === 'ic' ? m.ipucuIc : mod === 'parca' ? (secili ? m.ipucuParcaSecili : m.ipucuParca) : m.ipucu}
@@ -415,6 +493,7 @@ export default function Arac3dGorunum({
       {/* Enerji akışı kartı: parça kartıyla aynı yerde */}
       {mod === 'parca' && akis && akisBilgi && (
         <section
+          ref={akisKartiRef}
           className="mt-4 sm:mt-0 sm:absolute sm:right-3 sm:top-14 sm:w-80 sm:max-h-[calc(100%-8rem)] overflow-y-auto rounded-2xl border border-gray-700 bg-gray-950/90 sm:backdrop-blur-sm p-4 shadow-xl"
           aria-live="polite"
           aria-labelledby="akis-karti-baslik"
@@ -434,16 +513,62 @@ export default function Arac3dGorunum({
               <X className="h-4 w-4" />
             </button>
           </div>
-          <ol className="mt-3 space-y-2 text-sm text-gray-300">
-            {akisBilgi.adimlar.map((a, i) => (
-              <li key={a} className="flex gap-2">
-                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gray-800 text-xs font-bold text-green-400">
-                  {i + 1}
-                </span>
-                <span>{a}</span>
-              </li>
-            ))}
+          {/* Adım 26: maddeler düğme — dokununca o adımın parçaları ve akış yolları sahnede öne çıkar */}
+          <ol className="mt-3 space-y-1 text-sm text-gray-300">
+            {akisBilgi.adimlar.map((a, i) => {
+              const aktif = adim === i;
+              const sonuk = adim !== null && !aktif;
+              return (
+                <li key={a}>
+                  <button
+                    type="button"
+                    data-akis-adimi
+                    aria-pressed={aktif}
+                    onClick={() => {
+                      setOynuyor(false);
+                      setAdim(aktif ? null : i);
+                    }}
+                    className={`-mx-1.5 flex w-[calc(100%+0.75rem)] gap-2 rounded-lg border px-1.5 py-1 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-300 ${
+                      aktif ? 'border-green-500/60 bg-green-500/10 text-white' : 'border-transparent hover:bg-gray-800/60'
+                    } ${sonuk ? 'text-gray-400' : ''}`}
+                  >
+                    <span
+                      className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                        aktif ? 'bg-green-500 text-black' : 'bg-gray-800 text-green-400'
+                      }`}
+                    >
+                      {i + 1}
+                    </span>
+                    <span>{a}</span>
+                  </button>
+                </li>
+              );
+            })}
           </ol>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={adimAdimDegistir}
+              aria-pressed={oynuyor}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-700 px-2.5 py-1.5 text-xs font-semibold text-gray-200 hover:border-green-500 hover:text-green-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-300"
+            >
+              {oynuyor ? <Pause className="h-3.5 w-3.5" aria-hidden /> : <Play className="h-3.5 w-3.5" aria-hidden />}
+              {oynuyor ? m.adimDuraklat : m.adimAdimIzle}
+            </button>
+            {adim !== null && (
+              <button
+                type="button"
+                onClick={() => {
+                  setOynuyor(false);
+                  setAdim(null);
+                }}
+                className="rounded-lg px-2 py-1.5 text-xs font-semibold text-gray-400 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-green-300"
+              >
+                {m.adimTumu}
+              </button>
+            )}
+          </div>
+          {adim === null && !oynuyor && <p className="mt-1.5 text-xs text-gray-500">{m.adimIpucu}</p>}
           {(akis === 'ac' || akis === 'dc') && <SoketPimleri akim={akis} />}
           {akisEki?.[akis] && (
             <p className="mt-3 rounded-lg border border-green-500/30 bg-green-500/5 p-2.5 text-xs text-gray-200" data-akis-eki>

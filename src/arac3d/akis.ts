@@ -23,7 +23,7 @@ import {
   TubeGeometry,
   Vector3,
 } from 'three';
-import type { AkisYolu } from './bilesenler';
+import type { AkisBolumu, AkisYolu } from './bilesenler';
 
 export const AKIM_RENGI = { ac: 0xfbbf24, dc: 0x22c55e, sogutma: 0x22d3ee } as const;
 export type AkimTuru = keyof typeof AKIM_RENGI;
@@ -43,8 +43,16 @@ export type AkisCizimi = {
   kok: Group;
   /** `dt` saniye ilerletir (azHareket açıksa işaretler yerinde durur). */
   guncelle: (dt: number) => void;
+  /**
+   * Adım 26: yalnızca bu bölümlerdeki işaretler tam boyda kalır, diğerleri küçülüp sönükleşir
+   * (adım adım anlatım); null hepsini eski hâline getirir.
+   */
+  vurgula: (bolumler: readonly AkisBolumu[] | null) => void;
   temizle: () => void;
 };
+
+/** Adım 26: vurgulanmayan bölümdeki işaretlerin boyut çarpanı (görsel). */
+const SONUK_OLCEK = 0.38;
 
 /** Bir yoldaki işaret yoğunluğu (metre başına) ve hızı (m/sn). */
 export type AkisTempo = { yogunluk: number; hiz: number };
@@ -58,7 +66,7 @@ function parcacikAkis(yollar: AkisYolu[], tempo: AkisTempo): AkisCizimi {
   kok.name = 'akis';
   const geo = new SphereGeometry(0.03, 12, 8);
   const haleGeo = new SphereGeometry(0.06, 12, 8);
-  type Isaret = { egri: CatmullRomCurve3; uz: number; u: number; hiz: number; boyut: number };
+  type Isaret = { egri: CatmullRomCurve3; uz: number; u: number; hiz: number; boyut: number; bolum: AkisBolumu; carpan: number };
   const gruplar: { cekirdek: InstancedMesh; hale: InstancedMesh; isaretler: Isaret[] }[] = [];
   const malzemeler: MeshBasicMaterial[] = [];
   for (const akim of ['ac', 'dc', 'sogutma'] as const) {
@@ -67,7 +75,7 @@ function parcacikAkis(yollar: AkisYolu[], tempo: AkisTempo): AkisCizimi {
     for (const y of yollar.filter((y) => y.akim === akim)) {
       const uz = y.egri.getLength();
       const n = Math.max(2, Math.round(uz * tempo.yogunluk * gor.yogunluk));
-      for (let i = 0; i < n; i++) isaretler.push({ egri: y.egri, uz, u: i / n, hiz: tempo.hiz * gor.hiz, boyut: gor.boyut });
+      for (let i = 0; i < n; i++) isaretler.push({ egri: y.egri, uz, u: i / n, hiz: tempo.hiz * gor.hiz, boyut: gor.boyut, bolum: y.bolum, carpan: 1 });
     }
     if (!isaretler.length) continue;
     const renk = new Color(AKIM_RENGI[akim]);
@@ -97,7 +105,7 @@ function parcacikAkis(yollar: AkisYolu[], tempo: AkisTempo): AkisCizimi {
         s.u = (s.u + (dt * s.hiz) / s.uz) % 1;
         s.egri.getPointAt(s.u, p);
         // Uçlarda küçülerek belirir / kaybolur
-        const olcek = s.boyut * Math.min(1, s.u / 0.06, (1 - s.u) / 0.06);
+        const olcek = s.boyut * s.carpan * Math.min(1, s.u / 0.06, (1 - s.u) / 0.06);
         mt.makeScale(olcek, olcek, olcek).setPosition(p);
         g.cekirdek.setMatrixAt(i, mt);
         g.hale.setMatrixAt(i, mt);
@@ -107,9 +115,15 @@ function parcacikAkis(yollar: AkisYolu[], tempo: AkisTempo): AkisCizimi {
     }
   };
   guncelle(0);
+  const vurgula = (bolumler: readonly AkisBolumu[] | null) => {
+    for (const g of gruplar) for (const s of g.isaretler) s.carpan = !bolumler || bolumler.includes(s.bolum) ? 1 : SONUK_OLCEK;
+    // Hareket azaltılmışsa döngü işaretleri ilerletmez; yeni boyutlar hemen yazılsın
+    guncelle(0);
+  };
   return {
     kok,
     guncelle,
+    vurgula,
     temizle() {
       geo.dispose();
       haleGeo.dispose();
@@ -140,7 +154,7 @@ function seritAkis(yollar: AkisYolu[], tempo: AkisTempo): AkisCizimi {
     ctx.fillRect(0, 0, 64, 4);
   }
   const anaDoku = new CanvasTexture(tuval);
-  const parcalar: { mz: MeshBasicMaterial; geo: TubeGeometry; uz: number }[] = [];
+  const parcalar: { mz: MeshBasicMaterial; geo: TubeGeometry; uz: number; bolum: AkisBolumu }[] = [];
   for (const y of yollar) {
     const uz = y.egri.getLength();
     const doku = anaDoku.clone();
@@ -160,7 +174,7 @@ function seritAkis(yollar: AkisYolu[], tempo: AkisTempo): AkisCizimi {
     const m = new Mesh(geo, mz);
     m.raycast = () => {};
     kok.add(m);
-    parcalar.push({ mz, geo, uz });
+    parcalar.push({ mz, geo, uz, bolum: y.bolum });
   }
   const guncelle = (dt: number) => {
     for (const p of parcalar) {
@@ -168,9 +182,13 @@ function seritAkis(yollar: AkisYolu[], tempo: AkisTempo): AkisCizimi {
       if (d) d.offset.x -= dt * tempo.hiz * tempo.yogunluk;
     }
   };
+  const vurgula = (bolumler: readonly AkisBolumu[] | null) => {
+    for (const p of parcalar) p.mz.opacity = !bolumler || bolumler.includes(p.bolum) ? 1 : 0.2;
+  };
   return {
     kok,
     guncelle,
+    vurgula,
     temizle() {
       for (const p of parcalar) {
         p.mz.alphaMap?.dispose();

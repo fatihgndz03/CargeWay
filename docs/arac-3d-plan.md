@@ -39,6 +39,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 23. Şarj akışlarında batarya doluluk şeridi: tüm modüller aynı anda dolar (%10 → %80 döngü); DC daha hızlı ve sona doğru yavaşlar, AC düz.
 - [x] 24. Geri kazanım (rejeneratif frenleme) akışı: motor → inverter → batarya, aynı kablolarda ters yön; tekerlekler döngü boyunca yavaşlar, batarya şeridi biraz yükselir; TR/EN/AZ kart.
 - [x] 25. Soğutma sıvısı akışı: sürüşte, geri kazanımda ve DC hızlı şarjda camgöbeği, daha küçük/yavaş işaretler soğutma hattında dolaşır (AC şarjda karşılaştırma için yok); kartta lejant.
+- [x] 26. Akış kartında adım adım anlatım: kartın maddeleri düğme; seçilen maddenin parçaları ve akış yolları sahnede öne çıkar, diğerleri soluklaşır; "Adım adım izle" ile maddeler sırayla ilerler; mobilde seçili madde sahnenin içinde de yazılı; `?adim=2` adreste.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -503,3 +504,16 @@ Ekran: `arac-3d-ekran/2026-12-05-adim24-geri-kazanim-4x4-masaustu.webp`, `…-mo
 3. Soğutma yollarını kadraja almak → radyatör aracın ön ucunda olduğundan arka soketli DC görünümünde kamera aracın tamamını sığdırmak için uzaklaşırdı (şarj cihazı ve soket küçülür) → kadraj dışı bırakıldı (kablolarla aynı kural); hatlar kenardan taşabilir, akış parçaları ekranda.
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; 3D parçası tembel gzip 171,16 kB, +0,11 kB). Playwright (swiftshader): DC 1366 arka sol soket, sürüş 1366 önden çekiş, DC 390 ön sağ soket; AC'de lejant iki öğe — konsol hatası 0, taşma 0.
 Ekran: `arac-3d-ekran/2026-12-05-adim25-sogutma-dc-masaustu.webp`, `…-sogutma-surus-onden-cekis.webp`, `…-sogutma-dc-mobil.webp`.
+
+### 2026-12-05 (3) — Adım 26: adım adım anlatım
+**Durum:** SORULAR.md'de yeni yanıt yok (22–33); `veriler/` içinde yeni veri yok.
+**Neden:** akış kartlarında 4 madde var ama sahnede hepsi aynı anda oynuyordu; "akım soketten OBC'ye gider" maddesini okuyan ziyaretçi sahnede hangi parçanın OBC olduğunu, hangi ışıkların o maddeye ait olduğunu ayıramıyordu.
+**Yapılan:** `bilesenler.ts`: her akış yoluna `bolum` etiketi (sarj, soketObc, obcBat, soketBat, batInv, invMotor, sogutma). `akis.ts`: `vurgula(bolumler)` — seçili bölümdeki işaretler tam boy, diğerleri %38 boyda (şerit yönteminde saydamlık). `sahne.ts`: `AKIS_ADIMLARI` tablosu (her akışın 4 maddesi → parçalar + yollar) ve `akisAdimi(i)`; vurgu mevcut "soluk" yöntemiyle; kamera yerinde kalır. Kart: maddeler düğme (`aria-pressed`), seçili madde yeşil çerçeveli; "Adım adım izle / Duraklat" (4,5 sn'de bir ilerler, sondan başa sarar) ve "Tüm akışı göster". Mobilde kart sahnenin altında kaldığı için seçili madde sahnenin altında 2 satırlık yazı olarak da görünüyor; "Adım adım izle"ye basınca sayfa sahneye kayar. Masaüstünde kart kendi içinde kayıyorsa seçili madde görünür alana gelir (sayfa kaydırılmaz). Adres: `?akis=ac&adim=2`. Yeni sayı / iddia yok; metinler mevcut kart maddeleri.
+**Değerlendirilen / denenen:**
+1. Otomatik ilerlemenin akış açılınca kendiliğinden başlaması → reddedildi: kartı okurken vurgu değişmesi dikkat dağıtıyor; varsayılan "tüm akış", ilerleme isteğe bağlı.
+2. Her maddede kameranın o parçaya gitmesi → yapılmadı: 4,5 sn'de bir kamera hareketi baş döndürücü ve kadraj (adım 12) zaten akış parçalarının hepsini gösteriyor; yalnızca vurgu değişiyor.
+3. Vurgulanmayan yolların işaretlerini tamamen gizlemek ↔ küçültmek → küçültme seçildi: akışın bütünü (nereden gelip nereye gittiği) kaybolmuyor.
+4. Mobilde sahne içi yazı 3 satır → "Aracı birleştir" düğmesiyle çakıştı (ekran görüntüsü); 2 satıra kırpıldı, kırpma iç öğede (dolgu alanında 3. satır ucu görünüyordu).
+**Bilinen sınır:** telefonda arkadan itişli sürüş / geri kazanımda motor kadrajın kenarında küçük kalıyor (kadraj tüm tekerlekleri sığdırıyor) — sonraki adım adayı.
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; ana paket gzip 93,84 kB, +0,24 kB TR/EN/AZ metinleri; 3D parçası tembel 171,58 kB). Playwright (swiftshader): 1366 AC 2. adım, sürüş 3. adım, EN DC 4. adım; 390 geri kazanım "Adım adım izle" (2. adıma kendiliğinden geçti, sahneye kaydı), önden çekiş + ön sağ soket AC 3. adım; madde düğmesine iki kez basınca seçim kalkıyor, adres güncelleniyor — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-05-adim26-ac-adim2-masaustu.webp`, `…-surus-adim3-masaustu.webp`, `…-geri-adim-adim-mobil.webp`, `…-ac-adim3-onden-mobil.webp`.

@@ -63,7 +63,12 @@ export const VARSAYILAN_VARYANT: Varyant = { cekis: 'arka', soket: 'arkaSol' };
 
 /** Adım 6 — enerji akışı animasyonları: AC = alternatif akım, DC = doğru akım. */
 export type AkisTuru = 'surus' | 'geri' | 'ac' | 'dc';
-export type AkisYolu = { egri: CatmullRomCurve3; akim: 'ac' | 'dc' | 'sogutma' };
+/**
+ * Adım 26: yolun akıştaki bölümü — adım adım anlatımda o adıma ait yollar öne çıkar
+ * (sarj = şarj cihazından sokete giden kablo).
+ */
+export type AkisBolumu = 'sarj' | 'soketObc' | 'obcBat' | 'soketBat' | 'batInv' | 'invMotor' | 'sogutma';
+export type AkisYolu = { egri: CatmullRomCurve3; akim: 'ac' | 'dc' | 'sogutma'; bolum: AkisBolumu };
 
 /** Sürüş animasyonunda dönen nesne: kendi z ekseni etrafında, rotor hızına göre oranla. */
 type Donen = { nesne: Object3D; oran: number };
@@ -823,27 +828,27 @@ export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilese
   // Akış yolları ve akışta yer alan parçalar.
   // Adım 25: sürüşte, geri kazanımda ve DC hızlı şarjda soğutma sıvısı da dolaşır (ısı radyatöre taşınır);
   // yavaş AC şarjda karşılaştırma için gösterilmez.
-  const sogutmaAkisi = sogutmaYollari.map((e) => ({ egri: e, akim: 'sogutma' as const }));
+  const sogutmaAkisi = sogutmaYollari.map((e) => ({ egri: e, akim: 'sogutma' as const, bolum: 'sogutma' as const }));
   const akisYollari: Record<AkisTuru, AkisYolu[]> = {
     surus: [
-      ...yollar.batInv.map((e) => ({ egri: e, akim: 'dc' as const })),
-      ...yollar.invMotor.map((e) => ({ egri: e, akim: 'ac' as const })),
+      ...yollar.batInv.map((e) => ({ egri: e, akim: 'dc' as const, bolum: 'batInv' as const })),
+      ...yollar.invMotor.map((e) => ({ egri: e, akim: 'ac' as const, bolum: 'invMotor' as const })),
       ...sogutmaAkisi,
     ],
     // Adım 24: rejeneratif frenleme — aynı kablolar, ters yön: motor (AC üretir) → inverter → batarya (DC)
     geri: [
-      ...yollar.invMotor.map((e) => ({ egri: egri([...e.points].reverse()), akim: 'ac' as const })),
-      ...yollar.batInv.map((e) => ({ egri: egri([...e.points].reverse()), akim: 'dc' as const })),
+      ...yollar.invMotor.map((e) => ({ egri: egri([...e.points].reverse()), akim: 'ac' as const, bolum: 'invMotor' as const })),
+      ...yollar.batInv.map((e) => ({ egri: egri([...e.points].reverse()), akim: 'dc' as const, bolum: 'batInv' as const })),
       ...sogutmaAkisi,
     ],
     ac: [
-      { egri: sarjYollari.ac, akim: 'ac' },
-      { egri: yollar.soketObc, akim: 'ac' },
-      { egri: yollar.obcBat, akim: 'dc' },
+      { egri: sarjYollari.ac, akim: 'ac', bolum: 'sarj' },
+      { egri: yollar.soketObc, akim: 'ac', bolum: 'soketObc' },
+      { egri: yollar.obcBat, akim: 'dc', bolum: 'obcBat' },
     ],
     dc: [
-      { egri: sarjYollari.dc, akim: 'dc' },
-      { egri: yollar.soketBat, akim: 'dc' },
+      { egri: sarjYollari.dc, akim: 'dc', bolum: 'sarj' },
+      { egri: yollar.soketBat, akim: 'dc', bolum: 'soketBat' },
       ...sogutmaAkisi,
     ],
   };
