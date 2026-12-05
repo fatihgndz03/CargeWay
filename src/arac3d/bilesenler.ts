@@ -62,7 +62,7 @@ export type Varyant = { cekis: Cekis; soket: SoketYeri };
 export const VARSAYILAN_VARYANT: Varyant = { cekis: 'arka', soket: 'arkaSol' };
 
 /** Adım 6 — enerji akışı animasyonları: AC = alternatif akım, DC = doğru akım. */
-export type AkisTuru = 'surus' | 'ac' | 'dc';
+export type AkisTuru = 'surus' | 'geri' | 'ac' | 'dc';
 export type AkisYolu = { egri: CatmullRomCurve3; akim: 'ac' | 'dc' };
 
 /** Sürüş animasyonunda dönen nesne: kendi z ekseni etrafında, rotor hızına göre oranla. */
@@ -826,6 +826,11 @@ export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilese
       ...yollar.batInv.map((e) => ({ egri: e, akim: 'dc' as const })),
       ...yollar.invMotor.map((e) => ({ egri: e, akim: 'ac' as const })),
     ],
+    // Adım 24: rejeneratif frenleme — aynı kablolar, ters yön: motor (AC üretir) → inverter → batarya (DC)
+    geri: [
+      ...yollar.invMotor.map((e) => ({ egri: egri([...e.points].reverse()), akim: 'ac' as const })),
+      ...yollar.batInv.map((e) => ({ egri: egri([...e.points].reverse()), akim: 'dc' as const })),
+    ],
     ac: [
       { egri: sarjYollari.ac, akim: 'ac' },
       { egri: yollar.soketObc, akim: 'ac' },
@@ -838,12 +843,15 @@ export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilese
   };
   const akisParcalari: Record<AkisTuru, ParcaAdi[]> = {
     surus: ['batarya', 'inverter', 'motor', 'reduktor', 'kablo'],
+    geri: ['motor', 'inverter', 'batarya', 'reduktor', 'kablo'],
     ac: ['batarya', 'obc', 'soket', 'kablo'],
     dc: ['batarya', 'soket', 'kablo'],
   };
   const tahrikMerkezi = motorlar.reduce((t, M) => t.add(statorPatlak(M)), new Vector3()).divideScalar(motorlar.length);
+  const surusMerkezi = new Vector3(motorlar.length > 1 ? 0 : tahrikMerkezi.x * 0.75, 0.75, 0.1);
   const akisMerkezi: Record<AkisTuru, Vector3> = {
-    surus: new Vector3(motorlar.length > 1 ? 0 : tahrikMerkezi.x * 0.75, 0.75, 0.1),
+    surus: surusMerkezi,
+    geri: surusMerkezi.clone(),
     ac: new Vector3(cihazYer.x * 0.5, 0.75, sz * 0.7),
     dc: new Vector3(cihazYer.x * 0.5, 0.8, sz * 0.7),
   };

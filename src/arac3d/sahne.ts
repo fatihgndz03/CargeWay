@@ -127,6 +127,7 @@ const AKIS_YONTEMI: 'parcacik' | 'serit' = 'parcacik';
 const DOLUM_DONGU: Record<'ac' | 'dc', { sure: number }> = { ac: { sure: 8 }, dc: { sure: 3.2 } };
 const AKIS_TEMPO: Record<AkisTuru, AkisTempo> = {
   surus: { yogunluk: 7, hiz: 0.9 },
+  geri: { yogunluk: 5, hiz: 0.7 },
   ac: { yogunluk: 4, hiz: 0.45 },
   dc: { yogunluk: 10, hiz: 1.3 },
 };
@@ -134,11 +135,20 @@ const AKIS_TEMPO: Record<AkisTuru, AkisTempo> = {
 const YUKARI = new Vector3(0, 1, 0);
 const AKIS_KAMERA: Record<AkisTuru, { egim: number }> = {
   surus: { egim: 0.62 },
+  geri: { egim: 0.62 },
   ac: { egim: 0.55 },
   dc: { egim: 0.55 },
 };
 /** Sürüş animasyonunda rotorun dönüş hızı (rad/sn, görsel). */
 const ROTOR_HIZ = 7;
+/**
+ * Adım 24 — geri kazanım (rejeneratif frenleme) döngüsü (saniye; temsili): tekerlekler ve rotor
+ * sürüş hızından yavaşlayarak döner, döngü başa sarar. Batarya şeridi bu sürede biraz yükselir.
+ */
+const GERI_DONGU = 4.5;
+const GERI_DOLUM = { bas: 0.5, son: 0.56 } as const;
+/** Tekerleğin dönen bir akış (sürüş / geri kazanım) olup olmadığı. */
+const tahrikAkisi = (t: AkisTuru | null): t is 'surus' | 'geri' => t === 'surus' || t === 'geri';
 
 /**
  * Zemin gölgesi: gerçek gölge haritası yerine tuvalde çizilen yumuşak radyal leke.
@@ -721,20 +731,22 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     akisTuru = tur;
     akisCizimi = akisCiz(bilesen.akisYollari[tur], AKIS_TEMPO[tur], AKIS_YONTEMI);
     bilesen.kok.add(akisCizimi.kok);
-    cihazGoster(tur === 'surus' ? null : tur);
+    cihazGoster(tahrikAkisi(tur) ? null : tur);
     dolumZamani = 0;
-    // Hareket azaltılmışsa şerit sabit (%80'de) durur
-    bilesen.dolumGoster(tur === 'surus' ? null : azHareket ? 0.8 : dolumOrani(tur, 0));
+    // Hareket azaltılmışsa şerit sabit (%80'de; geri kazanımda döngü sonunda) durur
+    bilesen.dolumGoster(
+      tur === 'surus' ? null : tur === 'geri' ? (azHareket ? GERI_DOLUM.son : GERI_DOLUM.bas) : azHareket ? 0.8 : dolumOrani(tur, 0),
+    );
     const korunan: Object3D[] = bilesen.akisParcalari[tur].map((p) => bilesen.parcalar[p]);
     // Sürüşte tekerlekler ve aks milleri de akışın parçası
-    if (tur === 'surus') korunan.push(...arac.tekerlekler, ...bilesen.kok.children.filter((c) => !c.name));
+    if (tahrikAkisi(tur)) korunan.push(...arac.tekerlekler, ...bilesen.kok.children.filter((c) => !c.name));
     vurguUygula(bilesen.akisParcalari[tur][0], korunan);
     sec.akisDegisti?.(tur);
     // Kamera: odak noktasına, aynı yatay taraftan (şarjda soket tarafından) sabit eğimle
     const ayar = AKIS_KAMERA[tur];
     const merkez = bilesen.akisMerkezi[tur];
     const yon = kamera.position.clone().sub(kontrol.target);
-    if (tur === 'surus') {
+    if (tahrikAkisi(tur)) {
       // Redüktör dişlileri +z tarafında: o yandan, biraz arkadan/önden
       yon.set(merkez.x >= 0 ? 0.35 : -0.35, 0, 1);
     } else {
@@ -757,7 +769,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
           const egim = ayar.egim + egimEk;
           y.multiplyScalar(Math.cos(egim)).setY(Math.sin(egim));
           // Şarjda soket kameraya dönük kalsın
-          if (tur !== 'surus' && y.x * bilesen.soketYonu.x + y.z * bilesen.soketYonu.z <= 0.15) continue;
+          if (!tahrikAkisi(tur) && y.x * bilesen.soketYonu.x + y.z * bilesen.soketYonu.z <= 0.15) continue;
           const k = akisKadraji(tur, y);
           if (k.mesafe < secim.mesafe * 0.97) secim = { yon: y, ...k };
         }
@@ -771,7 +783,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
       // Kablolar ve soğutma tüm araca yayılır; kadrajı akış yolları belirlesin
       .filter((p) => p !== 'kablo')
       .map((p) => bilesen.parcalar[p]);
-    if (tur !== 'surus') nesneler.push(bilesen.sarjCihazi[tur]);
+    if (!tahrikAkisi(tur)) nesneler.push(bilesen.sarjCihazi[tur]);
     else nesneler.push(...arac.tekerlekler);
     const noktalar = kutuNoktalari(nesneler);
     for (const y of bilesen.akisYollari[tur]) {
@@ -968,6 +980,14 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
         bilesen.donder(a);
         // Tekerlek: redüktör oranıyla (12/26) — görsel
         arac.donder(a * (12 / 26));
+      } else if (akisTuru === 'geri') {
+        // Araç yavaşlarken tekerlekler motoru çevirir: hız döngü boyunca düşer, şerit biraz yükselir
+        dolumZamani += dt;
+        const p = (dolumZamani % GERI_DONGU) / GERI_DONGU;
+        const a = ROTOR_HIZ * (1 - 0.8 * p) * dt;
+        bilesen.donder(a);
+        arac.donder(a * (12 / 26));
+        bilesen.dolumGoster(GERI_DOLUM.bas + (GERI_DOLUM.son - GERI_DOLUM.bas) * p);
       } else if (akisTuru) {
         dolumZamani += dt;
         bilesen.dolumGoster(dolumOrani(akisTuru, dolumZamani));

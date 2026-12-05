@@ -260,7 +260,7 @@ const tr = {
     yerlesimNotu:
       'Seçili yerleşim genel bir düzeni temsil eder; parça konumu, sayısı ve boyutu araçtan araca değişir.',
     akisBaslik: 'Nasıl çalışır?',
-    akisAdlari: { surus: 'Sürüş', ac: 'AC şarj', dc: 'DC hızlı şarj' },
+    akisAdlari: { surus: 'Sürüş', geri: 'Geri kazanım', ac: 'AC şarj', dc: 'DC hızlı şarj' },
     akisDurdur: 'Animasyonu durdur',
     akimAc: 'Alternatif akım (AC)',
     akimDc: 'Doğru akım (DC)',
@@ -590,7 +590,7 @@ const en: Mesajlar = {
     yerlesimNotu:
       'The selected layout represents a generic setup; the position, number and size of components vary from car to car.',
     akisBaslik: 'How does it work?',
-    akisAdlari: { surus: 'Driving', ac: 'AC charging', dc: 'DC fast charging' },
+    akisAdlari: { surus: 'Driving', geri: 'Regeneration', ac: 'AC charging', dc: 'DC fast charging' },
     akisDurdur: 'Stop animation',
     akimAc: 'Alternating current (AC)',
     akimDc: 'Direct current (DC)',
@@ -917,7 +917,7 @@ const az: Mesajlar = {
     yerlesimNotu:
       'Seçilmiş yerləşmə ümumi sxemi təmsil edir; hissələrin yeri, sayı və ölçüsü avtomobildən avtomobilə dəyişir.',
     akisBaslik: 'Necə işləyir?',
-    akisAdlari: { surus: 'Sürüş', ac: 'AC şarj', dc: 'DC sürətli şarj' },
+    akisAdlari: { surus: 'Sürüş', geri: 'Rekuperasiya', ac: 'AC şarj', dc: 'DC sürətli şarj' },
     akisDurdur: 'Animasiyanı dayandır',
     akimAc: 'Dəyişən cərəyan (AC)',
     akimDc: 'Sabit cərəyan (DC)',

@@ -9,6 +9,7 @@ import {
   DoorOpen,
   LogOut,
   PlugZap,
+  Recycle,
   RotateCcw,
   X,
   Zap,
@@ -42,6 +43,7 @@ const TEKLIF_PARCALARI: ParcaAdi[] = ['obc', 'soket'];
 const AKIM_RENGI = { ac: '#fbbf24', dc: '#22c55e' } as const;
 const AKISLAR: { ad: AkisTuru; ikon: typeof Zap }[] = [
   { ad: 'surus', ikon: Car },
+  { ad: 'geri', ikon: Recycle },
   { ad: 'ac', ikon: PlugZap },
   { ad: 'dc', ikon: BatteryCharging },
 ];

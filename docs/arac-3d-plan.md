@@ -37,6 +37,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 21. Hyundai IONIQ 5 kaynaklı araç sayfası (Hyundai Türkiye broşürü, Haziran 2025; toplam 12 araç).
 - [x] 22. Araç sayfasında yaklaşık ev (AC) şarj süresi hesabı: kaynaklı batarya kWh ve AC kW ile, başlangıç/hedef yüzdesi seçilebilir; varsayımlar açıkça yazılı.
 - [x] 23. Şarj akışlarında batarya doluluk şeridi: tüm modüller aynı anda dolar (%10 → %80 döngü); DC daha hızlı ve sona doğru yavaşlar, AC düz.
+- [x] 24. Geri kazanım (rejeneratif frenleme) akışı: motor → inverter → batarya, aynı kablolarda ters yön; tekerlekler döngü boyunca yavaşlar, batarya şeridi biraz yükselir; TR/EN/AZ kart.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -478,3 +479,16 @@ Ekran: `arac-3d-ekran/2026-12-04-adim22-sarj-suresi-masaustu.webp`, `…-mobil-e
 3. Mevcut yeşil modül üstüne yeşil şerit → seçilmiyordu; şarj sırasında üstler koyulaştırıldı (paylaşılan `modulUst` malzemesi yalnızca modül üstlerinde, "soluk" vurgu yöntemi bataryayı korunan parça saydığı için çakışma yok).
 **Kontroller:** typecheck, lint, build sorunsuz; ana paket gzip 93,57 kB (değişmedi), 3D parçası tembel. Playwright (swiftshader): `?gorunum=parcalar&akis=ac` 1366 ve `akis=dc` 390, iki ayrı anda ekran görüntüsü (şerit uzunluğu değişiyor) — konsol hatası 0, taşma 0.
 Ekran: `arac-3d-ekran/2026-12-04-adim23-ac-dolum-masaustu.webp`, `…-dc-dolum-mobil.webp`.
+
+### 2026-12-05 — Adım 24: geri kazanım (rejeneratif frenleme) akışı
+**Durum:** SORULAR.md'de yeni yanıt yok (26–32); `veriler/` içinde yeni veri yok (`arac-turlari/`, `araclar/` yok).
+**Neden:** sürüş kartının 4. maddesi geri kazanımdan söz ediyordu ama sahnede gösterilmiyordu; elektrikli aracın en çok merak edilen farklarından biri ve şarj/menzil konusuna bağlanıyor.
+**Yapılan:** `AkisTuru`'na `geri` eklendi. Yollar sürüşteki kabloların ters çevrilmiş eğrileri (motor → inverter sarı/AC, inverter → batarya yeşil/DC); çift motorda iki aks birden. Vurgu motorda (enerjinin kaynağı). 4,5 sn'lik döngüde rotor ve tekerlekler sürüş hızından %20'sine yavaşlar, batarya şeridi %50 → %56 yükselir, döngü başa sarar; `prefers-reduced-motion` → şerit sabit. Kamera/kadraj sürüşle aynı. "Nasıl çalışır?" düğmesi (♻ simgesi) ve 4 adımlı kart (TR/EN/AZ); `?akis=geri` adresle açılır. Yeni sayı/iddia yok: kartta "temsili; araca, hıza ve yola göre değişir, harcananın tamamı geri alınamaz" notu.
+**Denenen / bilerek yapılmayan:**
+1. Geri kazanımı ayrı düğme yerine sürüş akışının ikinci evresi yapmak (hızlan → yavaşla) → reddedildi: tek kart iki ayrı yönü anlatırken hangi anın hangi maddeye ait olduğu belirsizleşiyordu; ayrı düğme adreste de paylaşılabiliyor.
+2. Döngüde tekerleklerin tamamen durması → durunca animasyon "bitti" gibi görünüp başa sarması sıçrama gibi okunuyordu; %20'ye kadar yavaşlama seçildi.
+3. Şeridi %10'dan başlatmak (şarj akışlarıyla aynı) → geri kazanım küçük bir katkıdır; büyük artış yanıltıcı olurdu → %50 → %56 dar aralık.
+4. Simge olarak "RotateCcw" → aynı simge "Görünümü sıfırla"da kullanılıyor; karışmasın diye "Recycle".
+**Not:** sürüş akışında araç uç kablolarının kadraj dışına taşması adım 12'deki tasarım gereği (kablolar tüm araca yayıldığı için kadraj hesabına alınmıyor); akış parçaları ekranda.
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; ana paket gzip 93,60 kB, +0,03 kB düğme adları; 3D parçası tembel 171,05 kB). Playwright (swiftshader): 1366 arkadan itiş ve 4x4, 390 önden çekiş ve AZ (düğmeler iki satıra sarılıyor, taşma yok); adresle açma ve düğmeyle açma, akışlar arası geçiş — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-05-adim24-geri-kazanim-4x4-masaustu.webp`, `…-mobil-az.webp`.

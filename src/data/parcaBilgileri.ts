@@ -202,10 +202,10 @@ export const PARCA_BILGILERI: Record<Dil, Record<ParcaAdi, ParcaBilgisi>> = {
 };
 
 /**
- * Adım 6 — enerji akışı kartları (sürüş, AC şarj, DC hızlı şarj). Genel prensip; araca özel güç
+ * Adım 6 — enerji akışı kartları (sürüş, geri kazanım [adım 24], AC şarj, DC hızlı şarj). Genel prensip; araca özel güç
  * ya da süre yok. Animasyondaki hız/yoğunluk farkı yalnızca görsel karşılaştırmadır.
  */
-export type AkisAdi = 'surus' | 'ac' | 'dc';
+export type AkisAdi = 'surus' | 'geri' | 'ac' | 'dc';
 export type AkisBilgisi = { baslik: string; adimlar: string[]; not: string };
 
 export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
@@ -219,6 +219,16 @@ export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
         'Yavaşlarken akış tersine dönebilir: motor jeneratör gibi çalışır, inverter üretilen AC’yi DC’ye çevirip bataryaya geri yükler (rejeneratif frenleme).',
       ],
       not: 'Çift motorlu araçlarda her aksta ayrı bir inverter ve motor bulunur.',
+    },
+    geri: {
+      baslik: 'Geri kazanım: yavaşlarken enerji bataryaya döner',
+      adimlar: [
+        'Sürücü gaz pedalını bırakınca ya da frene basınca, dönen tekerlekler aks milleri ve redüktör üzerinden motoru çevirmeye devam eder.',
+        'Motor bu sırada jeneratör gibi çalışır ve alternatif akım (AC) üretir; aracı yavaşlatan kuvvet de buradan gelir.',
+        'İnverter bu AC’yi doğru akıma (DC) çevirir ve bataryaya yükler (rejeneratif frenleme).',
+        'Ne kadar enerjinin geri kazanılacağını araç belirler: batarya çok doluysa ya da soğuksa geri kazanım azalabilir; sert frenlemede klasik (sürtünmeli) frenler de devreye girer.',
+      ],
+      not: 'Yavaşlama ve şeridin yükselmesi temsilidir; geri kazanılan enerji araca, hıza ve yola göre değişir ve harcananın tamamı geri alınamaz.',
     },
     ac: {
       baslik: 'AC şarj: ev ya da iş yerindeki şarj ünitesi',
@@ -252,6 +262,16 @@ export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
       ],
       not: 'Dual-motor cars have a separate inverter and motor on each axle.',
     },
+    geri: {
+      baslik: 'Regeneration: energy returns to the battery when slowing down',
+      adimlar: [
+        'When the driver lifts off the accelerator or brakes, the turning wheels keep driving the motor through the drive shafts and reduction gear.',
+        'The motor now works as a generator and produces alternating current (AC); this is also what slows the car down.',
+        'The inverter converts this AC into direct current (DC) and charges the battery (regenerative braking).',
+        'The car decides how much energy is recovered: if the battery is very full or cold, regeneration may be reduced; under hard braking the conventional (friction) brakes also work.',
+      ],
+      not: 'The slowing down and the rising strip are representative; the energy recovered depends on the car, speed and road, and never all of what was used.',
+    },
     ac: {
       baslik: 'AC charging: a charger at home or work',
       adimlar: [
@@ -283,6 +303,16 @@ export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
         'Yavaşlayanda axın tərsinə dönə bilər: mühərrik generator kimi işləyir, inverter yaranan AC-ni DC-yə çevirib batareyaya qaytarır (rekuperativ əyləc).',
       ],
       not: 'İki mühərrikli avtomobillərdə hər oxda ayrıca inverter və mühərrik olur.',
+    },
+    geri: {
+      baslik: 'Rekuperasiya: yavaşlayanda enerji batareyaya qayıdır',
+      adimlar: [
+        'Sürücü qaz pedalını buraxanda və ya əyləcə basanda fırlanan təkərlər yarımoxlar və reduktor vasitəsilə mühərriki fırlatmağa davam edir.',
+        'Mühərrik bu zaman generator kimi işləyir və dəyişən cərəyan (AC) yaradır; avtomobili yavaşladan qüvvə də buradan gəlir.',
+        'İnverter bu AC-ni sabit cərəyana (DC) çevirib batareyanı doldurur (rekuperativ əyləc).',
+        'Nə qədər enerjinin geri qazanılacağını avtomobil müəyyən edir: batareya çox dolu və ya soyuq olanda rekuperasiya azala bilər; sərt əyləcdə adi (sürtünmə) əyləclər də işə düşür.',
+      ],
+      not: 'Yavaşlama və zolağın qalxması təmsilidir; geri qazanılan enerji avtomobildən, sürətdən və yoldan asılıdır, sərf olunanın hamısı geri qayıtmır.',
     },
     ac: {
       baslik: 'AC şarj: evdə və ya iş yerində şarj qurğusu',
