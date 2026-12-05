@@ -485,9 +485,9 @@ Ekran: `arac-3d-ekran/2026-12-04-adim23-ac-dolum-masaustu.webp`, `…-dc-dolum-m
 **Durum:** SORULAR.md'de yeni yanıt yok (26–32); `veriler/` içinde yeni veri yok (`arac-turlari/`, `araclar/` yok).
 **Neden:** sürüş kartının 4. maddesi geri kazanımdan söz ediyordu ama sahnede gösterilmiyordu; elektrikli aracın en çok merak edilen farklarından biri ve şarj/menzil konusuna bağlanıyor.
 **Yapılan:** `AkisTuru`'na `geri` eklendi. Yollar sürüşteki kabloların ters çevrilmiş eğrileri (motor → inverter sarı/AC, inverter → batarya yeşil/DC); çift motorda iki aks birden. Vurgu motorda (enerjinin kaynağı). 4,5 sn'lik döngüde rotor ve tekerlekler sürüş hızından %20'sine yavaşlar, batarya şeridi %50 → %56 yükselir, döngü başa sarar; `prefers-reduced-motion` → şerit sabit. Kamera/kadraj sürüşle aynı. "Nasıl çalışır?" düğmesi (♻ simgesi) ve 4 adımlı kart (TR/EN/AZ); `?akis=geri` adresle açılır. Yeni sayı/iddia yok: kartta "temsili; araca, hıza ve yola göre değişir, harcananın tamamı geri alınamaz" notu.
-**Denenen / bilerek yapılmayan:**
-1. Geri kazanımı ayrı düğme yerine sürüş akışının ikinci evresi yapmak (hızlan → yavaşla) → reddedildi: tek kart iki ayrı yönü anlatırken hangi anın hangi maddeye ait olduğu belirsizleşiyordu; ayrı düğme adreste de paylaşılabiliyor.
-2. Döngüde tekerleklerin tamamen durması → durunca animasyon "bitti" gibi görünüp başa sarması sıçrama gibi okunuyordu; %20'ye kadar yavaşlama seçildi.
+**Değerlendirilen / bilerek yapılmayan** (bunlar tasarım gerekçesidir, ayrı ayrı kodlanıp denenmedi):
+1. Geri kazanımı ayrı düğme yerine sürüş akışının ikinci evresi yapmak (hızlan → yavaşla) → tek kart iki ayrı yönü anlatırken hangi anın hangi maddeye ait olduğu belirsizleşirdi; ayrı düğme adreste de paylaşılabiliyor.
+2. Döngüde tekerleklerin tamamen durması → durup başa sarması sıçrama gibi okunurdu; %20'ye kadar yavaşlama seçildi.
 3. Şeridi %10'dan başlatmak (şarj akışlarıyla aynı) → geri kazanım küçük bir katkıdır; büyük artış yanıltıcı olurdu → %50 → %56 dar aralık.
 4. Simge olarak "RotateCcw" → aynı simge "Görünümü sıfırla"da kullanılıyor; karışmasın diye "Recycle".
 **Not:** sürüş akışında araç uç kablolarının kadraj dışına taşması adım 12'deki tasarım gereği (kablolar tüm araca yayıldığı için kadraj hesabına alınmıyor); akış parçaları ekranda.
@@ -497,7 +497,7 @@ Ekran: `arac-3d-ekran/2026-12-05-adim24-geri-kazanim-4x4-masaustu.webp`, `…-mo
 ### 2026-12-05 (2) — Adım 25: soğutma sıvısı akışı
 **Neden:** DC kartı "güç bataryanın sıcaklığına göre ayarlanır", soğutma parça kartı "DC hızlı şarjda şarj gücünü etkiler" diyordu ama akışlarda soğutma hattı soluk ve hareketsizdi; hızlı şarj ile ısı arasındaki bağ görünmüyordu.
 **Yapılan:** `akis.ts`: üçüncü akım türü `sogutma` (camgöbeği #22d3ee, soğutma parçasının mevcut rengi). Elektrikten ayrı okunsun diye işaretler %70 boyutta, yarı yoğunlukta ve %40 hızda (görsel çarpanlar). `bilesenler.ts`: mevcut soğutma eğrileri (radyatör → pompa → batarya altı → inverter(ler) → radyatör, yönleri zaten döngü sırasında) sürüş, geri kazanım ve DC akışlarına eklendi; bu akışlarda soğutma parçası soluklaştırılmıyor. Kadraj soğutma yollarını hesaba katmıyor (radyatör aracın ön ucunda; kadrajı büyütürdü). Kartta üçüncü lejant: "Soğutma sıvısı (ısıyı radyatöre taşır)" (TR/EN/AZ). Yeni sayı/iddia yok.
-**Denenen / bilerek yapılmayan:**
+**Değerlendirilen / bilerek yapılmayan:**
 1. Soğutmayı elektrikle aynı boyut ve hızda göstermek → denenmedi, baştan ayrıldı: kablo ve soğutma hatları batarya → inverter arasında yan yana geçiyor; renk tek başına ayrımı taşımasın diye boyut/hız farkı da eklendi.
 2. AC şarjda da göstermek → reddedildi: yavaş AC şarjda soğutma ihtiyacı genellikle düşüktür, ama "hiç çalışmaz" da denemez; AC'de göstermeyip kartta bir iddia da yazmamak en güvenlisi. DC ile karşılaştırınca fark kendiliğinden okunuyor.
 3. Soğutma yollarını kadraja almak → radyatör aracın ön ucunda olduğundan arka soketli DC görünümünde kamera aracın tamamını sığdırmak için uzaklaşırdı (şarj cihazı ve soket küçülür) → kadraj dışı bırakıldı (kablolarla aynı kural); hatlar kenardan taşabilir, akış parçaları ekranda.
