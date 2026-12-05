@@ -781,12 +781,13 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     bilesen.kok.updateWorldMatrix(true, true);
     const nesneler: Object3D[] = bilesen.akisParcalari[tur]
       // Kablolar ve soğutma tüm araca yayılır; kadrajı akış yolları belirlesin
-      .filter((p) => p !== 'kablo')
+      .filter((p) => p !== 'kablo' && p !== 'sogutma')
       .map((p) => bilesen.parcalar[p]);
     if (!tahrikAkisi(tur)) nesneler.push(bilesen.sarjCihazi[tur]);
     else nesneler.push(...arac.tekerlekler);
     const noktalar = kutuNoktalari(nesneler);
-    for (const y of bilesen.akisYollari[tur]) {
+    // Soğutma devresi aracın önündeki radyatöre kadar uzanır; kadrajı büyütmesin (adım 25)
+    for (const y of bilesen.akisYollari[tur].filter((y) => y.akim !== 'sogutma')) {
       for (const n of y.egri.getSpacedPoints(16)) noktalar.push(bilesen.kok.localToWorld(n));
     }
     const w = Math.max(kap.clientWidth, 1);

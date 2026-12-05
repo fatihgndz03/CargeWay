@@ -25,7 +25,17 @@ import {
 } from 'three';
 import type { AkisYolu } from './bilesenler';
 
-export const AKIM_RENGI = { ac: 0xfbbf24, dc: 0x22c55e } as const;
+export const AKIM_RENGI = { ac: 0xfbbf24, dc: 0x22c55e, sogutma: 0x22d3ee } as const;
+export type AkimTuru = keyof typeof AKIM_RENGI;
+/**
+ * Adım 25 — soğutma sıvısı elektrik akışından ayrı okunsun: daha küçük, seyrek ve yavaş işaretler
+ * (çarpanlar yalnızca görseldir).
+ */
+const AKIM_GORUNUM: Record<AkimTuru, { boyut: number; yogunluk: number; hiz: number }> = {
+  ac: { boyut: 1, yogunluk: 1, hiz: 1 },
+  dc: { boyut: 1, yogunluk: 1, hiz: 1 },
+  sogutma: { boyut: 0.7, yogunluk: 0.5, hiz: 0.4 },
+};
 
 export type AkisYontemi = 'parcacik' | 'serit';
 
@@ -48,15 +58,16 @@ function parcacikAkis(yollar: AkisYolu[], tempo: AkisTempo): AkisCizimi {
   kok.name = 'akis';
   const geo = new SphereGeometry(0.03, 12, 8);
   const haleGeo = new SphereGeometry(0.06, 12, 8);
-  type Isaret = { egri: CatmullRomCurve3; uz: number; u: number };
+  type Isaret = { egri: CatmullRomCurve3; uz: number; u: number; hiz: number; boyut: number };
   const gruplar: { cekirdek: InstancedMesh; hale: InstancedMesh; isaretler: Isaret[] }[] = [];
   const malzemeler: MeshBasicMaterial[] = [];
-  for (const akim of ['ac', 'dc'] as const) {
+  for (const akim of ['ac', 'dc', 'sogutma'] as const) {
     const isaretler: Isaret[] = [];
+    const gor = AKIM_GORUNUM[akim];
     for (const y of yollar.filter((y) => y.akim === akim)) {
       const uz = y.egri.getLength();
-      const n = Math.max(2, Math.round(uz * tempo.yogunluk));
-      for (let i = 0; i < n; i++) isaretler.push({ egri: y.egri, uz, u: i / n });
+      const n = Math.max(2, Math.round(uz * tempo.yogunluk * gor.yogunluk));
+      for (let i = 0; i < n; i++) isaretler.push({ egri: y.egri, uz, u: i / n, hiz: tempo.hiz * gor.hiz, boyut: gor.boyut });
     }
     if (!isaretler.length) continue;
     const renk = new Color(AKIM_RENGI[akim]);
@@ -83,10 +94,10 @@ function parcacikAkis(yollar: AkisYolu[], tempo: AkisTempo): AkisCizimi {
   const guncelle = (dt: number) => {
     for (const g of gruplar) {
       g.isaretler.forEach((s, i) => {
-        s.u = (s.u + (dt * tempo.hiz) / s.uz) % 1;
+        s.u = (s.u + (dt * s.hiz) / s.uz) % 1;
         s.egri.getPointAt(s.u, p);
         // Uçlarda küçülerek belirir / kaybolur
-        const olcek = Math.min(1, s.u / 0.06, (1 - s.u) / 0.06);
+        const olcek = s.boyut * Math.min(1, s.u / 0.06, (1 - s.u) / 0.06);
         mt.makeScale(olcek, olcek, olcek).setPosition(p);
         g.cekirdek.setMatrixAt(i, mt);
         g.hale.setMatrixAt(i, mt);

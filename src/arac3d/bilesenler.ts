@@ -63,7 +63,7 @@ export const VARSAYILAN_VARYANT: Varyant = { cekis: 'arka', soket: 'arkaSol' };
 
 /** Adım 6 — enerji akışı animasyonları: AC = alternatif akım, DC = doğru akım. */
 export type AkisTuru = 'surus' | 'geri' | 'ac' | 'dc';
-export type AkisYolu = { egri: CatmullRomCurve3; akim: 'ac' | 'dc' };
+export type AkisYolu = { egri: CatmullRomCurve3; akim: 'ac' | 'dc' | 'sogutma' };
 
 /** Sürüş animasyonunda dönen nesne: kendi z ekseni etrafında, rotor hızına göre oranla. */
 type Donen = { nesne: Object3D; oran: number };
@@ -820,16 +820,21 @@ export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilese
     kok.add(c);
   }
 
-  // Akış yolları ve akışta yer alan parçalar
+  // Akış yolları ve akışta yer alan parçalar.
+  // Adım 25: sürüşte, geri kazanımda ve DC hızlı şarjda soğutma sıvısı da dolaşır (ısı radyatöre taşınır);
+  // yavaş AC şarjda karşılaştırma için gösterilmez.
+  const sogutmaAkisi = sogutmaYollari.map((e) => ({ egri: e, akim: 'sogutma' as const }));
   const akisYollari: Record<AkisTuru, AkisYolu[]> = {
     surus: [
       ...yollar.batInv.map((e) => ({ egri: e, akim: 'dc' as const })),
       ...yollar.invMotor.map((e) => ({ egri: e, akim: 'ac' as const })),
+      ...sogutmaAkisi,
     ],
     // Adım 24: rejeneratif frenleme — aynı kablolar, ters yön: motor (AC üretir) → inverter → batarya (DC)
     geri: [
       ...yollar.invMotor.map((e) => ({ egri: egri([...e.points].reverse()), akim: 'ac' as const })),
       ...yollar.batInv.map((e) => ({ egri: egri([...e.points].reverse()), akim: 'dc' as const })),
+      ...sogutmaAkisi,
     ],
     ac: [
       { egri: sarjYollari.ac, akim: 'ac' },
@@ -839,13 +844,14 @@ export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilese
     dc: [
       { egri: sarjYollari.dc, akim: 'dc' },
       { egri: yollar.soketBat, akim: 'dc' },
+      ...sogutmaAkisi,
     ],
   };
   const akisParcalari: Record<AkisTuru, ParcaAdi[]> = {
-    surus: ['batarya', 'inverter', 'motor', 'reduktor', 'kablo'],
-    geri: ['motor', 'inverter', 'batarya', 'reduktor', 'kablo'],
+    surus: ['batarya', 'inverter', 'motor', 'reduktor', 'kablo', 'sogutma'],
+    geri: ['motor', 'inverter', 'batarya', 'reduktor', 'kablo', 'sogutma'],
     ac: ['batarya', 'obc', 'soket', 'kablo'],
-    dc: ['batarya', 'soket', 'kablo'],
+    dc: ['batarya', 'soket', 'kablo', 'sogutma'],
   };
   const tahrikMerkezi = motorlar.reduce((t, M) => t.add(statorPatlak(M)), new Vector3()).divideScalar(motorlar.length);
   const surusMerkezi = new Vector3(motorlar.length > 1 ? 0 : tahrikMerkezi.x * 0.75, 0.75, 0.1);

@@ -38,6 +38,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 22. Araç sayfasında yaklaşık ev (AC) şarj süresi hesabı: kaynaklı batarya kWh ve AC kW ile, başlangıç/hedef yüzdesi seçilebilir; varsayımlar açıkça yazılı.
 - [x] 23. Şarj akışlarında batarya doluluk şeridi: tüm modüller aynı anda dolar (%10 → %80 döngü); DC daha hızlı ve sona doğru yavaşlar, AC düz.
 - [x] 24. Geri kazanım (rejeneratif frenleme) akışı: motor → inverter → batarya, aynı kablolarda ters yön; tekerlekler döngü boyunca yavaşlar, batarya şeridi biraz yükselir; TR/EN/AZ kart.
+- [x] 25. Soğutma sıvısı akışı: sürüşte, geri kazanımda ve DC hızlı şarjda camgöbeği, daha küçük/yavaş işaretler soğutma hattında dolaşır (AC şarjda karşılaştırma için yok); kartta lejant.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -492,3 +493,13 @@ Ekran: `arac-3d-ekran/2026-12-04-adim23-ac-dolum-masaustu.webp`, `…-dc-dolum-m
 **Not:** sürüş akışında araç uç kablolarının kadraj dışına taşması adım 12'deki tasarım gereği (kablolar tüm araca yayıldığı için kadraj hesabına alınmıyor); akış parçaları ekranda.
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; ana paket gzip 93,60 kB, +0,03 kB düğme adları; 3D parçası tembel 171,05 kB). Playwright (swiftshader): 1366 arkadan itiş ve 4x4, 390 önden çekiş ve AZ (düğmeler iki satıra sarılıyor, taşma yok); adresle açma ve düğmeyle açma, akışlar arası geçiş — konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-05-adim24-geri-kazanim-4x4-masaustu.webp`, `…-mobil-az.webp`.
+
+### 2026-12-05 (2) — Adım 25: soğutma sıvısı akışı
+**Neden:** DC kartı "güç bataryanın sıcaklığına göre ayarlanır", soğutma parça kartı "DC hızlı şarjda şarj gücünü etkiler" diyordu ama akışlarda soğutma hattı soluk ve hareketsizdi; hızlı şarj ile ısı arasındaki bağ görünmüyordu.
+**Yapılan:** `akis.ts`: üçüncü akım türü `sogutma` (camgöbeği #22d3ee, soğutma parçasının mevcut rengi). Elektrikten ayrı okunsun diye işaretler %70 boyutta, yarı yoğunlukta ve %40 hızda (görsel çarpanlar). `bilesenler.ts`: mevcut soğutma eğrileri (radyatör → pompa → batarya altı → inverter(ler) → radyatör, yönleri zaten döngü sırasında) sürüş, geri kazanım ve DC akışlarına eklendi; bu akışlarda soğutma parçası soluklaştırılmıyor. Kadraj soğutma yollarını hesaba katmıyor (radyatör aracın ön ucunda; kadrajı büyütürdü). Kartta üçüncü lejant: "Soğutma sıvısı (ısıyı radyatöre taşır)" (TR/EN/AZ). Yeni sayı/iddia yok.
+**Denenen / bilerek yapılmayan:**
+1. Soğutmayı elektrikle aynı boyut ve hızda göstermek → denenmedi, baştan ayrıldı: kablo ve soğutma hatları batarya → inverter arasında yan yana geçiyor; renk tek başına ayrımı taşımasın diye boyut/hız farkı da eklendi.
+2. AC şarjda da göstermek → reddedildi: yavaş AC şarjda soğutma ihtiyacı genellikle düşüktür, ama "hiç çalışmaz" da denemez; AC'de göstermeyip kartta bir iddia da yazmamak en güvenlisi. DC ile karşılaştırınca fark kendiliğinden okunuyor.
+3. Soğutma yollarını kadraja almak → radyatör aracın ön ucunda olduğundan arka soketli DC görünümünde kamera aracın tamamını sığdırmak için uzaklaşırdı (şarj cihazı ve soket küçülür) → kadraj dışı bırakıldı (kablolarla aynı kural); hatlar kenardan taşabilir, akış parçaları ekranda.
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; 3D parçası tembel gzip 171,16 kB, +0,11 kB). Playwright (swiftshader): DC 1366 arka sol soket, sürüş 1366 önden çekiş, DC 390 ön sağ soket; AC'de lejant iki öğe — konsol hatası 0, taşma 0.
+Ekran: `arac-3d-ekran/2026-12-05-adim25-sogutma-dc-masaustu.webp`, `…-sogutma-surus-onden-cekis.webp`, `…-sogutma-dc-mobil.webp`.

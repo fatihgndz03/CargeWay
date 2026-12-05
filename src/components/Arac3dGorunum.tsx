@@ -40,7 +40,7 @@ const PARCA_RENGI = Object.fromEntries(PARCA_SIRASI) as Record<ParcaAdi, string>
 /** Bilgi kartında kurulum teklifi bağlantısı gösterilen parçalar (AC şarjla doğrudan ilgili). */
 const TEKLIF_PARCALARI: ParcaAdi[] = ['obc', 'soket'];
 /** Akım renkleri — src/arac3d/akis.ts → AKIM_RENGI ile aynı tutulmalı. */
-const AKIM_RENGI = { ac: '#fbbf24', dc: '#22c55e' } as const;
+const AKIM_RENGI = { ac: '#fbbf24', dc: '#22c55e', sogutma: '#22d3ee' } as const;
 const AKISLAR: { ad: AkisTuru; ikon: typeof Zap }[] = [
   { ad: 'surus', ikon: Car },
   { ad: 'geri', ikon: Recycle },
@@ -452,10 +452,11 @@ export default function Arac3dGorunum({
             </p>
           )}
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400">
-            {(['ac', 'dc'] as const).map((k) => (
+            {/* Adım 25: AC şarj dışındaki akışlarda soğutma sıvısı da dolaşır */}
+            {(akis === 'ac' ? (['ac', 'dc'] as const) : (['ac', 'dc', 'sogutma'] as const)).map((k) => (
               <span key={k} className="inline-flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: AKIM_RENGI[k] }} aria-hidden />
-                {k === 'ac' ? m.akimAc : m.akimDc}
+                {k === 'ac' ? m.akimAc : k === 'dc' ? m.akimDc : m.akimSogutma}
               </span>
             ))}
           </p>
