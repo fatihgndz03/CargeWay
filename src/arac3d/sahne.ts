@@ -564,15 +564,22 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     const isaret = Math.sign(kamera.position.z) || 1;
     const k = ac ? PARCA_KAMERA : KAMERA_BASLANGIC;
     const hedefY = ac ? PARCA_HEDEF_Y : HEDEF_Y;
-    const sonKonum = new Vector3(k.x * Math.sign(kamera.position.x || 1), k.y, isaret * k.z);
+    let sonKonum = new Vector3(k.x * Math.sign(kamera.position.x || 1), k.y, isaret * k.z);
+    let sonHedef = new Vector3(0, hedefY, 0);
+    if (ac) {
+      // Adım 30: dikey ekranda parçaların tamamı boş alana sığacak şekilde
+      const g = genelKadraj(Math.sign(kamera.position.x || 1), isaret);
+      sonHedef = g.merkez;
+      sonKonum = g.merkez.clone().addScaledVector(g.yon, g.mesafe);
+    }
     const ara = kamera.position.clone().lerp(sonKonum, 0.5).multiplyScalar(1.04);
     kameraYolu(
       [kamera.position.clone(), ara, sonKonum],
-      [kontrol.target.clone(), new Vector3(0, (kontrol.target.y + hedefY) / 2, 0), new Vector3(0, hedefY, 0)],
+      [kontrol.target.clone(), kontrol.target.clone().lerp(sonHedef, 0.5), sonHedef],
       disFov(),
       PATLAT.sure,
       () => {
-        kontrol.target.set(0, hedefY, 0);
+        kontrol.target.copy(sonHedef);
         disAyarlari();
         if (ac) kontrol.maxDistance = 16;
         kontrol.enabled = true;
@@ -658,7 +665,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
       // Akış sürerken parçaya dokunmak akışı durdurur ve parçayı seçer
       akisDurdur();
       if (!ad) {
-        odaklan(new Vector3(0, PARCA_HEDEF_Y, 0), null, genelMesafe(), 0);
+        geneleDon();
         return;
       }
     } else if (ad === seciliParca) return;
@@ -686,12 +693,59 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
         sonYon.y = Math.sin(ozel.egim);
       }
     } else {
-      merkez = new Vector3(0, PARCA_HEDEF_Y, 0);
-      mesafe = genelMesafe();
+      // Adım 30: dikey ekranda genel görünüm kadrajı (yatayda sabit açı, yön aynı kalır)
+      const g = genelKadraj(Math.sign(basYon.x) || 1, Math.sign(basYon.z) || 1);
+      merkez = g.merkez;
+      mesafe = g.mesafe;
+      if (kamera.aspect < 1) sonYon = g.yon;
     }
     odaklan(merkez, sonYon, mesafe, ad && kartYanda() ? 1 : 0, ad ? 1.2 : 4);
   };
   const genelMesafe = () => new Vector3(PARCA_KAMERA.x, PARCA_KAMERA.y - PARCA_HEDEF_Y, PARCA_KAMERA.z).length();
+  /**
+   * Adım 30 — patlatılmış görünümün genel kamerası. Yatay ekranda sabit açı (PARCA_KAMERA). Dikey ekranda
+   * (telefon) sabit açı aracı ekranın üst yarısında küçük bırakıyordu: parçaların açık hâli ve tekerlekler
+   * uyarı ile düğmeler arasındaki boş alana sığdırılır; biraz daha uçtan / yukarıdan bakan adaylardan
+   * boş alanı en çok dolduran seçilir. `isaret`: kameranın kaldığı yan (x ve z işaretleri).
+   */
+  const genelKadraj = (isaretX: number, isaretZ: number) => {
+    const yon = new Vector3(PARCA_KAMERA.x * isaretX, PARCA_KAMERA.y - PARCA_HEDEF_Y, PARCA_KAMERA.z * isaretZ);
+    const varsayilan = { merkez: new Vector3(0, PARCA_HEDEF_Y, 0), yon: yon.clone().normalize(), mesafe: genelMesafe() };
+    if (kamera.aspect >= 1) return varsayilan;
+    // Parçaların açık (patlatılmış) konumu ölçülür; ölçüm aynı karede geri alınır (çizilmez)
+    const onceki = patlatma;
+    bilesen.patlat(1);
+    bilesen.kok.updateWorldMatrix(true, true);
+    const noktalar = kutuNoktalari([...Object.values(bilesen.parcalar), ...arac.tekerlekler]);
+    bilesen.patlat(onceki);
+    const alan = {
+      genislik: Math.max(kap.clientWidth, 1),
+      yukseklik: Math.max(kap.clientHeight, 1),
+      sol: 18,
+      sag: 18,
+      ust: 104,
+      alt: 112,
+    };
+    const egim0 = Math.asin(varsayilan.yon.y);
+    let secim: { merkez: Vector3; yon: Vector3; mesafe: number; doluluk: number } | null = null;
+    for (const sapma of [0, -0.4, 0.4, -0.8, 0.8]) {
+      for (const egimEk of [0, 0.15, 0.3]) {
+        const y = varsayilan.yon.clone().setY(0).normalize().applyAxisAngle(YUKARI, sapma);
+        const egim = egim0 + egimEk;
+        y.multiplyScalar(Math.cos(egim)).setY(Math.sin(egim));
+        const k = kadrajHesapla(noktalar, y, disFov(), alan, 4, 16);
+        // Ölçüt: izdüşümün boş alanı ne kadar doldurduğu (yalnızca uzaklık, yatay sığan geniş açıyı
+        // seçiyordu). Belirgin kazanç (%10) yoksa varsayılan açıya yakın olan kalsın.
+        if (!secim || k.doluluk > secim.doluluk * 1.1) secim = { yon: y, ...k };
+      }
+    }
+    return secim ?? varsayilan;
+  };
+  /** Genel görünüme dönüş (akış / parça seçimi kapanınca): aynı yanda kalarak. */
+  const geneleDon = () => {
+    const g = genelKadraj(Math.sign(kamera.position.x - kontrol.target.x) || 1, Math.sign(kamera.position.z - kontrol.target.z) || 1);
+    odaklan(g.merkez, kamera.aspect >= 1 ? null : g.yon, g.mesafe, 0);
+  };
   /**
    * Kamerayı aynı bakış yönünden (ya da `sonYonGirdi` yönünden) `merkez`e `mesafe` uzaklığa küresel
    * bir geçişle götürür; `sonKayma` bilgi kartı payı (0/1).
@@ -776,7 +830,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     if (mod !== 'parca' || odakta || tur === akisTuru) return;
     if (!tur) {
       akisDurdur();
-      odaklan(new Vector3(0, PARCA_HEDEF_Y, 0), null, genelMesafe(), 0);
+      geneleDon();
       return;
     }
     if (seciliParca) {
@@ -1210,9 +1264,15 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
       kayma = 0;
       kaymaUygula();
       kontrol.minDistance = 4;
-      const k = mod === 'parca' ? PARCA_KAMERA : KAMERA_BASLANGIC;
-      kamera.position.set(k.x, k.y, k.z);
-      kontrol.target.set(0, mod === 'parca' ? PARCA_HEDEF_Y : HEDEF_Y, 0);
+      if (mod === 'parca') {
+        // Adım 30: dikey ekranda genel görünüm kadrajı
+        const g = genelKadraj(1, 1);
+        kontrol.target.copy(g.merkez);
+        kamera.position.copy(g.merkez).addScaledVector(g.yon, g.mesafe);
+      } else {
+        kamera.position.set(KAMERA_BASLANGIC.x, KAMERA_BASLANGIC.y, KAMERA_BASLANGIC.z);
+        kontrol.target.set(0, HEDEF_Y, 0);
+      }
       kontrol.update();
     },
     kapat() {

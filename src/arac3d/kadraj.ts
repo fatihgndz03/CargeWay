@@ -15,7 +15,8 @@ export type KadrajAlani = {
   alt: number;
 };
 
-export type Kadraj = { merkez: Vector3; mesafe: number };
+/** `doluluk`: noktaların izdüşüm kutusunun izin verilen alana oranı (0–1; adım 30'da açı seçimi için). */
+export type Kadraj = { merkez: Vector3; mesafe: number; doluluk: number };
 
 /** Nesnelerin kutu köşelerini (8 nokta) toplar; görünmez nesneler atlanır. */
 export function kutuNoktalari(nesneler: Object3D[], hedef: Vector3[] = []): Vector3[] {
@@ -48,7 +49,7 @@ export function kadrajHesapla(
   enCok = 22,
 ): Kadraj {
   const merkez = new Vector3();
-  if (noktalar.length === 0) return { merkez, mesafe: enAz };
+  if (noktalar.length === 0) return { merkez, mesafe: enAz, doluluk: 0 };
   for (const n of noktalar) merkez.add(n);
   merkez.divideScalar(noktalar.length);
 
@@ -84,6 +85,7 @@ export function kadrajHesapla(
   };
 
   let mesafe = enCok;
+  let doluluk = 0;
   const sag = new Vector3();
   const yukari = new Vector3();
   for (let tekrar = 0; tekrar < 4; tekrar++) {
@@ -99,6 +101,7 @@ export function kadrajHesapla(
     mesafe = b;
     const k = izdusum(merkez, mesafe);
     if (!k) break;
+    doluluk = ((k.x1 - k.x0) * (k.y1 - k.y0)) / (izinG * izinY);
     // İzdüşüm kutusunun ortasını izin verilen bölgenin ortasına taşı (ekran düzleminde)
     const dx = (k.x0 + k.x1) / 2 - (xMin + xMax) / 2;
     const dy = (k.y0 + k.y1) / 2 - (yMin + yMax) / 2;
@@ -109,5 +112,5 @@ export function kadrajHesapla(
     yukari.setFromMatrixColumn(kam.matrixWorld, 1);
     merkez.addScaledVector(sag, dx * yariX).addScaledVector(yukari, dy * yariY);
   }
-  return { merkez, mesafe };
+  return { merkez, mesafe, doluluk };
 }

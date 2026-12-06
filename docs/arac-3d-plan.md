@@ -43,6 +43,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 27. Patlatılmış görünümde parça etiketleri (Batarya, Motor, İnverter, OBC, Soket, Redüktör; akışta şarj cihazı): parçaya inen kısa çizgiyle, çakışmada kayarak ya da gizlenerek; dokununca parça seçilir; akışta / seçili adımda yalnızca ilgili parçalar.
 - [x] 28. Sürüş / geri kazanımda tahrik ünitesine odaklı kadraj: tek motorda motorun bulunduğu uçtan 45° açı; kadraja bataryanın tamamı ve tahriksiz aks alınmaz; kenar payları etiketlere yer bırakır (telefonda üstte 3 satırlık uyarı).
 - [x] 29. Etiket yerleşimi: üstte yer kalmazsa daha yukarıda sola/sağa kaymış, sonra parçanın altında (çizgi yukarı) adaylar; soket etiketi önceliği OBC'nin önüne alındı.
+- [x] 30. Telefonda patlatılmış genel görünüm kadrajı: parçaların açık hâli + tekerlekler uyarı ile düğmeler arasındaki alana sığar; birkaç açı adayından boş alanı en çok dolduran seçilir (yatay ekranda değişiklik yok).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -567,3 +568,13 @@ Ekran: `arac-3d-ekran/2026-12-06-adim28-once-surus-masaustu.webp` (önce), `…-
 3. Değerlendirilen, yapılmayan: etiketi uzun yatay çizgiyle uzağa (boş alana) taşımak → telefonda ekranın alt yarısı boş olduğu için mümkün, ama çizgiler parçaların üstünden geçip karışıyor; önce telefondaki genel görünüm kadrajı iyileştirilmeli (araç ekranın üst yarısında küçük kalıyor) → sonraki adım adayı.
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): 390 genel (4 soket yeri + 4x4), AC, DC (2 soket yeri); 1366 genel, 4x4 + ön sağ soket, sürüş — konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-06-adim29-soket-altta-mobil.webp`, `…-dc-istasyon-altta-mobil.webp`, `…-4x4-masaustu.webp`.
+
+### 2026-12-06 (3) — Adım 30: telefonda genel patlatılmış görünüm kadrajı
+**Neden:** adım 29'da görüldü — telefonda "Parçaları göster" sonrası araç sabit kamera açısıyla ekranın üst yarısında, yatay olarak sığan küçük bir şerit gibi kalıyordu; alt yarı boş zemin, etiketler üstte sıkışıyordu (soket etiketi bu yüzden gizleniyordu).
+**Yapılan:** `sahne.ts` → `genelKadraj()`: dikey ekranda (aspect < 1) parçaların açık (patlatılmış) konumu ölçülür (`bilesen.patlat(1)` aynı karede geri alınır, çizilmez), tekerleklerle birlikte adım 12'deki `kadrajHesapla` ile boş alana (üst 104, alt 112, yanlar 18 px) sığdırılır. 15 aday açı (yatay sapma 0 / ±0,4 / ±0,8 rad × eğim +0 / +0,15 / +0,3) arasından izdüşümün boş alanı en çok doldurduğu seçilir; %10'dan az kazançta varsayılan açı kalır. Kullanıldığı yerler: parçalara ayırma geçişinin sonu, akış / parça kartı kapanınca genel görünüme dönüş (`geneleDon`), "Görünümü sıfırla". `kadraj.ts`: sonuca `doluluk` (izdüşüm kutusu / izin verilen alan) eklendi. Yatay ekranda (masaüstü) davranış aynı (etiket konumları piksel piksel aynı ölçüldü).
+**Denenen:**
+1. Aday açılar ±0,5 rad'a kadar, ölçüt "en küçük uzaklık" → hemen hep varsayılan açı seçildi; araç yatayda sığdığı için uzaklık neredeyse değişmiyor.
+2. Sabit uçtan açılar (sapma ±0,8, eğim +0,15; ekranda karşılaştırıldı) → önden bakınca radyatör ön planda büyüyor, arkadaki motor ünitesi küçülüyor; arkadan bakınca yine geniş.
+3. Ölçüt "boş alanı doldurma oranı" → seçildi: araç çapraz duruyor, dikey alanı kullanıyor, ortada; varsayılan arka sol sokette soket etiketi artık görünüyor (6 etiketten 5'i; inverter gizli), 4x4'te 9'dan 8'i (önce soket gizliydi).
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; 3D parçası tembel gzip 174,09 kB, +0,5 kB). Playwright (swiftshader): 390 genel (arkadan itiş, önden + ön sağ soket, 4x4, ön sol soket); düğmeyle akış → kart kapat → sıfırla → birleştir zinciri; araç sayfası (Kia EV6) 390 / 1366; 1366 genel ve sürüş — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-06-adim30-genel-once-sonra-mobil.webp` (soldan: önce, sonra, sonra önden çekiş), `…-gecisler-mobil.webp` (aç → AC → kart kapalı → sıfırla → birleştir).
