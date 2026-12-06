@@ -41,6 +41,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 25. Soğutma sıvısı akışı: sürüşte, geri kazanımda ve DC hızlı şarjda camgöbeği, daha küçük/yavaş işaretler soğutma hattında dolaşır (AC şarjda karşılaştırma için yok); kartta lejant.
 - [x] 26. Akış kartında adım adım anlatım: kartın maddeleri düğme; seçilen maddenin parçaları ve akış yolları sahnede öne çıkar, diğerleri soluklaşır; "Adım adım izle" ile maddeler sırayla ilerler; mobilde seçili madde sahnenin içinde de yazılı; `?adim=2` adreste.
 - [x] 27. Patlatılmış görünümde parça etiketleri (Batarya, Motor, İnverter, OBC, Soket, Redüktör; akışta şarj cihazı): parçaya inen kısa çizgiyle, çakışmada kayarak ya da gizlenerek; dokununca parça seçilir; akışta / seçili adımda yalnızca ilgili parçalar.
+- [x] 28. Sürüş / geri kazanımda tahrik ünitesine odaklı kadraj: tek motorda motorun bulunduğu uçtan 45° açı; kadraja bataryanın tamamı ve tahriksiz aks alınmaz; kenar payları etiketlere yer bırakır (telefonda üstte 3 satırlık uyarı).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -535,3 +536,17 @@ Ekran: `arac-3d-ekran/2026-12-05-adim27-etiketler-masaustu.webp`, `…-etiketler
 Çalışmanın sonunda bilgisayar köprüye bağlı değildi; ILERLEME.md ve SORULAR.md güncellenemedi. Bir sonraki çalışmada eklenecekler:
 - **ILERLEME (2026-12-05, 2. çalışma):** adım 26 (`886eb8e`, adım adım anlatım) ve adım 27 (`db98ecc`, parça etiketleri); PR #5 açıklaması güncellendi. Önizleme: https://carge-way-git-arac-3d-fatihgndz03-6279s-projects.vercel.app/deneme/arac-3d?gorunum=parcalar&akis=ac&adim=2. Sıradaki: soru 22–34 yanıtları; yanıt yoksa telefonda sürüş/geri kazanım kadrajı, kenara yakın etiketler için alternatif yer, Türkiye kaynaklı yeni modeller.
 - **SORULAR 34 (yeni):** (1) Akış kartındaki maddeye dokunma / "Adım adım izle" anlaşılır mı, 4,5 sn hız uygun mu? (2) Parça etiketleri faydalı mı, telefonda kalabalık mı (istenirse telefonda yalnızca seçili/akıştaki parçalar etiketli olabilir)?
+
+### 2026-12-06 — Adım 28: sürüş / geri kazanımda tahrik ünitesine odaklı kadraj
+**Durum:** SORULAR.md'de yeni yanıt yok (22–33); `veriler/` içinde yeni veri yok (`arac-turlari/` yok). 5 Aralık 2. çalışmanın ILERLEME/SORULAR notu (yukarıda) bilgisayara aktarıldı; soru 34 eklendi.
+**Neden:** adım 26'da "bilinen sınır" olarak not edilmişti; yeniden bakınca sorun yalnızca telefonda değildi. Sürüşte kamera aracın yanından bakıyor ve kadraj tüm aracı (4 tekerlek + batarya) sığdırıyordu; motor ve inverter aracın köşesinde, ekranın kenarına yapışık ve küçük kalıyordu (masaüstünde de; telefonda motor neredeyse görünmüyordu), "Motor" etiketi kenara sıkışıyordu.
+**Yapılan:** `sahne.ts` → `akisBaslat`: tek motorda bakış yönü motorun bulunduğu uçtan 45° (eski: yandan, 0,35 sapma); çift motorda (4x4) eskisi gibi yandan, iki aks birden. `akisKadraji`: tek motorlu sürüş / geri kazanımda kadraja bataryanın tamamı ve tahriksiz aks tekerlekleri alınmaz (batarya → inverter akış yolu bataryanın ucunu içeri alıyor). Tüm akışlarda kenar payları büyüdü (masaüstü yanlar 14→32 px, üst 52→84 px; telefon yanlar 20, üst 104 px) — adım 27'deki etiketler parçanın üstüne çıktığı için üstteki parçanın etiketi uyarının altında kalıp gizleniyordu. Yeni sayı / iddia yok.
+**Denenen** (geçici bir ayar değişkeniyle, masaüstü ekran görüntüleriyle karşılaştırıldı):
+1. Yalnızca tahriksiz aksı kadrajdan çıkarmak (açı aynı) → neredeyse hiç fark yok: bataryanın kutusu zaten aracın tamamını kaplıyor.
+2. Açı 45° (1,0) + bataryasız kadraj → seçildi: motor, inverter, redüktör ve tahrik tekerleği ekranın ortasında, 4 etiket görünür.
+3. Açı ≈58° (1,6) + bataryasız kadraj → motor daha da büyük ama tekerlek ve redüktör kartın altına kayıyor, batarya bağlantısı kayboluyor.
+4. Telefonda üst pay 52 px (eski) → inverter "Temsili görsel" uyarısının altına giriyor, etiketi gizleniyordu → 104 px.
+**Not:** ekran görüntüsü betiğinin görünüm yüksekliği 800 px iken sahnenin altı kırpılıyordu (tekerlek kesik görünüyordu); ölçüm 1000 px yükseklikle yapıldı, sahne kendisi doğru.
+**Bilinen sınır:** telefonda önden çekişli sürüşte radyatör (soğutma, kadraj dışı) ön planda büyük görünüyor; akış parçaları ve etiketleri tam.
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; ana paket gzip 93,95 kB; 3D parçası tembel gzip 173,60 kB). Playwright (swiftshader): 1366 sürüş (arkadan itiş), geri kazanım (önden çekiş), DC; 390 sürüş arkadan / önden / 4x4, AC; araç sayfası (Megane) 390 — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-06-adim28-once-surus-masaustu.webp` (önce), `…-surus-masaustu.webp`, `…-surus-mobil.webp`, `…-geri-onden-cekis-masaustu.webp`.

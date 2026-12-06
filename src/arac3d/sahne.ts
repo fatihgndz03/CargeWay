@@ -800,8 +800,12 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     const merkez = bilesen.akisMerkezi[tur];
     const yon = kamera.position.clone().sub(kontrol.target);
     if (tahrikAkisi(tur)) {
-      // Redüktör dişlileri +z tarafında: o yandan, biraz arkadan/önden
-      yon.set(merkez.x >= 0 ? 0.35 : -0.35, 0, 1);
+      // Redüktör dişlileri +z tarafında: o yandan. Tek motorda motorun bulunduğu uçtan 45°'lik açıyla
+      // (adım 28: yandan bakınca motor aracın köşesinde küçük kalıyordu); çift motorda iki aks da
+      // görünsün diye yandan, biraz çapraz.
+      const tekMotor = bilesen.varyant.cekis !== 'dortCeker';
+      const capraz = tekMotor ? 1 : 0.35;
+      yon.set(merkez.x >= 0 ? capraz : -capraz, 0, 1);
     } else {
       // Soket tarafından ama aracın öbür ucuna doğru kaymış bir açıdan: şarj cihazı kenarda kalır,
       // önüne geçip soketi ve kabloları örtmez (deneme günlüğü: soketin tam karşısından cihaz her şeyi kapatıyordu)
@@ -853,12 +857,18 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   };
   const akisKadraji = (tur: AkisTuru, yon: Vector3) => {
     bilesen.kok.updateWorldMatrix(true, true);
+    // Adım 28: tek motorlu sürüş / geri kazanımda kadraj tahrik ünitesine odaklanır — bataryanın tamamı
+    // ve tahriksiz aks kadraja alınmaz (batarya → inverter yolu bataryanın ucunu zaten içeri alır).
+    const tahrikOdak = tahrikAkisi(tur) && bilesen.varyant.cekis !== 'dortCeker';
     const nesneler: Object3D[] = bilesen.akisParcalari[tur]
       // Kablolar ve soğutma tüm araca yayılır; kadrajı akış yolları belirlesin
-      .filter((p) => p !== 'kablo' && p !== 'sogutma')
+      .filter((p) => p !== 'kablo' && p !== 'sogutma' && !(tahrikOdak && p === 'batarya'))
       .map((p) => bilesen.parcalar[p]);
     if (!tahrikAkisi(tur)) nesneler.push(bilesen.sarjCihazi[tur]);
-    else nesneler.push(...arac.tekerlekler);
+    else {
+      const aks = bilesen.varyant.cekis === 'on' ? 'teker-on-' : 'teker-arka-';
+      nesneler.push(...arac.tekerlekler.filter((t) => !tahrikOdak || t.name.startsWith(aks)));
+    }
     const noktalar = kutuNoktalari(nesneler);
     // Soğutma devresi aracın önündeki radyatöre kadar uzanır; kadrajı büyütmesin (adım 25)
     for (const y of bilesen.akisYollari[tur].filter((y) => y.akim !== 'sogutma')) {
@@ -872,9 +882,11 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     return kadrajHesapla(noktalar, yon, disFov(), {
       genislik: w,
       yukseklik: h,
-      sol: 14 + kart,
-      sag: 14 + kart,
-      ust: 52,
+      // Adım 28: kenar payları parça etiketlerine (adım 27) yer kalacak kadar; üstte "Temsili görsel"
+      // uyarısı telefonda 3 satır
+      sol: (yanda ? 32 : 20) + kart,
+      sag: (yanda ? 32 : 20) + kart,
+      ust: yanda ? 84 : 104,
       alt: yanda ? 58 : 112,
     }, 2.5, 16);
   };
