@@ -42,6 +42,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 26. Akış kartında adım adım anlatım: kartın maddeleri düğme; seçilen maddenin parçaları ve akış yolları sahnede öne çıkar, diğerleri soluklaşır; "Adım adım izle" ile maddeler sırayla ilerler; mobilde seçili madde sahnenin içinde de yazılı; `?adim=2` adreste.
 - [x] 27. Patlatılmış görünümde parça etiketleri (Batarya, Motor, İnverter, OBC, Soket, Redüktör; akışta şarj cihazı): parçaya inen kısa çizgiyle, çakışmada kayarak ya da gizlenerek; dokununca parça seçilir; akışta / seçili adımda yalnızca ilgili parçalar.
 - [x] 28. Sürüş / geri kazanımda tahrik ünitesine odaklı kadraj: tek motorda motorun bulunduğu uçtan 45° açı; kadraja bataryanın tamamı ve tahriksiz aks alınmaz; kenar payları etiketlere yer bırakır (telefonda üstte 3 satırlık uyarı).
+- [x] 29. Etiket yerleşimi: üstte yer kalmazsa daha yukarıda sola/sağa kaymış, sonra parçanın altında (çizgi yukarı) adaylar; soket etiketi önceliği OBC'nin önüne alındı.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -550,3 +551,19 @@ Ekran: `arac-3d-ekran/2026-12-05-adim27-etiketler-masaustu.webp`, `…-etiketler
 **Bilinen sınır:** telefonda önden çekişli sürüşte radyatör (soğutma, kadraj dışı) ön planda büyük görünüyor; akış parçaları ve etiketleri tam.
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; ana paket gzip 93,95 kB; 3D parçası tembel gzip 173,60 kB). Playwright (swiftshader): 1366 sürüş (arkadan itiş), geri kazanım (önden çekiş), DC; 390 sürüş arkadan / önden / 4x4, AC; araç sayfası (Megane) 390 — konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-06-adim28-once-surus-masaustu.webp` (önce), `…-surus-masaustu.webp`, `…-surus-mobil.webp`, `…-geri-onden-cekis-masaustu.webp`.
+
+### 2026-12-06 (2) — Adım 29: kenara yakın / sıkışık etiketler için alternatif yer
+**Neden:** adım 27'nin bilinen sınırı — telefonda soket etiketi (genel görünümde) ve DC akışında "DC istasyon" etiketi, üstte yer bulamadığı için gizleniyordu. Şarj sitesi için soket en önemli parçalardan biri.
+**Yapılan:** `etiketler.ts`: `Etiket`'e isteğe bağlı `altNokta` (parçanın alt ortası). Yer adayları 4 → 10: üstte (orta / sola / sağa kaymış), daha yukarıda (orta / sola / sağa), parçanın altında (orta / sola / sağa) ve altta daha aşağıda. Altta yerleşen etiketin çizgisi etiketin üstünden parçaya çıkar. `sahne.ts`: `ustOrta` artık üst ve alt orta noktayı birlikte veriyor (şarj cihazında kablo/fiş yine hariç). Etiket önceliği: batarya, motor, inverter, **soket**, OBC, redüktör (soket OBC'nin önüne).
+**Ölçüm** (her durumda `data-gorunur` sayıldı; 390 px):
+- ön sağ soket (önden çekiş) genel görünüm: soket gizli → **görünür** (bataryanın altında).
+- DC akışı, ön sağ soket: "DC istasyon" gizli → **görünür** (istasyonun altında).
+- arka sağ / ön sol soket: görünür (değişmedi).
+- varsayılan (arka sol soket, arkadan itiş) ve 4x4 genel görünüm: soket hâlâ gizli — soket motor / inverter / batarya etiketlerinin arasında kalıyor ve 10 adayın hepsi çakışıyor.
+- 1366 px: tüm durumlarda tüm etiketler görünür (değişmedi; 4x4 + ön sağ soket 9 etiket).
+**Denenen:**
+1. Yalnızca alt adaylar (öncelik aynı) → yukarıdaki iki gizli etiket düzeldi, varsayılan soket değişmedi.
+2. Soket önceliğini OBC'nin önüne almak → varsayılanda yine sığmadı (çakışan etiketler motor ve inverter, OBC değil); yine de sıralama korunuyor: OBC sol kenarda başka aday buluyor, şarj konusunda soket önemli.
+3. Değerlendirilen, yapılmayan: etiketi uzun yatay çizgiyle uzağa (boş alana) taşımak → telefonda ekranın alt yarısı boş olduğu için mümkün, ama çizgiler parçaların üstünden geçip karışıyor; önce telefondaki genel görünüm kadrajı iyileştirilmeli (araç ekranın üst yarısında küçük kalıyor) → sonraki adım adayı.
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): 390 genel (4 soket yeri + 4x4), AC, DC (2 soket yeri); 1366 genel, 4x4 + ön sağ soket, sürüş — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-06-adim29-soket-altta-mobil.webp`, `…-dc-istasyon-altta-mobil.webp`, `…-4x4-masaustu.webp`.

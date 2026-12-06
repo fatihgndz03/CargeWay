@@ -1,13 +1,18 @@
 /**
  * Adım 27 — patlatılmış görünümde parçaların yanında kısa ad etiketleri (HTML katmanı).
  * Etiket parçanın üst ortasına bağlanır, her çizilen karede ekrana izdüşürülür. Çakışan etiketlerden
- * öncelikli olan (listede önce gelen) kalır; kenar bölgelerine (uyarı etiketi, düğmeler, bilgi kartı)
+ * öncelikli olan (listede önce gelen) kalır; yer kalmazsa önce kaydırılır, sonra parçanın altına konur
+ * (adım 29); hiçbir yere sığmazsa kenar bölgelerine (uyarı etiketi, düğmeler, bilgi kartı)
  * taşan etiket gizlenir. Etiketler fareyle / dokunarak seçilebilir; klavye ve ekran okuyucu için
  * sayfadaki parça listesi zaten var → katman aria-hidden, etiketler sekme sırasında değil.
  */
 import type { PerspectiveCamera, Vector3 } from 'three';
 
-export type Etiket = { anahtar: string; metin: string; renk: string; nokta: Vector3; tikla?: () => void };
+/**
+ * `nokta`: parçanın üst ortası (etiket üstte, çizgi aşağı iner). `altNokta` (isteğe bağlı): alt ortası —
+ * üstte yer kalmazsa etiket parçanın altına konur, çizgi yukarı çıkar (adım 29).
+ */
+export type Etiket = { anahtar: string; metin: string; renk: string; nokta: Vector3; altNokta?: Vector3; tikla?: () => void };
 /** Etiketlerin girmeyeceği kenar payları (piksel). */
 export type EtiketBolgesi = { sol: number; sag: number; ust: number; alt: number };
 
@@ -93,22 +98,38 @@ export function etiketKatmani(kap: HTMLElement) {
       const v = o.etiket.nokta.clone().project(kamera);
       const x = ((v.x + 1) / 2) * w;
       const y = ((1 - v.y) / 2) * h;
-      // Yer adayları: tam üstte; çakışırsa sola / sağa kaymış (çizgi yine parçaya iner); en son daha yukarıda
-      const adaylar: [number, number][] = [
-        [-o.gen / 2, KOK_UZUNLUK],
-        [-o.gen + 12, KOK_UZUNLUK],
-        [-12, KOK_UZUNLUK],
-        [-o.gen / 2, KOK_UZUNLUK + o.yuk + 6],
+      // Alt bağlantı noktası (yoksa üst nokta)
+      const va = o.etiket.altNokta ? o.etiket.altNokta.clone().project(kamera) : v;
+      const xa = ((va.x + 1) / 2) * w;
+      const ya = ((1 - va.y) / 2) * h;
+      // Yer adayları (sırayla): tam üstte; çakışırsa sola / sağa kaymış (çizgi yine parçaya iner); daha
+      // yukarıda (ortada, sola, sağa kaymış); adım 29: hâlâ yer yoksa parçanın altında (ortada, sola, sağa)
+      // — kenara yakın parçaların (ör. üst kenardaki soket) etiketi gizlenmesin.
+      const uzun = KOK_UZUNLUK + o.yuk + 6;
+      const adaylar: [number, number, boolean][] = [
+        [-o.gen / 2, KOK_UZUNLUK, false],
+        [-o.gen + 12, KOK_UZUNLUK, false],
+        [-12, KOK_UZUNLUK, false],
+        [-o.gen / 2, uzun, false],
+        [-o.gen + 12, uzun, false],
+        [-12, uzun, false],
+        [-o.gen / 2, KOK_UZUNLUK, true],
+        [-o.gen + 12, KOK_UZUNLUK, true],
+        [-12, KOK_UZUNLUK, true],
+        [-o.gen / 2, uzun, true],
       ];
       const icinde = (r: Kutu) => r.x0 >= bolge.sol && r.x1 <= w - bolge.sag && r.y0 >= bolge.ust && r.y1 <= h - bolge.alt;
       const bos = (r: Kutu) =>
         !yerlesen.some((d) => r.x0 < d.x1 + BOSLUK && r.x1 > d.x0 - BOSLUK && r.y0 < d.y1 + BOSLUK && r.y1 > d.y0 - BOSLUK);
-      let secilen: { r: Kutu; kok: number } | null = null;
-      if (v.z > -1 && v.z < 1) {
-        for (const [dx, kok] of adaylar) {
-          const r = { x0: x + dx, x1: x + dx + o.gen, y0: y - kok - o.yuk, y1: y - kok };
+      let secilen: { r: Kutu; kok: number; asagi: boolean; ax: number } | null = null;
+      if (v.z > -1 && v.z < 1 && va.z > -1 && va.z < 1) {
+        for (const [dx, kok, asagi] of adaylar) {
+          const ax = asagi ? xa : x;
+          const r = asagi
+            ? { x0: xa + dx, x1: xa + dx + o.gen, y0: ya + kok, y1: ya + kok + o.yuk }
+            : { x0: x + dx, x1: x + dx + o.gen, y0: y - kok - o.yuk, y1: y - kok };
           if (icinde(r) && bos(r)) {
-            secilen = { r, kok };
+            secilen = { r, kok, asagi, ax };
             break;
           }
         }
@@ -117,8 +138,11 @@ export function etiketKatmani(kap: HTMLElement) {
       const r = secilen?.r ?? { x0: x - o.gen / 2, x1: x + o.gen / 2, y0: y - KOK_UZUNLUK - o.yuk, y1: y - KOK_UZUNLUK };
       if (secilen) {
         yerlesen.push(r);
-        o.kok.style.left = `${Math.round(x - r.x0)}px`;
+        o.kok.style.left = `${Math.round(secilen.ax - r.x0)}px`;
         o.kok.style.height = `${secilen.kok}px`;
+        // Çizgi etiketin altından aşağı (üstte) ya da üstünden yukarı (altta) parçaya uzanır
+        o.kok.style.top = secilen.asagi ? 'auto' : '100%';
+        o.kok.style.bottom = secilen.asagi ? '100%' : 'auto';
       }
       o.el.style.transform = `translate(${Math.round(r.x0)}px, ${Math.round(r.y0)}px)`;
       o.el.style.opacity = goster ? '1' : '0';

@@ -59,7 +59,7 @@ type EtiketliParca = 'batarya' | 'motor' | 'reduktor' | 'inverter' | 'obc' | 'so
  * Adım 27: etiketlenen parçalar, çakışmada öncelik sırasıyla. Kablo ve soğutma hattı tüm araca yayıldığı
  * için tek bir noktaya bağlanan etiket yanıltıcı olurdu → etiketsiz (parça listesinde var).
  */
-const ETIKETLI: EtiketliParca[] = ['batarya', 'motor', 'inverter', 'obc', 'soket', 'reduktor'];
+const ETIKETLI: EtiketliParca[] = ['batarya', 'motor', 'inverter', 'soket', 'obc', 'reduktor'];
 const etiketli = (a: string): a is EtiketliParca => (ETIKETLI as string[]).includes(a);
 
 export type SahneSecenekleri = {
@@ -1064,7 +1064,8 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     }
     const c = etiketKutusu.getCenter(new Vector3());
     c.y = etiketKutusu.max.y;
-    return c;
+    // Adım 29: alt orta da (etiket üstte sığmazsa parçanın altına konur)
+    return { nokta: c, altNokta: new Vector3(c.x, etiketKutusu.min.y, c.z) };
   };
   const etiketListesi = (): Etiket[] => {
     const adlar = etiketMetinleri;
@@ -1098,7 +1099,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
             anahtar: `${a}-${i}`,
             metin: adlar[a],
             renk: PARCA_RENK[a],
-            nokta: ustOrta(k),
+            ...ustOrta(k),
             tikla: seciliParca === a ? undefined : () => parcaSec(a),
           }),
         );
@@ -1109,7 +1110,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
         anahtar: `cihaz-${akisTuru}`,
         metin: akisTuru === 'ac' ? adlar.cihazAc : adlar.cihazDc,
         renk: '#e5e7eb',
-        nokta: ustOrta([bilesen.sarjCihazi[akisTuru]]),
+        ...ustOrta([bilesen.sarjCihazi[akisTuru]]),
       });
     }
     return sonuc;
