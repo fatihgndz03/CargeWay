@@ -449,6 +449,36 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
       },
     ],
   },
+  {
+    marka: "peugeot",
+    model: "e-2008",
+    gorunenModel: "E-2008",
+    slug: "peugeot-e-2008",
+    bataryaKwh: 54,
+    acKw: [7.4, 11],
+    kaynaklar: [
+      {
+        ad: "Peugeot Türkiye — E-2008 teknik broşür (Model Broşürü ve Teknik Föy)",
+        url: "https://www.peugeot.com.tr/content/dam/peugeot/turkey/b2c/brosurler/2025/ocak/0009_E_2008_Teknik_Brosur.pdf",
+        tarih: "2025-01",
+        erisim: "2026-12-07",
+        alanlar: ["bataryaKwh", "acKw"],
+      },
+      {
+        ad: "Peugeot Türkiye — 2008 SUV model sayfası (E-2008 bölümü)",
+        url: "https://www.peugeot.com.tr/peugeot-modelleri/2008.html",
+        erisim: "2026-12-07",
+        alanlar: ["bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler broşürdeki \"156 hp (115 kW)\" sütununa ait; model sayfası da bugün 115 kW (156 hp) ve 54 kWsa veriyor. Broşürde bir de 136 hp / 50 kWsa sütunu var. AC değerleri şarj süresi satırlarında geçen \"Araca Entegre Şarj Cihazı (OBC) 7,4kW/11kW\" ibaresinden: iki farklı araç içi şarj cihazı; broşür hangisinin hangi donanımda olduğunu yazmıyor. \"DC şarj süresi (100kW)\" satırındaki değer istasyonun gücü; aracın en yüksek DC şarj gücü yazmadığı için DC alanı boş. Çekiş, motor sayısı, brüt/net ayrımı, soket türü ve yeri iki kaynakta da yok.",
+        en: "Values are for the brochure's \"156 hp (115 kW)\" column; the model page also lists 115 kW (156 hp) and 54 kWh today. The brochure has a 136 hp / 50 kWh column as well. The AC figures come from the \"on-board charger (OBC) 7.4kW/11kW\" wording in the charging-time rows: two different on-board chargers; the brochure does not say which trim has which. The figure in the \"DC charging time (100kW)\" row is the station's power; the car's maximum DC charging power is not stated, so the DC field is blank. Drive layout, motor count, gross/net split, connector type and port location are in neither source.",
+        az: "Dəyərlər broşürdəki \"156 hp (115 kW)\" sütununa aiddir; model səhifəsi də bu gün 115 kW (156 hp) və 54 kWh göstərir. Broşürdə 136 hp / 50 kWh sütunu da var. AC dəyərləri şarj müddəti sətirlərindəki \"Avtomobilə inteqrasiya olunmuş şarj cihazı (OBC) 7,4kW/11kW\" ifadəsindəndir: iki fərqli daxili şarj cihazı; broşür hansının hansı komplektasiyada olduğunu yazmır. \"DC şarj müddəti (100kW)\" sətirindəki dəyər stansiyanın gücüdür; avtomobilin ən yüksək DC şarj gücü yazılmadığı üçün DC sahəsi boşdur. Çəkiş, mühərrik sayı, brüt/net ayrımı, soket növü və yeri heç bir mənbədə yoxdur.",
+      },
+    ],
+  },
 ];
 
 export function aracBul(slug: string | undefined) {

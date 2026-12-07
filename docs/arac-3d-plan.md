@@ -45,6 +45,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 29. Etiket yerleşimi: üstte yer kalmazsa daha yukarıda sola/sağa kaymış, sonra parçanın altında (çizgi yukarı) adaylar; soket etiketi önceliği OBC'nin önüne alındı.
 - [x] 30. Telefonda patlatılmış genel görünüm kadrajı: parçaların açık hâli + tekerlekler uyarı ile düğmeler arasındaki alana sığar; birkaç açı adayından boş alanı en çok dolduran seçilir (yatay ekranda değişiklik yok).
 - [x] 31. Etiketlerin hepsi görünsün: sığmayan etiket çevredeki boş yere eğik çizgiyle bağlanır; yine sığmayan olursa düzen o etiket başa alınarak bir kez daha denenir (telefonda gizli kalan inverter etiketi).
+- [x] 32. Peugeot E-2008 kaynaklı araç sayfası (Peugeot Türkiye teknik broşürü Ocak 2025 + model sayfası; toplam 13 araç).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -591,3 +592,12 @@ Ekran: `arac-3d-ekran/2026-12-06-adim30-genel-once-sonra-mobil.webp` (soldan: ö
 **Ölçüm (başlangıç görünümleri, 390 px):** arkadan itiş 6/6 (önce 5/6), önden + ön sağ soket 6/6, önden + ön sol 6/6, 4x4 9/9, 4x4 + ön sağ soket 9/9, AC 4/4, DC + ön sağ 3/3, sürüş 4/4, geri kazanım (önden) 4/4. 1366 px: genel 6/6, 4x4 + ön sağ 9/9, AC 4/4.
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader) yukarıdaki tüm durumlar — konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-07-adim31-etiketler-once-sonra-mobil.webp` (soldan: önce, sonra, 4x4 + ön sağ soket).
+
+### 2026-12-07 (2) — Adım 32: Peugeot E-2008 (kaynaklı)
+**Aranan:** Volvo EX90 (Volvo Türkiye basın odası teknik veri sayfası boş: "Teknik veri (0)"; ürün sayfası bulunamadı → eklenmedi), Peugeot e-308 (Stellantis Türkiye basın bülteni 17 Kasım 2023: 54 kWh / 51 kullanılabilir, AC 11 kW; ama Peugeot Türkiye broşür sayfasında E-308 artık yok, güncelliği belirsiz → eklenmedi), Peugeot E-2008 → eklendi.
+**Kaynaklar:** (1) Peugeot Türkiye "Model Broşürü ve Teknik Föy" (E-2008, kapakta "Ocak'25"; peugeot.com.tr model broşürleri sayfasından). İki sütun: 136 hp (100 kW) / 50 kWsa ve 156 hp (115 kW) / 54 kWsa. Şarj süresi satırlarında "Araca Entegre Şarj Cihazı (OBC) 7,4kW/11kW" iki ayrı alt sütun olarak geçiyor; "DC şarj süresi (100kW)" istasyon gücü. (2) Peugeot Türkiye 2008 model sayfası (E-2008 bölümü): bugün "115kW (156hp)", "Batarya Kapasitesi: 54kWsa".
+**Yazılan:** batarya 54 kWh (156 hp sütunu; sayfa da aynı), AC 7,4 / 11 kW (donanıma göre). Boş: çekiş, motor sayısı, DC, soket türü / yeri, brüt-net (kaynaklarda yok). Notlarda sütun seçimi ve OBC ibaresinin hangi donanıma ait olduğunun yazmadığı açıkça belirtildi (TR/EN/AZ).
+**Sağlama:** broşürdeki "7.4 kW AC şarj süresi (%20-%80)" 4 sa 40 dk; sayfadaki hesap 54 × 0,6 ÷ 7,4 ≈ 4 sa 23 dk (hesap yaklaşık, kayıpsız) → tutarlı.
+**Not:** PDF metni kopyalanırken bozulmuş satırlar var (ör. modül sayısı, tork devri); yalnızca iki kez ayrı okumada aynı çıkan satırlar kullanıldı (batarya, OBC ibaresi, sütun başlıkları).
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; deneme / araç sayfaları noindex). Playwright: `/araclar/peugeot-e-2008` 1366 ve `/az/…` 390 — konsol hatası 0, yatay taşma 0, robots noindex.
+Ekran: `arac-3d-ekran/2026-12-07-adim32-peugeot-e2008.webp`.
