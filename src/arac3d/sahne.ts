@@ -53,7 +53,7 @@ import { akisCiz, type AkisCizimi, type AkisTempo } from './akis';
 import { type Etiket, etiketKatmani } from './etiketler';
 
 /** Adım 27: sahnedeki kısa etiket adları (parçalar ve şarj cihazları). */
-export type EtiketAdlari = Record<EtiketliParca | 'cihazAc' | 'cihazDc', string>;
+export type EtiketAdlari = Record<EtiketliParca | 'cihazAc' | 'cihazDc' | 'pano', string>;
 type EtiketliParca = 'batarya' | 'motor' | 'reduktor' | 'inverter' | 'obc' | 'soket';
 /**
  * Adım 27: etiketlenen parçalar, çakışmada öncelik sırasıyla. Kablo ve soğutma hattı tüm araca yayıldığı
@@ -183,10 +183,10 @@ const AKIS_ADIMLARI: Record<AkisTuru, AdimVurgusu[]> = {
     { parcalar: ['batarya'], bolumler: ['batInv'] },
   ],
   ac: [
-    { parcalar: [], bolumler: ['sarj'] },
+    { parcalar: [], bolumler: ['besleme', 'sarj'] },
     { parcalar: ['soket', 'obc', 'kablo'], bolumler: ['soketObc'] },
     { parcalar: ['obc', 'batarya', 'kablo'], bolumler: ['obcBat'] },
-    { parcalar: ['obc'], bolumler: ['sarj', 'soketObc'] },
+    { parcalar: ['obc'], bolumler: ['besleme', 'sarj', 'soketObc'] },
   ],
   dc: [
     { parcalar: [], bolumler: ['sarj'] },
@@ -817,6 +817,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   };
   const cihazGoster = (tur: 'ac' | 'dc' | null) => {
     for (const t of ['ac', 'dc'] as const) bilesen.sarjCihazi[t].visible = t === tur;
+    bilesen.evPanosu.visible = tur === 'ac';
   };
   /** Akışı sessizce durdurur (kamera yerinde kalır). */
   const akisDurdur = () => {
@@ -988,8 +989,10 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
       // Kablolar ve soğutma tüm araca yayılır; kadrajı akış yolları belirlesin
       .filter((p) => p !== 'kablo' && p !== 'sogutma' && !(tahrikOdak && p === 'batarya'))
       .map((p) => bilesen.parcalar[p]);
-    if (!tahrikAkisi(tur)) nesneler.push(bilesen.sarjCihazi[tur]);
-    else {
+    if (!tahrikAkisi(tur)) {
+      nesneler.push(bilesen.sarjCihazi[tur]);
+      if (tur === 'ac') nesneler.push(bilesen.evPanosu);
+    } else {
       const aks = bilesen.varyant.cekis === 'on' ? 'teker-on-' : 'teker-arka-';
       nesneler.push(...arac.tekerlekler.filter((t) => !tahrikOdak || t.name.startsWith(aks)));
     }
@@ -1236,6 +1239,10 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
         renk: '#e5e7eb',
         ...ustOrta([bilesen.sarjCihazi[akisTuru]]),
       });
+      // Adım 34: AC'de wallbox'ı besleyen ev panosu (en düşük öncelik)
+      if (akisTuru === 'ac') {
+        sonuc.push({ anahtar: 'pano', metin: adlar.pano, renk: '#e5e7eb', ...ustOrta([bilesen.evPanosu]) });
+      }
     }
     return sonuc;
   };

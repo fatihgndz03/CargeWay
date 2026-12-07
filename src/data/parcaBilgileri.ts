@@ -233,12 +233,12 @@ export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
     ac: {
       baslik: 'AC şarj: ev ya da iş yerindeki şarj ünitesi',
       adimlar: [
-        'Ev tipi şarj ünitesi (wallbox) şebekeden aldığı alternatif akımı (AC) güvenli biçimde araca iletir; akımı kendisi dönüştürmez.',
+        'Ev tipi şarj ünitesi (wallbox), evin elektrik panosundan genellikle kendi sigortası ve kaçak akım koruması olan ayrı bir hatla beslenir; gelen alternatif akımı (AC) güvenli biçimde araca iletir, akımı kendisi dönüştürmez.',
         'Akım soketten araç içi şarj cihazına (OBC) gider.',
         'OBC, AC’yi bataryanın depolayabileceği doğru akıma (DC) çevirir ve bataryaya yükler.',
         'Şarj gücünü; wallbox’ın gücü, evin elektrik altyapısı (tek faz / üç faz) ve aracın OBC kapasitesinden en düşük olanı belirler.',
       ],
-      not: 'Gece boyunca evde şarj için yaygın yöntemdir; wallbox seçerken aracın AC şarj gücüne bakmak gerekir. Modüllerin üstündeki parlak şerit doluluğu gösterir: paketteki modüller aynı anda dolar; hız temsilidir.',
+      not: 'Gece boyunca evde şarj için yaygın yöntemdir; wallbox seçerken aracın AC şarj gücüne bakmak gerekir. Hattın kablo kesitini ve koruma elemanlarını, kurulumu yapan yetkili elektrikçi evin tesisatına göre belirler. Modüllerin üstündeki parlak şerit doluluğu gösterir: paketteki modüller aynı anda dolar; hız temsilidir.',
     },
     dc: {
       baslik: 'DC hızlı şarj: istasyon',
@@ -275,12 +275,12 @@ export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
     ac: {
       baslik: 'AC charging: a charger at home or work',
       adimlar: [
-        'A home charger (wallbox) safely passes alternating current (AC) from the grid to the car; it does not convert the current itself.',
+        'A home charger (wallbox) is usually fed from the home’s electrical panel by a separate circuit with its own breaker and residual-current protection; it safely passes the alternating current (AC) to the car and does not convert it itself.',
         'The current flows from the inlet to the on-board charger (OBC).',
         'The OBC converts AC into direct current (DC) that the battery can store and charges the battery.',
         'Charging power is set by the lowest of the wallbox’s rating, the home’s electrical supply (single / three phase) and the car’s OBC capacity.',
       ],
-      not: 'This is the usual way to charge overnight at home; when choosing a wallbox, check the car’s AC charging power. The bright strip on the modules shows the charge level: all modules in the pack charge at the same time; the speed is representative.',
+      not: 'This is the usual way to charge overnight at home; when choosing a wallbox, check the car’s AC charging power. The cable size and protective devices of the circuit are chosen by the licensed electrician doing the installation, based on the home’s wiring. The bright strip on the modules shows the charge level: all modules in the pack charge at the same time; the speed is representative.',
     },
     dc: {
       baslik: 'DC fast charging: a charging station',
@@ -317,12 +317,12 @@ export const AKIS_BILGILERI: Record<Dil, Record<AkisAdi, AkisBilgisi>> = {
     ac: {
       baslik: 'AC şarj: evdə və ya iş yerində şarj qurğusu',
       adimlar: [
-        'Ev tipli şarj qurğusu (wallbox) şəbəkədən aldığı dəyişən cərəyanı (AC) təhlükəsiz şəkildə avtomobilə ötürür; cərəyanı özü çevirmir.',
+        'Ev tipli şarj qurğusu (wallbox) adətən evin elektrik lövhəsindən öz avtomatı və sızma cərəyanı qoruması olan ayrıca xətlə qidalanır; gələn dəyişən cərəyanı (AC) təhlükəsiz şəkildə avtomobilə ötürür, cərəyanı özü çevirmir.',
         'Cərəyan yuvadan avtomobildaxili şarj cihazına (OBC) gedir.',
         'OBC AC-ni batareyanın saxlaya biləcəyi sabit cərəyana (DC) çevirib batareyanı doldurur.',
         'Şarj gücünü wallbox-un gücü, evin elektrik təchizatı (bir faza / üç faza) və avtomobilin OBC tutumundan ən aşağı olanı müəyyən edir.',
       ],
-      not: 'Gecə evdə şarj üçün geniş yayılmış üsuldur; wallbox seçərkən avtomobilin AC şarj gücünə baxmaq lazımdır. Modulların üstündəki parlaq zolaq dolumu göstərir: paketdəki modullar eyni anda dolur; sürət təmsilidir.',
+      not: 'Gecə evdə şarj üçün geniş yayılmış üsuldur; wallbox seçərkən avtomobilin AC şarj gücünə baxmaq lazımdır. Xəttin kabel kəsiyini və qoruyucu elementlərini quraşdırmanı aparan səlahiyyətli elektrik ustası evin elektrik şəbəkəsinə görə müəyyən edir. Modulların üstündəki parlaq zolaq dolumu göstərir: paketdəki modullar eyni anda dolur; sürət təmsilidir.',
     },
     dc: {
       baslik: 'DC sürətli şarj: stansiya',

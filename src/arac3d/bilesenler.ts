@@ -65,9 +65,9 @@ export const VARSAYILAN_VARYANT: Varyant = { cekis: 'arka', soket: 'arkaSol' };
 export type AkisTuru = 'surus' | 'geri' | 'ac' | 'dc';
 /**
  * Adım 26: yolun akıştaki bölümü — adım adım anlatımda o adıma ait yollar öne çıkar
- * (sarj = şarj cihazından sokete giden kablo).
+ * (sarj = şarj cihazından sokete giden kablo; besleme = adım 34, ev panosundan wallbox'a giden hat).
  */
-export type AkisBolumu = 'sarj' | 'soketObc' | 'obcBat' | 'soketBat' | 'batInv' | 'invMotor' | 'sogutma';
+export type AkisBolumu = 'besleme' | 'sarj' | 'soketObc' | 'obcBat' | 'soketBat' | 'batInv' | 'invMotor' | 'sogutma';
 export type AkisYolu = { egri: CatmullRomCurve3; akim: 'ac' | 'dc' | 'sogutma'; bolum: AkisBolumu };
 
 /** Sürüş animasyonunda dönen nesne: kendi z ekseni etrafında, rotor hızına göre oranla. */
@@ -87,6 +87,8 @@ export type Bilesenler = {
   akisParcalari: Record<AkisTuru, ParcaAdi[]>;
   /** Şarj akışında görünen dış cihazlar: ev tipi şarj ünitesi (AC) ve hızlı şarj istasyonu (DC). */
   sarjCihazi: Record<'ac' | 'dc', Group>;
+  /** Adım 34: AC şarjda wallbox'ı besleyen ev elektrik panosu (besleme hattıyla birlikte). */
+  evPanosu: Group;
   /** Sürüş animasyonu: rotoru `aci` radyan çevirir, dişliler ve aks milleri orantılı döner. */
   donder: (aci: number) => void;
   /** Patlatılmış görünümde soketin baktığı yön (kamera odağı için). */
@@ -670,6 +672,41 @@ function sarjCihazlari(mz: Mz): Record<'ac' | 'dc', Group> {
   return { ac, dc };
 }
 
+/**
+ * Adım 34 — ev elektrik panosu (sigorta kutusu): markasız, genel biçim. Kısa bir direğe asılı gri kutu;
+ * ön kapağın üstünde bir sıra sigorta anahtarı. Yalnızca AC şarj akışında, wallbox'ın yanında görünür.
+ * `cikis`: besleme hattının kutudan çıktığı nokta (yerel koordinat).
+ */
+/** Adım 34: panonun wallbox'a göre yeri (m): araçtan dışarı ve yana (deneme günlüğü). */
+const PANO_YERI = { disa: 0.85, yana: 0.15 };
+
+function evPanosuOlustur(mz: Mz): Group {
+  const g = new Group();
+  // 'cihaz-' öneki: vurgulamada şarj cihazları gibi hiç soluklaşmaz
+  g.name = 'cihaz-pano';
+  const taban = new Mesh(new BoxGeometry(0.2, 0.03, 0.14), mz.cihazKoyu);
+  taban.position.y = 0.015;
+  const direk = new Mesh(new RoundedBoxGeometry(0.08, 0.86, 0.06, 2, 0.015), mz.cihazKoyu);
+  direk.position.set(0, 0.45, -0.04);
+  const kutu = new Mesh(new RoundedBoxGeometry(0.38, 0.46, 0.12, 3, 0.025), mz.cihaz);
+  kutu.position.set(0, 1.02, 0.03);
+  const kapak = new Mesh(new RoundedBoxGeometry(0.32, 0.4, 0.008, 2, 0.003), mz.cihazKoyu);
+  kapak.position.set(0, 1.02, 0.093);
+  g.add(taban, direk, kutu, kapak);
+  // Sigorta sırası: kapağın üst yarısında küçük açık renkli anahtarlar
+  for (let i = 0; i < 6; i++) {
+    const a = new Mesh(new BoxGeometry(0.032, 0.07, 0.014), mz.cihaz);
+    a.position.set(-0.11 + i * 0.044, 1.1, 0.1);
+    g.add(a);
+  }
+  const isik = new Mesh(new BoxGeometry(0.06, 0.012, 0.006), mz.cihazIsik);
+  isik.position.set(0.1, 0.9, 0.1);
+  g.add(isik);
+  g.userData.cikis = new Vector3(0, 0.79, 0.03);
+  g.visible = false;
+  return g;
+}
+
 export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilesenler {
   const mz = malzemeler();
   const kok = new Group();
@@ -828,6 +865,39 @@ export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilese
     kok.add(c);
   }
 
+  // Adım 34: ev panosu wallbox'ın dış yanında (aracın ucundan uzakta), aracı örtmesin; besleme hattı
+  // panodan yere iner, yerde wallbox direğine gider ve direğin yanından üniteye çıkar.
+  const evPanosu = evPanosuOlustur(mz);
+  // Araç boyunca dışarı (x) ve biraz kameraya doğru (z); ön yüzü şarj akışındaki kameraya baksın
+  // (sahne.ts → akis: yatay bakış yönü (-soketYonu.x × 1,6, soketYonu.z))
+  evPanosu.position.copy(cihazYer).add(new Vector3(Math.sign(cihazYer.x) * PANO_YERI.disa, 0, sz * PANO_YERI.yana));
+  evPanosu.rotation.y = Math.atan2(soketOnde ? -0.72 : 0.72, sz);
+  evPanosu.updateMatrixWorld(true);
+  const acM = cihazlar.ac.matrix;
+  const pCikis = (evPanosu.userData.cikis as Vector3).clone().applyMatrix4(evPanosu.matrix);
+  // Wallbox direğinin panoya bakan yanı (yerel x), direk 0,1 m geniş
+  const direkYani = new Vector3().copy(evPanosu.position).applyMatrix4(acM.clone().invert()).x >= 0 ? 0.075 : -0.075;
+  const wb = (x: number, y: number, z: number) => new Vector3(x, y, z).applyMatrix4(acM);
+  const pYer = pCikis.clone().setY(0.04);
+  const wbYer = wb(direkYani, 0.04, 0);
+  const besleme = egri([
+    pCikis,
+    pCikis.clone().setY(0.4),
+    pYer.clone().setY(0.1),
+    pYer.clone().lerp(wbYer, 0.08),
+    pYer.clone().lerp(wbYer, 0.5),
+    wbYer.clone().lerp(pYer, 0.08),
+    wbYer.clone().setY(0.1),
+    wb(direkYani, 0.5, 0),
+    wb(direkYani, 0.8, 0.02),
+    wb(direkYani * 0.4, 0.86, 0.06),
+  ]);
+  const beslemeKablo = boru(mz.sarjKablo, besleme, 0.016);
+  beslemeKablo.userData.etiketDisi = true;
+  beslemeKablo.applyMatrix4(evPanosu.matrix.clone().invert());
+  evPanosu.add(beslemeKablo);
+  kok.add(evPanosu);
+
   // Akış yolları ve akışta yer alan parçalar.
   // Adım 25: sürüşte, geri kazanımda ve DC hızlı şarjda soğutma sıvısı da dolaşır (ısı radyatöre taşınır);
   // yavaş AC şarjda karşılaştırma için gösterilmez.
@@ -845,6 +915,7 @@ export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilese
       ...sogutmaAkisi,
     ],
     ac: [
+      { egri: besleme, akim: 'ac', bolum: 'besleme' },
       { egri: sarjYollari.ac, akim: 'ac', bolum: 'sarj' },
       { egri: yollar.soketObc, akim: 'ac', bolum: 'soketObc' },
       { egri: yollar.obcBat, akim: 'dc', bolum: 'obcBat' },
@@ -909,6 +980,7 @@ export function bilesenlerOlustur(varyant: Varyant = VARSAYILAN_VARYANT): Bilese
     akisYollari,
     akisParcalari,
     sarjCihazi: cihazlar,
+    evPanosu,
     donder,
     soketYonu: new Vector3(soketOnde ? 0.45 : -0.45, 0.4, sz).normalize(),
     akisMerkezi,

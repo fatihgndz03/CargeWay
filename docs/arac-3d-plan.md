@@ -47,6 +47,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 31. Etiketlerin hepsi görünsün: sığmayan etiket çevredeki boş yere eğik çizgiyle bağlanır; yine sığmayan olursa düzen o etiket başa alınarak bir kez daha denenir (telefonda gizli kalan inverter etiketi).
 - [x] 32. Peugeot E-2008 kaynaklı araç sayfası (Peugeot Türkiye teknik broşürü Ocak 2025 + model sayfası; toplam 13 araç).
 - [x] 33. Önden çekişli sürüş / geri kazanımda radyatörün tahrik ünitesini örtmemesi: kamera açısı adayları örtmeyi cezalandıran puanla seçilir (masaüstünde yalnızca yatay açı, telefonda daha yukarıdan da).
+- [x] 34. AC şarj akışında ev elektrik panosu ve wallbox besleme hattı: panodan wallbox'a giden hatta da AC akışı; "Elektrik panosu" etiketi; kartın 1. maddesi ve notu ayrı hat / sigorta / kaçak akım koruması ve yetkili elektrikçi (TR/EN/AZ).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -613,3 +614,16 @@ Ekran: `arac-3d-ekran/2026-12-07-adim32-peugeot-e2008.webp`.
 **Ölçüm:** tüm etiketler görünür — 390 / 1366: sürüş ve geri kazanım (önden, arkadan), 4x4 sürüş, AC.
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25). Playwright (swiftshader) yukarıdaki durumlar — konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-07-adim33-onden-cekis-mobil.webp` (soldan: önce, sonra sürüş, sonra geri kazanım, arkadan itiş — değişmedi), `…-masaustu.webp` (soldan: önce, deneme 1, seçilen).
+
+### 2026-12-07 (4) — Adım 34: AC şarjda ev elektrik panosu ve besleme hattı
+**Durum (2. çalışma):** SORULAR.md'de yeni yanıt yok (22–35); `veriler/` içinde yeni veri yok. Bugünkü 1. çalışmanın (adım 31–33) ILERLEME kaydı bilgisayara eklendi.
+**Neden:** sitenin gelir modeli şarj ünitesi kurulum talepleri. AC akışı wallbox'tan başlıyordu; wallbox'ın evin elektrik panosundan ayrı bir hatla beslendiği — yani kurulumun asıl işi — sahnede yoktu.
+**Yapılan:** `bilesenler.ts` → `evPanosuOlustur()`: markasız, kısa direğe asılı gri kutu + kapak + bir sıra sigorta anahtarı (kodla geometri). Wallbox'ın araçtan uzak yanında (x yönünde 0,85 m dışarı, 0,15 m kameraya doğru), ön yüzü şarj akışı kamerasına bakıyor. Besleme hattı panodan yere iner, yerde direğe gider, direğin yanından üniteye çıkar; akış yolu `besleme` (AC, sarı). `sahne.ts`: pano yalnızca AC akışında görünür, kadraja girer, "Elektrik panosu" etiketi (en düşük öncelik; TR / EN "Electrical panel" / AZ "Elektrik lövhəsi" — teklif formundaki "Elektrik panosu" ifadesiyle aynı). Adım adım anlatımda 1. ve 4. madde besleme hattını da öne çıkarır. `parcaBilgileri.ts`: AC kartının 1. maddesi "wallbox evin elektrik panosundan genellikle kendi sigortası ve kaçak akım koruması olan ayrı bir hatla beslenir"; notta "hattın kablo kesitini ve koruma elemanlarını kurulumu yapan yetkili elektrikçi evin tesisatına göre belirler" (sayı / güç / fiyat yok; "genellikle" ile genel uygulama olarak).
+**Denenen:**
+1. Pano wallbox'tan dışa (araç merkezinden uzağa) 0,55 m + yana 0,75 m, wallbox ile aynı yöne bakan → kameradan bakınca wallbox'ın arkasında kaldı, arkası görünüyordu (koyu siluet); telefonda etiket düğmelerin yanına düştü.
+2. Aracın ekseni boyunca dışarı 0,85 m (+0,15 m kameraya doğru), kameraya dönük → yan yana ve ayrık duruyor; ama kutu yine koyuydu. Sebep: vurgulamada akışta olmayan her nesne soluklaşıyor; yalnızca adı `cihaz-` ile başlayanlar korunuyordu.
+3. (2) + grubun adı `cihaz-pano` → seçildi: pano açık gri, kapağı ve sigortaları seçiliyor; besleme hattındaki sarı işaretler panodan wallbox'a akıyor.
+**Ölçüm (görünür etiket / toplam):** 1366 AC (arka sol soket) 5/5, AC ön sağ + önden çekiş 5/5, AZ AC ön sol 5/5, AC 1. adım 2/2 (Wallbox, Elektrik panosu), DC 3/3, sürüş 4/4; 390 aynı durumlar aynı sayılar.
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; 3D parçası tembel gzip 175,57 kB, +1,5 kB). Playwright (swiftshader) yukarıdaki durumlar + `/en/araclar/kia-ev6` — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-07-adim34-pano-once-sonra-masaustu.webp` (sol önce, sağ sonra), `…-pano-mobil.webp` (sol 1. adım, sağ AZ ön sol soket).
+
