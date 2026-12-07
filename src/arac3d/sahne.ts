@@ -155,6 +155,8 @@ const AKIS_TEMPO: Record<AkisTuru, AkisTempo> = {
 };
 /** Akışta kamera: hangi yükseklik açısından bakılır (uzaklık adım 12 kadrajıyla hesaplanır). */
 const YUKARI = new Vector3(0, 1, 0);
+/** Adım 33: radyatörün tahrik ünitesini örtme oranı başına kadraj puanına eklenen ceza katsayısı. */
+const ORTME_CEZASI = 1.5;
 const AKIS_KAMERA: Record<AkisTuru, { egim: number }> = {
   surus: { egim: 0.62 },
   geri: { egim: 0.62 },
@@ -871,6 +873,32 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     // Adım 12: akıştaki parçalar, şarj cihazı ve akış yollarının tamamı ekranın boş bölgesine sığsın
     // (eski sabit uzaklık ön soketli AC akışında OBC'yi, önden çekişte kabloları kadraj dışında bırakıyordu)
     let secim = { yon, ...akisKadraji(tur, yon) };
+    // Adım 33: tek motorlu sürüş / geri kazanımda motorun bulunduğu uçta radyatör varsa (önden çekiş)
+    // kamera radyatörün arkasından bakıyordu: radyatör ön planda büyük, motoru ve redüktörü kısmen örtüyordu.
+    // Aynı taraftan (redüktör dişlileri görünür kalsın), farklı yatay / dikey açı adaylarından örtmeyi de
+    // cezalandıran puanla seçilir.
+    const ortmeDenetimi = tahrikAkisi(tur) && bilesen.varyant.cekis !== 'dortCeker';
+    const puan = (k: { merkez: Vector3; mesafe: number }, y: Vector3) =>
+      k.mesafe * (1 + (ortmeDenetimi ? ORTME_CEZASI * ortmeOrani(k.merkez, y, k.mesafe) : 0));
+    let secimPuani = puan(secim, yon);
+    if (ortmeDenetimi && ortmeOrani(secim.merkez, yon, secim.mesafe) > 0.02) {
+      for (const sapma of [-0.9, -0.6, -0.3, 0.3, 0.6, 0.9]) {
+        // Yatay ekranda yalnızca yatay açı (yukarıdan bakınca kadraj çok yaklaşıp tekerleği kesiyordu);
+        // dikey ekranda daha yukarıdan bakan adaylar da (radyatör alta iner, motor açıkta kalır)
+        for (const egimEk of kamera.aspect < 1 ? [0, 0.2, 0.4] : [0]) {
+          const y = yon.clone().setY(0).normalize().applyAxisAngle(YUKARI, sapma);
+          if (y.z < 0.2) continue;
+          const egim = ayar.egim + egimEk;
+          y.multiplyScalar(Math.cos(egim)).setY(Math.sin(egim));
+          const k = akisKadraji(tur, y);
+          const p = puan(k, y);
+          if (p < secimPuani) {
+            secim = { yon: y, ...k };
+            secimPuani = p;
+          }
+        }
+      }
+    }
     if (kamera.aspect < 1) {
       // Dikey ekranda araç yatay olarak sığmaya çalışırken küçülüyor: biraz daha uçtan ve yukarıdan
       // bakan adaylar arasından nesneleri en büyük gösteren (en yakın) açı seçilir
@@ -881,8 +909,13 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
           y.multiplyScalar(Math.cos(egim)).setY(Math.sin(egim));
           // Şarjda soket kameraya dönük kalsın
           if (!tahrikAkisi(tur) && y.x * bilesen.soketYonu.x + y.z * bilesen.soketYonu.z <= 0.15) continue;
+          if (ortmeDenetimi && y.z < 0.2) continue;
           const k = akisKadraji(tur, y);
-          if (k.mesafe < secim.mesafe * 0.97) secim = { yon: y, ...k };
+          const p = puan(k, y);
+          if (p < secimPuani * 0.97) {
+            secim = { yon: y, ...k };
+            secimPuani = p;
+          }
         }
       }
     }
@@ -908,6 +941,43 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     if (!akisTuru || mod !== 'parca') return;
     const n = AKIS_ADIMLARI[akisTuru].length;
     akisVurgusu(akisTuru, i === null || i < 0 || i >= n ? null : i);
+  };
+  /**
+   * Adım 33: verilen kamera konumundan bakınca radyatörün (soğutma ısı eşanjörü) tahrik ünitesini
+   * (motor, inverter, redüktör) ne kadar örttüğü: ekran izdüşümü kesişim alanı / tahrik ünitesi alanı
+   * (radyatör kameraya daha yakınsa; değilse 0).
+   */
+  const ortmeKamerasi = new PerspectiveCamera();
+  const ortmeOrani = (merkez: Vector3, yon: Vector3, mesafe: number) => {
+    const k = ortmeKamerasi;
+    k.fov = disFov();
+    k.aspect = kamera.aspect;
+    k.near = kamera.near;
+    k.far = kamera.far;
+    k.updateProjectionMatrix();
+    k.position.copy(merkez).addScaledVector(yon.clone().normalize(), mesafe);
+    k.lookAt(merkez);
+    k.updateMatrixWorld(true);
+    const kutu = (nesneler: Object3D[]) => {
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, yakin = Infinity;
+      for (const n of kutuNoktalari(nesneler)) {
+        yakin = Math.min(yakin, n.distanceTo(k.position));
+        const p = n.project(k);
+        x0 = Math.min(x0, p.x);
+        x1 = Math.max(x1, p.x);
+        y0 = Math.min(y0, p.y);
+        y1 = Math.max(y1, p.y);
+      }
+      return { x0, x1, y0, y1, yakin };
+    };
+    bilesen.kok.updateWorldMatrix(true, true);
+    const p = bilesen.parcalar;
+    const odak = kutu([p.motor, p.inverter, p.reduktor]);
+    const radyator = kutu([p.sogutma.children[0]]);
+    if (radyator.yakin >= odak.yakin) return 0;
+    const gen = Math.max(0, Math.min(odak.x1, radyator.x1) - Math.max(odak.x0, radyator.x0));
+    const yuk = Math.max(0, Math.min(odak.y1, radyator.y1) - Math.max(odak.y0, radyator.y0));
+    return (gen * yuk) / Math.max((odak.x1 - odak.x0) * (odak.y1 - odak.y0), 1e-6);
   };
   const akisKadraji = (tur: AkisTuru, yon: Vector3) => {
     bilesen.kok.updateWorldMatrix(true, true);

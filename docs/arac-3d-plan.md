@@ -46,6 +46,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 30. Telefonda patlatılmış genel görünüm kadrajı: parçaların açık hâli + tekerlekler uyarı ile düğmeler arasındaki alana sığar; birkaç açı adayından boş alanı en çok dolduran seçilir (yatay ekranda değişiklik yok).
 - [x] 31. Etiketlerin hepsi görünsün: sığmayan etiket çevredeki boş yere eğik çizgiyle bağlanır; yine sığmayan olursa düzen o etiket başa alınarak bir kez daha denenir (telefonda gizli kalan inverter etiketi).
 - [x] 32. Peugeot E-2008 kaynaklı araç sayfası (Peugeot Türkiye teknik broşürü Ocak 2025 + model sayfası; toplam 13 araç).
+- [x] 33. Önden çekişli sürüş / geri kazanımda radyatörün tahrik ünitesini örtmemesi: kamera açısı adayları örtmeyi cezalandıran puanla seçilir (masaüstünde yalnızca yatay açı, telefonda daha yukarıdan da).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -601,3 +602,14 @@ Ekran: `arac-3d-ekran/2026-12-07-adim31-etiketler-once-sonra-mobil.webp` (soldan
 **Not:** PDF metni kopyalanırken bozulmuş satırlar var (ör. modül sayısı, tork devri); yalnızca iki kez ayrı okumada aynı çıkan satırlar kullanıldı (batarya, OBC ibaresi, sütun başlıkları).
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; deneme / araç sayfaları noindex). Playwright: `/araclar/peugeot-e-2008` 1366 ve `/az/…` 390 — konsol hatası 0, yatay taşma 0, robots noindex.
 Ekran: `arac-3d-ekran/2026-12-07-adim32-peugeot-e2008.webp`.
+
+### 2026-12-07 (3) — Adım 33: önden çekişte radyatör tahrik ünitesini örtmesin
+**Neden:** adım 28'in bilinen sınırı — önden çekişli araçta sürüş / geri kazanım kamerası motorun bulunduğu uçtan (önden) baktığı için radyatör ön planda büyük duruyor, motoru ve redüktörü kısmen örtüyordu (telefonda belirgin, masaüstünde radyatör motorun hemen önünde).
+**Yapılan:** `sahne.ts` → `ortmeOrani()`: aday kamera konumundan radyatörün ve tahrik ünitesinin (motor + inverter + redüktör) ekran izdüşüm kutuları; radyatör kameraya daha yakınsa kesişim alanı / tahrik ünitesi alanı. Tek motorlu sürüş / geri kazanımda örtme %2'yi aşarsa aynı taraftan (redüktör dişlileri görünür kalsın, `y.z ≥ 0.2`) yatay sapma ±0,3 / ±0,6 / ±0,9 rad adayları denenir; puan = uzaklık × (1 + 1,5 × örtme). Telefondaki mevcut "en yakın açı" araması da aynı puanı kullanıyor. Arkadan itişte radyatör motorun öbür ucunda olduğu için örtme 0 → davranış değişmedi (ekranla karşılaştırıldı); 4x4 ve şarj akışları bu denetime girmiyor. Yeni sayı / iddia yok.
+**Denenen:**
+1. Yatay + dikey adaylar (eğim +0 / +0,2 / +0,4) her ekranda → telefonda iyi (radyatör alta iniyor, motor açıkta), ama masaüstünde yukarıdan bakış seçildi: kadraj çok yaklaşıp tahrik tekerleğini ve redüktörü kenarda kesiyordu.
+2. Yalnızca yatay adaylar her ekranda → masaüstünde en iyisi (yandan: radyatör sağ kenarda, motor, redüktör, dişliler ve tekerlek tam), telefonda hiçbir aday seçilmedi (dikey ekranda yandan bakmak çok uzaklaştırıyor) → önceki görüntü kaldı.
+3. Masaüstünde yalnızca yatay, telefonda yatay + dikey → seçildi.
+**Ölçüm:** tüm etiketler görünür — 390 / 1366: sürüş ve geri kazanım (önden, arkadan), 4x4 sürüş, AC.
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25). Playwright (swiftshader) yukarıdaki durumlar — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-07-adim33-onden-cekis-mobil.webp` (soldan: önce, sonra sürüş, sonra geri kazanım, arkadan itiş — değişmedi), `…-masaustu.webp` (soldan: önce, deneme 1, seçilen).
