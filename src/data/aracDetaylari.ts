@@ -425,6 +425,30 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "kia",
+    model: "EV9 Earth",
+    gorunenModel: "EV9",
+    slug: "kia-ev9",
+    bataryaKwh: 99.8,
+    acKw: [11],
+    dcKw: 210,
+    kaynaklar: [
+      {
+        ad: "Kia Türkiye — EV9 teknik özellikler sayfası",
+        url: "https://www.kia.com/tr/modeller/ev9/teknik-ozellikler.html",
+        erisim: "2026-12-07",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Sayfada üç sürüm var: \"Prestige RWD\", \"GT-Line AWD 6 Koltuk\" ve \"GT-Line AWD 7 Koltuk\". Batarya / şarj tablosunda değerler yalnızca \"Prestige RWD\" sütununda yazıyor, GT-Line AWD hücreleri boş; bu yüzden değerler Prestige RWD için verildi. Çekiş sürüme göre değiştiği (RWD / AWD) ve motor sayısı yazmadığı için bu alanlar boş. AC değeri şarj süresi satırının koşulu (\"AC 11 kW (3 faz) %10-%100\"); DC değeri \"Maksimum şarj gücü (kW)\" satırı. Sayfada brüt/net batarya ayrımı, soket türü ve yeri ile tarih yok. Katalogdaki \"Earth\" donanımı bu sayfada yer almadığı için başlıkta yalnızca \"EV9\" yazıyor.",
+        en: "The page lists three versions: \"Prestige RWD\", \"GT-Line AWD 6 seats\" and \"GT-Line AWD 7 seats\". In the battery / charging table the values appear only in the \"Prestige RWD\" column and the GT-Line AWD cells are empty, so the values are given for the Prestige RWD. The drive layout varies by version (RWD / AWD) and the motor count is not stated, so those fields are blank. The AC figure is the condition in the charging-time row (\"AC 11 kW (3 phase) 10–100%\"); the DC figure is the \"Maximum charging power (kW)\" row. The page gives no gross/net battery split, connector type or location, and no date. The catalogue's \"Earth\" trim is not on this page, so the title shows only \"EV9\".",
+        az: "Səhifədə üç versiya var: \"Prestige RWD\", \"GT-Line AWD 6 oturacaq\" və \"GT-Line AWD 7 oturacaq\". Batareya / şarj cədvəlində dəyərlər yalnız \"Prestige RWD\" sütununda yazılıb, GT-Line AWD xanaları boşdur; buna görə dəyərlər Prestige RWD üçün verilib. Çəkiş versiyaya görə dəyişdiyi (RWD / AWD) və mühərrik sayı yazılmadığı üçün bu sahələr boşdur. AC dəyəri şarj müddəti sətirinin şərtidir (\"AC 11 kW (3 faza) %10-%100\"); DC dəyəri \"Maksimum şarj gücü (kW)\" sətiridir. Səhifədə brüt/net batareya ayrımı, soket növü və yeri, tarix yoxdur. Kataloqdakı \"Earth\" komplektasiyası bu səhifədə olmadığı üçün başlıqda yalnız \"EV9\" yazılır.",
+      },
+    ],
+  },
+  {
     marka: "renault",
     model: "Scenic E-Tech",
     slug: "renault-scenic-e-tech",

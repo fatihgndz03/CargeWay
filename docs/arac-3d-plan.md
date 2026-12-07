@@ -48,6 +48,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 32. Peugeot E-2008 kaynaklı araç sayfası (Peugeot Türkiye teknik broşürü Ocak 2025 + model sayfası; toplam 13 araç).
 - [x] 33. Önden çekişli sürüş / geri kazanımda radyatörün tahrik ünitesini örtmemesi: kamera açısı adayları örtmeyi cezalandıran puanla seçilir (masaüstünde yalnızca yatay açı, telefonda daha yukarıdan da).
 - [x] 34. AC şarj akışında ev elektrik panosu ve wallbox besleme hattı: panodan wallbox'a giden hatta da AC akışı; "Elektrik panosu" etiketi; kartın 1. maddesi ve notu ayrı hat / sigorta / kaçak akım koruması ve yetkili elektrikçi (TR/EN/AZ).
+- [x] 35. Kia EV9 kaynaklı araç sayfası (Kia Türkiye teknik özellikler sayfası; değerler yalnızca "Prestige RWD" sütununda; toplam 14 araç).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -626,4 +627,12 @@ Ekran: `arac-3d-ekran/2026-12-07-adim33-onden-cekis-mobil.webp` (soldan: önce, 
 **Ölçüm (görünür etiket / toplam):** 1366 AC (arka sol soket) 5/5, AC ön sağ + önden çekiş 5/5, AZ AC ön sol 5/5, AC 1. adım 2/2 (Wallbox, Elektrik panosu), DC 3/3, sürüş 4/4; 390 aynı durumlar aynı sayılar.
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; 3D parçası tembel gzip 175,57 kB, +1,5 kB). Playwright (swiftshader) yukarıdaki durumlar + `/en/araclar/kia-ev6` — konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-07-adim34-pano-once-sonra-masaustu.webp` (sol önce, sağ sonra), `…-pano-mobil.webp` (sol 1. adım, sağ AZ ön sol soket).
+
+### 2026-12-07 (5) — Adım 35: Kia EV9 (kaynaklı)
+**Aranan:** Kia EV9 (katalogda "EV9 Earth"), Ford Mustang Mach-E (aramada Ford Türkiye'nin kendi teknik sayfası / broşürü çıkmadı; yalnızca haber siteleri, ABD basın PDF'leri ve üçüncü taraf veri siteleri → eklenmedi).
+**Kaynak:** Kia Türkiye "EV9 teknik özellikler" sayfası (tarih yok; erişim 7 Aralık 2026). Batarya / şarj tablosu iki kez ayrı okundu, aynı çıktı: sütunlar "Prestige RWD" ve "GT-Line AWD"; değerler yalnızca ilk sütunda, GT-Line hücreleri boş ("-"). Satırlar: "Batarya kapasitesi (kWh) 99,8", "AC 11 kW (3 faz) %10-%100 şarj süresi 9 saat 5 dk", "Maksimum şarj gücü (kW) 210", "Yüksek hızlı şarj altyapısı (V) 800".
+**Yazılan:** batarya 99,8 kWh, AC 11 kW (EV6'daki gibi şarj süresi satırının koşulu), DC 210 kW — Prestige RWD için olduğu notta açık. Boş: çekiş (sürüme göre RWD / AWD), motor sayısı, brüt/net, soket türü / yeri. Başlık "Kia EV9" ("Earth" sayfada yok). Notlar TR/EN/AZ.
+**Sağlama:** sayfadaki "%10-%100, 9 sa 5 dk" ↔ bizim kayıpsız hesap 99,8 × 0,9 ÷ 11 ≈ 8 sa 10 dk → tutarlı (gerçek süre kayıplar yüzünden uzun).
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; araç sayfaları noindex). Playwright: `/araclar/kia-ev9` 1366, `/az/…` ve `/en/…` 390, deneme sayfası (karşılaştırma tablosunda EV9) — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-07-adim35-kia-ev9.webp`.
 
