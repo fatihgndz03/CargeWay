@@ -44,6 +44,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 28. Sürüş / geri kazanımda tahrik ünitesine odaklı kadraj: tek motorda motorun bulunduğu uçtan 45° açı; kadraja bataryanın tamamı ve tahriksiz aks alınmaz; kenar payları etiketlere yer bırakır (telefonda üstte 3 satırlık uyarı).
 - [x] 29. Etiket yerleşimi: üstte yer kalmazsa daha yukarıda sola/sağa kaymış, sonra parçanın altında (çizgi yukarı) adaylar; soket etiketi önceliği OBC'nin önüne alındı.
 - [x] 30. Telefonda patlatılmış genel görünüm kadrajı: parçaların açık hâli + tekerlekler uyarı ile düğmeler arasındaki alana sığar; birkaç açı adayından boş alanı en çok dolduran seçilir (yatay ekranda değişiklik yok).
+- [x] 31. Etiketlerin hepsi görünsün: sığmayan etiket çevredeki boş yere eğik çizgiyle bağlanır; yine sığmayan olursa düzen o etiket başa alınarak bir kez daha denenir (telefonda gizli kalan inverter etiketi).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -578,3 +579,15 @@ Ekran: `arac-3d-ekran/2026-12-06-adim29-soket-altta-mobil.webp`, `…-dc-istasyo
 3. Ölçüt "boş alanı doldurma oranı" → seçildi: araç çapraz duruyor, dikey alanı kullanıyor, ortada; varsayılan arka sol sokette soket etiketi artık görünüyor (6 etiketten 5'i; inverter gizli), 4x4'te 9'dan 8'i (önce soket gizliydi).
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; 3D parçası tembel gzip 174,09 kB, +0,5 kB). Playwright (swiftshader): 390 genel (arkadan itiş, önden + ön sağ soket, 4x4, ön sol soket); düğmeyle akış → kart kapat → sıfırla → birleştir zinciri; araç sayfası (Kia EV6) 390 / 1366; 1366 genel ve sürüş — konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-06-adim30-genel-once-sonra-mobil.webp` (soldan: önce, sonra, sonra önden çekiş), `…-gecisler-mobil.webp` (aç → AC → kart kapalı → sıfırla → birleştir).
+
+### 2026-12-07 — Adım 31: gizli kalan etiketler (telefonda inverter)
+**Durum:** SORULAR.md'de yeni yanıt yok (22–35); `veriler/` içinde yeni veri yok (`arac-turlari/` yok).
+**Neden:** adım 30'un bilinen sınırı — telefonda arkadan itişli genel görünümde 6 etiketten 5'i görünüyordu; "İnverter" gizliydi. Ölçünce sebep: motor etiketi (öncelikli) inverter'in tam üstüne oturuyor, inverter'in 10 yakın adayının hepsi motor / soket etiketine ya da üstteki uyarı bölgesine çarpıyordu. Sağda ve altta boş yer vardı.
+**Yapılan:** `etiketler.ts`: yerleştirme DOM'dan ayrı saf bir işleve (`yerlestir`) alındı. (1) 10 yakın aday doluysa etiket parçanın çevresinde 4 halka × 12 açıdaki boş bir yere konur; etiketin parçaya en yakın kenarından parçanın ortasına **eğik çizgi** çizilir; çizgi başka etiketin içinden geçen yerler atlanır. (2) Yine de sığmayan etiket varsa düzen o etiket sıranın başına alınarak bir kez daha kurulur; daha çok etiket görünüyorsa o düzen seçilir (eşitlikte öncelik sırası korunur). Masaüstünde tüm etiketler zaten görünüyordu; düzen aynı.
+**Denenen:**
+1. Yalnızca uzak (eğik çizgili) adaylar → inverter yine gizli: motor etiketi inverter'in üstünü kapattığı için her uzak yerden çekilen çizgi motor etiketinin içinden geçiyordu (çizginin etiketi kesmesine izin vermek okunmayı bozardı).
+2. (1) + "gizli kalanı başa alıp yeniden dene" → seçildi: telefonda inverter etiketi kendi üstüne, motor etiketi parçanın altına geçiyor; 6/6 görünür.
+3. Ölçüm (telefon, 12 farklı açıya sürükleyerek; görünmesi gereken etiket sayısı / gizli): arkadan itiş 37 / 1 (önce 37 / 1, ama başlangıç görünümünde artık gizli yok), 4x4 108 / 0 (önce 108 / 3). Eğik çizgili yer yalnızca sıkışık açılarda devreye giriyor (12 açıdan 1'inde).
+**Ölçüm (başlangıç görünümleri, 390 px):** arkadan itiş 6/6 (önce 5/6), önden + ön sağ soket 6/6, önden + ön sol 6/6, 4x4 9/9, 4x4 + ön sağ soket 9/9, AC 4/4, DC + ön sağ 3/3, sürüş 4/4, geri kazanım (önden) 4/4. 1366 px: genel 6/6, 4x4 + ön sağ 9/9, AC 4/4.
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader) yukarıdaki tüm durumlar — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-07-adim31-etiketler-once-sonra-mobil.webp` (soldan: önce, sonra, 4x4 + ön sağ soket).
