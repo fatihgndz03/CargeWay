@@ -276,6 +276,8 @@ const tr = {
     soketBaslik: 'Şarj soketi',
     soketAdlari: { arkaSol: 'Arka sol', arkaSag: 'Arka sağ', onSol: 'Ön sol', onSag: 'Ön sağ' },
     sifirla: 'Görünümü sıfırla',
+    renkBaslik: 'Gövde rengi',
+    renkAdlari: { titanyum: 'Titanyum gri', beyaz: 'Beyaz', siyah: 'Siyah', lacivert: 'Lacivert', yesil: 'Koyu yeşil' },
     webglYok: 'Tarayıcınız 3D görünümü (WebGL) desteklemiyor ya da kapalı. Sayfadaki bilgiler 3D olmadan da geçerlidir.',
     hata: '3D görünüm yüklenemedi. Sayfayı yenileyip tekrar deneyin.',
     denemeNotu:
@@ -612,6 +614,8 @@ const en: Mesajlar = {
     soketBaslik: 'Charging inlet',
     soketAdlari: { arkaSol: 'Rear left', arkaSag: 'Rear right', onSol: 'Front left', onSag: 'Front right' },
     sifirla: 'Reset view',
+    renkBaslik: 'Body colour',
+    renkAdlari: { titanyum: 'Titanium grey', beyaz: 'White', siyah: 'Black', lacivert: 'Navy blue', yesil: 'Dark green' },
     webglYok: 'Your browser does not support 3D view (WebGL) or it is turned off. The information on this page still applies without 3D.',
     hata: 'The 3D view could not be loaded. Please refresh the page and try again.',
     denemeNotu:
@@ -945,6 +949,8 @@ const az: Mesajlar = {
     soketBaslik: 'Şarj yuvası',
     soketAdlari: { arkaSol: 'Arxa sol', arkaSag: 'Arxa sağ', onSol: 'Ön sol', onSag: 'Ön sağ' },
     sifirla: 'Görünüşü sıfırla',
+    renkBaslik: 'Kuzov rəngi',
+    renkAdlari: { titanyum: 'Titan boz', beyaz: 'Ağ', siyah: 'Qara', lacivert: 'Tünd göy', yesil: 'Tünd yaşıl' },
     webglYok: 'Brauzeriniz 3D görünüşü (WebGL) dəstəkləmir və ya o söndürülüb. Səhifədəki məlumatlar 3D olmadan da keçərlidir.',
     hata: '3D görünüş yüklənmədi. Səhifəni yeniləyib yenidən cəhd edin.',
     denemeNotu:

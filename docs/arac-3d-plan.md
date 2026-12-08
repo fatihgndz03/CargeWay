@@ -54,7 +54,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 38. Blender modeli (kullanıcı kararı 8 Aralık: "oyuncak gibi duruyor"): `arac-modeli/arac_modeli.py` alt bölümlemeli kafesle markasız gövde, ayrı kapılar (camıyla, kalınlıklı), yeni lastik / jant / fren diski; meshopt ile sıkıştırılmış GLB (~0,5 MB, gzip ~0,26 MB); sitede stüdyo ortam haritası (softbox yansımaları); yüklenemezse eski kodla üretilen araç.
 - [x] 39. Blender modeli: yan aynalar (ön kapılara bağlı, gövde renginde kabuk + ayna camı + koyu ayak) ve dört kapıda gömme kapı kolu; kapıyla birlikte açılırlar.
 - [x] 40. Blender modeli: kapı derz boşluğu (çizgi değil gerçek aralık) ve ön yüz ayrıntısı (ince, köşelere sarılan ışık şeridi; alt hava girişi paneli; burunda bel / omuz kırışıkları yumuşatıldı).
-- [ ] 41. Renk seçenekleri: sahnede birkaç nötr boya rengi (marka rengi değil), seçim adreste saklanır; TR/EN/AZ.
+- [x] 41. Renk seçenekleri: beş nötr gövde rengi (titanyum gri, beyaz, siyah, lacivert, koyu yeşil — marka imza rengi değil); sahnenin altında düğmeler (dış / iç görünümde), seçim `?renk=` ile adreste; TR/EN/AZ; yalnızca Blender modelinde.
 - [ ] 42. Blender modelinde ince ayar (kullanıcı geri bildirimine göre): iç mekânın yeni gövdeye uyumu vb.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
@@ -700,4 +700,11 @@ Ekran: `arac-3d-ekran/2026-12-08-adim39-ayna-kol.webp` (sol Blender yakın plan,
 **Bilinen:** kaputun ön ortasında hafif dalga hâlâ var (burun ucunda kesit noktalarının simetri düzleminde birleşmesinden); sitedeki uzaklıkta belirgin değil, ileride uç kapanması yeniden yapılırsa giderilir.
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): `/deneme/arac-3d` 1366 / 390, `?gorunum=parcalar&akis=ac` 1366, `/araclar/togg-t10f` 1366 — konsol hatası 0, yatay taşma 0. GLB 0,53 MB (gzip ~0,27 MB).
 Ekran: `arac-3d-ekran/2026-12-08-adim40-on-yuz-derz.webp` (sol önce, orta sonra, sağ kapı derzleri).
+
+### 2026-12-08 (6) — Adım 41: gövde rengi seçenekleri
+**Ne:** sahnenin altında "Gövde rengi" satırı (dışarıda ve içerideyken; patlatılmış görünümde gövde gizli olduğu için yok): titanyum gri (varsayılan), beyaz, siyah, lacivert, koyu yeşil. Her düğmede küçük parlak renk örneği + ad; `aria-pressed`. Seçim adres çubuğunda `?renk=beyaz` (varsayılan renk yazılmaz); araç sayfalarında da çalışır.
+**Nasıl:** `src/arac3d/renkler.ts` (three.js içermez) renk / metaliklik / pürüzlülük tanımları; `Sahne.boyaRengi(tanım)` Blender modelinin tek `boya` malzemesini değiştirir (gövde, kapılar, ayna kabukları birlikte). Beyazda metaliklik 0,12 (metalik beyaz gri görünüyordu), diğerlerinde 0,55–0,62. Kodla üretilen yedek araçta C direği gölgelendiricide sabit renkle boyandığı için renk seçimi yalnızca modelde (`renkDestekli`); yedekte düğmeler görünmez.
+**Denenen / karşılaşılan:** (1) bileşen renk listesini sahneyle paylaşınca Rollup listeyi `sahne` parçasına koydu → bileşen three.js parçasını erken çekmeye çalıştı; sahneye artık yalnızca tür (`BoyaTanimi`) aktarılıyor, liste bileşende. (2) `renkDestekli` alanı sahne API'sindeki "her çağrıda yeniden çiz" sarmalayıcısıyla işleve dönüşüp React `setState`'te "i is not a function" hatası verdi → sarmalayıcı yalnızca işlevleri sarıyor.
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): `/deneme/arac-3d?renk=beyaz|siyah|yesil` 1366, `?renk=lacivert` 390, düğmeyle renk değiştirme (390 deneme sayfası → `?renk=yesil`; 1366 `/en/araclar/kia-ev9` → `?renk=beyaz`), `/az/araclar/togg-t10f` 390, "Parçaları göster" 1366 — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-08-adim41-renkler.webp` (beyaz, siyah, koyu yeşil; EN düğme satırı; telefon).
 

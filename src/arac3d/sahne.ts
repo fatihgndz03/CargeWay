@@ -40,6 +40,8 @@ import { kadrajHesapla, kutuNoktalari } from './kadraj';
 import { aracOlustur, type KapiAdi, type KapiBilgisi } from './govde';
 import { modeldenArac } from './modelArac';
 import { studyoOrtami } from './studyo';
+// Yalnızca tür: renk listesi bileşen tarafında kalır (sahne parçasıyla ortak modül döngüsel parça yaratıyordu)
+import type { BoyaTanimi } from './renkler';
 import {
   type AkisBolumu,
   type AkisTuru,
@@ -73,6 +75,8 @@ export type SahneSecenekleri = {
   otomatikDonus?: boolean;
   /** Başlangıç yerleşimi (araç detay sayfasında kaynaktaki çekiş / soket yeri). */
   varyant?: Varyant;
+  /** Adım 41: başlangıç gövde rengi (yalnızca Blender modelinde). */
+  boyaRengi?: BoyaTanimi;
   /** Sahne ilk kez çizildiğinde çağrılır (yükleniyor göstergesini kapatmak için). */
   hazir?: () => void;
   /** Dışarıda / geçişte / içeride durumu değişince çağrılır (düğmeleri göstermek için). */
@@ -110,6 +114,10 @@ export type Sahne = {
   etiketAdlari: (adlar: EtiketAdlari) => void;
   /** Yerleşim varyantını değiştirir (çekiş türü, soket yeri); sahnedeki bileşenler yeniden kurulur. */
   varyant: (v: Varyant) => void;
+  /** Adım 41: gövde rengini değiştirir (yalnızca Blender modelinde; kodla üretilen yedek araçta etkisiz). */
+  boyaRengi: (b: BoyaTanimi) => void;
+  /** Gövde rengi değiştirilebiliyor mu (Blender modeli yüklendiyse). */
+  renkDestekli: boolean;
   /** Sahneyi ve GPU kaynaklarını temizler. */
   kapat: () => void;
 };
@@ -302,6 +310,16 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   sahne.environmentIntensity = sec.model ? 1.0 : 0.55;
 
   const arac = sec.model ? modeldenArac(sec.model) : aracOlustur();
+  // Adım 41: gövde rengi (Blender modelinde boya tek malzeme: gövde, kapılar, ayna kabukları)
+  const renkDestekli = Boolean(sec.model);
+  const boyaRengi = (b: BoyaTanimi) => {
+    if (!renkDestekli) return;
+    const boya = arac.malzemeler.boya as MeshStandardMaterial;
+    boya.color.setHex(b.renk);
+    boya.metalness = b.metal;
+    boya.roughness = b.puruz;
+  };
+  if (sec.boyaRengi) boyaRengi(sec.boyaRengi);
   let bilesen: Bilesenler = bilesenlerOlustur(sec.varyant ?? VARSAYILAN_VARYANT);
   sahne.add(platform(), zeminGolgesi(), arac.kok, bilesen.kok);
 
@@ -1334,6 +1352,8 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
       etiketMetinleri = adlar;
     },
     varyant,
+    boyaRengi,
+    renkDestekli,
     sifirla() {
       if (mod !== 'dis' && mod !== 'parca') return;
       if (odakta) return;
@@ -1397,6 +1417,7 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   };
   // Dışarıdan her çağrı (düğmeler, klavye) sahneyi değiştirebilir → çizim yeniden başlasın
   for (const ad of Object.keys(api) as (keyof Sahne)[]) {
+    if (typeof api[ad] !== 'function') continue; // değer alanları (renkDestekli) sarılmaz
     const f = api[ad] as (...a: unknown[]) => void;
     (api as Record<keyof Sahne, unknown>)[ad] = (...a: unknown[]) => {
       isaretle();

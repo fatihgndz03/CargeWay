@@ -23,6 +23,7 @@ import SoketPimleri from './SoketPimleri';
 import { useDil, useT } from '../i18n';
 import { AKIS_BILGILERI, CEKIS_BILGILERI, PARCA_BILGILERI } from '../data/parcaBilgileri';
 import type { AkisTuru, Mod, ParcaAdi, Sahne, Varyant } from '../arac3d/sahne';
+import { BOYA_RENKLERI, BOYA_SIRASI, type BoyaRengi, boyaCss, VARSAYILAN_BOYA } from '../arac3d/renkler';
 
 /**
  * Lejant renkleri — src/arac3d/bilesenler.ts → PARCA_RENK ile aynı tutulmalı.
@@ -99,7 +100,14 @@ type Ozellikler = {
 };
 
 const PARCALAR = PARCA_SIRASI.map(([ad]) => ad) as ParcaAdi[];
-type AdresDurumu = { gorunum?: 'parcalar' | 'ic'; akis?: AkisTuru; adim?: number; parca?: ParcaAdi; varyant?: Varyant };
+type AdresDurumu = {
+  gorunum?: 'parcalar' | 'ic';
+  akis?: AkisTuru;
+  adim?: number;
+  parca?: ParcaAdi;
+  varyant?: Varyant;
+  renk?: BoyaRengi;
+};
 /** Adım 26: adım adım anlatımda bir adımın ekranda kalma süresi (ms). */
 const ADIM_SURESI = 4500;
 const icinde = <T extends string>(liste: readonly T[], d: string | null): T | undefined =>
@@ -117,6 +125,8 @@ function adresiOku(varyantSecimi: boolean, varsayilan: Varyant): AdresDurumu {
     if (d.akis && Number.isInteger(adim) && adim >= 1 && adim <= 4) d.adim = adim - 1;
     if (!d.akis) d.parca = icinde(PARCALAR, p.get('parca'));
   }
+  // Adım 41: ?renk=beyaz (gövde rengi)
+  d.renk = icinde(BOYA_SIRASI, p.get('renk'));
   if (varyantSecimi) {
     const cekis = icinde(CEKISLER, p.get('cekis'));
     const soket = icinde(SOKETLER, p.get('soket'));
@@ -125,7 +135,7 @@ function adresiOku(varyantSecimi: boolean, varsayilan: Varyant): AdresDurumu {
   return d;
 }
 
-const ADRES_ANAHTARLARI = ['gorunum', 'akis', 'adim', 'parca', 'cekis', 'soket'];
+const ADRES_ANAHTARLARI = ['gorunum', 'akis', 'adim', 'parca', 'cekis', 'soket', 'renk'];
 
 /**
  * Temsili 3D araç görünümü: 360° çevirme, içeri girme, patlatılmış görünüm, parça kartları,
@@ -166,6 +176,10 @@ export default function Arac3dGorunum({
   const [varyant, setVaryant] = useState<Varyant>(adres.varyant ?? baslangic ?? VARSAYILAN);
   // Sahne yalnızca bir kez kurulur; başlangıç yerleşimi o anki değerle verilir
   const ilkVaryant = useRef(adres.varyant ?? baslangic ?? VARSAYILAN);
+  // Adım 41: gövde rengi (yalnızca Blender modeli yüklendiyse seçilebilir)
+  const [renk, setRenk] = useState<BoyaRengi>(adres.renk ?? VARSAYILAN_BOYA);
+  const ilkRenk = useRef(renk);
+  const [renkVar, setRenkVar] = useState(false);
 
   useEffect(() => {
     const kap = kapRef.current;
@@ -188,6 +202,7 @@ export default function Arac3dGorunum({
           sahneRef.current = sahneKur(kap, {
             model,
             varyant: ilkVaryant.current,
+            boyaRengi: BOYA_RENKLERI[ilkRenk.current],
             etiketAdlari: kisaAdlarRef.current,
             hazir: () => setDurum('hazir'),
             modDegisti: setMod,
@@ -200,6 +215,7 @@ export default function Arac3dGorunum({
               setOynuyor(false);
             },
           });
+          setRenkVar(sahneRef.current.renkDestekli);
         })
         .catch(() => {
           if (!iptal) setDurum('hata');
@@ -283,12 +299,13 @@ export default function Arac3dGorunum({
       p.set('cekis', varyant.cekis);
       p.set('soket', varyant.soket);
     }
+    if (renkVar && renk !== VARSAYILAN_BOYA) p.set('renk', renk);
     const q = p.toString();
     const yeni = `${window.location.pathname}${q ? `?${q}` : ''}${window.location.hash}`;
     if (yeni !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
       window.history.replaceState(window.history.state, '', yeni);
     }
-  }, [adresteSakla, durum, mod, akis, adim, secili, varyant, varyantSecimi]);
+  }, [adresteSakla, durum, mod, akis, adim, secili, varyant, varyantSecimi, renk, renkVar]);
 
   const bilgi = secili ? PARCA_BILGILERI[dil][secili] : null;
   const akisBilgi = akis ? AKIS_BILGILERI[dil][akis] : null;
@@ -610,6 +627,37 @@ export default function Arac3dGorunum({
         </section>
       )}
     </div>
+
+    {/* Adım 41: gövde rengi (dışarıdan bakarken / içeride; patlatılmış görünümde gövde gizli) */}
+    {durum === 'hazir' && renkVar && mod !== 'parca' && (
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2" role="group" aria-label={m.renkBaslik}>
+        <span className="text-sm font-semibold text-white">{m.renkBaslik}</span>
+        <div className="flex flex-wrap gap-2">
+          {BOYA_SIRASI.map((r) => (
+            <button
+              key={r}
+              type="button"
+              onClick={() => {
+                setRenk(r);
+                sahneRef.current?.boyaRengi(BOYA_RENKLERI[r]);
+              }}
+              aria-pressed={renk === r}
+              title={m.renkAdlari[r]}
+              className={`inline-flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-2.5 text-xs font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-green-300 ${
+                renk === r ? 'border-green-500 text-white' : 'border-gray-700 text-gray-400 hover:border-gray-500 hover:text-gray-200'
+              }`}
+            >
+              <span
+                className="h-5 w-5 rounded-full border border-white/25"
+                style={{ background: `radial-gradient(circle at 35% 30%, rgba(255,255,255,0.45), transparent 55%), ${boyaCss(r)}` }}
+                aria-hidden
+              />
+              {m.renkAdlari[r]}
+            </button>
+          ))}
+        </div>
+      </div>
+    )}
 
     {/* Patlatılmış görünüm: animasyonlar ve yerleşim varyantları */}
     {mod === 'parca' && (
