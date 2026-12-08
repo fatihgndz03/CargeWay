@@ -171,6 +171,37 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "togg",
+    model: "T10F",
+    slug: "togg-t10f",
+    bataryaKwh: 89.6,
+    bataryaTuru: "brut",
+    acKw: [11],
+    dcKw: 180,
+    kaynaklar: [
+      {
+        ad: "Togg — T10F katalog (Teknik Veriler)",
+        url: "https://trumore-cdn.togg.cloud/ToggT10FKatalog.pdf",
+        tarih: "2026-10-21",
+        erisim: "2026-12-08",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Togg — T10F ürün sayfası",
+        url: "https://www.togg.com.tr/t10f",
+        erisim: "2026-12-08",
+        alanlar: ["dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Katalogda dört sürüm var: \"V1 RWD Standart Menzil\", \"V1 RWD Uzun Menzil\", \"V2 RWD Uzun Menzil\" ve \"V2 4More\". Batarya değeri uzun menzilli üç sürüme ait (katalog dipnotuna göre brüt); Standart Menzil sürümünde 52,4 kWh (brüt). \"Dahili AC Şarj (OBC) Gücü\" dört sürümde de 11 kW. DC değeri katalogda \"180 kW DC\" olarak ve \"Maksimum seviyelerdir\" notuyla geçiyor; %20–80 şarj süresi satırının koşulu da 180 kW. Çekiş sürüme göre değiştiği (üç sürümde arkadan itiş, V2 4More'da dört tekerden çekiş) için boş; motor sayısı tabloda, soket türü ve yeri katalogda yok.",
+        en: "The catalogue lists four versions: \"V1 RWD Standard Range\", \"V1 RWD Long Range\", \"V2 RWD Long Range\" and \"V2 4More\". The battery figure is for the three long-range versions (gross, per the catalogue footnote); the Standard Range version has 52.4 kWh (gross). The \"on-board AC charger (OBC) power\" is 11 kW on all four. The DC figure appears in the catalogue as \"180 kW DC\" with the note \"maximum levels\"; the 20–80% charging-time row also uses 180 kW. The drive layout varies by version (rear-wheel drive on three, all-wheel drive on the V2 4More), so it is blank; the motor count is not in the table, and the connector type and port location are not in the catalogue.",
+        az: "Kataloqda dörd versiya var: \"V1 RWD Standart Menzil\", \"V1 RWD Uzun Menzil\", \"V2 RWD Uzun Menzil\" və \"V2 4More\". Batareya dəyəri uzun menzilli üç versiyaya aiddir (kataloqun qeydinə görə brüt); Standart Menzil versiyasında 52,4 kWh (brüt). \"Daxili AC şarj (OBC) gücü\" dörd versiyada da 11 kW-dır. DC dəyəri kataloqda \"180 kW DC\" kimi və \"Maksimum səviyyələrdir\" qeydi ilə keçir; %20–80 şarj müddəti sətirinin şərti də 180 kW-dır. Çəkiş versiyaya görə dəyişdiyi üçün (üç versiyada arxa çəkiş, V2 4More-da dörd təkər çəkişi) boşdur; mühərrik sayı cədvəldə, soket növü və yeri kataloqda yoxdur.",
+      },
+    ],
+  },
+  {
     marka: "tesla",
     model: "Model Y Long Range",
     // Kaynak (kılavuz) tüm Model Y'ler için; katalogdaki "Long Range" kaynakta geçmiyor (adım 16 kuralı)

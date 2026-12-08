@@ -49,6 +49,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 33. Önden çekişli sürüş / geri kazanımda radyatörün tahrik ünitesini örtmemesi: kamera açısı adayları örtmeyi cezalandıran puanla seçilir (masaüstünde yalnızca yatay açı, telefonda daha yukarıdan da).
 - [x] 34. AC şarj akışında ev elektrik panosu ve wallbox besleme hattı: panodan wallbox'a giden hatta da AC akışı; "Elektrik panosu" etiketi; kartın 1. maddesi ve notu ayrı hat / sigorta / kaçak akım koruması ve yetkili elektrikçi (TR/EN/AZ).
 - [x] 35. Kia EV9 kaynaklı araç sayfası (Kia Türkiye teknik özellikler sayfası; değerler yalnızca "Prestige RWD" sütununda; toplam 14 araç).
+- [x] 36. Togg T10F kaynaklı araç sayfası (Togg T10F katalog, 21 Ekim 2026: brüt 89,6 kWh, OBC 11 kW, DC 180 kW; toplam 15 araç).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -635,4 +636,13 @@ Ekran: `arac-3d-ekran/2026-12-07-adim34-pano-once-sonra-masaustu.webp` (sol önc
 **Sağlama:** sayfadaki "%10-%100, 9 sa 5 dk" ↔ bizim kayıpsız hesap 99,8 × 0,9 ÷ 11 ≈ 8 sa 10 dk → tutarlı (gerçek süre kayıplar yüzünden uzun).
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; araç sayfaları noindex). Playwright: `/araclar/kia-ev9` 1366, `/az/…` ve `/en/…` 390, deneme sayfası (karşılaştırma tablosunda EV9) — konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-07-adim35-kia-ev9.webp`.
+
+### 2026-12-08 — Adım 36: Togg T10F (kaynaklı)
+**Durum:** SORULAR.md'de yeni yanıt yok (22–36); `veriler/` içinde yeni veri yok (`arac-turlari/` yok).
+**Aranan:** Togg T10F, VW ID.3 / ID.4, Audi Q4 e-tron, Honda e:Ny1, Toyota bZ4X, BMW i5, Tesla Model 3. VW, Audi, Honda, Toyota, BMW için aramada yine yalnızca yabancı pazar sayfaları, küresel basın siteleri ve üçüncü taraf veritabanları çıktı → eklenmedi. Tesla Türkiye Model 3 sayfasında teknik tablo okunamıyor (sayfa açıldıktan sonra yükleniyor) → eklenmedi.
+**Kaynaklar:** (1) Togg T10F katalog PDF'i (togg.com.tr/t10f sayfasındaki "Katalog" bağlantısı; "Ekim 2026", "21.10.2026 tarihinde güncellenmiştir"). Teknik Veriler tablosu sütunları: V1 RWD Standart Menzil / V1 RWD Uzun Menzil / V2 RWD Uzun Menzil / V2 4More. "Batarya Kapasitesi¹" 52,4 / 89,6 / 89,6 / 89,6 (dipnot "1. Brüt değerdir."); "Dahili AC Şarj (OBC) Gücü (kW)" 11 (dördü de); "Şarj süresi, DC (180 kW) %20–%80" 26,5 dk; "Çekiş sistemi" arkadan itiş ×3, V2 4More 4 tekerden çekiş; şarj bölümünde "180 kW* DC 11 kW* AC 3.7 kW", "*Maksimum seviyelerdir." Tablo iki kez ayrı okundu, aynı çıktı (PDF metni düz olduğu için değer ↔ sütun eşleşmesi sıradan; batarya dışında dört sütun aynı olduğundan belirsizlik yalnızca bataryada ve uzun menzilli üç sürüm aynı değerde). (2) togg.com.tr/t10f: "180 kW DC şarj soketiyle" %20–80 26,5 dk (katalogla aynı). Togg Medya Merkezi T10F sayfası 28 dk diyor (V2 tablosu) → süre yazılmadı, yalnızca kW.
+**Yazılan:** batarya 89,6 kWh (brüt; uzun menzilli üç sürüm), AC 11 kW, DC 180 kW. Boş: çekiş (sürüme göre), motor sayısı (tabloda yok; "Çift Motor" yalnızca 4More tanıtım metninde), soket türü / yeri. Notlar TR/EN/AZ. Katalogdaki "T10F" adı kaynakta aynen geçtiği için `gorunenModel` yok.
+**Sağlama:** sayfadaki hesap 89,6 × 0,7 ÷ 11 ≈ 5 sa 40 dk (%10→80, kayıpsız); kaynakta AC süre yok, DC süre tutarlı (180 kW ile 26,5 dk ⇒ ~%60 × 89,6 ≈ 54 kWh / 0,44 sa ≈ ort. 122 kW, en yüksek değerin altında → çelişki yok).
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; araç sayfaları noindex). Playwright: `/araclar/togg-t10f` 1366, `/az/…` ve `/en/…` 390 — konsol hatası 0, yatay taşma 0, robots noindex.
+Ekran: `arac-3d-ekran/2026-12-08-adim36-togg-t10f.webp` (sol masaüstü, sağ AZ telefon).
 
