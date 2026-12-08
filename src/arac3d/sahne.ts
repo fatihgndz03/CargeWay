@@ -38,6 +38,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { kadrajHesapla, kutuNoktalari } from './kadraj';
 import { aracOlustur, type KapiAdi, type KapiBilgisi } from './govde';
+import { modeldenArac } from './modelArac';
+import { studyoOrtami } from './studyo';
 import {
   type AkisBolumu,
   type AkisTuru,
@@ -63,6 +65,8 @@ const ETIKETLI: EtiketliParca[] = ['batarya', 'motor', 'inverter', 'soket', 'obc
 const etiketli = (a: string): a is EtiketliParca => (ETIKETLI as string[]).includes(a);
 
 export type SahneSecenekleri = {
+  /** Blender modeli (modelArac.ts → modelYukle). Yoksa / yüklenemezse kodla üretilen araç kullanılır. */
+  model?: Group;
   /** Adım 27: patlatılmış görünümdeki parça etiketlerinin metinleri (yoksa etiket gösterilmez). */
   etiketAdlari?: EtiketAdlari;
   /** Kullanıcı dokunana kadar yavaşça kendi etrafında dönsün mü? */
@@ -280,7 +284,8 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   kamera.position.set(KAMERA_BASLANGIC.x, KAMERA_BASLANGIC.y, KAMERA_BASLANGIC.z);
 
   // Işık: gökyüzü/zemin dolgu + üstten anahtar ışık + arkadan yeşil kontur ışığı
-  sahne.add(new HemisphereLight(0xe5f9ec, 0x0a0a0a, 1.4));
+  // Blender modelinde yansımalar stüdyo ortamından gelir; dolgu ışığı azaltılır (boya düz / mat görünmesin)
+  sahne.add(new HemisphereLight(0xe5f9ec, 0x0a0a0a, sec.model ? 0.55 : 1.4));
   const anahtar = new DirectionalLight(0xffffff, 2.2);
   anahtar.position.set(4, 7, 5);
   // Kontur ışığı nötr: yeşil kontur parlak siyah tavanda ve çamurluklarda yeşil leke yapıyordu
@@ -291,12 +296,12 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
   // Yansımalar için ortam haritası: three.js'in kodla ürettiği nötr "oda" (dış dosya yok).
   // Deneme günlüğü: ortam haritası olmadan boya ve cam düz/mat görünüyordu.
   const pmrem = new PMREMGenerator(renderer);
-  const ortam = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const ortam = pmrem.fromScene(sec.model ? studyoOrtami() : new RoomEnvironment(), 0.04).texture;
   pmrem.dispose();
   sahne.environment = ortam;
-  sahne.environmentIntensity = 0.55;
+  sahne.environmentIntensity = sec.model ? 1.0 : 0.55;
 
-  const arac = aracOlustur();
+  const arac = sec.model ? modeldenArac(sec.model) : aracOlustur();
   let bilesen: Bilesenler = bilesenlerOlustur(sec.varyant ?? VARSAYILAN_VARYANT);
   sahne.add(platform(), zeminGolgesi(), arac.kok, bilesen.kok);
 

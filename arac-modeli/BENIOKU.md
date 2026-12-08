@@ -1,0 +1,35 @@
+# 3D araç modeli (Blender betiği)
+
+`/deneme/arac-3d` ve `/araclar/:slug` sayfalarındaki temsili araç bu klasördeki betikle üretilir.
+Kullanıcı kararı (8 Aralık 2026): kodla (three.js ilkelleriyle) yapılan gövde "oyuncak gibi" duruyordu;
+gövde Blender'da alt bölümlemeli yüzeylerle yeniden modellendi.
+
+- Dışarıdan model, doku ya da görsel **yok**; her şey `arac_modeli.py` içinde sayılarla tanımlı.
+- Markasız ve temsili: hiçbir gerçek aracın tasarımı, logosu, ızgarası ya da far imzası taklit edilmez.
+- Ölçüler sitedeki sahneyle aynı (`src/arac3d/govde.ts` → `OLCU`: dingil arası 2,9 m, tekerlek yarıçapı 0,41 m …).
+
+## Yeniden üretme
+
+```bash
+pip install bpy==5.3.0                     # Blender'ın Python modülü (Python 3.13)
+python3 arac-modeli/arac_modeli.py --cikti /tmp/arac-ham.glb
+npx @gltf-transform/cli@4 meshopt /tmp/arac-ham.glb src/arac3d/model/arac.glb \
+  --level medium --quantize-normal 12 --quantize-position 16   # ~1,8 MB → ~0,5 MB (gzip ~0,26 MB)
+```
+
+Önizleme (Cycles, yalnızca geliştirirken bakmak için):
+
+```bash
+GORUNUM=0,1,2,3,4 python3 arac-modeli/arac_modeli.py --onizleme /tmp/onizleme --ad deneme
+```
+
+## GLB içeriği
+
+| Düğüm | Açıklama |
+|---|---|
+| `govde` | Gövde + cam ev + tavan + ön / arka ışık şeridi (malzemeye göre ayrı parçalar) |
+| `kapi-{on,arka}-{sol,sag}` | Kapılar (camıyla, 3 cm kalınlıkta; iç yüz `doseme`) — sitede ön kenarından menteşelenir |
+| `teker-{on,arka}-{sol,sag}` | Lastik, jant, fren diski, göbek; aks merkezinde, dönüş ekseni three.js'te z |
+
+Malzeme adları (`boya`, `cam`, `krom`, `siyah-parlak`, `plastik`, `far`, `stop`, `doseme`, `lastik`, `jant`, `disk`, `jant-koyu`)
+sitede `src/arac3d/modelArac.ts` içinde three.js malzemeleriyle değiştirilir.

@@ -178,10 +178,15 @@ export default function Arac3dGorunum({
     // three.js ayrı bir parça olarak yalnızca burada yüklenir — adım 10: sahne ekrana girince
     // (araç sayfasında 3D sayfanın altında; ilk açılışta ~170 kB gzip indirilmesin)
     const yukle = () =>
-      import('../arac3d/sahne')
-        .then(({ sahneKur }) => {
+      Promise.all([
+        import('../arac3d/sahne'),
+        // Blender modeli; indirilemezse kodla üretilen araçla devam edilir
+        import('../arac3d/modelArac').then((m) => m.modelYukle()).catch(() => undefined),
+      ])
+        .then(([{ sahneKur }, model]) => {
           if (iptal) return;
           sahneRef.current = sahneKur(kap, {
+            model,
             varyant: ilkVaryant.current,
             etiketAdlari: kisaAdlarRef.current,
             hazir: () => setDurum('hazir'),

@@ -10,7 +10,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - Sahnede sürekli "Temsili görsel — araçtaki gerçek parçaları birebir göstermez" etiketi.
   Açıklama dili: "bu araçtaki sistem benzer prensiple çalışır". "X markası şunu kullanır" gibi kesin iç ayrıntı yalnızca kaynakla.
 - Araca özel rakamlar (motor sayısı, çekiş, batarya kWh, AC/DC şarj kW, soket) yalnızca üretici kaynağı + tarih ile; yoksa alan boş kalır.
-- Dış 3D dosyası / telifli doku yok; geometri kodla üretilir. three.js yalnızca ilgili sayfada tembel yüklenir (ana paket büyümez).
+- Dış / hazır 3D dosyası ve telifli doku yok. Kullanıcı kararı (8 Aralık 2026): gövde, repodaki Blender betiğiyle (`arac-modeli/arac_modeli.py`) üretilen GLB'dir — model yine tamamen kodla tanımlı ve yeniden üretilebilir; diğer parçalar three.js'te kodla. three.js ve GLB yalnızca ilgili sayfada tembel yüklenir (ana paket büyümez).
 - Siyah zemin, yeşil #22c55e. Metinler `messages.ts`'de TR/EN/AZ.
 - Mobil (390 px) akıcı olmalı; WebGL yoksa statik yedek.
 
@@ -51,6 +51,8 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 35. Kia EV9 kaynaklı araç sayfası (Kia Türkiye teknik özellikler sayfası; değerler yalnızca "Prestige RWD" sütununda; toplam 14 araç).
 - [x] 36. Togg T10F kaynaklı araç sayfası (Togg T10F katalog, 21 Ekim 2026: brüt 89,6 kWh, OBC 11 kW, DC 180 kW; toplam 15 araç).
 - [x] 37. Togg T10X katalogu (15 Haziran 2026): T10X V2 RWD sayfası çekiş, brüt batarya, AC ile tamamlandı; yeni T10X V2 4More sayfası (dört tekerden çekiş; toplam 16 araç).
+- [x] 38. Blender modeli (kullanıcı kararı 8 Aralık: "oyuncak gibi duruyor"): `arac-modeli/arac_modeli.py` alt bölümlemeli kafesle markasız gövde, ayrı kapılar (camıyla, kalınlıklı), yeni lastik / jant / fren diski; meshopt ile sıkıştırılmış GLB (~0,5 MB, gzip ~0,26 MB); sitede stüdyo ortam haritası (softbox yansımaları); yüklenemezse eski kodla üretilen araç.
+- [ ] 39. Blender modelinde ince ayar (kullanıcı geri bildirimine göre): kapı derz boşluğu, yan aynalar, kapı kolları, ön yüz ayrıntısı, iç mekânın yeni gövdeye uyumu, renk seçenekleri.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -656,4 +658,22 @@ Ekran: `arac-3d-ekran/2026-12-08-adim36-togg-t10f.webp` (sol masaüstü, sağ AZ
 **Denenen:** 22 kW'ı ikinci AC değeri (`acKw: [11, 22]`, "donanıma göre") olarak yazmak düşünüldü → reddedildi: katalog tablosu dört sürümde de OBC 11 kW diyor; 22 kW donanım farkı değil, şarj ağı bağlamında geçiyor. Yanlış "22 kW wallbox alın" yönlendirmesine yol açardı.
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25). Playwright: `/araclar/togg-t10x-v2` 1366 ve `/az/…` 390, `/araclar/togg-t10x-4more` 1366 (+ `?gorunum=parcalar`, swiftshader: iki motor / iki inverter / iki redüktör etiketli) ve `/en/…` 390, `/deneme/arac-3d` 1366 — konsol hatası 0, yatay taşma 0, robots noindex.
 Ekran: `arac-3d-ekran/2026-12-08-adim37-togg-t10x.webp` (sol üst 4More bilgi kartı, sol alt 4More 3D parçalar, sağ AZ telefon V2 RWD).
+
+### 2026-12-08 (3) — Adım 38: Blender modeli (kullanıcı isteği)
+**İstek (canlı):** "bu 3D araba çocuk oyuncağı gibi duruyor, Blender ya da başka bir program kullanıp daha profesyonel bir model yapamaz mıyız". Seçenekler soruldu (Blender + stüdyo ışığı / hazır lisanslı model / yalnızca ışık iyileştirmesi) → kullanıcı **Blender + stüdyo ışığı**nı seçti.
+**Ortam:** `pip install bpy` (Blender 5.3, Python 3.13) bu ortamda çalışıyor; Cycles CPU ile önizleme ~50 sn / 4 görünüm.
+**Yöntem:** gövde, boy boyunca ~120 istasyonda 11 noktalı yarım kesitten kafes ağ (`kesit()`); silüet x'e bağlı eğrilerle (yarım genişlik, taban, bel, tavan). Mirror + Subdivision Surface (seviye 2), omuz / cam hattı / marşpiyel kenarlarında crease. Uçlarda kesit süperelips ile simetri düzlemine kapanır (kapak yok). Malzemeler kafes yüzüne satır / bölgeye göre: boya, cam (yan / ön / arka), parlak siyah tavan ve direkler ("yüzen tavan"), krom bel çıtası, tam genişlikte ön ışık şeridi ve arka stop şeridi, mat siyah alt plastikler. Kapılar alt bölümlemeden sonra kafes derzlerine denk gelen yüzlerden ayrılır (derz düzgün), 3 cm Solidify; iç kabuk `doseme`. Tekerlek: torna profilli lastik, çanak jant, 5 çift kol (pahlı), fren diski, göbek; sağ tekerlekler aynalanır (dönüş yönü aynı kalsın).
+**Sitede:** `modelArac.ts` GLB'yi `GLTFLoader` + `MeshoptDecoder` ile yükler, malzemeleri adına göre three.js malzemeleriyle değiştirir (boya: metalik + vernik; arka yüzler koyu-mat — içeriden gümüş sac görünmesin), kapıları ön kenarından menteşeler; dönen yapı `aracOlustur()` ile aynı (kapı açma, içeri girme, patlatılmış görünüm, akışlar değişmeden çalışıyor). İç mekân (`ic.ts`) ve çamurluk astarları aynı. `studyo.ts`: kodla üretilen stüdyo ortamı (tepe softbox'ı, iki yan şerit, ön dolgu, arka kontur) → PMREM; yalnızca modelle, ortam yoğunluğu 1,0, yarımküre ışığı 1,4 → 0,55. Model indirilemezse eski kodla üretilen araç kullanılır.
+**Denenen (Blender önizlemeleri):**
+1. Uçları n-gen kapakla kapatmak → burun / kuyrukta düz levha ve ortada çukur; kapak kaldırıldı, kesit simetri düzlemine kapanıyor.
+2. Kapı Solidify yönü (+1) → kapıların dış yüzü döşeme renginde çıktı; kafes yüz yönleri içe bakıyordu → `recalc_face_normals` + iç kabuk yön testiyle döşeme.
+3. Ön uçta tavan eğrisi bel çizgisinin üstünde kalınca kaputun ucu "cam" sayıldı (burunda koyu oval) → tavan eğrisi önde belin altına indirildi.
+4. Ön tamponda siyah panel (satır 3) → ön yüz ağır görünüyordu; gövde rengine çevrildi, yalnızca ışık şeridi kaldı.
+5. Kabin öne alındı (ön cam alt kenarı x 1,38 → 1,16), burun alçaltıldı (bel 0,70 → 0,63, taban 0,42 → 0,34), çamurluk dudağı 0,022 → 0,04 m, marşpiyel içe çekildi (alt gövdede gölge çizgisi).
+6. Kaput / bagajda cam hattı crease'i yüzeyde göçük gibi parlama yapıyordu → crease yalnızca kabinde.
+7. GLB 1,77 MB → gltf-transform meshopt (normal 12 bit, konum 16 bit) 0,50 MB; 8 bit normalde kaputta dalgalı yansıma vardı.
+**Paket:** 3D parçası gzip 175,6 → ~187 kB (GLTFLoader + meshopt çözücü), GLB ayrı istek ~0,26 MB gzip (yalnızca 3D sahne açılınca).
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): `/deneme/arac-3d` 1366 / 390 (dış görünüm, "İçeri gir", `?gorunum=parcalar`, `&akis=ac`), `/araclar/togg-t10x-4more` 390 — konsol hatası 0, yatay taşma 0.
+**Bilinen eksikler (adım 39):** kapı derzleri yalnızca ince çizgi (boşluk yok), yan ayna ve kapı kolu yok, iç mekân eski (sade), ön yüz ayrıntısı az.
+Ekran: `arac-3d-ekran/2026-12-08-adim38-blender-once-sonra.webp` (sol eski, sağ yeni), `…-modlar.webp` (parçalar, içeride, telefon dış / AC akışı), `…-blender-onizleme.webp` (Blender önizlemesi).
 

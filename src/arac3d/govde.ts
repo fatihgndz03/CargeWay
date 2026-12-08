@@ -32,6 +32,7 @@ import {
   type Material,
   Mesh,
   MeshPhysicalMaterial,
+  type Object3D,
   MeshStandardMaterial,
   Shape,
   SplineCurve,
@@ -77,12 +78,13 @@ export type KapiBilgisi = {
 };
 
 /** Kapı açılma açısı (≈ 66°) */
-const KAPI_ACI = 1.15;
+export const KAPI_ACI = 1.15;
 
 export type AracParcalari = {
   kok: Group;
-  govde: Mesh;
-  kabin: Mesh;
+  govde: Object3D;
+  /** Kodla üretilen araçta ayrı cam ev; Blender modelinde cam ev gövdenin parçasıdır (yok). */
+  kabin?: Object3D;
   ic: Group;
   kapilar: Record<KapiAdi, Group>;
   kapiBilgileri: KapiBilgisi[];

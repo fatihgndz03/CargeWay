@@ -1,0 +1,580 @@
+"""
+CargeWay — temsili, markasız elektrikli araç modeli (Blender betiği).
+
+Kullanıcı kararı (8 Aralık 2026): kodla (three.js ilkelleriyle) yapılan araç "oyuncak gibi" duruyordu;
+araç Blender'da, alt bölümlemeli (subdivision) yüzeylerle yeniden modelleniyor. Model YİNE tamamen bu
+betikle üretilir: dışarıdan model, doku ya da görsel yok; hiçbir gerçek aracın tasarımı / logosu / far
+imzası taklit edilmez (docs/arac-3d-plan.md → değişmez kurallar).
+
+Çalıştırma (Blender 4.2+ ya da `pip install bpy`):
+    python3 arac-modeli/arac_modeli.py --cikti src/arac3d/model/arac.glb [--onizleme klasor/]
+
+Koordinatlar (Blender): +X aracın önü, +Y aracın SOLU, +Z yukarı. Birim metre.
+glTF dışa aktarımında three.js'e (+X ön, +Y yukarı, −Z sol) dönüşür; sitedeki sahne ile aynı ölçüler
+(src/arac3d/govde.ts → OLCU).
+
+Yöntem: gövde, boy boyunca dizilmiş "istasyon"lardaki kesit noktalarından oluşan bir kafes (cage) ağdır.
+Kafes yalnızca sol yarı için kurulur, Mirror + Subdivision Surface ile pürüzsüz, simetrik yüzey olur.
+Cam ev, tavan, far / stop şeritleri kafes yüzlerine malzeme atanarak; kapılar kafesin kapı derzlerine
+denk gelen istasyon / satır sınırlarından ayrılarak elde edilir (derzler alt bölümlemede de düzgün kalır).
+"""
+
+from __future__ import annotations
+
+import argparse
+import math
+import os
+import sys
+
+import bpy  # bmesh'ten önce yüklenmeli (pip bpy)
+import bmesh
+from mathutils import Vector
+
+# ---------------------------------------------------------------------------
+# Ölçüler (src/arac3d/govde.ts → OLCU ile aynı)
+# ---------------------------------------------------------------------------
+GENISLIK = 1.94
+YARIM_W = GENISLIK / 2
+DINGIL = 2.9
+ON_AKS = DINGIL / 2
+ARKA_AKS = -DINGIL / 2
+TEKER_R = 0.41
+TEKER_W = 0.26
+KAVIS = 0.475  # çamurluk kavisi yarıçapı
+ARKA_UC = -2.36
+ON_UC = 2.40
+
+# Kapı derzleri (x). Ön kapı ön kenarı ön çamurluk kavisinin hemen arkasında.
+ON_KAPI = (0.07, 0.98)
+ARKA_KAPI = (-0.98, -0.05)
+
+
+def sinirla(v, a=0.0, b=1.0):
+    return max(a, min(b, v))
+
+
+def yumusak(a, b, x):
+    t = sinirla((x - a) / (b - a))
+    return t * t * (3 - 2 * t)
+
+
+def egri(noktalar, x):
+    """Parçalı doğrusal + yumuşatılmış ara değer: [(x, değer), ...] (x artan)."""
+    if x <= noktalar[0][0]:
+        return noktalar[0][1]
+    for (x0, v0), (x1, v1) in zip(noktalar, noktalar[1:]):
+        if x <= x1:
+            t = (x - x0) / (x1 - x0)
+            t = t * t * (3 - 2 * t)
+            return v0 + (v1 - v0) * t
+    return noktalar[-1][1]
+
+
+# ---------------------------------------------------------------------------
+# Silüet (x'e bağlı profil eğrileri)
+# ---------------------------------------------------------------------------
+
+# Gövde yarım genişliği (orta yükseklikte)
+HW = [(ARKA_UC, 0.80), (-2.22, 0.905), (-1.95, 0.955), (-1.2, 0.97), (1.2, 0.97), (1.95, 0.95), (2.25, 0.89), (ON_UC, 0.80)]
+# Taban (alt kenar) yüksekliği
+TABAN = [(ARKA_UC, 0.44), (-2.2, 0.33), (-1.98, 0.24), (1.98, 0.24), (2.22, 0.28), (ON_UC, 0.34)]
+# Bel çizgisi / omuz (yanda camın alt kenarı; önde kaput kenarı, arkada bagaj kenarı)
+BEL = [(ARKA_UC, 1.00), (-2.15, 1.05), (-1.4, 1.035), (0.2, 0.985), (1.15, 0.955), (1.9, 0.865), (2.25, 0.765), (ON_UC, 0.63)]
+# Tavan (orta çizgi) — kupa-SUV: uzun, alçalan arka cam
+TAVAN = [(-2.36, 1.06), (-2.12, 1.11), (-1.75, 1.30), (-1.15, 1.50), (-0.45, 1.585), (0.2, 1.585), (0.6, 1.50), (1.16, 1.01), (1.6, 0.95), (2.0, 0.88), (2.25, 0.78), (2.4, 0.62)]
+# Ön cam alt kenarı ve tavanın ön / arka sınırları (cam bölgeleri için)
+ON_CAM_ALT = 1.16
+ON_KAPANMA = 0.55
+ARKA_KAPANMA = 0.30
+ON_CAM_UST = 0.40
+ARKA_CAM_UST = -0.62
+ARKA_CAM_ALT = -2.0
+
+
+def kavis_yuksekligi(x):
+    """Çamurluk kavisinin alt kenar yüksekliği (tekerleğin üstünde yarım daire); kavis dışında None."""
+    for aks in (ON_AKS, ARKA_AKS):
+        d = abs(x - aks)
+        if d < KAVIS + 0.06:
+            dd = min(d, KAVIS)
+            return TEKER_R + 0.02 + math.sqrt(max(KAVIS * KAVIS - dd * dd, 0.0)) * 1.02
+    return None
+
+
+def dudak(x):
+    """Çamurluk dudağı genişlemesi (kavis çevresinde hafif kas)."""
+    e = 0.0
+    for aks in (ON_AKS, ARKA_AKS):
+        d = abs(x - aks)
+        e = max(e, 0.04 * (1 - yumusak(0.40, 0.95, d)))
+    return e
+
+
+SATIRLAR = 11  # kesit başına nokta (sol yarı): alt orta → tavan orta
+
+
+def kesit(x):
+    """Sol yarı kesit noktaları [(y, z), ...] — alt ortadan başlayıp yan yüzden tavana."""
+    hw = egri(HW, x)
+    taban = egri(TABAN, x)
+    bel = egri(BEL, x)
+    tavan = egri(TAVAN, x)
+    gh = max(tavan - bel, 0.0)  # cam evin yüksekliği
+    s = yumusak(0.08, 0.32, gh)  # 0: kaput / bagaj, 1: kabin
+    fl = dudak(x)
+    kv = kavis_yuksekligi(x)
+
+    alt_yan = taban + 0.11
+    if kv is not None:
+        alt_yan = max(alt_yan, kv)
+    # Çamurluk içinde alt yüz kavis yüksekliğine kalkar (tekerlek boşluğu)
+    alt_ic_z = taban if kv is None else max(taban, kv - 0.02)
+    alt_ic_y = hw * 0.80 if kv is None else hw * 0.60
+
+    orta_z = alt_yan + (bel - alt_yan) * 0.42
+    noktalar = [
+        (0.0, taban),  # 0 alt orta
+        (alt_ic_y, alt_ic_z),  # 1 alt dış
+        (hw * 0.955 + fl * 0.8, alt_yan),  # 2 marşpiyel / kavis kenarı
+        (hw + fl, orta_z),  # 3 yan yüz (en geniş)
+        (hw * 0.993 + fl * 0.7, bel - 0.085),  # 4 omuz altı
+        (hw * 0.955, bel),  # 5 omuz / bel çizgisi
+    ]
+    # Cam ev (kabinde) ya da kaput / bagaj sırtı (s≈0)
+    y6 = hw * (0.905 - 0.03 * s)
+    z6 = bel + 0.012 + 0.01 * (1 - s)
+    y7 = hw * (0.70 + 0.05 * (1 - s))
+    z7 = bel + max(gh - 0.075, 0.0) * s + 0.035 * (1 - s)
+    y8 = hw * (0.58 + 0.04 * (1 - s))
+    z8 = bel + max(gh - 0.02, 0.0) * s + 0.05 * (1 - s)
+    y9 = hw * 0.30
+    z9 = bel + max(gh, 0.0) * s + 0.06 * (1 - s)
+    noktalar += [(y6, z6), (y7, z7), (y8, z8), (y9, z9 + 0.004), (0.0, z9 + 0.008)]
+    assert len(noktalar) == SATIRLAR
+    # Uçlarda kapanma: üstten bakışta yuvarlak köşe (süperelips), yandan bakışta üst / alt yuvarlanır
+    for bas, son, uz, p in ((ON_UC - ON_KAPANMA, ON_UC, ON_KAPANMA, 2.6), (ARKA_UC + ARKA_KAPANMA, ARKA_UC, ARKA_KAPANMA, 3.6)):
+        t = (x - bas) / (son - bas)
+        if t > 0:
+            k = (1 - min(t, 1.0) ** p) ** (1 / p)
+            ky = k
+            kz = 0.55 + 0.45 * k
+            zc = taban + (bel - taban) * 0.55
+            noktalar = [(y * ky, zc + (z - zc) * kz) for (y, z) in noktalar]
+    return noktalar
+
+
+def istasyonlar():
+    """Boy boyunca istasyonlar: kapı derzleri ve kavis çevresinde sıklaşan, derzlere tam denk gelen x'ler."""
+    sabit = {ARKA_UC, ON_UC, *ON_KAPI, *ARKA_KAPI}
+    xs = set(sabit)
+    adim = 0.10
+    x = ARKA_UC
+    while x < ON_UC:
+        xs.add(round(x, 4))
+        x += adim
+    # Kavis çevresinde sık istasyon (kavis biçimi düzgün çıksın)
+    for aks in (ON_AKS, ARKA_AKS):
+        for i in range(-12, 13):
+            xs.add(round(aks + i * (KAVIS + 0.06) / 12, 4))
+    # Uçlarda sık (burun / kuyruk kavisi)
+    for i in range(1, 12):
+        xs.add(round(ARKA_UC + ARKA_KAPANMA * (i / 12) ** 1.6, 4))
+        xs.add(round(ON_UC - ON_KAPANMA * (i / 12) ** 1.6, 4))
+    xs = sorted(xs)
+    # Derzlere çok yakın istasyonları at (ince üçgen / şerit olmasın)
+    sonuc = []
+    for x in xs:
+        if x not in sabit and any(abs(x - s) < 0.035 for s in sabit):
+            continue
+        if sonuc and abs(x - sonuc[-1]) < 0.012 and x not in sabit:
+            continue
+        sonuc.append(x)
+    return sonuc
+
+
+# ---------------------------------------------------------------------------
+# Malzemeler (glTF'e PBR olarak aktarılır; sitede three.js tarafında ayarlanır)
+# ---------------------------------------------------------------------------
+
+def malzeme(ad, renk, metal=0.0, puruz=0.5, yayma=None, alfa=1.0, kaplama=0.0):
+    m = bpy.data.materials.get(ad) or bpy.data.materials.new(ad)
+    m.use_nodes = True
+    b = m.node_tree.nodes.get("Principled BSDF")
+    b.inputs["Base Color"].default_value = (*renk, 1.0)
+    b.inputs["Metallic"].default_value = metal
+    b.inputs["Roughness"].default_value = puruz
+    if kaplama:
+        b.inputs["Coat Weight"].default_value = kaplama
+        b.inputs["Coat Roughness"].default_value = 0.03
+    if yayma:
+        b.inputs["Emission Color"].default_value = (*yayma, 1.0)
+        b.inputs["Emission Strength"].default_value = 3.0
+    if alfa < 1.0:
+        b.inputs["Alpha"].default_value = alfa
+        try:
+            m.surface_render_method = "BLENDED"
+        except AttributeError:
+            pass
+    return m
+
+
+def malzemeleri_kur():
+    return {
+        "boya": malzeme("boya", (0.62, 0.65, 0.68), metal=0.55, puruz=0.28, kaplama=1.0),
+        "cam": malzeme("cam", (0.02, 0.025, 0.03), metal=0.0, puruz=0.04, alfa=0.82),
+        "krom": malzeme("krom", (0.8, 0.82, 0.84), metal=1.0, puruz=0.12),
+        "siyah": malzeme("siyah-parlak", (0.012, 0.013, 0.015), metal=0.2, puruz=0.18, kaplama=1.0),
+        "plastik": malzeme("plastik", (0.025, 0.026, 0.028), metal=0.0, puruz=0.7),
+        "far": malzeme("far", (0.9, 0.95, 1.0), yayma=(0.85, 0.92, 1.0)),
+        "stop": malzeme("stop", (0.6, 0.02, 0.02), yayma=(1.0, 0.04, 0.03)),
+        "lastik": malzeme("lastik", (0.018, 0.018, 0.019), puruz=0.88),
+        "jant": malzeme("jant", (0.72, 0.74, 0.76), metal=1.0, puruz=0.22),
+        "jant-koyu": malzeme("jant-koyu", (0.08, 0.085, 0.09), metal=0.9, puruz=0.35),
+        "disk": malzeme("disk", (0.35, 0.36, 0.37), metal=1.0, puruz=0.45),
+        "doseme": malzeme("doseme", (0.05, 0.052, 0.056), puruz=0.8),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Gövde kafesi
+# ---------------------------------------------------------------------------
+
+def yuz_malzemesi(x0, x1, satir, z_ort):
+    """Kafes yüzünün (iki istasyon × iki satır arası) malzeme adı."""
+    xm = (x0 + x1) / 2
+    gh = egri(TAVAN, xm) - egri(BEL, xm)
+    # Cam ev: satır 5 bel çıtası, 6 yan cam, 7 tavan rayı / direk, 8–9 tavan (ön / arka camda cam)
+    if satir >= 5 and gh > 0.12:
+        tavan_bolgesi = ARKA_CAM_UST < xm < ON_CAM_UST
+        if satir == 5:
+            return "krom"
+        if satir == 6:
+            if ARKA_KAPI[1] < xm < ON_KAPI[0]:
+                return "siyah"  # B direği
+            return "cam"
+        if satir == 7:
+            return "siyah"
+        return "siyah" if tavan_bolgesi else "cam"
+    # Ön: tam genişlikte ışık şeridi (satır 4) + altında parlak siyah panel (satır 3); arkada aynı düzen
+    if xm > ON_UC - 0.16 and satir == 4:
+        return "far"
+    if xm < ARKA_UC + 0.13:
+        if satir == 4:
+            return "stop"
+        if satir == 3:
+            return "siyah"
+    # Alt bölge (marşpiyel, tampon altları): mat siyah plastik
+    if satir <= 1:
+        return "plastik"
+    if satir == 2 and (xm > ON_UC - 0.35 or xm < ARKA_UC + 0.30):
+        return "plastik"
+    return "boya"
+
+
+def govde_olustur(mz):
+    xs = istasyonlar()
+    me = bpy.data.meshes.new("govde")
+    bm = bmesh.new()
+    grid = []
+    for x in xs:
+        satir = []
+        for (y, z) in kesit(x):
+            satir.append(bm.verts.new((x, y, z)))
+        grid.append(satir)
+
+    adlar = list(mz.keys())
+    for ad in adlar:
+        me.materials.append(mz[ad])
+    indeks = {ad: i for i, ad in enumerate(adlar)}
+
+    # Bölge etiketi (kapıları ayırmak için): yüz katmanı
+    bolge = bm.faces.layers.int.new("bolge")
+    for i in range(len(xs) - 1):
+        for j in range(SATIRLAR - 1):
+            f = bm.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
+            z_ort = sum(v.co.z for v in f.verts) / 4
+            f.material_index = indeks[yuz_malzemesi(xs[i], xs[i + 1], j, z_ort)]
+            xm = (xs[i] + xs[i + 1]) / 2
+            b = 0
+            if 2 <= j <= 6:  # marşpiyelin üstünden cam üst kenarına kadar
+                if ON_KAPI[0] <= xm <= ON_KAPI[1]:
+                    b = 1
+                elif ARKA_KAPI[0] <= xm <= ARKA_KAPI[1]:
+                    b = 2
+            f[bolge] = b
+
+    # Uçlar ayrı kapak gerektirmez: son istasyonda kesit simetri düzlemine kapanır (y = 0).
+    # Yüz yönleri dışa baksın (glTF / three.js arka yüz ayıklaması için)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.normal_update()
+    # Kırışıklar (crease): omuz çizgisi, cam alt kenarı, marşpiyel / kavis kenarı
+    crease = bm.edges.layers.float.get("crease_edge") or bm.edges.layers.float.new("crease_edge")
+    for i in range(len(xs) - 1):
+        xm = (xs[i] + xs[i + 1]) / 2
+        kabinde = egri(TAVAN, xm) - egri(BEL, xm) > 0.12
+        for j, c in ((2, 1.0), (4, 0.35), (5, 0.95), (6, 1.0), (7, 0.8)):
+            if j >= 6 and not kabinde:
+                continue  # kaput / bagajda cam hattı kırışığı olmasın (yüzey göçük görünüyordu)
+            e = bm.edges.get((grid[i][j], grid[i + 1][j]))
+            if e:
+                e[crease] = c
+    bm.to_mesh(me)
+    bm.free()
+
+    ob = bpy.data.objects.new("govde", me)
+    bpy.context.collection.objects.link(ob)
+    for p in me.polygons:
+        p.use_smooth = True
+    ayna = ob.modifiers.new("ayna", "MIRROR")
+    ayna.use_axis = (False, True, False)
+    ayna.use_clip = True
+    ayna.use_mirror_merge = True
+    alt = ob.modifiers.new("alt", "SUBSURF")
+    alt.levels = 2
+    alt.render_levels = 2
+    return ob
+
+
+def uygula(ob):
+    bpy.context.view_layer.objects.active = ob
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    ob.select_set(True)
+    for m in list(ob.modifiers):
+        bpy.ops.object.modifier_apply(modifier=m.name)
+
+
+def kapilari_ayir(govde):
+    """Alt bölümleme uygulandıktan sonra bölge katmanına göre 4 kapıyı ayrı nesneye ayırır."""
+    uygula(govde)
+    me = govde.data
+    bolge = me.attributes.get("bolge")
+    kapilar = {}
+    for kod, on in ((1, True), (2, False)):
+        for sol in (True, False):
+            ad = f"kapi-{'on' if on else 'arka'}-{'sol' if sol else 'sag'}"
+            bm = bmesh.new()
+            bm.from_mesh(me)
+            lay = bm.faces.layers.int.get("bolge")
+            sil = [f for f in bm.faces if not (f[lay] == kod and ((f.calc_center_median().y > 0) == sol))]
+            bmesh.ops.delete(bm, geom=sil, context="FACES")
+            kme = bpy.data.meshes.new(ad)
+            bm.to_mesh(kme)
+            bm.free()
+            for m in me.materials:
+                kme.materials.append(m)
+            kob = bpy.data.objects.new(ad, kme)
+            bpy.context.collection.objects.link(kob)
+            kapilar[ad] = kob
+    # Gövdeden kapı yüzlerini çıkar
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    lay = bm.faces.layers.int.get("bolge")
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f[lay] > 0], context="FACES")
+    bm.to_mesh(me)
+    bm.free()
+    return kapilar
+
+
+# ---------------------------------------------------------------------------
+# Tekerlek
+# ---------------------------------------------------------------------------
+
+def lathe(ad, profil, seg=64, mz=None):
+    """(yarıçap, eksen) profilini Y ekseni çevresinde döndürür (tekerlek ekseni = Blender Y)."""
+    bm = bmesh.new()
+    halkalar = []
+    for k in range(seg):
+        a = 2 * math.pi * k / seg
+        halkalar.append([bm.verts.new((r * math.cos(a), w, r * math.sin(a))) for (r, w) in profil])
+    for k in range(seg):
+        h0, h1 = halkalar[k], halkalar[(k + 1) % seg]
+        for j in range(len(profil) - 1):
+            bm.faces.new((h0[j], h1[j], h1[j + 1], h0[j + 1]))
+    me = bpy.data.meshes.new(ad)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    ob = bpy.data.objects.new(ad, me)
+    bpy.context.collection.objects.link(ob)
+    if mz:
+        me.materials.append(mz)
+    return ob
+
+
+def tekerlek(mz, ad):
+    r, w = TEKER_R, TEKER_W
+    hw = w / 2
+    # Lastik: yuvarlatılmış omuzlu profil (iç → dış)
+    profil = []
+    for k in range(13):
+        t = k / 12
+        a = math.pi * t
+        profil.append((r * 0.74 + (r - r * 0.74) * (0.55 + 0.45 * math.sin(a)) ** 0.5 * 1.0, -hw + w * (0.5 - 0.5 * math.cos(a))))
+    lastik = lathe(ad + "-lastik", [(r * 0.74, -hw * 0.95)] + [(min(rr, r), ww) for rr, ww in profil] + [(r * 0.74, hw * 0.95)], seg=72, mz=mz["lastik"])
+    # Jant: çanak + dudak
+    jr = r * 0.735
+    jant = lathe(
+        ad + "-jant",
+        [(jr * 0.98, -hw * 0.8), (jr, -hw * 0.5), (jr, hw * 0.62), (jr * 1.01, hw * 0.78), (jr * 0.96, hw * 0.80), (jr * 0.93, hw * 0.6), (jr * 0.93, -hw * 0.7)],
+        seg=72,
+        mz=mz["jant"],
+    )
+    # Fren diski
+    disk = lathe(ad + "-disk", [(jr * 0.82, -0.03), (jr * 0.82, 0.03), (jr * 0.3, 0.03), (jr * 0.3, -0.03)], seg=48, mz=mz["disk"])
+    # Kollar: 5 çift kol, dış yüzü hafif içbükey (genel desen)
+    kollar = []
+    for i in range(10):
+        a = 2 * math.pi * (i // 2) / 5 + (0.17 if i % 2 else -0.17)
+        bm = bmesh.new()
+        ic_r, dis_r = jr * 0.24, jr * 0.95
+        gen0, gen1 = 0.034, 0.024
+        kal = 0.032
+        dy = hw * 0.62
+        pts = []
+        for (rr, gg, ofs) in ((ic_r, gen0, dy + 0.006), (dis_r, gen1, dy - 0.022)):
+            for s in (-1, 1):
+                for d in (0, -kal):
+                    pts.append((rr, s * gg / 2, ofs + d))
+        vs = []
+        for (rr, g, yy) in pts:
+            x = rr * math.cos(a) - g * math.sin(a)
+            z = rr * math.sin(a) + g * math.cos(a)
+            vs.append(bm.verts.new((x, yy, z)))
+        # Kutu yüzleri: (iç: 0..3, dış: 4..7) — sıra: s=-1 d0, s=-1 d1, s=1 d0, s=1 d1
+        F = [(0, 2, 6, 4), (1, 5, 7, 3), (0, 4, 5, 1), (2, 3, 7, 6), (0, 1, 3, 2), (4, 6, 7, 5)]
+        for f in F:
+            bm.faces.new([vs[k] for k in f])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        me = bpy.data.meshes.new(f"{ad}-kol{i}")
+        bm.to_mesh(me)
+        bm.free()
+        me.materials.append(mz["jant"] if i % 2 == 0 else mz["jant"])
+        ob = bpy.data.objects.new(me.name, me)
+        bpy.context.collection.objects.link(ob)
+        bev = ob.modifiers.new("pah", "BEVEL")
+        bev.width = 0.006
+        bev.segments = 2
+        kollar.append(ob)
+    gobek = lathe(ad + "-gobek", [(jr * 0.27, hw * 0.55), (jr * 0.25, hw * 0.66), (jr * 0.12, hw * 0.7), (0.0, hw * 0.71)], seg=48, mz=mz["jant-koyu"])
+    parcalar = [lastik, jant, disk, gobek, *kollar]
+    for p in parcalar:
+        uygula(p)
+    # Birleştir
+    bpy.ops.object.select_all(action="DESELECT")
+    for p in parcalar:
+        p.select_set(True)
+    bpy.context.view_layer.objects.active = lastik
+    bpy.ops.object.join()
+    lastik.name = ad
+    return lastik
+
+
+# ---------------------------------------------------------------------------
+# Ana akış
+# ---------------------------------------------------------------------------
+
+def sahneyi_temizle():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def olustur():
+    sahneyi_temizle()
+    mz = malzemeleri_kur()
+    govde = govde_olustur(mz)
+    kapilar = kapilari_ayir(govde)
+    # Kapılar: ince kalınlık (açılınca kenarı görünsün); iç yüz (içe bakan kabuk) döşeme malzemesi
+    adlar = list(mz.keys())
+    for ad, ob in kapilar.items():
+        kal = ob.modifiers.new("kalinlik", "SOLIDIFY")
+        kal.thickness = 0.03
+        kal.offset = -1.0
+        uygula(ob)
+        isaret = 1 if ad.endswith("sol") else -1
+        for p in ob.data.polygons:
+            if adlar[p.material_index] != "cam" and p.normal.y * isaret < -0.25:
+                p.material_index = adlar.index("doseme")
+    tekerler = []
+    for x, on in ((ON_AKS, True), (ARKA_AKS, False)):
+        for sol in (True, False):
+            t = tekerlek(mz, f"teker-{'on' if on else 'arka'}-{'sol' if sol else 'sag'}")
+            if not sol:
+                # Sağ tekerlekler aynalanır (dönüş yönü iki yanda aynı kalsın diye döndürülmez)
+                t.scale = (1, -1, 1)
+                bpy.context.view_layer.objects.active = t
+                bpy.ops.object.select_all(action="DESELECT")
+                t.select_set(True)
+                bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+                bm = bmesh.new()
+                bm.from_mesh(t.data)
+                bmesh.ops.reverse_faces(bm, faces=bm.faces)
+                bm.to_mesh(t.data)
+                bm.free()
+            t.location = (x, (YARIM_W - TEKER_W / 2 - 0.02) * (1 if sol else -1), TEKER_R)
+            tekerler.append(t)
+    return govde, kapilar, tekerler
+
+
+def onizleme(klasor, ad="onizleme"):
+    """Cycles ile stüdyo önizlemesi (yalnızca geliştirme sırasında bakmak için)."""
+    sahne = bpy.context.scene
+    sahne.render.engine = "CYCLES"
+    sahne.cycles.device = "CPU"
+    sahne.cycles.samples = int(os.environ.get('ORNEK', 24))
+    sahne.cycles.use_denoising = True
+    sahne.render.resolution_x = 960
+    sahne.render.resolution_y = 540
+    sahne.view_settings.view_transform = "AgX"
+    dunya = bpy.data.worlds.new("dunya")
+    sahne.world = dunya
+    dunya.use_nodes = True
+    bg = dunya.node_tree.nodes["Background"]
+    bg.inputs["Color"].default_value = (0.02, 0.022, 0.025, 1)
+    bg.inputs["Strength"].default_value = 1.0
+    # Zemin
+    bpy.ops.mesh.primitive_plane_add(size=40)
+    zemin = bpy.context.active_object
+    zm = malzeme("zemin", (0.03, 0.032, 0.034), puruz=0.35)
+    zemin.data.materials.append(zm)
+    # Softbox ışıklar
+    for (konum, enerji, boy) in (((0, 0, 6), 900, 6), ((4, 5, 3), 500, 3), ((-5, -4, 2.5), 350, 3), ((6, -3, 1.5), 200, 2)):
+        bpy.ops.object.light_add(type="AREA", location=konum)
+        l = bpy.context.active_object
+        l.data.energy = enerji
+        l.data.size = boy
+        yon = Vector((0, 0, 0.6)) - Vector(konum)
+        l.rotation_euler = yon.to_track_quat("-Z", "Y").to_euler()
+    os.makedirs(klasor, exist_ok=True)
+    gorunumler = (((5.6, 4.4, 1.8), (0, 0, 0.75)), ((-5.2, 4.6, 2.2), (0, 0, 0.7)), ((0.2, 7.5, 1.0), (0, 0, 0.75)), ((7.2, 0, 1.2), (0, 0, 0.75)), ((4.6, 1.9, 1.05), (1.8, 0, 0.62)))
+    secili = [int(v) for v in os.environ.get("GORUNUM", "0,1,2,3").split(",")]
+    for i, (konum, hedef) in enumerate(gorunumler):
+        if i not in secili:
+            continue
+        cam_veri = bpy.data.cameras.new(f"kamera{i}")
+        cam_veri.lens = 50
+        cam = bpy.data.objects.new(f"kamera{i}", cam_veri)
+        bpy.context.collection.objects.link(cam)
+        cam.location = konum
+        cam.rotation_euler = (Vector(hedef) - Vector(konum)).to_track_quat("-Z", "Y").to_euler()
+        sahne.camera = cam
+        sahne.render.filepath = os.path.join(klasor, f"{ad}-{i}.png")
+        bpy.ops.render.render(write_still=True)
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else sys.argv[1:]
+    p = argparse.ArgumentParser()
+    p.add_argument("--cikti")
+    p.add_argument("--onizleme")
+    p.add_argument("--ad", default="onizleme")
+    a = p.parse_args(argv)
+    olustur()
+    if a.cikti:
+        bpy.ops.export_scene.gltf(filepath=a.cikti, export_format="GLB", export_apply=True, export_yup=True)
+    if a.onizleme:
+        onizleme(a.onizleme, a.ad)
+
+
+if __name__ == "__main__":
+    main()
