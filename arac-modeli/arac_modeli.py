@@ -257,9 +257,7 @@ def yuz_malzemesi(x0, x1, satir, z_ort):
         if satir == 7:
             return "siyah"
         return "siyah" if tavan_bolgesi else "cam"
-    # Ön: tam genişlikte ışık şeridi (satır 4) + altında parlak siyah panel (satır 3); arkada aynı düzen
-    if xm > ON_UC - 0.16 and satir == 4:
-        return "far"
+    # Ön ışık şeridi artık kafes yüzü değil, yüzeye oturan ince ayrı şerit (on_yuz, adım 40)
     if xm < ARKA_UC + 0.13:
         if satir == 4:
             return "stop"
@@ -268,7 +266,7 @@ def yuz_malzemesi(x0, x1, satir, z_ort):
     # Alt bölge (marşpiyel, tampon altları): mat siyah plastik
     if satir <= 1:
         return "plastik"
-    if satir == 2 and (xm > ON_UC - 0.35 or xm < ARKA_UC + 0.30):
+    if satir == 2 and xm < ARKA_UC + 0.30:  # önde gövde renginde; hava girişi ayrı panel (adım 40)
         return "plastik"
     return "boya"
 
@@ -317,6 +315,10 @@ def govde_olustur(mz):
         for j, c in ((2, 1.0), (4, 0.35), (5, 0.95), (6, 1.0), (7, 0.8)):
             if j >= 6 and not kabinde:
                 continue  # kaput / bagajda cam hattı kırışığı olmasın (yüzey göçük görünüyordu)
+            if j in (4, 5) and xm > ON_UC - ON_KAPANMA:
+                # Burunda bel / omuz kırışıkları yumuşar: uçta tek noktada birleşen keskin çizgiler
+                # kaputun ortasında çukur gibi görünüyordu (adım 40)
+                c *= 1 - 0.85 * yumusak(ON_UC - ON_KAPANMA, ON_UC - 0.12, xm)
             e = bm.edges.get((grid[i][j], grid[i + 1][j]))
             if e:
                 e[crease] = c
@@ -346,6 +348,28 @@ def uygula(ob):
         bpy.ops.object.modifier_apply(modifier=m.name)
 
 
+
+DERZ = 0.0035  # kapı kenarı başına derz boşluğu (m); iki kapı arasında 2 × DERZ
+
+
+def derz_boslugu(bm):
+    """Kapının ön / arka / alt kenarını içeri çeker: gövdeyle arasında gerçek bir aralık (derz) kalsın.
+    Üst kenar (cam üstü) tavan rayına dayandığı için çekilmez."""
+    bm.verts.ensure_lookup_table()
+    sinir = {v for e in bm.edges if e.is_boundary for v in e.verts}
+    xs = [v.co.x for v in bm.verts]
+    zs = [v.co.z for v in sinir]
+    x0, x1 = min(xs), max(xs)
+    z0 = min(zs)
+    for v in sinir:
+        if v.co.x - x0 < 0.02:
+            v.co.x += DERZ
+        elif x1 - v.co.x < 0.02:
+            v.co.x -= DERZ
+        if v.co.z - z0 < 0.03:
+            v.co.z += DERZ
+
+
 def kapilari_ayir(govde):
     """Alt bölümleme uygulandıktan sonra bölge katmanına göre 4 kapıyı ayrı nesneye ayırır."""
     uygula(govde)
@@ -360,6 +384,7 @@ def kapilari_ayir(govde):
             lay = bm.faces.layers.int.get("bolge")
             sil = [f for f in bm.faces if not (f[lay] == kod and ((f.calc_center_median().y > 0) == sol))]
             bmesh.ops.delete(bm, geom=sil, context="FACES")
+            derz_boslugu(bm)
             kme = bpy.data.meshes.new(ad)
             bm.to_mesh(kme)
             bm.free()
@@ -378,6 +403,62 @@ def kapilari_ayir(govde):
     return kapilar
 
 
+
+
+# ---------------------------------------------------------------------------
+# Ön yüz: ince ışık şeridi ve alt hava girişi paneli (adım 40)
+# ---------------------------------------------------------------------------
+
+def on_serit(ad, agac, z, yay, yukseklik, malzeme, ofset=0.002, n=56, uc_incelme=0.0, z_yukselme=0.0, merkez_x=ON_UC - 0.75):
+    """Ön yüzeye oturan yatay şerit. Işınlar burnun gerisindeki bir noktadan yelpaze gibi (±yay derece)
+    gönderilir; böylece şerit köşelerden yana doğru sarılabilir. Uçlara doğru incelir / yükselir."""
+    bm = bmesh.new()
+    alt, ust = [], []
+    for k in range(n + 1):
+        u = -1 + 2 * k / n
+        aci = math.radians(yay) * u
+        t = abs(u)
+        h = yukseklik * (1 - uc_incelme * yumusak(0.6, 1.0, t))
+        zz = z + z_yukselme * t * t
+        yon = Vector((math.cos(aci), math.sin(aci), 0))
+        satir = []
+        for dz in (-h / 2, h / 2):
+            konum, normal, _, _ = agac.ray_cast(Vector((merkez_x, 0, zz + dz)), yon)
+            if konum is None:
+                raise RuntimeError(f"{ad}: açı {math.degrees(aci):.0f}° z={zz + dz:.2f} hizasında yüzey yok")
+            satir.append(bm.verts.new(konum + normal * ofset))
+        alt.append(satir[0])
+        ust.append(satir[1])
+    for k in range(n):
+        bm.faces.new((alt[k], alt[k + 1], ust[k + 1], ust[k]))  # normal dışa
+    me = bpy.data.meshes.new(ad)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(malzeme)
+    for p in me.polygons:
+        p.use_smooth = True
+    ob = bpy.data.objects.new(ad, me)
+    bpy.context.collection.objects.link(ob)
+    return ob
+
+
+def on_yuz(mz, govde):
+    bm = bmesh.new()
+    bm.from_mesh(govde.data)
+    agac = BVHTree.FromBMesh(bm)
+    parcalar = [
+        on_serit("on-isik", agac, 0.60, 62, 0.022, mz["far"], uc_incelme=0.4, z_yukselme=0.05),
+        # Işın başlangıcı çamurluk kavisinin önünde: kavis bölgesinde alt yüz yükseldiği için ışın önce alt
+        # yüze çarpıyor, panel aracın altına yerleşiyordu
+        on_serit("hava-girisi", agac, 0.45, 42, 0.08, mz["siyah"], ofset=0.003, uc_incelme=0.8, merkez_x=ON_UC - 0.36),
+    ]
+    bm.free()
+    bpy.ops.object.select_all(action="DESELECT")
+    for p in parcalar:
+        p.select_set(True)
+    govde.select_set(True)
+    bpy.context.view_layer.objects.active = govde
+    bpy.ops.object.join()
 
 # ---------------------------------------------------------------------------
 # Kapı donanımı: yan aynalar ve gömme kapı kolları (adım 39)
@@ -632,6 +713,7 @@ def olustur():
     mz = malzemeleri_kur()
     govde = govde_olustur(mz)
     kapilar = kapilari_ayir(govde)
+    on_yuz(mz, govde)
     # Kapılar: ince kalınlık (açılınca kenarı görünsün); iç yüz (içe bakan kabuk) döşeme malzemesi
     adlar = list(mz.keys())
     for ad, ob in kapilar.items():

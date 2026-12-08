@@ -53,7 +53,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 37. Togg T10X katalogu (15 Haziran 2026): T10X V2 RWD sayfası çekiş, brüt batarya, AC ile tamamlandı; yeni T10X V2 4More sayfası (dört tekerden çekiş; toplam 16 araç).
 - [x] 38. Blender modeli (kullanıcı kararı 8 Aralık: "oyuncak gibi duruyor"): `arac-modeli/arac_modeli.py` alt bölümlemeli kafesle markasız gövde, ayrı kapılar (camıyla, kalınlıklı), yeni lastik / jant / fren diski; meshopt ile sıkıştırılmış GLB (~0,5 MB, gzip ~0,26 MB); sitede stüdyo ortam haritası (softbox yansımaları); yüklenemezse eski kodla üretilen araç.
 - [x] 39. Blender modeli: yan aynalar (ön kapılara bağlı, gövde renginde kabuk + ayna camı + koyu ayak) ve dört kapıda gömme kapı kolu; kapıyla birlikte açılırlar.
-- [ ] 40. Blender modeli: kapı derz boşluğu (çizgi değil gerçek aralık) ve ön yüz ayrıntısı (ince ışık şeridi, alt hava girişi, burundaki çukurun giderilmesi).
+- [x] 40. Blender modeli: kapı derz boşluğu (çizgi değil gerçek aralık) ve ön yüz ayrıntısı (ince, köşelere sarılan ışık şeridi; alt hava girişi paneli; burunda bel / omuz kırışıkları yumuşatıldı).
 - [ ] 41. Renk seçenekleri: sahnede birkaç nötr boya rengi (marka rengi değil), seçim adreste saklanır; TR/EN/AZ.
 - [ ] 42. Blender modelinde ince ayar (kullanıcı geri bildirimine göre): iç mekânın yeni gövdeye uyumu vb.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
@@ -689,4 +689,15 @@ Ekran: `arac-3d-ekran/2026-12-08-adim38-blender-once-sonra.webp` (sol eski, sağ
 **Sitede:** `modelArac.ts` → yeni `ayna` malzemesi (metal, pürüzlülük 0,04). GLB 0,50 → 0,52 MB (gzip ~0,27 MB).
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): `/deneme/arac-3d` 1366 / 390, "İçeri gir" 1366, `?gorunum=parcalar` 390 — konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-08-adim39-ayna-kol.webp` (sol Blender yakın plan, sağ sitedeki görünüm).
+
+### 2026-12-08 (5) — Adım 40: kapı derzleri ve ön yüz
+**Derz:** kapılar gövdeden ayrılınca (`derz_boslugu`) sınır köşeleri içeri çekilir: ön / arka kenar x'te, alt kenar z'de 3,5 mm (iki kapı arasında 7 mm). Üst kenar tavan rayına dayandığı için çekilmez. Boşluktan aracın koyu içi görünür; kapı açılınca kalınlık kenarı gövde renginde kalır.
+**Ön yüz:**
+- Eski ışık şeridi kafes yüzüydü (satır 4 → 5): burun kapanmasında kalınlaşıp "gülümseme" gibi görünüyordu. Kaldırıldı (o yüzler gövde rengi); yerine yüzeye ışınla oturtulan 2,2 cm yükseklikte ayrı şerit (`on_serit`): ışınlar burnun 75 cm gerisinden yelpaze gibi (±62°) gönderilir, böylece şerit köşelerden yana sarılır; uçlara doğru incelir ve hafif yükselir.
+- Alt hava girişi: aynı yöntemle 8 cm yükseklikte parlak siyah panel (±42°, uçları incelen). Önde alt satır (2) artık gövde renginde (önce tamamı mat siyahtı, panel seçilmiyordu).
+- Burun: bel (5) ve omuz (4) kırışıkları burun kapanma bölgesinde %85'e kadar yumuşatıldı.
+**Denenen:** (1) şerit ışınları düz önden (+x) → şerit köşelerde kesik bitiyordu; yelpaze ışınla köşeye sarıldı. (2) hava girişi ışınları da 75 cm geriden → çamurluk kavisi bölgesinde alt yüz yükseldiği için ışın önce alt yüze çarptı, panel aracın altına yerleşti (görünmüyordu); başlangıç kavisin önüne (36 cm) alındı. (3) hava girişi uçları ilk denemede kanat gibi açılıyordu → uç incelmesi %60 → %80 ve daha erken başlıyor.
+**Bilinen:** kaputun ön ortasında hafif dalga hâlâ var (burun ucunda kesit noktalarının simetri düzleminde birleşmesinden); sitedeki uzaklıkta belirgin değil, ileride uç kapanması yeniden yapılırsa giderilir.
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): `/deneme/arac-3d` 1366 / 390, `?gorunum=parcalar&akis=ac` 1366, `/araclar/togg-t10f` 1366 — konsol hatası 0, yatay taşma 0. GLB 0,53 MB (gzip ~0,27 MB).
+Ekran: `arac-3d-ekran/2026-12-08-adim40-on-yuz-derz.webp` (sol önce, orta sonra, sağ kapı derzleri).
 
