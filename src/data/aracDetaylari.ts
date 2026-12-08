@@ -140,10 +140,20 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   {
     marka: "togg",
     model: "T10X V2 RWD",
-    gorunenModel: "T10X V2",
     slug: "togg-t10x-v2",
+    cekis: "arka",
+    bataryaKwh: 89.6,
+    bataryaTuru: "brut",
+    acKw: [11],
     dcKw: 180,
     kaynaklar: [
+      {
+        ad: "Togg — T10X katalog (Teknik Veriler)",
+        url: "https://trumore-cdn.togg.cloud/ToggT10XKatalog.pdf",
+        tarih: "2026-06-15",
+        erisim: "2026-12-08",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
       {
         ad: "Togg Medya Merkezi — T10X (V2 teknik bilgileri)",
         url: "https://mediacenter.togg.com.tr/t10x",
@@ -159,14 +169,36 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
     notlar: [
       {
-        tr: "DC değeri üretici sayfalarında şarj süresinin koşulu olarak yazılı: \"180 kW DC ile %20–80\". Batarya kapasitesi, AC şarj gücü, motor sayısı ve soket türü bu sayfalarda yer almıyor.",
-        en: "The DC figure appears on the manufacturer's pages as the condition for the charging time: \"20–80% with 180 kW DC\". Battery capacity, AC charging power, motor count and connector type are not given on these pages.",
-        az: "DC dəyəri istehsalçının səhifələrində şarj müddətinin şərti kimi yazılıb: \"180 kW DC ilə %20–80\". Batareya tutumu, AC şarj gücü, mühərrik sayı və soket növü bu səhifələrdə yoxdur.",
+        tr: "Değerler katalogdaki \"V2 RWD Uzun Menzil\" sütununa ait; çekiş aynı satırda \"Arkadan itiş\". Katalogun diğer sütunları: \"V1 RWD Standart Menzil\" (52,4 kWh), \"V1 RWD Uzun Menzil\" ve \"V2 4More Obsidiyen\" (ayrı sayfada). Batarya değeri katalog dipnotuna göre brüt. AC değeri \"Dahili AC Şarj (OBC) Gücü\" satırı; katalogun şarj bölümündeki \"22 kW\" ve ürün sayfasındaki \"22kW AC\" ifadesi Trugo şarj ağının kapasitesiyle birlikte geçtiği için aracın AC sınırı olarak kullanılmadı. DC değeri %20–80 şarj süresi satırının koşulu (\"DC (180 kW)\") ve \"Maksimum seviyelerdir\" notlu \"180 kW\". Motor sayısı, soket türü ve yeri katalogda yok.",
+        en: "Values are from the catalogue's \"V2 RWD Long Range\" column; the same column gives the drive as \"rear-wheel drive\". The other columns are \"V1 RWD Standard Range\" (52.4 kWh), \"V1 RWD Long Range\" and \"V2 4More Obsidiyen\" (separate page). The battery figure is gross, per the catalogue footnote. The AC figure is the \"on-board AC charger (OBC) power\" row; the \"22 kW\" in the catalogue's charging section and \"22kW AC\" on the product page appear alongside the Trugo charging network, so they are not used as the car's AC limit. The DC figure is the condition of the 20–80% charging-time row (\"DC (180 kW)\") and the \"180 kW\" marked \"maximum levels\". Motor count, connector type and port location are not in the catalogue.",
+        az: "Dəyərlər kataloqdakı \"V2 RWD Uzun Menzil\" sütununa aiddir; çəkiş eyni sütunda \"Arxa çəkiş\" kimi verilib. Kataloqun digər sütunları: \"V1 RWD Standart Menzil\" (52,4 kWh), \"V1 RWD Uzun Menzil\" və \"V2 4More Obsidiyen\" (ayrı səhifədə). Batareya dəyəri kataloqun qeydinə görə brütdür. AC dəyəri \"Daxili AC şarj (OBC) gücü\" sətiridir; kataloqun şarj bölməsindəki \"22 kW\" və məhsul səhifəsindəki \"22kW AC\" ifadəsi Trugo şarj şəbəkəsinin tutumu ilə birlikdə keçdiyi üçün avtomobilin AC həddi kimi istifadə olunmayıb. DC dəyəri %20–80 şarj müddəti sətirinin şərti (\"DC (180 kW)\") və \"Maksimum səviyyələrdir\" qeydli \"180 kW\"-dır. Mühərrik sayı, soket növü və yeri kataloqda yoxdur.",
       },
+    ],
+  },
+  {
+    marka: "togg",
+    model: "T10X AWD",
+    gorunenModel: "T10X V2 4More",
+    slug: "togg-t10x-4more",
+    cekis: "dortCeker",
+    bataryaKwh: 89.6,
+    bataryaTuru: "brut",
+    acKw: [11],
+    dcKw: 180,
+    kaynaklar: [
       {
-        tr: "Eski kataloğumuzdaki \"RWD\" ibaresi üretici kaynağında V2 için yazmadığından bu sayfada kullanılmıyor; çekiş türü boş.",
-        en: "The \"RWD\" label from our earlier catalogue is not stated for V2 in the manufacturer's source, so it is not used on this page; the drive layout is left blank.",
-        az: "Köhnə kataloqumuzdakı \"RWD\" ifadəsi istehsalçı mənbəyində V2 üçün yazılmadığından bu səhifədə istifadə olunmur; çəkiş növü boşdur.",
+        ad: "Togg — T10X katalog (Teknik Veriler)",
+        url: "https://trumore-cdn.togg.cloud/ToggT10XKatalog.pdf",
+        tarih: "2026-06-15",
+        erisim: "2026-12-08",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler katalogdaki \"V2 4More Obsidiyen\" sütununa ait; \"Çekiş sistemi\" satırında \"4 tekerden çekiş\" yazıyor. Batarya değeri katalog dipnotuna göre brüt. AC değeri \"Dahili AC Şarj (OBC) Gücü\" satırı; DC değeri %20–80 şarj süresi satırının koşulu (\"DC (180 kW)\") ve \"Maksimum seviyelerdir\" notlu \"180 kW\". Katalogda motor sayısını veren bir satır yok; 3D görünümdeki iki motor dört tekerden çekişin temsili yerleşimidir. Soket türü ve yeri katalogda yok. Eski kataloğumuzdaki \"T10X AWD\" adı kaynakta geçmediği için başlıkta katalogdaki sürüm adı kullanılıyor.",
+        en: "Values are from the catalogue's \"V2 4More Obsidiyen\" column; the \"drive system\" row says \"all-wheel drive\". The battery figure is gross, per the catalogue footnote. The AC figure is the \"on-board AC charger (OBC) power\" row; the DC figure is the condition of the 20–80% charging-time row (\"DC (180 kW)\") and the \"180 kW\" marked \"maximum levels\". No row in the catalogue gives the motor count; the two motors in the 3D view are a representative all-wheel-drive layout. Connector type and port location are not in the catalogue. Our earlier catalogue name \"T10X AWD\" does not appear in the source, so the title uses the catalogue's version name.",
+        az: "Dəyərlər kataloqdakı \"V2 4More Obsidiyen\" sütununa aiddir; \"Çəkiş sistemi\" sətirində \"dörd təkər çəkişi\" yazılıb. Batareya dəyəri kataloqun qeydinə görə brütdür. AC dəyəri \"Daxili AC şarj (OBC) gücü\" sətiridir; DC dəyəri %20–80 şarj müddəti sətirinin şərti (\"DC (180 kW)\") və \"Maksimum səviyyələrdir\" qeydli \"180 kW\"-dır. Kataloqda mühərrik sayını verən sətir yoxdur; 3D görünüşdəki iki mühərrik dörd təkər çəkişinin təmsili yerləşməsidir. Soket növü və yeri kataloqda yoxdur. Köhnə kataloqumuzdakı \"T10X AWD\" adı mənbədə keçmədiyi üçün başlıqda kataloqdakı versiya adı istifadə olunur.",
       },
     ],
   },

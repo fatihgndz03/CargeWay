@@ -50,6 +50,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 34. AC şarj akışında ev elektrik panosu ve wallbox besleme hattı: panodan wallbox'a giden hatta da AC akışı; "Elektrik panosu" etiketi; kartın 1. maddesi ve notu ayrı hat / sigorta / kaçak akım koruması ve yetkili elektrikçi (TR/EN/AZ).
 - [x] 35. Kia EV9 kaynaklı araç sayfası (Kia Türkiye teknik özellikler sayfası; değerler yalnızca "Prestige RWD" sütununda; toplam 14 araç).
 - [x] 36. Togg T10F kaynaklı araç sayfası (Togg T10F katalog, 21 Ekim 2026: brüt 89,6 kWh, OBC 11 kW, DC 180 kW; toplam 15 araç).
+- [x] 37. Togg T10X katalogu (15 Haziran 2026): T10X V2 RWD sayfası çekiş, brüt batarya, AC ile tamamlandı; yeni T10X V2 4More sayfası (dört tekerden çekiş; toplam 16 araç).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -645,4 +646,14 @@ Ekran: `arac-3d-ekran/2026-12-07-adim35-kia-ev9.webp`.
 **Sağlama:** sayfadaki hesap 89,6 × 0,7 ÷ 11 ≈ 5 sa 40 dk (%10→80, kayıpsız); kaynakta AC süre yok, DC süre tutarlı (180 kW ile 26,5 dk ⇒ ~%60 × 89,6 ≈ 54 kWh / 0,44 sa ≈ ort. 122 kW, en yüksek değerin altında → çelişki yok).
 **Kontroller:** typecheck, lint, build sorunsuz (sitemap 25; araç sayfaları noindex). Playwright: `/araclar/togg-t10f` 1366, `/az/…` ve `/en/…` 390 — konsol hatası 0, yatay taşma 0, robots noindex.
 Ekran: `arac-3d-ekran/2026-12-08-adim36-togg-t10f.webp` (sol masaüstü, sağ AZ telefon).
+
+### 2026-12-08 (2) — Adım 37: Togg T10X katalogu (V2 RWD tamamlandı, V2 4More eklendi)
+**Neden:** T10X V2 sayfasında yalnızca DC vardı (30 Kasım'da yalnızca medya merkezi ve ürün sayfası okunabilmişti). T10F kataloğunu bulduktan sonra togg.com.tr/t10x sayfasındaki "Katalog" bağlantısı da okundu.
+**Kaynak:** Togg T10X katalog PDF'i ("15.06.2026 tarihinde güncellenmiştir"). Teknik Veriler sütunları: V1 RWD Standart Menzil / V1 RWD Uzun Menzil / V2 RWD Uzun Menzil / V2 4More Obsidiyen. "Batarya Kapasitesi¹" 52,4 / 89,6 / 89,6 / 89,6 ("Brüt değerdir."); "Dahili AC Şarj (OBC) Gücü" 11 ×4; "Şarj süresi - DC (180 kW) (%20 - %80)" 26,5 ×4; "Çekiş sistemi" arkadan itiş ×3, 4 tekerden çekiş (4More). Şarj bölümünde "180 kW*" ve "22 kW*" ("*Maksimum seviyelerdir."); ürün sayfası "180kW DC Şarj, 22kW AC Şarj Kapasitesi" ifadesini Trugo ağı bölümünde veriyor. Katalog iki kez ayrı okundu, aynı çıktı; "motor" kelimesi katalogda yok.
+**Yazılan:**
+- `togg-t10x-v2` (katalogdaki "T10X V2 RWD" adı artık kaynakta "V2 RWD" olarak var → `gorunenModel` kaldırıldı, başlık "Togg T10X V2 RWD"): çekiş arkadan itiş, 89,6 kWh brüt, AC 11 kW (OBC satırı), DC 180 kW. Eski "RWD kaynakta yok" notu kaldırıldı; yeni not sütunu, brüt dipnotunu ve **22 kW'ın neden kullanılmadığını** (Trugo ağıyla birlikte geçiyor, aracın OBC satırı 11 kW) açıklıyor.
+- Yeni `togg-t10x-4more` (katalogdaki "T10X AWD"; başlık "Togg T10X V2 4More"): çekiş dört tekerden (3D'de çift motorlu yerleşim — notta "iki motor temsilidir, katalogda motor sayısı yok"), 89,6 kWh brüt, AC 11 kW, DC 180 kW. Motor sayısı, soket türü / yeri boş.
+**Denenen:** 22 kW'ı ikinci AC değeri (`acKw: [11, 22]`, "donanıma göre") olarak yazmak düşünüldü → reddedildi: katalog tablosu dört sürümde de OBC 11 kW diyor; 22 kW donanım farkı değil, şarj ağı bağlamında geçiyor. Yanlış "22 kW wallbox alın" yönlendirmesine yol açardı.
+**Kontroller:** typecheck, lint, build sorunsuz (sitemap 25). Playwright: `/araclar/togg-t10x-v2` 1366 ve `/az/…` 390, `/araclar/togg-t10x-4more` 1366 (+ `?gorunum=parcalar`, swiftshader: iki motor / iki inverter / iki redüktör etiketli) ve `/en/…` 390, `/deneme/arac-3d` 1366 — konsol hatası 0, yatay taşma 0, robots noindex.
+Ekran: `arac-3d-ekran/2026-12-08-adim37-togg-t10x.webp` (sol üst 4More bilgi kartı, sol alt 4More 3D parçalar, sağ AZ telefon V2 RWD).
 
