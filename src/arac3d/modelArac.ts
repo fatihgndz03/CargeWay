@@ -5,7 +5,8 @@
  *
  * GLB'deki düğümler: `govde` (cam ev, tavan, ışık şeritleri dahil), `kapi-{on,arka}-{sol,sag}`,
  * `teker-{on,arka}-{sol,sag}`. Malzemeler adlarına göre burada three.js malzemeleriyle değiştirilir
- * (boya, cam, krom, siyah-parlak, plastik, far, stop, doseme, lastik, jant, disk, jant-koyu).
+ * (boya, cam, krom, siyah-parlak, plastik, far, stop, doseme, lastik, jant, disk, jant-koyu, ayna).
+ * Ön kapılarda yan ayna, tüm kapılarda gömme kol vardır (adım 39); kapıyla birlikte açılırlar.
  *
  * Dönen yapı kodla üretilen araçla (govde.ts → aracOlustur) aynıdır; sahne ikisiyle de çalışır.
  */
@@ -83,6 +84,8 @@ function malzemeler() {
       side: DoubleSide,
     }),
     krom: new MeshStandardMaterial({ color: 0xc9ced3, metalness: 1, roughness: 0.16 }),
+    /** Yan ayna camı: koyu, keskin yansıma */
+    ayna: new MeshStandardMaterial({ color: 0x8a9096, metalness: 1, roughness: 0.04 }),
     'siyah-parlak': icYuzKoyu(
       new MeshPhysicalMaterial({ color: 0x0b0c0d, metalness: 0.3, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05 }),
       'siyah',

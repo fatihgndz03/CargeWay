@@ -52,7 +52,10 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 36. Togg T10F kaynaklı araç sayfası (Togg T10F katalog, 21 Ekim 2026: brüt 89,6 kWh, OBC 11 kW, DC 180 kW; toplam 15 araç).
 - [x] 37. Togg T10X katalogu (15 Haziran 2026): T10X V2 RWD sayfası çekiş, brüt batarya, AC ile tamamlandı; yeni T10X V2 4More sayfası (dört tekerden çekiş; toplam 16 araç).
 - [x] 38. Blender modeli (kullanıcı kararı 8 Aralık: "oyuncak gibi duruyor"): `arac-modeli/arac_modeli.py` alt bölümlemeli kafesle markasız gövde, ayrı kapılar (camıyla, kalınlıklı), yeni lastik / jant / fren diski; meshopt ile sıkıştırılmış GLB (~0,5 MB, gzip ~0,26 MB); sitede stüdyo ortam haritası (softbox yansımaları); yüklenemezse eski kodla üretilen araç.
-- [ ] 39. Blender modelinde ince ayar (kullanıcı geri bildirimine göre): kapı derz boşluğu, yan aynalar, kapı kolları, ön yüz ayrıntısı, iç mekânın yeni gövdeye uyumu, renk seçenekleri.
+- [x] 39. Blender modeli: yan aynalar (ön kapılara bağlı, gövde renginde kabuk + ayna camı + koyu ayak) ve dört kapıda gömme kapı kolu; kapıyla birlikte açılırlar.
+- [ ] 40. Blender modeli: kapı derz boşluğu (çizgi değil gerçek aralık) ve ön yüz ayrıntısı (ince ışık şeridi, alt hava girişi, burundaki çukurun giderilmesi).
+- [ ] 41. Renk seçenekleri: sahnede birkaç nötr boya rengi (marka rengi değil), seçim adreste saklanır; TR/EN/AZ.
+- [ ] 42. Blender modelinde ince ayar (kullanıcı geri bildirimine göre): iç mekânın yeni gövdeye uyumu vb.
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -676,4 +679,14 @@ Ekran: `arac-3d-ekran/2026-12-08-adim37-togg-t10x.webp` (sol üst 4More bilgi ka
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): `/deneme/arac-3d` 1366 / 390 (dış görünüm, "İçeri gir", `?gorunum=parcalar`, `&akis=ac`), `/araclar/togg-t10x-4more` 390 — konsol hatası 0, yatay taşma 0.
 **Bilinen eksikler (adım 39):** kapı derzleri yalnızca ince çizgi (boşluk yok), yan ayna ve kapı kolu yok, iç mekân eski (sade), ön yüz ayrıntısı az.
 Ekran: `arac-3d-ekran/2026-12-08-adim38-blender-once-sonra.webp` (sol eski, sağ yeni), `…-modlar.webp` (parçalar, içeride, telefon dış / AC akışı), `…-blender-onizleme.webp` (Blender önizlemesi).
+
+### 2026-12-08 (4) — Adım 39: yan aynalar ve kapı kolları
+**Durum:** SORULAR.md'de yeni yanıt yok (22–37); `veriler/` içinde yeni veri yok. Eski adım 39 ("ince ayar") üç adıma bölündü (39 ayna / kol, 40 derz + ön yüz, 41 renk; ince ayar → 42).
+**Yöntem (`arac_modeli.py`):** kapılar alt bölümlemeden sonra ayrıldıktan ve kalınlık verildikten sonra donanım eklenir ve kapı nesnesine birleştirilir (sitede kapıyla birlikte döner, ayrı düğüm yok). Konumlar sabit sayı değil, kapı yüzeyine yandan gönderilen ışınla (`BVHTree.ray_cast`) bulunur — gövde eğrileri değişse de yüzeye oturur.
+- **Ayna:** kutu kafes → alt bölümleme (3); arka (−x) yüzün kenarları kırışıklı, böylece arka yüz düz ve keskin çerçeveli; araca yakın uç inceltilmiş. Arka yüz `ayna` malzemesi (6 mm içeride, kabuk kenarı çerçeve gibi kalır). Ayak: kapı yüzeyinden kabuğa yükselen pahlı koyu çubuk. Sol için kurulur, sağa y'de aynalanır (yüz yönleri çevrilir).
+- **Kol:** 20 × 3,4 cm, 1,6 cm kalın pahlı çubuk; yan yüzün içe yatıklığına göre döndürülür, yüzeyden ~5 mm çıkar; bel çizgisinin 13,5 cm altında, kapının arka kenarına yakın.
+**Denenen:** (1) ayna 20 × 11 cm, merkez belin 8,5 cm üstünde → uzaktan "çubuk üstünde küçük top" gibi duruyordu; 23,5 × 13 cm'ye büyütüldü, 1,5 cm aşağı alındı, ayak kalınlaştırıldı. (2) kol dönüş açısı ters işaretle yazılmıştı (yüzeyden ayrılan kol) → düzeltildi, sol / sağ ayrı ayrı yakın planda kontrol edildi.
+**Sitede:** `modelArac.ts` → yeni `ayna` malzemesi (metal, pürüzlülük 0,04). GLB 0,50 → 0,52 MB (gzip ~0,27 MB).
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): `/deneme/arac-3d` 1366 / 390, "İçeri gir" 1366, `?gorunum=parcalar` 390 — konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-08-adim39-ayna-kol.webp` (sol Blender yakın plan, sağ sitedeki görünüm).
 

@@ -28,7 +28,8 @@ import sys
 
 import bpy  # bmesh'ten önce yüklenmeli (pip bpy)
 import bmesh
-from mathutils import Vector
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 # ---------------------------------------------------------------------------
 # Ölçüler (src/arac3d/govde.ts → OLCU ile aynı)
@@ -232,6 +233,7 @@ def malzemeleri_kur():
         "jant-koyu": malzeme("jant-koyu", (0.08, 0.085, 0.09), metal=0.9, puruz=0.35),
         "disk": malzeme("disk", (0.35, 0.36, 0.37), metal=1.0, puruz=0.45),
         "doseme": malzeme("doseme", (0.05, 0.052, 0.056), puruz=0.8),
+        "ayna": malzeme("ayna", (0.55, 0.58, 0.6), metal=1.0, puruz=0.04),
     }
 
 
@@ -376,6 +378,152 @@ def kapilari_ayir(govde):
     return kapilar
 
 
+
+# ---------------------------------------------------------------------------
+# Kapı donanımı: yan aynalar ve gömme kapı kolları (adım 39)
+# ---------------------------------------------------------------------------
+
+def yuzey_noktasi(ob, x, z, sol=True):
+    """Kapının dış yüzeyinde (x, z) hizasındaki nokta ve normal: yandan içeri ışın gönderilir."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    agac = BVHTree.FromBMesh(bm)
+    isaret = 1 if sol else -1
+    konum, normal, _, _ = agac.ray_cast(Vector((x, 3.0 * isaret, z)), Vector((0, -isaret, 0)))
+    bm.free()
+    if konum is None:
+        raise RuntimeError(f"{ob.name}: ({x}, {z}) hizasında yüzey bulunamadı")
+    if normal.y * isaret < 0:
+        normal = -normal
+    return konum, normal
+
+
+def kutu_bm(bm, merkez, boyut):
+    """bmesh içine eksen hizalı kutu ekler; köşe listesini döndürür."""
+    sx, sy, sz = (b / 2 for b in boyut)
+    cx, cy, cz = merkez
+    vs = [bm.verts.new((cx + i * sx, cy + j * sy, cz + k * sz)) for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)]
+    # indeks = 4*i + 2*j + k (i,j,k ∈ {0,1})
+    for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
+        bm.faces.new([vs[n] for n in f])
+    return vs
+
+
+def nesne(ad, bm, malzemeler):
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(ad)
+    bm.to_mesh(me)
+    bm.free()
+    for m in malzemeler:
+        me.materials.append(m)
+    ob = bpy.data.objects.new(ad, me)
+    bpy.context.collection.objects.link(ob)
+    return ob
+
+
+def yan_ayna(mz, kapi, sol=True):
+    """Kapıya bağlı yan ayna: gövde renginde kabuk, arkada düz ayna camı, koyu ayak."""
+    isaret = 1 if sol else -1
+    x0 = ON_KAPI[1] - 0.12
+    bel = egri(BEL, x0)
+    taban_n, _ = yuzey_noktasi(kapi, x0, bel - 0.035, sol)
+    # Kabuk: kutu → alt bölümleme; arka (−x) yüzü kırışıkla düz, iç ucu inceltilmiş
+    bm = bmesh.new()
+    L, W, H = 0.13, 0.235, 0.13
+    yc = abs(taban_n.y) + 0.035 + W / 2
+    merkez = (x0 - 0.02, yc, bel + 0.07)
+    vs = kutu_bm(bm, merkez, (L, W, H))
+    for v in vs:
+        ic = v.co.y < yc  # araca yakın uç
+        if ic:
+            v.co.z = merkez[2] + (v.co.z - merkez[2]) * 0.72
+            v.co.x = merkez[0] + (v.co.x - merkez[0]) * 0.85 + 0.008
+        if v.co.x > merkez[0]:
+            v.co.z = merkez[2] + (v.co.z - merkez[2]) * 0.9
+    crease = bm.edges.layers.float.new("crease_edge")
+    for e in bm.edges:
+        if all(v.co.x < merkez[0] for v in e.verts):
+            e[crease] = 1.0
+    kabuk = nesne("ayna-kabuk", bm, [mz["boya"], mz["ayna"]])
+    alt = kabuk.modifiers.new("alt", "SUBSURF")
+    alt.levels = 3
+    uygula(kabuk)
+    for p in kabuk.data.polygons:
+        p.use_smooth = True
+        if p.normal.x < -0.93 and p.center.x < merkez[0] - L / 2 + 0.004:
+            p.material_index = 1
+    # Ayna camı arka yüzü biraz içeride: kabuk kenarı çerçeve gibi kalsın
+    for p in kabuk.data.polygons:
+        if p.material_index == 1:
+            for vi in p.vertices:
+                v = kabuk.data.vertices[vi]
+                if abs(v.co.y - yc) < W / 2 - 0.02 and abs(v.co.z - merkez[2]) < H * 0.36:
+                    v.co.x += 0.006
+    # Ayak: kapı yüzeyinden kabuğa uzanan koyu, pahlı çubuk
+    bm = bmesh.new()
+    ay_y0 = abs(taban_n.y) - 0.02
+    ay_y1 = yc - W / 2 + 0.03
+    kutu_bm(bm, (x0 - 0.005, (ay_y0 + ay_y1) / 2, bel + 0.02), (0.085, ay_y1 - ay_y0, 0.05))
+    for v in bm.verts:
+        if v.co.y > (ay_y0 + ay_y1) / 2:
+            v.co.z += 0.03  # kabuğa doğru yükselen ayak
+    ayak = nesne("ayna-ayak", bm, [mz["siyah"]])
+    pah = ayak.modifiers.new("pah", "BEVEL")
+    pah.width = 0.008
+    pah.segments = 3
+    uygula(ayak)
+    for p in ayak.data.polygons:
+        p.use_smooth = True
+    parcalar = [kabuk, ayak]
+    if not sol:
+        for p in parcalar:
+            ayna_y(p)
+    return parcalar
+
+
+def ayna_y(ob):
+    """Nesneyi y'de aynalar (sol taraf için kurulanı sağa taşır), yüz yönlerini düzeltir."""
+    me = ob.data
+    me.transform(Matrix.Scale(-1, 4, (0, 1, 0)))
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+
+
+def kapi_kolu(mz, kapi, x, sol=True):
+    """Gömme kapı kolu: kapı yüzeyine oturan, yüzeyden ~5 mm çıkan yuvarlatılmış koyu çubuk."""
+    z = egri(BEL, x) - 0.135
+    nokta, normal = yuzey_noktasi(kapi, x, z, sol)
+    isaret = 1 if sol else -1
+    bm = bmesh.new()
+    kutu_bm(bm, (0, 0, 0), (0.20, 0.016, 0.034))
+    kol = nesne("kol", bm, [mz["siyah"]])
+    pah = kol.modifiers.new("pah", "BEVEL")
+    pah.width = 0.0075
+    pah.segments = 4
+    uygula(kol)
+    for p in kol.data.polygons:
+        p.use_smooth = True
+    # Yüzey eğimine (içe yatık yan yüz) göre x ekseni çevresinde döndür, yüzeye göm (yarısı dışarıda)
+    aci = math.atan2(normal.z, abs(normal.y)) * isaret
+    kol.data.transform(Matrix.Rotation(aci, 4, "X"))
+    kol.data.transform(Matrix.Translation(nokta + normal * 0.0025))
+    return kol
+
+
+def kapiya_ekle(kapi, parcalar):
+    """Parçaları kapı nesnesine birleştirir (kapıyla birlikte açılır)."""
+    bpy.ops.object.select_all(action="DESELECT")
+    for p in parcalar:
+        p.select_set(True)
+    kapi.select_set(True)
+    bpy.context.view_layer.objects.active = kapi
+    bpy.ops.object.join()
+
+
 # ---------------------------------------------------------------------------
 # Tekerlek
 # ---------------------------------------------------------------------------
@@ -495,6 +643,14 @@ def olustur():
         for p in ob.data.polygons:
             if adlar[p.material_index] != "cam" and p.normal.y * isaret < -0.25:
                 p.material_index = adlar.index("doseme")
+    # Kapı donanımı (adım 39): ön kapılarda yan ayna, tüm kapılarda gömme kol (arka kenara yakın)
+    for ad, ob in kapilar.items():
+        sol = ad.endswith("sol")
+        on = "-on-" in ad
+        ekler = [kapi_kolu(mz, ob, (ON_KAPI[0] + 0.21) if on else (ARKA_KAPI[0] + 0.24), sol)]
+        if on:
+            ekler += yan_ayna(mz, ob, sol)
+        kapiya_ekle(ob, ekler)
     tekerler = []
     for x, on in ((ON_AKS, True), (ARKA_AKS, False)):
         for sol in (True, False):
@@ -546,7 +702,7 @@ def onizleme(klasor, ad="onizleme"):
         yon = Vector((0, 0, 0.6)) - Vector(konum)
         l.rotation_euler = yon.to_track_quat("-Z", "Y").to_euler()
     os.makedirs(klasor, exist_ok=True)
-    gorunumler = (((5.6, 4.4, 1.8), (0, 0, 0.75)), ((-5.2, 4.6, 2.2), (0, 0, 0.7)), ((0.2, 7.5, 1.0), (0, 0, 0.75)), ((7.2, 0, 1.2), (0, 0, 0.75)), ((4.6, 1.9, 1.05), (1.8, 0, 0.62)))
+    gorunumler = (((5.6, 4.4, 1.8), (0, 0, 0.75)), ((-5.2, 4.6, 2.2), (0, 0, 0.7)), ((0.2, 7.5, 1.0), (0, 0, 0.75)), ((7.2, 0, 1.2), (0, 0, 0.75)), ((4.6, 1.9, 1.05), (1.8, 0, 0.62)), ((2.4, 3.1, 1.35), (0.35, 0.9, 0.88)), ((3.4, -4.6, 1.7), (0.2, 0, 0.8)))
     secili = [int(v) for v in os.environ.get("GORUNUM", "0,1,2,3").split(",")]
     for i, (konum, hedef) in enumerate(gorunumler):
         if i not in secili:

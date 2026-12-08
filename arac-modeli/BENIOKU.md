@@ -28,8 +28,8 @@ GORUNUM=0,1,2,3,4 python3 arac-modeli/arac_modeli.py --onizleme /tmp/onizleme --
 | Düğüm | Açıklama |
 |---|---|
 | `govde` | Gövde + cam ev + tavan + ön / arka ışık şeridi (malzemeye göre ayrı parçalar) |
-| `kapi-{on,arka}-{sol,sag}` | Kapılar (camıyla, 3 cm kalınlıkta; iç yüz `doseme`) — sitede ön kenarından menteşelenir |
+| `kapi-{on,arka}-{sol,sag}` | Kapılar (camıyla, 3 cm kalınlıkta; iç yüz `doseme`) + gömme kapı kolu; ön kapılarda yan ayna (adım 39) — sitede ön kenarından menteşelenir |
 | `teker-{on,arka}-{sol,sag}` | Lastik, jant, fren diski, göbek; aks merkezinde, dönüş ekseni three.js'te z |
 
-Malzeme adları (`boya`, `cam`, `krom`, `siyah-parlak`, `plastik`, `far`, `stop`, `doseme`, `lastik`, `jant`, `disk`, `jant-koyu`)
+Malzeme adları (`boya`, `cam`, `krom`, `siyah-parlak`, `plastik`, `far`, `stop`, `doseme`, `lastik`, `jant`, `disk`, `jant-koyu`, `ayna`)
 sitede `src/arac3d/modelArac.ts` içinde three.js malzemeleriyle değiştirilir.
