@@ -271,6 +271,9 @@ def malzemeleri_kur():
         "jant": malzeme("jant", (0.72, 0.74, 0.76), metal=1.0, puruz=0.22),
         "jant-koyu": malzeme("jant-koyu", (0.08, 0.085, 0.09), metal=0.9, puruz=0.35),
         "disk": malzeme("disk", (0.35, 0.36, 0.37), metal=1.0, puruz=0.45),
+        # Jant ayrıntısı (adım 45): namlu içi koyu, fren kaliperi grafit (markasız, imza rengi yok)
+        "jant-ic": malzeme("jant-ic", (0.09, 0.095, 0.1), metal=1.0, puruz=0.55),
+        "kaliper": malzeme("kaliper", (0.06, 0.065, 0.07), metal=0.3, puruz=0.4, kaplama=0.6),
         "doseme": malzeme("doseme", (0.05, 0.052, 0.056), puruz=0.8),
         "ayna": malzeme("ayna", (0.55, 0.58, 0.6), metal=1.0, puruz=0.04),
         # İç mekân (adım 42): yumuşak dokulu koyu panel, açık gri trim, yeşil (#22c55e) ortam ışığı
@@ -878,7 +881,55 @@ def lathe(ad, profil, seg=64, mz=None):
     return ob
 
 
+JANT_DESENI = os.environ.get("JANT_DESENI", "oluk")  # "oluk": 5 geniş, ortası oluklu kol; "cift": 5 çift kol (V)
+
+
+def _birlestir(parcalar, ad):
+    for p in parcalar:
+        uygula(p)
+    bpy.ops.object.select_all(action="DESELECT")
+    for p in parcalar:
+        p.select_set(True)
+    bpy.context.view_layer.objects.active = parcalar[0]
+    bpy.ops.object.join()
+    parcalar[0].name = ad
+    return parcalar[0]
+
+
+def _serit_ag(ad, noktalar, mz, kalinlik=0.018, pah=0.004):
+    """noktalar[k][m] ızgarasından (radyal × enine) yüzey; kalınlık + pah verilir."""
+    bm = bmesh.new()
+    vs = [[bm.verts.new(p) for p in sira] for sira in noktalar]
+    for k in range(len(vs) - 1):
+        for m in range(len(vs[k]) - 1):
+            bm.faces.new((vs[k][m], vs[k][m + 1], vs[k + 1][m + 1], vs[k + 1][m]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    # Yüzler dışa (+Y) baksın
+    if sum(f.normal.y for f in bm.faces) < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(ad)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    me.materials.append(mz)
+    ob = bpy.data.objects.new(ad, me)
+    bpy.context.collection.objects.link(ob)
+    kal = ob.modifiers.new("kalinlik", "SOLIDIFY")
+    kal.thickness = kalinlik
+    kal.offset = -1.0
+    kal.use_even_offset = True
+    if pah:
+        bev = ob.modifiers.new("pah", "BEVEL")
+        bev.width = pah
+        bev.segments = 2
+        bev.limit_method = "ANGLE"
+        bev.angle_limit = math.radians(40)
+    return ob
+
+
 def tekerlek(mz, ad):
+    """Lastik + jant (adım 45: dudakla ve göbekle kaynaşan kollar, koyu namlu, bijonlar) + fren diski."""
     r, w = TEKER_R, TEKER_W
     hw = w / 2
     # Lastik: yuvarlatılmış omuzlu profil (iç → dış)
@@ -888,62 +939,120 @@ def tekerlek(mz, ad):
         a = math.pi * t
         profil.append((r * 0.74 + (r - r * 0.74) * (0.55 + 0.45 * math.sin(a)) ** 0.5 * 1.0, -hw + w * (0.5 - 0.5 * math.cos(a))))
     lastik = lathe(ad + "-lastik", [(r * 0.74, -hw * 0.95)] + [(min(rr, r), ww) for rr, ww in profil] + [(r * 0.74, hw * 0.95)], seg=72, mz=mz["lastik"])
-    # Jant: çanak + dudak
     jr = r * 0.735
-    jant = lathe(
-        ad + "-jant",
-        [(jr * 0.98, -hw * 0.8), (jr, -hw * 0.5), (jr, hw * 0.62), (jr * 1.01, hw * 0.78), (jr * 0.96, hw * 0.80), (jr * 0.93, hw * 0.6), (jr * 0.93, -hw * 0.7)],
-        seg=72,
+    # Jant dudağı (dış flanş): parlak; lastiğin üstüne hafif biner, içe doğru yüze iner
+    dudak = lathe(
+        ad + "-dudak",
+        [(jr * 0.93, hw * 0.66), (jr * 0.965, hw * 0.79), (jr * 1.0, hw * 0.835), (jr * 1.03, hw * 0.82), (jr * 1.04, hw * 0.76), (jr * 1.0, hw * 0.62)],
+        seg=96,
         mz=mz["jant"],
     )
-    # Fren diski
-    disk = lathe(ad + "-disk", [(jr * 0.82, -0.03), (jr * 0.82, 0.03), (jr * 0.3, 0.03), (jr * 0.3, -0.03)], seg=48, mz=mz["disk"])
-    # Kollar: 5 çift kol, dış yüzü hafif içbükey (genel desen)
-    kollar = []
-    for i in range(10):
-        a = 2 * math.pi * (i // 2) / 5 + (0.17 if i % 2 else -0.17)
-        bm = bmesh.new()
-        ic_r, dis_r = jr * 0.24, jr * 0.95
-        gen0, gen1 = 0.034, 0.024
-        kal = 0.032
-        dy = hw * 0.62
-        pts = []
-        for (rr, gg, ofs) in ((ic_r, gen0, dy + 0.006), (dis_r, gen1, dy - 0.022)):
-            for s in (-1, 1):
-                for d in (0, -kal):
-                    pts.append((rr, s * gg / 2, ofs + d))
-        vs = []
-        for (rr, g, yy) in pts:
-            x = rr * math.cos(a) - g * math.sin(a)
-            z = rr * math.sin(a) + g * math.cos(a)
-            vs.append(bm.verts.new((x, yy, z)))
-        # Kutu yüzleri: (iç: 0..3, dış: 4..7) — sıra: s=-1 d0, s=-1 d1, s=1 d0, s=1 d1
-        F = [(0, 2, 6, 4), (1, 5, 7, 3), (0, 4, 5, 1), (2, 3, 7, 6), (0, 1, 3, 2), (4, 6, 7, 5)]
-        for f in F:
-            bm.faces.new([vs[k] for k in f])
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        me = bpy.data.meshes.new(f"{ad}-kol{i}")
-        bm.to_mesh(me)
-        bm.free()
-        me.materials.append(mz["jant"] if i % 2 == 0 else mz["jant"])
-        ob = bpy.data.objects.new(me.name, me)
-        bpy.context.collection.objects.link(ob)
-        bev = ob.modifiers.new("pah", "BEVEL")
-        bev.width = 0.006
-        bev.segments = 2
-        kollar.append(ob)
-    gobek = lathe(ad + "-gobek", [(jr * 0.27, hw * 0.55), (jr * 0.25, hw * 0.66), (jr * 0.12, hw * 0.7), (0.0, hw * 0.71)], seg=48, mz=mz["jant-koyu"])
-    parcalar = [lastik, jant, disk, gobek, *kollar]
-    for p in parcalar:
-        uygula(p)
-    # Birleştir
-    bpy.ops.object.select_all(action="DESELECT")
-    for p in parcalar:
-        p.select_set(True)
-    bpy.context.view_layer.objects.active = lastik
-    bpy.ops.object.join()
-    lastik.name = ad
-    return lastik
+    # Namlu (kolların arasından görünen iç): koyu, mat; derin çukur (drop center) etkisi
+    namlu = lathe(
+        ad + "-namlu",
+        [(jr * 1.0, hw * 0.62), (jr * 0.99, hw * 0.3), (jr * 0.9, hw * 0.1), (jr * 0.9, -hw * 0.45), (jr * 0.99, -hw * 0.6), (jr * 1.0, -hw * 0.85)],
+        seg=72,
+        mz=mz["jant-ic"],
+    )
+    # Fren diski: havalandırmalı görünüm (iki yüzey arasında koyu boşluk) + koyu şapka
+    disk = lathe(ad + "-disk", [(jr * 0.8, -0.028), (jr * 0.8, -0.006), (jr * 0.78, -0.004), (jr * 0.78, 0.004), (jr * 0.8, 0.006), (jr * 0.8, 0.028), (jr * 0.45, 0.028), (jr * 0.45, -0.028)], seg=64, mz=mz["disk"])
+    sapka = lathe(ad + "-sapka", [(jr * 0.45, 0.028), (jr * 0.42, 0.05), (jr * 0.0, 0.05)], seg=40, mz=mz["jant-koyu"])
+    parcalar = [lastik, dudak, namlu, disk, sapka]
+
+    # Jant yüzü: göbekten dudağa uzanan kollar. Yüz hafif içbükey (göbek içeride), kol kesiti bombeli.
+    r_gobek, r_dis = 0.082, jr * 0.95
+    y_gobek, y_dis = hw * 0.50, hw * 0.69
+    def y_cana(rr):
+        t = sinirla((rr - r_gobek) / (r_dis - r_gobek))
+        return y_gobek + (y_dis - y_gobek) * (t ** 0.75)
+    K, M = 12, 6
+    # Kollar dudaktan önce bir yüz halkasına kaynaşır (uçta açılma yerine düzgün birleşim)
+    r_halka = jr * 0.885
+    if JANT_DESENI == "oluk":
+        # 5 geniş kol; her kolun ortası ince bir olukla ikiye ayrılır
+        kollar = [(2 * math.pi * (i // 2) / 5, 0.034 if i % 2 else -0.034) for i in range(10)]
+        def yarim(t):
+            return 0.0135 - 0.0025 * t
+    else:
+        # 5 çift kol: göbekte birbirine yakın, dışa doğru açılan V
+        kollar = [(2 * math.pi * (i // 2) / 5, 0.13 if i % 2 else -0.13) for i in range(10)]
+        def yarim(t):
+            return 0.0118 + 0.004 * (1 - t) ** 2
+        def ayrilma(t):
+            return 0.28 + 0.72 * t
+    for j, (merkez, ayri) in enumerate(kollar):
+        izgara = []
+        for k in range(K + 1):
+            t = k / K
+            rr = r_gobek - 0.004 + (r_halka + 0.008 - r_gobek + 0.004) * t
+            if JANT_DESENI == "oluk":
+                # Oluk sabit genişlikte (~5 mm): iki yarım kol oluğun iki yanında
+                isaret = 1 if ayri > 0 else -1
+                tc = merkez + isaret * (0.0025 + yarim(t)) / rr
+            else:
+                tc = merkez + ayri * ayrilma(t)
+            yg = yarim(t)
+            sira = []
+            for m in range(M + 1):
+                u = -1 + 2 * m / M
+                th = tc + u * yg / rr
+                yy = y_cana(rr) + 0.0055 * (1 - u * u)
+                sira.append((rr * math.cos(th), yy, rr * math.sin(th)))
+            izgara.append(sira)
+        parcalar.append(_serit_ag(f"{ad}-kol{j}", izgara, mz["jant"], kalinlik=0.022, pah=0.0025))
+    # Yüz halkası: kolların dış uçlarını taşır, dudağa iner
+    yh = y_cana(r_halka)
+    parcalar.append(lathe(ad + "-halka", [(r_halka - 0.004, yh - 0.022), (r_halka - 0.004, yh + 0.002), (r_halka + 0.004, yh + 0.006), (jr * 0.935, hw * 0.665), (jr * 0.935, yh - 0.022)], seg=96, mz=mz["jant"]))
+    # Göbek: kollar burada birleşir; 5 bijon ve küçük düz kapak (logo yok)
+    gobek = lathe(ad + "-gobek", [(r_gobek + 0.012, y_gobek - 0.02), (r_gobek + 0.012, y_gobek + 0.004), (r_gobek - 0.004, y_gobek + 0.012), (0.048, y_gobek + 0.014), (0.044, y_gobek + 0.006), (0.0, y_gobek + 0.006)], seg=60, mz=mz["jant"])
+    kapak = lathe(ad + "-kapak", [(0.034, y_gobek + 0.004), (0.034, y_gobek + 0.016), (0.03, y_gobek + 0.021), (0.0, y_gobek + 0.022)], seg=40, mz=mz["jant-koyu"])
+    parcalar += [gobek, kapak]
+    for i in range(5):
+        a = 2 * math.pi * (i + 0.5) / 5
+        bijon = lathe(f"{ad}-bijon{i}", [(0.0095, y_gobek + 0.004), (0.0095, y_gobek + 0.018), (0.007, y_gobek + 0.022), (0.0, y_gobek + 0.022)], seg=6, mz=mz["krom"])
+        for v in bijon.data.vertices:
+            v.co.x += 0.062 * math.cos(a)
+            v.co.z += 0.062 * math.sin(a)
+        for pl in bijon.data.polygons:
+            pl.use_smooth = False
+        parcalar.append(bijon)
+    return _birlestir(parcalar, ad)
+
+
+def kaliper(mz, ad):
+    """Dönmeyen fren kaliperi: diskin arka-üst kısmını saran yay biçimli, köşeleri yuvarlatılmış blok."""
+    jr = TEKER_R * 0.735
+    bm = bmesh.new()
+    r0, r1 = jr * 0.6, jr * 0.88
+    a0, a1 = math.radians(128), math.radians(172)
+    y0, y1 = -0.046, 0.042
+    n = 8
+    halkalar = []
+    for i in range(n + 1):
+        a = a0 + (a1 - a0) * i / n
+        c, s_ = math.cos(a), math.sin(a)
+        halkalar.append([bm.verts.new((rr * c, yy, rr * s_)) for (rr, yy) in ((r0, y0), (r1, y0), (r1, y1), (r0, y1))])
+    for i in range(n):
+        h0, h1 = halkalar[i], halkalar[i + 1]
+        for j in range(4):
+            bm.faces.new((h0[j], h0[(j + 1) % 4], h1[(j + 1) % 4], h1[j]))
+    bm.faces.new(halkalar[0][::-1])
+    bm.faces.new(halkalar[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(ad)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    me.materials.append(mz["kaliper"])
+    ob = bpy.data.objects.new(ad, me)
+    bpy.context.collection.objects.link(ob)
+    bev = ob.modifiers.new("pah", "BEVEL")
+    bev.width = 0.012
+    bev.segments = 3
+    bev.harden_normals = True
+    uygula(ob)
+    return ob
 
 
 # ---------------------------------------------------------------------------
@@ -983,24 +1092,26 @@ def olustur():
             ekler += yan_ayna(mz, ob, sol)
         ekler += kapi_dosemesi(mz, ob, on, sol)
         kapiya_ekle(ob, ekler)
+    # Tekerlek ve kaliper ağı bir kez kurulur, dört düğüm aynı ağı paylaşır (GLB'de tek kopya). Sağ
+    # taraf düğüm ölçeğiyle (y = −1) aynalanır; three.js ters determinantlı nesnede yüz yönünü çevirir.
+    # Dönüş yönü iki yanda aynı kalır.
+    teker_agi = tekerlek(mz, "teker-on-sol")
+    kaliper_agi = kaliper(mz, "kaliper-on-sol")
     tekerler = []
     for x, on in ((ON_AKS, True), (ARKA_AKS, False)):
         for sol in (True, False):
-            t = tekerlek(mz, f"teker-{'on' if on else 'arka'}-{'sol' if sol else 'sag'}")
-            if not sol:
-                # Sağ tekerlekler aynalanır (dönüş yönü iki yanda aynı kalsın diye döndürülmez)
-                t.scale = (1, -1, 1)
-                bpy.context.view_layer.objects.active = t
-                bpy.ops.object.select_all(action="DESELECT")
-                t.select_set(True)
-                bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-                bm = bmesh.new()
-                bm.from_mesh(t.data)
-                bmesh.ops.reverse_faces(bm, faces=bm.faces)
-                bm.to_mesh(t.data)
-                bm.free()
-            t.location = (x, (YARIM_W - TEKER_W / 2 - 0.02) * (1 if sol else -1), TEKER_R)
-            tekerler.append(t)
+            ad = f"teker-{'on' if on else 'arka'}-{'sol' if sol else 'sag'}"
+            for kaynak, adi in ((teker_agi, ad), (kaliper_agi, ad.replace("teker", "kaliper"))):
+                if kaynak.name == adi:
+                    ob = kaynak
+                else:
+                    ob = bpy.data.objects.new(adi, kaynak.data)
+                    bpy.context.collection.objects.link(ob)
+                if not sol:
+                    ob.scale = (1, -1, 1)
+                ob.location = (x, (YARIM_W - TEKER_W / 2 - 0.02) * (1 if sol else -1), TEKER_R)
+                if adi.startswith("teker"):
+                    tekerler.append(ob)
     return govde, kapilar, tekerler
 
 
@@ -1034,7 +1145,7 @@ def onizleme(klasor, ad="onizleme"):
         yon = Vector((0, 0, 0.6)) - Vector(konum)
         l.rotation_euler = yon.to_track_quat("-Z", "Y").to_euler()
     os.makedirs(klasor, exist_ok=True)
-    gorunumler = (((5.6, 4.4, 1.8), (0, 0, 0.75)), ((-5.2, 4.6, 2.2), (0, 0, 0.7)), ((0.2, 7.5, 1.0), (0, 0, 0.75)), ((7.2, 0, 1.2), (0, 0, 0.75)), ((4.6, 1.9, 1.05), (1.8, 0, 0.62)), ((2.4, 3.1, 1.35), (0.35, 0.9, 0.88)), ((3.4, -4.6, 1.7), (0.2, 0, 0.8)))
+    gorunumler = (((5.6, 4.4, 1.8), (0, 0, 0.75)), ((-5.2, 4.6, 2.2), (0, 0, 0.7)), ((0.2, 7.5, 1.0), (0, 0, 0.75)), ((7.2, 0, 1.2), (0, 0, 0.75)), ((4.6, 1.9, 1.05), (1.8, 0, 0.62)), ((2.4, 3.1, 1.35), (0.35, 0.9, 0.88)), ((3.4, -4.6, 1.7), (0.2, 0, 0.8)), ((2.25, 2.9, 0.62), (1.45, 0.9, 0.42)))
     secili = [int(v) for v in os.environ.get("GORUNUM", "0,1,2,3").split(",")]
     for i, (konum, hedef) in enumerate(gorunumler):
         if i not in secili:

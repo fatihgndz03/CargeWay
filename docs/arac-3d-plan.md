@@ -58,7 +58,9 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 42. İç mekânın Blender gövdesine uyumu: ön cama ve yan duvara ışınla oturan gösterge paneli (trim bandı, yeşil ortam ışığı, orta tünel), kapı döşemeleri (kol dayama, cam kenarı pedi, yeşil ışık çizgisi; önde hoparlör ve çekme kolu), zemin kabine kırpıldı.
 - [x] 43. Kaputtaki dalga: silüet eğrileri her kontrol noktasında eğimi sıfırlayan smoothstep yerine monoton kübik (PCHIP) ara değerle; burun ucundaki kutupta kademeli Laplace yumuşatma.
 - [x] 44. Arka yüz: kalın stop bandı yerine köşelere sarılan ince stop şeridi, gövde renginde arka tampon ve parlak siyah difüzör paneli (adım 40'ın arka karşılığı).
-- [ ] 45. Blender modelinde ince ayar (kullanıcı geri bildirimine göre; ör. jant tasarımı, koltukların Blender'da yeniden yapılması).
+- [x] 45. Jant: göbekten yüz halkasına uzanan 5 geniş, ortası oluklu kol (bombeli kesit, pahlı), parlak dudak, koyu mat namlu, 5 bijon + düz göbek kapağı (logo yok), havalandırmalı disk + şapka, dönmeyen grafit fren kaliperi (`kaliper-*` düğümü); dört tekerlek tek ağı paylaşır (sağ taraf ayna ölçekli düğüm).
+- [ ] 46. Koltukların Blender'da yeniden yapılması (oturak / sırt / başlık ayrı hacimler, dikiş çizgileri, kabine oturan ölçüler).
+- [ ] 47. Blender modelinde ince ayar (kullanıcı geri bildirimine göre).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -747,3 +749,17 @@ Ekran: `arac-3d-ekran/2026-12-09-adim43-kaput-once-sonra.webp` (sol önce, sağ 
 **Boyut:** GLB 0,61 MB (değişmedi).
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): `/deneme/arac-3d?renk=beyaz`, "İçeri gir", `?gorunum=parcalar&akis=dc`, `/az/araclar/togg-t10f` — 1366 / 390, konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-09-adim44-arka-yuz-once-sonra.webp` (sol önce, sağ sonra).
+
+### 2026-12-09 (4) — Adım 45: jant tasarımı
+**Durum:** SORULAR.md'de yeni yanıt yok (22–39); `sorular.xlsx` yanıtları aynı gün canlı oturumda işlenmiş (DURUM sütunu dolu); `veriler/` içinde yeni veri yok. `origin/gelistirme` dala alındı (çakışma: `messages.ts`, `Installation.tsx` — iki taraf da korundu). Eski adım 45 ("ince ayar") bölündü: 45 jant, 46 koltuklar, 47 ince ayar.
+**Tespit (önce):** yakın planda 10 ince kol jant dudağına değmeden "havada" duruyordu; kolların arkasındaki çanak parlak bir kâse gibi görünüyordu; göbek kapağı büyük ve tek parça; bijon ve kaliper yoktu.
+**Yöntem (`arac_modeli.py` → `tekerlek()`, `kaliper()`):**
+- Jant ayrı lathe parçalardan: parlak **dudak** (lastiğin üstüne hafif biner), koyu mat **namlu** (`jant-ic`; kolların arasından derinlik verir), kolların dış uçlarını taşıyan **yüz halkası**.
+- **Kollar:** her kol radyal × enine bir ızgaradan (`_serit_ag`) kurulur; yüz göbeğe doğru içbükey (`y_cana`), kol kesiti ortada 5,5 mm bombeli; Solidify (2,2 cm) + açıya bağlı pah. Desen: 5 geniş kol, ortasında ~5 mm oluk (iki yarım kol).
+- **Göbek:** kolların birleştiği basamaklı disk, 5 altıgen bijon (`krom`), küçük düz koyu kapak (logo / yazı yok).
+- **Fren:** havalandırmalı disk görünümü (iki yüzey arasında ince boşluk) + koyu şapka; **kaliper** diskin arka üstünü saran yuvarlatılmış yay blok (`kaliper`, grafit — marka imza rengi değil), ayrı düğüm `kaliper-{on,arka}-{sol,sag}`.
+- **Boyut:** tekerlek ve kaliper ağı bir kez kurulur, dört düğüm aynı ağı paylaşır; sağ taraf düğüm ölçeği y = −1 ile aynalanır (three.js ters determinantta yüz yönünü kendisi çevirir). GLB 0,61 → 0,63 MB, gzip ~319 → ~337 kB (paylaşımsız deneme: 0,72 MB / 387 kB).
+**Sitede (`modelArac.ts`):** yeni malzemeler `jant-ic`, `kaliper`; kaliper tekerlek grubunun dönmeyen çocuğu (yalnızca `ic` döner). Eski GLB'de kaliper yoksa atlanır.
+**Denenen:** (1) çift kol (V), uçta dudakla kaynaşacak şekilde genişleyen → uçlar "dokunaç" gibi kıvrıldı. (2) aero kapaklı yüz (5 geniş dolgu, dar yarıklar) → pervaneye benzedi. (3) yüz halkası + düz sabit genişlikte çift kol (V) → temiz ama kalabalık. (4) yüz halkası + 5 geniş oluklu kol → seçildi (sade, modern, uzaktan da okunuyor). Kol yarım genişliği 10,5 → 13,5 mm'ye çıkarıldı (ilk hâli sitede ince kaldı); namlu 0,2 → 0,09 (parlak kâse etkisi).
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): geliştirme sunucusunda sol / sağ tekerlek yakın plan (aynalama doğru); `vite preview` ile `/deneme/arac-3d` (dış, "İçeri gir", `?gorunum=parcalar&akis=dc`) ve `/araclar/togg-t10f?renk=beyaz` — 1366 / 390, konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-09-adim45-jant-once-sonra.webp` (üstte sitede önce / sonra, altta Blender önizlemesi).

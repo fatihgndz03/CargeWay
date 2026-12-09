@@ -4,8 +4,8 @@
  * telifli görsel yok; markasız ve temsili (docs/arac-3d-plan.md).
  *
  * GLB'deki düğümler: `govde` (cam ev, tavan, ışık şeritleri dahil), `kapi-{on,arka}-{sol,sag}`,
- * `teker-{on,arka}-{sol,sag}`. Malzemeler adlarına göre burada three.js malzemeleriyle değiştirilir
- * (boya, cam, krom, siyah-parlak, plastik, far, stop, doseme, lastik, jant, disk, jant-koyu, ayna,
+ * `teker-{on,arka}-{sol,sag}`, `kaliper-{on,arka}-{sol,sag}` (dönmez; adım 45). Malzemeler adlarına göre burada three.js malzemeleriyle değiştirilir
+ * (boya, cam, krom, siyah-parlak, plastik, far, stop, doseme, lastik, jant, jant-ic, disk, jant-koyu, kaliper, ayna,
  * ic-panel, ic-trim, ic-isik). İç mekânda `ic-panel` (gösterge paneli) ve kapı döşemeleri Blender'dan gelir (adım 42).
  * Ön kapılarda yan ayna, tüm kapılarda gömme kol vardır (adım 39); kapıyla birlikte açılırlar.
  *
@@ -100,6 +100,9 @@ function malzemeler() {
     jant: new MeshStandardMaterial({ color: 0xb9bfc5, roughness: 0.22, metalness: 1, side: DoubleSide }),
     disk: new MeshStandardMaterial({ color: 0x5c6066, roughness: 0.45, metalness: 1, side: DoubleSide }),
     'jant-koyu': new MeshStandardMaterial({ color: 0x1c1f22, roughness: 0.35, metalness: 0.9, side: DoubleSide }),
+    // Adım 45: jant namlusu (kolların arasından görünen iç) koyu ve mat; fren kaliperi grafit
+    'jant-ic': new MeshStandardMaterial({ color: 0x3a3e42, roughness: 0.55, metalness: 1, side: DoubleSide }),
+    kaliper: new MeshStandardMaterial({ color: 0x1a1d20, roughness: 0.4, metalness: 0.3, side: DoubleSide }),
     // İç mekân (adım 42): Blender'daki gösterge paneli ve kapı döşemeleri
     'ic-panel': new MeshStandardMaterial({ color: 0x15171a, roughness: 0.72, metalness: 0.08, side: DoubleSide }),
     'ic-trim': new MeshStandardMaterial({ color: 0x4a4f55, roughness: 0.5, metalness: 0.25 }),
@@ -213,6 +216,13 @@ export function modeldenArac(
     n.position.set(0, 0, 0);
     grup.add(n);
     grup.userData.ic = n;
+    // Fren kaliperi (adım 45): tekerlekle aynı merkezde ama dönmez (grubun dönmeyen çocuğu)
+    const kaliper = model.getObjectByName(ad.replace('teker', 'kaliper'));
+    if (kaliper) {
+      malzemeAta(kaliper, mz);
+      kaliper.position.set(0, 0, 0);
+      grup.add(kaliper);
+    }
     tekerlekler.push(grup);
     kok.add(grup);
   }
