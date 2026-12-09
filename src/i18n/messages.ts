@@ -180,8 +180,8 @@ const tr = {
     giris:
       'Birkaç soruyu yanıtlayın; talebinizi bölgenizde hizmet veren anlaşmalı kurulum firmalarına iletelim, size teklifle dönsünler. Talep oluşturmak ücretsizdir ve sizi bağlamaz.',
     maddeler: [
-      { baslik: 'Keşif ve teklif', metin: 'Firma, mesafe ve elektrik altyapınıza göre fiyat verir.' },
-      { baslik: 'Kurulum', metin: 'Wallbox montajı, kablolama ve koruma elemanları yetkili ekiplerce yapılır.' },
+      { baslik: 'Ücretsiz keşif ve teklif', metin: 'Keşif ücretsizdir. Firma, mesafe ve elektrik altyapınıza göre fiyat verir.' },
+      { baslik: 'Kurulum', metin: 'Teklifi onayladıktan sonra kurulum genellikle 3–7 gün içinde başlar. Wallbox montajı, kablolama ve koruma elemanları yetkili ekiplerce yapılır.' },
       { baslik: 'Bilgileriniz korunur', metin: 'Yalnızca teklif hazırlamak için, onay verdiğiniz firmalarla paylaşılır.' },
     ],
     not: 'CargeWay kurulum yapmaz; talepleri kurulum firmalarına ileten bir bilgi platformudur. Fiyat, süre ve garanti koşulları teklifi veren firmaya aittir.',
@@ -207,6 +207,8 @@ const tr = {
     yukBaslik: 'Akıllı yük yönetimi ilgimi çekiyor',
     yukMetin:
       'Evin toplam tüketimine göre şarj gücünü otomatik ayarlayan ve hangi cihazın ne kadar harcadığını telefondan gösteren sistem. (İsteğe bağlı)',
+    gesBaslik: 'Güneş paneli (GES) de ilgimi çekiyor',
+    gesMetin: 'Çatınıza güneş paneli kurulumu şarj ünitesiyle birlikte planlanıp tek teklifte sunulabilir. (İsteğe bağlı)',
     uniteEtiket: 'Kaç şarj ünitesi düşünüyorsunuz?',
     uniteIpucu: 'Bilmiyorsanız boş bırakın.',
     uniteYer: 'Örn. 4',
@@ -243,7 +245,7 @@ const tr = {
     ust: 'Kurulum ekibi',
     baslik: 'Kurulumu deneyimli bir elektrik mühendisliği ekibi yapar',
     giris:
-      'Şarj ünitesi kurulumlarında, yenilenebilir enerji ve elektrik tesisatı alanında çalışan anlaşmalı bir mühendislik firmasıyla birlikte çalışıyoruz. Firma; proje, uygulama ve bakım aşamalarının tamamında yer alıyor.',
+      "Şarj ünitesi kurulumlarında, yenilenebilir enerji ve elektrik tesisatı alanında çalışan anlaşmalı bir mühendislik firmasıyla birlikte çalışıyoruz. Firma; proje, uygulama ve bakım aşamalarının tamamında yer alıyor ve Türkiye genelinde ve Azerbaycan'da hizmet veriyor.",
     hizmetler: [
       {
         baslik: 'Şarj ünitesi kurulumu',
@@ -539,8 +541,8 @@ const en: Mesajlar = {
     giris:
       'Answer a few questions and we will pass your request to installers serving your area so they can come back with a quote. Requesting a quote is free and non-binding.',
     maddeler: [
-      { baslik: 'Site survey and quote', metin: 'The installer prices the job based on distance and your electrical setup.' },
-      { baslik: 'Installation', metin: 'Wallbox mounting, cabling and protection devices are handled by qualified teams.' },
+      { baslik: 'Free site survey and quote', metin: 'The site survey is free. The installer prices the job based on distance and your electrical setup.' },
+      { baslik: 'Installation', metin: 'Once you accept the quote, installation usually starts within 3–7 days. Wallbox mounting, cabling and protection devices are handled by qualified teams.' },
       { baslik: 'Your data is protected', metin: 'Shared only to prepare a quote, and only with installers you consent to.' },
     ],
     not: 'CargeWay does not carry out installations; it is an information platform that passes requests to installers. Price, timing and warranty are set by the installer giving the quote.',
@@ -565,6 +567,8 @@ const en: Mesajlar = {
     yukBaslik: 'I’m interested in smart load management',
     yukMetin:
       'A system that adjusts charging power to your home’s total consumption and shows on your phone how much each circuit uses. (Optional)',
+    gesBaslik: "I'm also interested in solar panels (PV)",
+    gesMetin: 'A rooftop solar installation can be planned together with your charger and included in one quote. (Optional)',
     uniteEtiket: 'How many chargers are you considering?',
     uniteIpucu: 'Leave empty if you don’t know.',
     uniteYer: 'e.g. 4',
@@ -601,7 +605,7 @@ const en: Mesajlar = {
     ust: 'Installation team',
     baslik: 'Installed by an experienced electrical engineering team',
     giris:
-      'For charger installations we work with a partner engineering company active in renewable energy and electrical installations. The company is involved in every stage: design, installation and maintenance.',
+      'For charger installations we work with a partner engineering company active in renewable energy and electrical installations. The company is involved in every stage — design, installation and maintenance — and serves all of Türkiye and Azerbaijan.',
     hizmetler: [
       {
         baslik: 'Charger installation',
@@ -894,8 +898,8 @@ const az: Mesajlar = {
     giris:
       'Bir neçə suala cavab verin; sorğunuzu bölgənizdə xidmət göstərən quraşdırıcılara ötürək, sizə təkliflə qayıtsınlar. Sorğu pulsuzdur və heç bir öhdəlik yaratmır.',
     maddeler: [
-      { baslik: 'Baxış və təklif', metin: 'Quraşdırıcı məsafəyə və elektrik təchizatınıza görə qiymət verir.' },
-      { baslik: 'Quraşdırma', metin: 'Wallbox montajı, kabel çəkilişi və qoruyucu avadanlıq səlahiyyətli komandalar tərəfindən görülür.' },
+      { baslik: 'Pulsuz baxış və təklif', metin: 'Yerində baxış pulsuzdur. Quraşdırıcı məsafəyə və elektrik təchizatınıza görə qiymət verir.' },
+      { baslik: 'Quraşdırma', metin: 'Təklifi təsdiqlədikdən sonra quraşdırma adətən 3–7 gün ərzində başlayır. Wallbox montajı, kabel çəkilişi və qoruyucu avadanlıq səlahiyyətli komandalar tərəfindən görülür.' },
       { baslik: 'Məlumatlarınız qorunur', metin: 'Yalnız təklif hazırlamaq üçün, razılıq verdiyiniz şirkətlərlə paylaşılır.' },
     ],
     not: 'CargeWay quraşdırma işi görmür; sorğuları quraşdırıcılara ötürən məlumat platformasıdır. Qiymət, müddət və zəmanət şərtləri təklif verən şirkətə aiddir.',
@@ -920,6 +924,8 @@ const az: Mesajlar = {
     yukBaslik: 'Ağıllı yük idarəetməsi ilə maraqlanıram',
     yukMetin:
       'Evin ümumi istehlakına görə şarj gücünü avtomatik tənzimləyən və hansı xəttin nə qədər işlətdiyini telefonda göstərən sistem. (İstəyə bağlı)',
+    gesBaslik: 'Günəş paneli (GES) də maraqlıdır',
+    gesMetin: 'Damınıza günəş paneli quraşdırılması şarj cihazı ilə birlikdə planlanıb bir təklifdə təqdim edilə bilər. (İstəyə bağlı)',
     uniteEtiket: 'Neçə şarj qurğusu düşünürsünüz?',
     uniteIpucu: 'Bilmirsinizsə, boş saxlayın.',
     uniteYer: 'Məs. 4',
@@ -956,7 +962,7 @@ const az: Mesajlar = {
     ust: 'Quraşdırma komandası',
     baslik: 'Quraşdırmanı təcrübəli elektrik mühəndisliyi komandası həyata keçirir',
     giris:
-      'Şarj cihazlarının quraşdırılmasında bərpa olunan enerji və elektrik təsisatı sahəsində çalışan tərəfdaş mühəndislik şirkəti ilə birlikdə işləyirik. Şirkət layihələndirmə, quraşdırma və texniki xidmət mərhələlərinin hamısında iştirak edir.',
+      'Şarj cihazlarının quraşdırılmasında bərpa olunan enerji və elektrik təsisatı sahəsində çalışan tərəfdaş mühəndislik şirkəti ilə birlikdə işləyirik. Şirkət layihələndirmə, quraşdırma və texniki xidmət mərhələlərinin hamısında iştirak edir və bütün Türkiyədə və Azərbaycanda xidmət göstərir.',
     hizmetler: [
       {
         baslik: 'Şarj cihazının quraşdırılması',
