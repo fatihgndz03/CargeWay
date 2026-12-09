@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
 import {
   ArrowLeft,
@@ -15,6 +16,7 @@ import {
 } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import KurulumEkibi from '../components/KurulumEkibi';
 import { useSeo } from '../lib/seo';
 import { supabase } from '../lib/supabase';
 import { ILLER } from '../data/iller';
@@ -78,8 +80,11 @@ export default function InstallationPage() {
   const [ad, setAd] = useState('');
   const [telefon, setTelefon] = useState('');
   const [eposta, setEposta] = useState('');
-  const [not, setNot] = useState('');
+  // Ürün sayfasından "Fiyat iste" ile gelindiyse (?urun=…) not alanı ürün adıyla başlar
+  const [arama] = useSearchParams();
+  const [not, setNot] = useState(() => (arama.get('urun') ?? '').slice(0, 300));
   const [yukYonetimi, setYukYonetimi] = useState(false);
+  const [gesIlgi, setGesIlgi] = useState(false);
   const [kvkk, setKvkk] = useState(false);
   const [paylasim, setPaylasim] = useState(false);
   const [hataMesaji, setHataMesaji] = useState('');
@@ -138,6 +143,8 @@ export default function InstallationPage() {
       eposta: eposta.trim() || null,
       not_metni: not.trim().slice(0, 1000) || null,
       yuk_yonetimi_ilgi: yukYonetimi,
+      // Yalnızca işaretliyse gönderilir (migration 20261209120000 uygulanmadan eski formlar bozulmasın)
+      ...(gesIlgi ? { ges_ilgi: true } : {}),
       kvkk_onay: kvkk,
       paylasim_onay: paylasim,
       onay_metni_surumu: ONAY_METNI_SURUMU,
@@ -268,6 +275,18 @@ export default function InstallationPage() {
                             <span className="block text-xs text-gray-400 mt-0.5">
                               {k.yukMetin}
                             </span>
+                          </span>
+                        </label>
+                        <label className="flex items-start gap-3 rounded-xl border border-gray-800 bg-gray-900 p-4 cursor-pointer hover:border-green-500/40">
+                          <input
+                            type="checkbox"
+                            checked={gesIlgi}
+                            onChange={(e) => setGesIlgi(e.target.checked)}
+                            className="mt-0.5 h-4 w-4 shrink-0 accent-green-500"
+                          />
+                          <span className="text-sm">
+                            <span className="block font-semibold text-white">{k.gesBaslik}</span>
+                            <span className="block text-xs text-gray-400 mt-0.5">{k.gesMetin}</span>
                           </span>
                         </label>
                         {mekan !== 'ev' && (
@@ -449,6 +468,7 @@ export default function InstallationPage() {
             )}
           </div>
         </div>
+        <KurulumEkibi formaDon={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
       </main>
       <Footer />
     </div>

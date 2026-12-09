@@ -8,16 +8,17 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const t = useT();
   const dil = useDil();
-  // Haberler, rehberler ve ürünler Türkiye'ye özel ve yalnızca Türkçe; EN/AZ menüsünde kurulum öne çıkar.
+  // Kullanıcı kararı (9 Aralık 2026): site ürün satışına odaklı → Ürünler ve Kurulum önde ve üç dilde.
+  // Haberler ve rehberler Türkiye'ye özel, yalnızca Türkçe.
   const navItems = [
-    { label: t.ust.harita, href: '/sarj-haritasi' },
-    ...(dil === 'tr' ? [{ label: t.ust.haberler, href: '/#haberler' }] : []),
-    { label: t.ust.araclar, href: '/araclar' },
+    { label: t.ust.urunler, href: '/urunler' },
     { label: t.ust.kurulum, href: '/sarj-unitesi-kurulumu' },
+    { label: t.ust.araclar, href: '/araclar' },
+    { label: t.ust.harita, href: '/sarj-haritasi' },
     ...(dil === 'tr'
       ? [
+          { label: t.ust.haberler, href: '/#haberler' },
           { label: t.ust.rehber, href: '/rehber' },
-          { label: t.ust.urunler, href: '/urunler' },
         ]
       : []),
   ];
