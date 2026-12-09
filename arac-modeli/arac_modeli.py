@@ -123,6 +123,7 @@ BEL = [(ARKA_UC, 1.00), (-2.15, 1.05), (-1.4, 1.035), (0.2, 0.985), (1.15, 0.955
 TAVAN = [(-2.36, 1.06), (-2.12, 1.11), (-1.75, 1.30), (-1.15, 1.50), (-0.45, 1.585), (0.2, 1.585), (0.6, 1.50), (1.16, 1.01), (1.6, 0.95), (2.0, 0.88), (2.25, 0.78), (2.4, 0.62)]
 # Ön cam alt kenarı ve tavanın ön / arka sınırları (cam bölgeleri için)
 ON_CAM_ALT = 1.16
+ARKA_STOP_Z = 0.93  # arka stop şeridinin ortadaki yüksekliği (adım 44)
 ON_KAPANMA = 0.55
 ARKA_KAPANMA = 0.30
 ON_CAM_UST = 0.40
@@ -299,16 +300,10 @@ def yuz_malzemesi(x0, x1, satir, z_ort):
         if satir == 7:
             return "siyah"
         return "siyah" if tavan_bolgesi else "cam"
-    # Ön ışık şeridi artık kafes yüzü değil, yüzeye oturan ince ayrı şerit (on_yuz, adım 40)
-    if xm < ARKA_UC + 0.13:
-        if satir == 4:
-            return "stop"
-        if satir == 3:
-            return "siyah"
-    # Alt bölge (marşpiyel, tampon altları): mat siyah plastik
+    # Ön ışık şeridi (adım 40) ve arka stop şeridi (adım 44) kafes yüzü değil, yüzeye oturan ince ayrı
+    # şeritler (on_yuz); ön / arka tampon gövde renginde, hava girişi ve difüzör ayrı panel.
+    # Alt bölge (marşpiyel, gövde altı): mat siyah plastik
     if satir <= 1:
-        return "plastik"
-    if satir == 2 and xm < ARKA_UC + 0.30:  # önde gövde renginde; hava girişi ayrı panel (adım 40)
         return "plastik"
     return "boya"
 
@@ -471,9 +466,11 @@ def kapilari_ayir(govde):
 # Ön yüz: ince ışık şeridi ve alt hava girişi paneli (adım 40)
 # ---------------------------------------------------------------------------
 
-def on_serit(ad, agac, z, yay, yukseklik, malzeme, ofset=0.002, n=56, uc_incelme=0.0, z_yukselme=0.0, merkez_x=ON_UC - 0.75):
-    """Ön yüzeye oturan yatay şerit. Işınlar burnun gerisindeki bir noktadan yelpaze gibi (±yay derece)
-    gönderilir; böylece şerit köşelerden yana doğru sarılabilir. Uçlara doğru incelir / yükselir."""
+def on_serit(ad, agac, z, yay, yukseklik, malzeme, ofset=0.002, n=56, uc_incelme=0.0, z_yukselme=0.0, merkez_x=ON_UC - 0.75, arka=False):
+    """Ön (arka=True ise arka) yüzeye oturan yatay şerit. Işınlar burnun / kuyruğun gerisindeki bir noktadan
+    yelpaze gibi (±yay derece) gönderilir; böylece şerit köşelerden yana doğru sarılabilir. Uçlara doğru
+    incelir / yükselir."""
+    xyon = -1.0 if arka else 1.0
     bm = bmesh.new()
     alt, ust = [], []
     for k in range(n + 1):
@@ -482,7 +479,7 @@ def on_serit(ad, agac, z, yay, yukseklik, malzeme, ofset=0.002, n=56, uc_incelme
         t = abs(u)
         h = yukseklik * (1 - uc_incelme * yumusak(0.6, 1.0, t))
         zz = z + z_yukselme * t * t
-        yon = Vector((math.cos(aci), math.sin(aci), 0))
+        yon = Vector((xyon * math.cos(aci), math.sin(aci), 0))
         satir = []
         for dz in (-h / 2, h / 2):
             konum, normal, _, _ = agac.ray_cast(Vector((merkez_x, 0, zz + dz)), yon)
@@ -492,7 +489,10 @@ def on_serit(ad, agac, z, yay, yukseklik, malzeme, ofset=0.002, n=56, uc_incelme
         alt.append(satir[0])
         ust.append(satir[1])
     for k in range(n):
-        bm.faces.new((alt[k], alt[k + 1], ust[k + 1], ust[k]))  # normal dışa
+        if arka:  # arkada yelpaze ters yönde döner: normal yine dışa baksın
+            bm.faces.new((alt[k], ust[k], ust[k + 1], alt[k + 1]))
+        else:
+            bm.faces.new((alt[k], alt[k + 1], ust[k + 1], ust[k]))  # normal dışa
     me = bpy.data.meshes.new(ad)
     bm.to_mesh(me)
     bm.free()
@@ -513,6 +513,10 @@ def on_yuz(mz, govde):
         # Işın başlangıcı çamurluk kavisinin önünde: kavis bölgesinde alt yüz yükseldiği için ışın önce alt
         # yüze çarpıyor, panel aracın altına yerleşiyordu
         on_serit("hava-girisi", agac, 0.45, 42, 0.08, mz["siyah"], ofset=0.003, uc_incelme=0.8, merkez_x=ON_UC - 0.36),
+        # Arka yüz (adım 44): kalın stop bandı (kafes satırı) yerine köşelere sarılan ince stop şeridi ve
+        # altta parlak siyah difüzör paneli — ön yüzün arka karşılığı
+        on_serit("stop-serit", agac, ARKA_STOP_Z, 64, 0.026, mz["stop"], uc_incelme=0.35, z_yukselme=0.03, merkez_x=ARKA_UC + 0.6, arka=True),
+        on_serit("difuzor", agac, 0.575, 54, 0.13, mz["siyah"], ofset=0.003, uc_incelme=0.3, merkez_x=ARKA_UC + 0.45, arka=True),
     ]
     bm.free()
     bpy.ops.object.select_all(action="DESELECT")

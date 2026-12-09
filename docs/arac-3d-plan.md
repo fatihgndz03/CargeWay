@@ -57,7 +57,8 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 41. Renk seçenekleri: beş nötr gövde rengi (titanyum gri, beyaz, siyah, lacivert, koyu yeşil — marka imza rengi değil); sahnenin altında düğmeler (dış / iç görünümde), seçim `?renk=` ile adreste; TR/EN/AZ; yalnızca Blender modelinde.
 - [x] 42. İç mekânın Blender gövdesine uyumu: ön cama ve yan duvara ışınla oturan gösterge paneli (trim bandı, yeşil ortam ışığı, orta tünel), kapı döşemeleri (kol dayama, cam kenarı pedi, yeşil ışık çizgisi; önde hoparlör ve çekme kolu), zemin kabine kırpıldı.
 - [x] 43. Kaputtaki dalga: silüet eğrileri her kontrol noktasında eğimi sıfırlayan smoothstep yerine monoton kübik (PCHIP) ara değerle; burun ucundaki kutupta kademeli Laplace yumuşatma.
-- [ ] 44. Arka yüz: kalın stop bandı yerine köşelere sarılan ince stop şeridi ve alt difüzör paneli (adım 40'ın arka karşılığı).
+- [x] 44. Arka yüz: kalın stop bandı yerine köşelere sarılan ince stop şeridi, gövde renginde arka tampon ve parlak siyah difüzör paneli (adım 40'ın arka karşılığı).
+- [ ] 45. Blender modelinde ince ayar (kullanıcı geri bildirimine göre; ör. jant tasarımı, koltukların Blender'da yeniden yapılması).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -735,3 +736,14 @@ Ekran: `arac-3d-ekran/2026-12-09-adim42-ic-mekan-once-sonra.webp` (sol önce, sa
 **Boyut:** GLB 0,61 MB (değişmedi).
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): `/deneme/arac-3d`, `?gorunum=parcalar&akis=ac`, `/en/araclar/kia-ev9` — 1366 / 390, konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-09-adim43-kaput-once-sonra.webp` (sol önce, sağ sonra; üstte önden, altta üstten).
+
+### 2026-12-09 (3) — Adım 44: arka yüz
+**Tespit:** önde adım 40'ta yapılan sadeleştirme arkada yoktu: kafesin 4. satırı tam genişlikte kalın kırmızı stop bandı, 3. satırı parlak siyah, 0–2. satırlar mat siyah plastik → arka yüzün yarısı siyah, ön yüzle uyumsuz ("gülümseme" bant).
+**Yöntem:** `on_serit()` artık `arka=True` ile ışınları −x yönüne yelpaze gibi gönderiyor (yüz sırası ters: normal yine dışa). Arkada:
+- **Stop şeridi:** z 0,93, 2,6 cm yükseklik, ±64° (köşelerden yana sarılır), uçlarda %35 incelir ve 3 cm yükselir; ışın merkezi kuyruğun 60 cm gerisi (`ARKA_STOP_Z`).
+- **Difüzör:** z 0,575, 13 cm, ±54°, parlak siyah; ışın merkezi kuyruğun 45 cm gerisi (arka çamurluk kavisinin hemen arkası).
+- Kafes malzemeleri: arka 2–4. satırlar artık gövde rengi; yalnızca 0–1. satırlar (gövde altı) mat plastik. `yuz_malzemesi()` sadeleşti (ön / arka için ayrı kural kalmadı).
+**Denenen:** (1) difüzör ±40°, merkez 30 cm geride, z 0,53 → yalnızca ~45 cm genişlikte kaldı, gövde altının gölgesine karıştı, görünmüyordu. (2) ±54°, 45 cm geride, z 0,575 → görünür; uçlarda %60 incelme basamak gibi duruyordu → %30.
+**Boyut:** GLB 0,61 MB (değişmedi).
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): `/deneme/arac-3d?renk=beyaz`, "İçeri gir", `?gorunum=parcalar&akis=dc`, `/az/araclar/togg-t10f` — 1366 / 390, konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-09-adim44-arka-yuz-once-sonra.webp` (sol önce, sağ sonra).
