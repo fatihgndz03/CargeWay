@@ -17,7 +17,7 @@ npx @gltf-transform/cli@4 meshopt /tmp/arac-ham.glb src/arac3d/model/arac.glb \
   --level medium --quantize-normal 12 --quantize-position 16   # ~1,8 MB → ~0,5 MB (gzip ~0,26 MB)
 ```
 
-Önizleme (Cycles, yalnızca geliştirirken bakmak için; `GORUNUM=7` ön sol tekerlek yakın planı, `JANT_DESENI=cift` alternatif jant; `KAPISIZ=1 GORUNUM=8,9` iç mekân):
+Önizleme (Cycles, yalnızca geliştirirken bakmak için; `GORUNUM=7` ön sol tekerlek yakın planı, `JANT_DESENI=cift` alternatif jant; `KAPISIZ=1 GORUNUM=8,9` iç mekân, `GORUNUM=10` sürücü bakışı):
 
 ```bash
 GORUNUM=0,1,2,3,4 python3 arac-modeli/arac_modeli.py --onizleme /tmp/onizleme --ad deneme
@@ -31,6 +31,7 @@ GORUNUM=0,1,2,3,4 python3 arac-modeli/arac_modeli.py --onizleme /tmp/onizleme --
 | `kapi-{on,arka}-{sol,sag}` | Kapılar (camıyla, 3 cm kalınlıkta; iç yüz `doseme`) + gömme kapı kolu; ön kapılarda yan ayna (adım 39) — sitede ön kenarından menteşelenir |
 | `teker-{on,arka}-{sol,sag}` | Lastik, jant (dudak, koyu namlu, yüz halkası, 5 oluklu kol, göbek, bijonlar), fren diski; aks merkezinde, dönüş ekseni three.js'te z. Dört düğüm aynı ağı paylaşır, sağ taraf ölçek y = −1 (adım 45) |
 | `ic-koltuk` | Ön iki koltuk + üç kişilik arka sıra (yanaklı yastıklar, iki tonlu orta panel, baş destekleri; adım 46) |
+| `ic-direksiyon` | Direksiyon: D biçimli simit, üç kol, logosuz göbek, kolon kapağı (adım 47) |
 | `kaliper-{on,arka}-{sol,sag}` | Fren kaliperi; tekerlekle aynı merkezde, dönmez (adım 45) |
 
 Malzeme adları (`boya`, `cam`, `krom`, `siyah-parlak`, `plastik`, `far`, `stop`, `doseme`, `lastik`, `jant`, `jant-ic`, `disk`, `jant-koyu`, `kaliper`, `ayna`, `koltuk`, `koltuk-orta`)

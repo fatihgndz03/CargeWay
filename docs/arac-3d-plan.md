@@ -60,7 +60,8 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 44. Arka yüz: kalın stop bandı yerine köşelere sarılan ince stop şeridi, gövde renginde arka tampon ve parlak siyah difüzör paneli (adım 40'ın arka karşılığı).
 - [x] 45. Jant: göbekten yüz halkasına uzanan 5 geniş, ortası oluklu kol (bombeli kesit, pahlı), parlak dudak, koyu mat namlu, 5 bijon + düz göbek kapağı (logo yok), havalandırmalı disk + şapka, dönmeyen grafit fren kaliperi (`kaliper-*` düğümü); dört tekerlek tek ağı paylaşır (sağ taraf ayna ölçekli düğüm).
 - [x] 46. Koltuklar Blender'da: yanaklı (bolster) oturak ve sırt, bir ton açık orta panel ve panel sınırında kırışık dikiş hattı, bel desteği, omuzda daralan sırt, krom çubuklu baş destekleri, koyu kaide; üç kişilik arka sıra (iki dış oturuş yeri, orta yer); tek düğüm `ic-koltuk`.
-- [ ] 47. Blender modelinde ince ayar (kullanıcı geri bildirimine göre).
+- [x] 47. Direksiyon Blender'da: altı düzleşen simit (elips tutuş kesiti, yanlarda kalınlaşır), pahlı üç kol (çanak), logosuz göbek yastığı + ince trim halkası, kolon kapağı; tek düğüm `ic-direksiyon`.
+- [ ] 48. Blender modelinde ince ayar (kullanıcı geri bildirimine göre; ör. orta konsol / ekran çerçevesi, B direği iç kaplaması).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -777,3 +778,15 @@ Ekran: `arac-3d-ekran/2026-12-09-adim45-jant-once-sonra.webp` (üstte sitede ön
 **Denenen:** (1) alt bölümleme seviye 2 → GLB 0,63 → 0,86 MB (gzip 337 → 445 kB); (2) seviye 1 + yumuşak gölgeleme → 0,70 MB (gzip 373 kB), sitedeki bakış uzaklığında görünüm aynı (yan yana karşılaştırıldı; yalnızca sırt üst köşesinde çok hafif köşelenme) → seviye 1 seçildi (`KOLTUK_ALT`).
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): geliştirme sunucusunda iç mekân (sürücü bakışı, ön panelden arkaya, kapısız yandan); `vite preview` ile `/deneme/arac-3d` (dış, "İçeri gir", `?gorunum=parcalar`) ve `/en/araclar/kia-ev9` — 1366 / 390, konsol hatası 0, yatay taşma 0; patlatılmış görünümde koltuklar gizli.
 Ekran: `arac-3d-ekran/2026-12-09-adim46-koltuk-once-sonra.webp` (sol önce, sağ sonra; üstte ön panelden arkaya, altta kapılar gizli yandan).
+
+### 2026-12-09 (6) — Adım 47: direksiyon
+**Tespit (önce):** sürücü bakışında en çok göze batan parça kodla yapılmış direksiyondu: ince torus, üç düz açık gri kutu kol, düz silindir göbek.
+**Yöntem (`arac_modeli.py` → `direksiyon()`):** sitedeki yer ve eğimle aynı (merkez three.js (0,55, 0,96, −0,37), üst 0,42 rad öne yatık). Yerel eksenler (yan / yukarı / sürücüye) üzerinde:
+- **Simit:** 80 noktalı yol (alt kısım yumuşak geçişle düzleşir — D biçimi), her noktada 12 noktalı elips kesit (1,45 × 1,85 cm; saat 3 / 9 hizasında %12 kalın) süpürülür; malzeme koltuklarla aynı koyu `koltuk`.
+- **Kollar:** iki yan (hafif aşağı) + bir alt kol; göbekte geniş, simitte dar; simidin 2,4 cm gerisinden başlar (çanak); pahlı, `ic-trim`.
+- **Göbek:** logosuz, kubbeli yastık (`ic-panel`) + ince trim halkası; arkada konik kolon kapağı.
+**Sitede:** `modelArac.ts` → `ic-direksiyon` iç mekân grubuna; `ic.ts` → `modelDireksiyon`: kod direksiyonu çizilmez. Sürücü göstergesi ve orta ekran kodla kalıyor.
+**Denenen:** göbek yarıçapı 7 cm → sitede kolları büyük ölçüde örtüyordu; 6 cm, kollar göbekte 4,8 cm'den başlıyor.
+**Boyut:** GLB 0,70 → 0,73 MB (gzip 373 → 393 kB; gün başına göre +74 kB: jant +18, koltuk +36, direksiyon +20).
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): sürücü bakışı önce / sonra (geliştirme sunucusu); `vite preview` ile `/deneme/arac-3d` (dış, "İçeri gir", `?gorunum=parcalar&akis=ac`) ve `/az/araclar/togg-t10f` — 1366 / 390, konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-09-adim47-direksiyon-once-sonra.webp` (sol önce, sağ sonra).

@@ -1020,6 +1020,111 @@ def koltuklar(mz):
 
 
 # ---------------------------------------------------------------------------
+# Direksiyon (adım 47)
+# ---------------------------------------------------------------------------
+# Sitedeki iç mekânla aynı yer (src/arac3d/ic.ts): merkez three.js (0,55, 0,96, −0,37) → Blender
+# (0,55, +0,37, 0,96); simidin üstü 0,42 rad öne yatık, yüzü sürücüye (−x) bakar.
+DIREKSIYON_MERKEZ = Vector((0.55, KOLTUK_Y, 0.96))
+DIREKSIYON_EGIM = 0.42
+
+
+def _direksiyon_ekseni():
+    yukari = Vector((math.sin(DIREKSIYON_EGIM), 0, math.cos(DIREKSIYON_EGIM)))
+    yan = Vector((0, 1, 0))
+    surucuye = Vector((-math.cos(DIREKSIYON_EGIM), 0, math.sin(DIREKSIYON_EGIM)))
+    return yan, yukari, surucuye
+
+
+def direksiyon(mz):
+    """Markasız direksiyon: altı düzleştirilmiş simit (tutuş kesiti elips), üç kol, logosuz göbek
+    yastığı, kolon kapağı. Tek düğüm `ic-direksiyon`."""
+    yan, yukari, surucuye = _direksiyon_ekseni()
+    M = DIREKSIYON_MERKEZ
+
+    def yerel(u, v, d):
+        return M + yan * u + yukari * v + surucuye * d
+
+    R, alt_duz = 0.178, -0.148
+    parcalar = []
+    # --- Simit: yol boyunca elips kesit süpürme (72 × 12)
+    n_yol, n_kesit = 80, 12
+    yol = []
+    for i in range(n_yol):
+        f = 2 * math.pi * i / n_yol
+        u, v = R * math.cos(f), R * math.sin(f)
+        # Alt kısım yumuşakça düzleşir (D biçimi)
+        if v < alt_duz + 0.05:
+            k = yumusak(alt_duz + 0.05, alt_duz - 0.03, v)
+            v = v + (alt_duz - v) * k * 0.92
+        yol.append((u, v))
+    bm = bmesh.new()
+    halkalar = []
+    for i in range(n_yol):
+        u0, v0 = yol[i - 1]
+        u1, v1 = yol[(i + 1) % n_yol]
+        tu, tv = u1 - u0, v1 - v0
+        L = math.hypot(tu, tv)
+        nu, nv = tv / L, -tu / L  # düzlemde dışa doğru
+        u, v = yol[i]
+        if nu * u + nv * v < 0:
+            nu, nv = -nu, -nv
+        # Tutuş kalınlığı: yanlarda (saat 3 / 9) biraz kalın
+        kal = 1.0 + 0.12 * abs(math.cos(2 * math.pi * i / n_yol)) ** 4
+        h = []
+        for j in range(n_kesit):
+            t = 2 * math.pi * j / n_kesit
+            a, b = 0.0145 * kal, 0.0185 * kal
+            h.append(bm.verts.new(yerel(u + nu * a * math.cos(t), v + nv * a * math.cos(t), b * math.sin(t))))
+        halkalar.append(h)
+    for i in range(n_yol):
+        h0, h1 = halkalar[i], halkalar[(i + 1) % n_yol]
+        for j in range(n_kesit):
+            bm.faces.new((h0[j], h0[(j + 1) % n_kesit], h1[(j + 1) % n_kesit], h1[j]))
+    simit = nesne("direksiyon-simit", bm, [mz["koltuk"]])
+    for p in simit.data.polygons:
+        p.use_smooth = True
+    parcalar.append(simit)
+
+    # --- Kollar: göbekten simide, simidin biraz gerisinde (çanak); iki yan kol hafif aşağı, bir alt kol
+    for aci, gen in ((math.radians(-8), 0.034), (math.radians(188), 0.034), (math.radians(-90), 0.03)):
+        bm = bmesh.new()
+        r0, r1 = 0.048, R - 0.008
+        d0, d1 = -0.03, -0.006
+        vs = []
+        for (rr, dd, gg) in ((r0, d0, gen * 1.15), (r1, d1, gen * 0.8)):
+            cu, cv = math.cos(aci), math.sin(aci)
+            pu, pv = -cv, cu
+            for s_ in (-1, 1):
+                for k in (0, -0.014):
+                    vs.append(bm.verts.new(yerel(rr * cu + s_ * gg / 2 * pu, rr * cv + s_ * gg / 2 * pv, dd + k)))
+        F = [(0, 2, 6, 4), (1, 5, 7, 3), (0, 4, 5, 1), (2, 3, 7, 6), (0, 1, 3, 2), (4, 6, 7, 5)]
+        for f in F:
+            bm.faces.new([vs[k] for k in f])
+        kol = nesne(f"direksiyon-kol{aci:.2f}", bm, [mz["ic-trim"]])
+        bev = kol.modifiers.new("pah", "BEVEL")
+        bev.width = 0.005
+        bev.segments = 3
+        for p in kol.data.polygons:
+            p.use_smooth = True
+        parcalar.append(kol)
+
+    # --- Göbek yastığı (logo / yazı yok) ve kolon kapağı: direksiyon eksenine göre lathe
+    def eksenli(ad, profil, mz_, seg=48):
+        ob = lathe(ad, profil, seg=seg, mz=mz_)
+        # lathe ekseni Blender Y → direksiyon ekseni (sürücüye): Y → surucuye, X → yan, Z → yukari
+        donus = Matrix((yan, surucuye, yukari)).transposed()
+        for v in ob.data.vertices:
+            v.co = M + donus @ v.co
+        return ob
+    parcalar.append(eksenli("direksiyon-gobek", [(0.06, -0.04), (0.062, 0.0), (0.057, 0.017), (0.043, 0.025), (0.0, 0.027)], mz["ic-panel"]))
+    parcalar.append(eksenli("direksiyon-halka", [(0.0635, -0.004), (0.0635, 0.006), (0.061, 0.008), (0.06, -0.004)], mz["ic-trim"]))
+    parcalar.append(eksenli("direksiyon-kolon", [(0.0, -0.3), (0.06, -0.3), (0.058, -0.16), (0.045, -0.05), (0.036, -0.04)], mz["ic-panel"], seg=32))
+    for p in parcalar:
+        uygula(p)
+    return _birlestir(parcalar, "ic-direksiyon")
+
+
+# ---------------------------------------------------------------------------
 # Tekerlek
 # ---------------------------------------------------------------------------
 
@@ -1249,6 +1354,7 @@ def olustur():
     # yüzeyi referans alınarak oturtulsun
     gosterge_paneli(mz, govde, kapilar)
     koltuklar(mz)
+    direksiyon(mz)
     # Kapı donanımı (adım 39): ön kapılarda yan ayna, tüm kapılarda gömme kol (arka kenara yakın)
     for ad, ob in kapilar.items():
         sol = ad.endswith("sol")
@@ -1316,7 +1422,7 @@ def onizleme(klasor, ad="onizleme"):
             if ob.name.startswith("kapi-"):
                 ob.hide_render = True
     os.makedirs(klasor, exist_ok=True)
-    gorunumler = (((5.6, 4.4, 1.8), (0, 0, 0.75)), ((-5.2, 4.6, 2.2), (0, 0, 0.7)), ((0.2, 7.5, 1.0), (0, 0, 0.75)), ((7.2, 0, 1.2), (0, 0, 0.75)), ((4.6, 1.9, 1.05), (1.8, 0, 0.62)), ((2.4, 3.1, 1.35), (0.35, 0.9, 0.88)), ((3.4, -4.6, 1.7), (0.2, 0, 0.8)), ((2.25, 2.9, 0.62), (1.45, 0.9, 0.42)), ((0.35, 2.5, 1.45), (-0.4, 0.0, 0.78)), ((0.62, -0.05, 1.3), (-1.2, 0.0, 0.75)))
+    gorunumler = (((5.6, 4.4, 1.8), (0, 0, 0.75)), ((-5.2, 4.6, 2.2), (0, 0, 0.7)), ((0.2, 7.5, 1.0), (0, 0, 0.75)), ((7.2, 0, 1.2), (0, 0, 0.75)), ((4.6, 1.9, 1.05), (1.8, 0, 0.62)), ((2.4, 3.1, 1.35), (0.35, 0.9, 0.88)), ((3.4, -4.6, 1.7), (0.2, 0, 0.8)), ((2.25, 2.9, 0.62), (1.45, 0.9, 0.42)), ((0.35, 2.5, 1.45), (-0.4, 0.0, 0.78)), ((0.62, -0.05, 1.3), (-1.2, 0.0, 0.75)), ((-0.05, 0.42, 1.2), (0.9, 0.3, 0.92)))
     secili = [int(v) for v in os.environ.get("GORUNUM", "0,1,2,3").split(",")]
     for i, (konum, hedef) in enumerate(gorunumler):
         if i not in secili:

@@ -131,6 +131,8 @@ export type IcSecenekleri = {
   modelPaneli?: boolean;
   /** Blender modeli koltukları (`ic-koltuk`) getirir (adım 46): kodla kutu koltuk ve baş desteği çizilmez. */
   modelKoltuklari?: boolean;
+  /** Blender modeli direksiyonu (`ic-direksiyon`) getirir (adım 47): kodla direksiyon çizilmez. */
+  modelDireksiyon?: boolean;
 };
 
 export function icMekanOlustur(sec: IcSecenekleri = {}): IcMekan {
@@ -234,7 +236,7 @@ export function icMekanOlustur(sec: IcSecenekleri = {}): IcMekan {
   direksiyon.rotation.y = -Math.PI / 2;
   direksiyon.rotation.x = -0.42;
   direksiyon.position.set(0.55, 0.96, -KOLTUK.z);
-  kok.add(direksiyon);
+  if (!sec.modelDireksiyon) kok.add(direksiyon);
 
   // Tavan lambası: dış ışıklar iç mekâna yukarıdan vurmadığı için iç mekân çok karanlık kalıyordu
   const lamba = new PointLight(0xfff4e6, 5, 3, 1.2);
