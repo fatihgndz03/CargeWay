@@ -59,7 +59,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 43. Kaputtaki dalga: silüet eğrileri her kontrol noktasında eğimi sıfırlayan smoothstep yerine monoton kübik (PCHIP) ara değerle; burun ucundaki kutupta kademeli Laplace yumuşatma.
 - [x] 44. Arka yüz: kalın stop bandı yerine köşelere sarılan ince stop şeridi, gövde renginde arka tampon ve parlak siyah difüzör paneli (adım 40'ın arka karşılığı).
 - [x] 45. Jant: göbekten yüz halkasına uzanan 5 geniş, ortası oluklu kol (bombeli kesit, pahlı), parlak dudak, koyu mat namlu, 5 bijon + düz göbek kapağı (logo yok), havalandırmalı disk + şapka, dönmeyen grafit fren kaliperi (`kaliper-*` düğümü); dört tekerlek tek ağı paylaşır (sağ taraf ayna ölçekli düğüm).
-- [ ] 46. Koltukların Blender'da yeniden yapılması (oturak / sırt / başlık ayrı hacimler, dikiş çizgileri, kabine oturan ölçüler).
+- [x] 46. Koltuklar Blender'da: yanaklı (bolster) oturak ve sırt, bir ton açık orta panel ve panel sınırında kırışık dikiş hattı, bel desteği, omuzda daralan sırt, krom çubuklu baş destekleri, koyu kaide; üç kişilik arka sıra (iki dış oturuş yeri, orta yer); tek düğüm `ic-koltuk`.
 - [ ] 47. Blender modelinde ince ayar (kullanıcı geri bildirimine göre).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
@@ -763,3 +763,17 @@ Ekran: `arac-3d-ekran/2026-12-09-adim44-arka-yuz-once-sonra.webp` (sol önce, sa
 **Denenen:** (1) çift kol (V), uçta dudakla kaynaşacak şekilde genişleyen → uçlar "dokunaç" gibi kıvrıldı. (2) aero kapaklı yüz (5 geniş dolgu, dar yarıklar) → pervaneye benzedi. (3) yüz halkası + düz sabit genişlikte çift kol (V) → temiz ama kalabalık. (4) yüz halkası + 5 geniş oluklu kol → seçildi (sade, modern, uzaktan da okunuyor). Kol yarım genişliği 10,5 → 13,5 mm'ye çıkarıldı (ilk hâli sitede ince kaldı); namlu 0,2 → 0,09 (parlak kâse etkisi).
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): geliştirme sunucusunda sol / sağ tekerlek yakın plan (aynalama doğru); `vite preview` ile `/deneme/arac-3d` (dış, "İçeri gir", `?gorunum=parcalar&akis=dc`) ve `/araclar/togg-t10f?renk=beyaz` — 1366 / 390, konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-09-adim45-jant-once-sonra.webp` (üstte sitede önce / sonra, altta Blender önizlemesi).
+
+### 2026-12-09 (5) — Adım 46: koltuklar
+**Tespit (önce):** koltuklar kodla yuvarlatılmış kutulardı (oturak + sırt + küçük kutu baş desteği); düz yüzeyler, yanak yok, iki ton yok; arka sıra tek kutu.
+**Yöntem (`arac_modeli.py` → `koltuklar()`, `koltuk_takimi()`, `_yastik()`):**
+- Her yastık (oturak, sırt, baş desteği) bir eksen boyunca dizilmiş **kapalı enine kesitlerden** kurulur (`_yastik`): üstte 17 nokta, altta 5 nokta; uçlar kapak; Subdivision Surface.
+- Üst yüz yüksekliği `_ust_profil()`: oturuş merkezinden uzaklaştıkça hafif yükselir, dış kenarda **yanak** (yan destek) yükselir. Ön koltukta tek oturuş yeri, arka sırada üç (dış ikisi belirgin, orta düz).
+- **Oturak:** önde uyluk desteği 1,8 cm yüksek, yanaklar önde alçalır; arka kenar sırtın altına girer. **Sırt:** 0,2 rad arkaya yatık (sitedeki iç mekânla aynı), belde 1,2 cm bel desteği, yanak belde en derin, omuza doğru %75 azalır; sırt omuzda %10 daralır.
+- **İki ton:** oturuş yerinin ortasındaki şerit `koltuk-orta` (bir ton açık), yanaklar `koltuk`; iki malzemenin sınır kenarlarına kırışık (0,75) → alt bölümlemede dikiş hattı gibi belirgin çizgi.
+- **Baş destekleri:** küçük yastık (n = 9), sırtın üstünde, iki krom çubukla; ön koltuklarda birer, arka sırada iki dış yerde.
+- Koltukların altında koyu plastik kaide. Yerleşim sitedeki `KOLTUK` sabitleriyle aynı (ön x 0,15, |y| 0,37; arka x −0,98) → kamera "İçeri gir" bakış noktaları değişmedi.
+**Sitede:** `modelArac.ts` → `ic-koltuk` düğümü iç mekân grubuna eklenir (patlatılmış görünümde onunla gizlenir); malzemeler `koltuk` (#1c1f22), `koltuk-orta` (#2f3439) — eski kod koltuklarının tonları. `ic.ts` → `modelKoltuklari` seçeneği: modelde kutu koltuk ve baş desteği çizilmez. Orta konsol, kol dayama, direksiyon, ekran kodla kalmaya devam ediyor. Eski GLB'de `ic-koltuk` yoksa kodla.
+**Denenen:** (1) alt bölümleme seviye 2 → GLB 0,63 → 0,86 MB (gzip 337 → 445 kB); (2) seviye 1 + yumuşak gölgeleme → 0,70 MB (gzip 373 kB), sitedeki bakış uzaklığında görünüm aynı (yan yana karşılaştırıldı; yalnızca sırt üst köşesinde çok hafif köşelenme) → seviye 1 seçildi (`KOLTUK_ALT`).
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): geliştirme sunucusunda iç mekân (sürücü bakışı, ön panelden arkaya, kapısız yandan); `vite preview` ile `/deneme/arac-3d` (dış, "İçeri gir", `?gorunum=parcalar`) ve `/en/araclar/kia-ev9` — 1366 / 390, konsol hatası 0, yatay taşma 0; patlatılmış görünümde koltuklar gizli.
+Ekran: `arac-3d-ekran/2026-12-09-adim46-koltuk-once-sonra.webp` (sol önce, sağ sonra; üstte ön panelden arkaya, altta kapılar gizli yandan).

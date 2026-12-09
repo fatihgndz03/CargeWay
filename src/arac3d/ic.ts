@@ -129,6 +129,8 @@ export type IcSecenekleri = {
    * o zaman buradaki kutu panel, trim ve ışık şeridi çizilmez, zemin kabine göre kırpılır.
    */
   modelPaneli?: boolean;
+  /** Blender modeli koltukları (`ic-koltuk`) getirir (adım 46): kodla kutu koltuk ve baş desteği çizilmez. */
+  modelKoltuklari?: boolean;
 };
 
 export function icMekanOlustur(sec: IcSecenekleri = {}): IcMekan {
@@ -144,8 +146,8 @@ export function icMekanOlustur(sec: IcSecenekleri = {}): IcMekan {
   taban.position.set(sec.modelPaneli ? -0.035 : -0.4, 0.37, 0);
   kok.add(taban);
 
-  // Ön koltuklar
-  for (const yon of [1, -1]) {
+  // Ön koltuklar (modelde Blender'dan gelir)
+  for (const yon of sec.modelKoltuklari ? [] : [1, -1]) {
     const k = koltuk(m, 0.5);
     k.position.set(KOLTUK.onX, 0, yon * KOLTUK.z);
     const b = basDestegi(m, 0.26);
@@ -162,7 +164,7 @@ export function icMekanOlustur(sec: IcSecenekleri = {}): IcMekan {
     b.position.set(-0.33, 1.27, yon * KOLTUK.z);
     arka.add(b);
   }
-  kok.add(arka);
+  if (!sec.modelKoltuklari) kok.add(arka);
 
   // Bagaj rafı (arka koltuğun arkası)
   const raf = new Mesh(new BoxGeometry(0.5, 0.03, 1.36), m.panel);

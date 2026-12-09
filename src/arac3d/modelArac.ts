@@ -103,6 +103,9 @@ function malzemeler() {
     // Adım 45: jant namlusu (kolların arasından görünen iç) koyu ve mat; fren kaliperi grafit
     'jant-ic': new MeshStandardMaterial({ color: 0x3a3e42, roughness: 0.55, metalness: 1, side: DoubleSide }),
     kaliper: new MeshStandardMaterial({ color: 0x1a1d20, roughness: 0.4, metalness: 0.3, side: DoubleSide }),
+    // Adım 46: koltuklarda koyu yanak, bir ton açık orta panel (eski kod koltuklarının tonları)
+    koltuk: new MeshStandardMaterial({ color: 0x1c1f22, roughness: 0.9, metalness: 0 }),
+    'koltuk-orta': new MeshStandardMaterial({ color: 0x2f3439, roughness: 0.95, metalness: 0 }),
     // İç mekân (adım 42): Blender'daki gösterge paneli ve kapı döşemeleri
     'ic-panel': new MeshStandardMaterial({ color: 0x15171a, roughness: 0.72, metalness: 0.08, side: DoubleSide }),
     'ic-trim': new MeshStandardMaterial({ color: 0x4a4f55, roughness: 0.5, metalness: 0.25 }),
@@ -181,10 +184,13 @@ export function modeldenArac(
   // İç mekân: koltuklar, direksiyon, ekran kodla (ic.ts); gösterge paneli Blender'dan (adım 42) —
   // iç mekân grubuna eklenir ki patlatılmış görünümde onunla birlikte gizlensin. Eski GLB'de yoksa kodla.
   const panel = model.getObjectByName('ic-panel');
-  const icMekan = icMekanOlustur({ modelPaneli: Boolean(panel) });
-  if (panel) {
-    malzemeAta(panel, mz);
-    icMekan.kok.add(panel);
+  // Koltuklar da Blender'dan (adım 46); eski GLB'de yoksa kodla
+  const koltuk = model.getObjectByName('ic-koltuk');
+  const icMekan = icMekanOlustur({ modelPaneli: Boolean(panel), modelKoltuklari: Boolean(koltuk) });
+  for (const n of [panel, koltuk]) {
+    if (!n) continue;
+    malzemeAta(n, mz);
+    icMekan.kok.add(n);
   }
   kok.add(icMekan.kok);
 

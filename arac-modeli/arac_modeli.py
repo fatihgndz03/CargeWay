@@ -280,6 +280,9 @@ def malzemeleri_kur():
         "ic-panel": malzeme("ic-panel", (0.022, 0.024, 0.027), puruz=0.75),
         "ic-trim": malzeme("ic-trim", (0.16, 0.17, 0.18), metal=0.1, puruz=0.55),
         "ic-isik": malzeme("ic-isik", (0.13, 0.77, 0.37), yayma=(0.13, 0.77, 0.37)),
+        # Koltuklar (adım 46): koyu yanaklar, bir ton açık orta panel, koyu plastik taban
+        "koltuk": malzeme("koltuk", (0.022, 0.024, 0.027), puruz=0.85),
+        "koltuk-orta": malzeme("koltuk-orta", (0.055, 0.058, 0.064), puruz=0.92),
     }
 
 
@@ -855,6 +858,168 @@ def kapi_dosemesi(mz, kapi, on, sol):
 
 
 # ---------------------------------------------------------------------------
+# Koltuklar (adım 46)
+# ---------------------------------------------------------------------------
+# Sitedeki iç mekânla aynı yerleşim (src/arac3d/ic.ts → KOLTUK): ön koltuklar x 0,15, |y| 0,37;
+# arka sıra x −0,98. Taban üstü z 0,40.
+KOLTUK_ON_X, KOLTUK_ARKA_X, KOLTUK_Y = 0.15, -0.98, 0.37
+KOLTUK_YATIK = 0.2  # sırtın arkaya yatıklığı (rad)
+KOLTUK_ALT = int(os.environ.get("KOLTUK_ALT", 1))  # koltuk yastıklarının alt bölümleme seviyesi
+
+
+def _ust_profil(yy, w, z_orta, z_yanak, yerler, yanak_payi):
+    """Oturak / sırt üst yüzünün enine yüksekliği: yerlerin (oturuş merkezleri) dışında yanak yükselir."""
+    # En yakın oturuş merkezine uzaklık
+    d = min(abs(yy - m) for m in yerler)
+    z = z_orta + 0.006 * (d / yanak_payi) ** 2
+    # Dış kenarlarda yanak (yan destek)
+    dis = abs(yy) / w
+    z += (z_yanak - z_orta) * yumusak(1 - yanak_payi / w * 0.75, 1 - yanak_payi / w * 0.25, dis)
+    return z
+
+
+def _yastik(ad, istasyonlar, w_fn, ust_fn, alt=0.0, n=17, orta_fn=None, mz=None):
+    """Enine kesitleri bir eksen boyunca dizilmiş kapalı yastık ağı.
+    istasyonlar: [(t, dönüşüm(y, h) -> Vector)], w_fn(t): yarım genişlik, ust_fn(t, y, w): üst yüz yüksekliği.
+    orta_fn(y, w) True ise yüz orta panel malzemesini alır. Alt bölümleme 2 ile yumuşar; panel sınırları kırışık."""
+    bm = bmesh.new()
+    halkalar = []
+    for t, donustur in istasyonlar:
+        w = w_fn(t)
+        nokta = []
+        for i in range(n):
+            yy = -w + 2 * w * i / (n - 1)
+            # Kenarlara yakın noktalar biraz içe (yuvarlak omuz)
+            nokta.append(donustur(yy * (0.97 if i in (0, n - 1) else 1.0), ust_fn(t, yy, w)))
+        nokta.append(donustur(w, alt + 0.35 * (ust_fn(t, w, w) - alt)))
+        nokta.append(donustur(w * 0.9, alt))
+        nokta.append(donustur(0.0, alt))
+        nokta.append(donustur(-w * 0.9, alt))
+        nokta.append(donustur(-w, alt + 0.35 * (ust_fn(t, -w, w) - alt)))
+        halkalar.append([bm.verts.new(v) for v in nokta])
+    m = len(halkalar[0])
+    for k in range(len(halkalar) - 1):
+        for i in range(m):
+            bm.faces.new((halkalar[k][i], halkalar[k][(i + 1) % m], halkalar[k + 1][(i + 1) % m], halkalar[k + 1][i]))
+    bm.faces.new(halkalar[0])
+    bm.faces.new(halkalar[-1][::-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    # Orta panel malzemesi ve dikiş kırışıkları (üst yüz şeritleri)
+    crease = bm.edges.layers.float.new("crease_edge")
+    if orta_fn:
+        for k in range(len(halkalar) - 1):
+            w = w_fn(istasyonlar[k][0])
+            for i in range(n - 1):
+                ym = -w + 2 * w * (i + 0.5) / (n - 1)
+                if orta_fn(ym, w):
+                    f = bm.faces.get((halkalar[k][i], halkalar[k][i + 1], halkalar[k + 1][i + 1], halkalar[k + 1][i]))
+                    if f is None:
+                        f = next((ff for ff in halkalar[k][i].link_faces if halkalar[k + 1][i + 1] in ff.verts), None)
+                    if f:
+                        f.material_index = 1
+        for e in bm.edges:
+            fs = e.link_faces
+            if len(fs) == 2 and fs[0].material_index != fs[1].material_index:
+                e[crease] = 0.75
+    me = bpy.data.meshes.new(ad)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(mz["koltuk"])
+    me.materials.append(mz["koltuk-orta"])
+    for p in me.polygons:
+        p.use_smooth = True
+    ob = bpy.data.objects.new(ad, me)
+    bpy.context.collection.objects.link(ob)
+    alt_m = ob.modifiers.new("alt", "SUBSURF")
+    # Seviye 1 + yumuşak gölgeleme yeterli (seviye 2: GLB gzip +~110 kB, sitedeki uzaklıkta fark yok)
+    alt_m.levels = KOLTUK_ALT
+    alt_m.render_levels = KOLTUK_ALT
+    uygula(ob)
+    return ob
+
+
+def koltuk_takimi(mz, x0, genislik, yerler, ad, bas_yerleri, yanak=0.06):
+    """Bir koltuk ya da arka sıra: oturak + sırt + baş destekleri + koyu taban. Merkez (x0, 0)."""
+    w0 = genislik / 2
+    yanak_payi = min(0.11, w0 * 0.45)
+    parcalar = []
+    # --- Oturak: önden arkaya 7 istasyon; önde uyluk desteği biraz yüksek, yanaklar önde alçalır
+    L = 0.52
+    def oturak_ist(t):
+        x = x0 + L / 2 - L * t
+        return lambda yy, h: Vector((x, yy, 0.47 + h))
+    def oturak_w(t):
+        return w0 * (0.94 + 0.06 * math.sin(math.pi * min(1, t * 1.3)))
+    def oturak_ust(t, yy, w):
+        on = 1 - yumusak(0.0, 0.35, t)
+        zc = 0.115 + 0.018 * on - 0.012 * yumusak(0.6, 1.0, t)
+        zb = zc + yanak * (0.55 + 0.45 * yumusak(0.05, 0.4, t)) * (1 - 0.3 * yumusak(0.8, 1.0, t))
+        return _ust_profil(yy, w, zc, zb, yerler, yanak_payi)
+    ts = [0.0, 0.06, 0.2, 0.45, 0.7, 0.92, 1.0]
+    def orta(yy, w):
+        return min(abs(yy - m) for m in yerler) < yanak_payi * 1.25 and abs(yy) < w - yanak_payi * 0.9
+    parcalar.append(_yastik(ad + "-oturak", [(t, oturak_ist(t)) for t in ts], oturak_w, oturak_ust, orta_fn=orta, mz=mz))
+    # --- Sırt: alttan üste 8 istasyon, arkaya yatık; omuzda daralır, yanaklar belde en derin
+    H = 0.64
+    taban = Vector((x0 - L / 2 + 0.04, 0, 0.56))
+    yukari = Vector((-math.sin(KOLTUK_YATIK), 0, math.cos(KOLTUK_YATIK)))
+    ileri = Vector((math.cos(KOLTUK_YATIK), 0, math.sin(KOLTUK_YATIK)))
+    def sirt_ist(t):
+        merkez = taban + yukari * (H * t)
+        return lambda yy, h: merkez + Vector((0, yy, 0)) + ileri * (h - 0.11)
+    def sirt_w(t):
+        return w0 * (1.0 - 0.1 * yumusak(0.55, 1.0, t))
+    def sirt_ust(t, yy, w):
+        zc = 0.11 + 0.012 * math.sin(math.pi * yumusak(0.05, 0.55, t))  # bel desteği
+        zb = zc + yanak * 1.15 * (1 - 0.75 * yumusak(0.45, 1.0, t))
+        return _ust_profil(yy, w, zc, zb, yerler, yanak_payi)
+    ts = [0.0, 0.08, 0.25, 0.45, 0.65, 0.82, 0.95, 1.0]
+    parcalar.append(_yastik(ad + "-sirt", [(t, sirt_ist(t)) for t in ts], sirt_w, sirt_ust, orta_fn=orta, mz=mz))
+    # --- Baş destekleri: sırtın üstünde, öne hafif eğik yastık + iki krom çubuk
+    ust = taban + yukari * (H + 0.05)
+    for yb in bas_yerleri:
+        def bas_ist(t, yb=yb):
+            xx = -0.05 + 0.1 * t
+            return lambda yy, h: ust + Vector((0, yb + yy, 0)) + ileri * (xx - 0.02) + yukari * (h + 0.06)
+        bas = _yastik(
+            f"{ad}-bas{yb:+.2f}",
+            [(t, bas_ist(t)) for t in (0.0, 0.15, 0.5, 0.85, 1.0)],
+            lambda t: 0.13 * (0.92 + 0.08 * math.sin(math.pi * t)),
+            lambda t, yy, w: 0.17 - 0.03 * (yy / w) ** 4,
+            alt=0.0,
+            n=9,
+            mz=mz,
+        )
+        parcalar.append(bas)
+        for yc in (-0.055, 0.055):
+            cubuk = lathe(f"{ad}-cubuk", [(0.0055, -0.04), (0.0055, 0.09)], seg=12, mz=mz["krom"])
+            cubuk.rotation_euler = (math.pi / 2, KOLTUK_YATIK, 0)
+            cubuk.location = ust + Vector((0, yb + yc, 0)) - ileri * 0.025
+            parcalar.append(cubuk)
+    # --- Taban: koyu plastik kaide (oturağın altı, tabana iner)
+    kaide = bmesh.new()
+    kutu_bm(kaide, (x0 + 0.01, 0, 0.44), (L * 0.86, genislik * 0.86, 0.08))
+    parcalar.append(nesne(ad + "-kaide", kaide, [mz["plastik"]]))
+    for p in parcalar:
+        uygula(p)
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    return parcalar
+
+
+def koltuklar(mz):
+    """Ön iki koltuk + üç kişilik arka sıra; tek düğüm `ic-koltuk` (sitede iç mekân grubuna eklenir)."""
+    parcalar = []
+    for yy in (KOLTUK_Y, -KOLTUK_Y):
+        for p in koltuk_takimi(mz, KOLTUK_ON_X, 0.52, [0.0], f"koltuk-on{yy:+.2f}", [0.0], yanak=0.065):
+            for v in p.data.vertices:
+                v.co.y += yy
+            parcalar.append(p)
+    parcalar += koltuk_takimi(mz, KOLTUK_ARKA_X, 1.3, [-KOLTUK_Y, 0.0, KOLTUK_Y], "koltuk-arka", [-KOLTUK_Y, KOLTUK_Y], yanak=0.04)
+    ob = _birlestir(parcalar, "ic-koltuk")
+    return ob
+
+
+# ---------------------------------------------------------------------------
 # Tekerlek
 # ---------------------------------------------------------------------------
 
@@ -1083,6 +1248,7 @@ def olustur():
     # Gösterge paneli (adım 42): kapı donanımından önce — panel yan duvara kapı döşemesi değil kapı
     # yüzeyi referans alınarak oturtulsun
     gosterge_paneli(mz, govde, kapilar)
+    koltuklar(mz)
     # Kapı donanımı (adım 39): ön kapılarda yan ayna, tüm kapılarda gömme kol (arka kenara yakın)
     for ad, ob in kapilar.items():
         sol = ad.endswith("sol")
@@ -1144,8 +1310,13 @@ def onizleme(klasor, ad="onizleme"):
         l.data.size = boy
         yon = Vector((0, 0, 0.6)) - Vector(konum)
         l.rotation_euler = yon.to_track_quat("-Z", "Y").to_euler()
+    if os.environ.get("KAPISIZ"):
+        # İç mekânı yandan görmek için kapılar gizlenir (yalnızca önizleme)
+        for ob in bpy.data.objects:
+            if ob.name.startswith("kapi-"):
+                ob.hide_render = True
     os.makedirs(klasor, exist_ok=True)
-    gorunumler = (((5.6, 4.4, 1.8), (0, 0, 0.75)), ((-5.2, 4.6, 2.2), (0, 0, 0.7)), ((0.2, 7.5, 1.0), (0, 0, 0.75)), ((7.2, 0, 1.2), (0, 0, 0.75)), ((4.6, 1.9, 1.05), (1.8, 0, 0.62)), ((2.4, 3.1, 1.35), (0.35, 0.9, 0.88)), ((3.4, -4.6, 1.7), (0.2, 0, 0.8)), ((2.25, 2.9, 0.62), (1.45, 0.9, 0.42)))
+    gorunumler = (((5.6, 4.4, 1.8), (0, 0, 0.75)), ((-5.2, 4.6, 2.2), (0, 0, 0.7)), ((0.2, 7.5, 1.0), (0, 0, 0.75)), ((7.2, 0, 1.2), (0, 0, 0.75)), ((4.6, 1.9, 1.05), (1.8, 0, 0.62)), ((2.4, 3.1, 1.35), (0.35, 0.9, 0.88)), ((3.4, -4.6, 1.7), (0.2, 0, 0.8)), ((2.25, 2.9, 0.62), (1.45, 0.9, 0.42)), ((0.35, 2.5, 1.45), (-0.4, 0.0, 0.78)), ((0.62, -0.05, 1.3), (-1.2, 0.0, 0.75)))
     secili = [int(v) for v in os.environ.get("GORUNUM", "0,1,2,3").split(",")]
     for i, (konum, hedef) in enumerate(gorunumler):
         if i not in secili:
