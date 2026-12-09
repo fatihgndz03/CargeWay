@@ -2,6 +2,8 @@
  * Türkiye'de satılan / bilinen tam elektrikli (BEV) modeller.
  * Kaynak: önceki Bolt sürümündeki katalog. Fiyat, puan ve menzil değerleri
  * doğrulanmadığı için bilerek ALINMADI; yalnızca marka ve model adı var. Klasik hibritler (şarj edilemez) çıkarıldı.
+ *
+ * Kaynaklı teknik bilgiler ayrı dosyada: src/data/aracDetaylari.ts (yalnızca araç detay sayfasında yüklenir).
  */
 export interface Model {
   marka: string;

@@ -15,10 +15,14 @@ const SITE = (process.env.SITE_URL || 'https://cargeway.com').replace(/\/+$/, ''
 const REHBER_YOLLARI = [
   ...readFileSync(new URL('../src/data/rehberler.ts', import.meta.url), 'utf8').matchAll(/^\s+slug: '([a-z0-9-]+)',$/gm),
 ].map((m) => `/rehber/${m[1]}`);
-const STATIC_PATHS = ['/', '/sarj-haritasi', '/araclar', '/sarj-unitesi-kurulumu', '/is-ortagi-ol', '/rehber', ...REHBER_YOLLARI, '/urunler', '/kvkk', '/iletisim', '/gizlilik', '/cerezler'];
+// Mağaza ürün sayfaları src/data/magaza.ts içindeki `slug: '...'` satırlarından okunur (üç dilde).
+const URUN_YOLLARI = [
+  ...readFileSync(new URL('../src/data/magaza.ts', import.meta.url), 'utf8').matchAll(/^\s+slug: '([a-z0-9-]+)',$/gm),
+].map((m) => `/urunler/${m[1]}`);
+const STATIC_PATHS = ['/', '/sarj-haritasi', '/araclar', '/sarj-unitesi-kurulumu', '/is-ortagi-ol', '/rehber', ...REHBER_YOLLARI, '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim', '/gizlilik', '/cerezler'];
 // İngilizce ve Azerbaycanca sürümü olan sayfalar
 for (const dil of ['en', 'az']) {
-  for (const p of ['/', '/araclar', '/sarj-unitesi-kurulumu', '/kvkk', '/iletisim']) STATIC_PATHS.push(p === '/' ? `/${dil}` : `/${dil}${p}`);
+  for (const p of ['/', '/araclar', '/sarj-unitesi-kurulumu', '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim']) STATIC_PATHS.push(p === '/' ? `/${dil}` : `/${dil}${p}`);
 }
 
 function xmlEscape(s) {

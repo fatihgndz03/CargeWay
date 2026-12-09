@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
 import {
   ArrowLeft,
@@ -77,7 +78,9 @@ export default function InstallationPage() {
   const [ad, setAd] = useState('');
   const [telefon, setTelefon] = useState('');
   const [eposta, setEposta] = useState('');
-  const [not, setNot] = useState('');
+  // Ürün sayfasından "Fiyat iste" ile gelindiyse (?urun=…) not alanı ürün adıyla başlar
+  const [arama] = useSearchParams();
+  const [not, setNot] = useState(() => (arama.get('urun') ?? '').slice(0, 300));
   const [yukYonetimi, setYukYonetimi] = useState(false);
   const [kvkk, setKvkk] = useState(false);
   const [paylasim, setPaylasim] = useState(false);

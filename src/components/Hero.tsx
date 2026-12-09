@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from '../lib/useDilNavigate';
-import { Crosshair, Search, Zap } from 'lucide-react';
+import { Crosshair, PlugZap, Search, ShoppingBag, Zap } from 'lucide-react';
+import { Link } from './DilLink';
 import { useT } from '../i18n';
 
 export default function Hero() {
@@ -51,6 +52,22 @@ export default function Hero() {
             {h.aciklama}
           </p>
 
+          <div className="flex flex-col sm:flex-row gap-3 mb-10">
+            <Link
+              to="/urunler"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-green-500 hover:bg-green-400 text-black font-bold rounded-xl transition-colors shadow-xl shadow-green-500/25 text-lg"
+            >
+              <ShoppingBag className="w-5 h-5" /> {h.urunlerDugme}
+            </Link>
+            <Link
+              to="/sarj-unitesi-kurulumu"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-green-500/50 text-green-400 hover:bg-green-500/10 font-bold rounded-xl transition-colors text-lg"
+            >
+              <PlugZap className="w-5 h-5" /> {h.kurulumDugme}
+            </Link>
+          </div>
+
+          <p className="text-sm font-semibold text-gray-400 mb-3">{h.aramaUst}</p>
           <form onSubmit={onSubmit} role="search" className="max-w-2xl">
             <div className="flex flex-col sm:flex-row gap-3">
               <label className="relative flex-1">
@@ -61,12 +78,12 @@ export default function Hero() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={h.aramaYer}
-                  className="w-full pl-12 pr-4 py-4 bg-gray-900 border border-gray-700 focus:border-green-500 focus:outline-none rounded-xl text-white placeholder-gray-500 text-lg"
+                  className="w-full pl-12 pr-4 py-3 bg-gray-900 border border-gray-700 focus:border-green-500 focus:outline-none rounded-xl text-white placeholder-gray-500"
                 />
               </label>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-green-500 hover:bg-green-400 text-black font-bold rounded-xl transition-colors shadow-xl shadow-green-500/25 text-lg"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gray-800 hover:bg-gray-700 text-white font-bold rounded-xl transition-colors"
               >
                 {h.aramaDugme}
               </button>

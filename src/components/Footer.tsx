@@ -27,13 +27,13 @@ export default function Footer() {
     [
       a.platform,
       [
-        { label: a.harita, to: '/sarj-haritasi' },
-        { label: a.araclar, to: '/araclar' },
+        { label: a.urunler, to: '/urunler' },
         { label: a.kurulum, to: '/sarj-unitesi-kurulumu' },
+        { label: a.araclar, to: '/araclar' },
+        { label: a.harita, to: '/sarj-haritasi' },
         ...(dil === 'tr'
           ? [
               { label: a.rehberler, to: '/rehber' },
-              { label: a.urunler, to: '/urunler' },
               { label: a.haberler, to: '/#haberler' },
             ]
           : []),

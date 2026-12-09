@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
+import UrunVitrini from './components/magaza/UrunVitrini';
 import Hero from './components/Hero';
 import News from './components/News';
 import Vehicles from './components/Vehicles';
@@ -21,6 +22,7 @@ const StationDetailPage = lazy(() => import('./pages/StationDetail'));
 const GuidesIndexPage = lazy(() => import('./pages/Guides').then((m) => ({ default: m.GuidesIndexPage })));
 const GuidePage = lazy(() => import('./pages/Guides').then((m) => ({ default: m.GuidePage })));
 const ProductsPage = lazy(() => import('./pages/Products'));
+const ProductDetailPage = lazy(() => import('./pages/ProductDetail'));
 const InstallationPage = lazy(() => import('./pages/Installation'));
 const PartnerPage = lazy(() => import('./pages/Partner'));
 const VehiclesPage = lazy(() => import('./pages/Vehicles'));
@@ -70,9 +72,11 @@ function Home() {
     <div className="bg-black min-h-screen overflow-x-clip">
       <Header />
       <Hero />
+      {/* Kullanıcı kararı (9 Aralık 2026): ana sayfa ürün satışına odaklı — önce ürünler ve kurulum */}
+      <UrunVitrini />
+      <InstallCta />
       <MapTeaser />
       <HowItWorks />
-      <InstallCta />
       {/* Haberler Türkiye kaynaklı ve Türkçe; EN/AZ sürümünde gösterilmez */}
       {dil === 'tr' && <News />}
       <Vehicles />
@@ -121,6 +125,7 @@ function DilSayfalari({ dil }: { dil: Dil }) {
             <Route path="rehber" element={<GuidesIndexPage />} />
             <Route path="rehber/:slug" element={<GuidePage />} />
             <Route path="urunler" element={<ProductsPage />} />
+            <Route path="urunler/:slug" element={<ProductDetailPage />} />
             <Route path="kvkk" element={<KvkkPage />} />
             <Route path="gizlilik" element={<PrivacyPage />} />
             <Route path="cerezler" element={<CookiesPage />} />

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from '../components/DilLink';
-import { Car, MapPin, Search, X } from 'lucide-react';
+import { MapPin, Search, X } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useSeo } from '../lib/seo';
@@ -8,6 +8,10 @@ import { bicim, useT } from '../i18n';
 import InstallCta from '../components/InstallCta';
 import IlgiliRehberler from '../components/IlgiliRehberler';
 import { MARKALAR, MODELLER } from '../data/araclar';
+import { ARAC_DETAYLARI } from '../data/aracDetaylari';
+import AracKarti from '../components/AracKarti';
+
+const detayBul = (marka: string, model: string) => ARAC_DETAYLARI.find((d) => d.marka === marka && d.model === model);
 
 // "Ioniq"/"ioniq" ve "İstanbul"/"istanbul" gibi yazımlar eşleşsin diye ı/i farkı yok sayılır.
 const normalize = (s: string) => s.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').replace(/̇/g, '');
@@ -93,7 +97,10 @@ export default function VehiclesPage() {
             })}
           </div>
 
-          <p className="mt-6 text-sm text-gray-500">{bicim(a.modelSayisi, { n: toplam })}</p>
+          <p className="mt-6 text-sm text-gray-500">
+            {bicim(a.modelSayisi, { n: toplam })} · {bicim(a.kaynakliSayi, { n: ARAC_DETAYLARI.length })}
+          </p>
+          <p className="mt-2 text-xs text-gray-500 max-w-3xl">{a.temsiliNot}</p>
 
           {gruplar.length === 0 ? (
             <div className="mt-10 text-center text-gray-400">{a.bos}</div>
@@ -103,21 +110,8 @@ export default function VehiclesPage() {
                 <section key={g.marka.slug}>
                   <h2 className="text-xl font-bold text-white mb-4">{g.marka.ad}</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {g.modeller.map((v) => (
-                      <div
-                        key={`${v.marka}-${v.ad}`}
-                        className="flex items-center gap-4 p-5 bg-gray-900 border border-gray-800 rounded-2xl"
-                      >
-                        <div className="w-12 h-12 shrink-0 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center">
-                          <Car className="w-6 h-6 text-green-400" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-xs text-gray-500 font-semibold uppercase tracking-wider">
-                            {g.marka.ad}
-                          </div>
-                          <h3 className="text-lg font-bold text-white truncate">{v.ad}</h3>
-                        </div>
-                      </div>
+                    {g.modeller.map((v, i) => (
+                      <AracKarti key={`${v.marka}-${v.ad}`} markaAd={g.marka.ad} model={v.ad} detay={detayBul(v.marka, v.ad)} sira={i} />
                     ))}
                   </div>
                 </section>
