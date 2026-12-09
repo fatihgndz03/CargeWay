@@ -219,6 +219,48 @@ const tr = {
     gonderHata: 'Talebiniz şu an gönderilemedi. Lütfen biraz sonra tekrar deneyin.',
     gonder: 'Teklif iste',
   },
+  kurulumEkibi: {
+    ust: 'Kurulum ekibi',
+    baslik: 'Kurulumu deneyimli bir elektrik mühendisliği ekibi yapar',
+    giris:
+      'Şarj ünitesi kurulumlarında, yenilenebilir enerji ve elektrik tesisatı alanında çalışan anlaşmalı bir mühendislik firmasıyla birlikte çalışıyoruz. Firma; proje, uygulama ve bakım aşamalarının tamamında yer alıyor.',
+    hizmetler: [
+      {
+        baslik: 'Şarj ünitesi kurulumu',
+        metin: 'Ev, site ve işyeri için şarj üniteleri; lisanslama ve danışmanlık, akıllı sistem entegrasyonu.',
+      },
+      {
+        baslik: 'Ölçüm ve raporlama',
+        metin:
+          "Şarj istasyonu muayenesi, topraklama ölçümü, kaçak akım rölesi (RCD) kontrolü ve iç tesisat kontrolü. Raporlar Elektrik Mühendisleri Odası'na kayıtlı mühendislerce hazırlanır.",
+      },
+      {
+        baslik: 'Termal kamera kontrolü',
+        metin: 'Pano ve kablolardaki aşırı ısınan noktalar termal kamerayla tespit edilir.',
+      },
+      {
+        baslik: 'Güneş enerjisi (GES)',
+        metin: 'Çatı ve arazi güneş enerji santrallerinin projelendirilmesi, kurulumu ve periyodik bakımı.',
+      },
+    ],
+    rakamlar: [
+      { deger: '14', metin: 'güneş enerji santrali referansı' },
+      { deger: '16', metin: 'trafo tesisi projesi (100–1250 kVA)' },
+      { deger: 'EMO', metin: 'kayıtlı mühendislerce ölçüm ve rapor' },
+    ],
+    galeriBaslik: 'Ekibin tamamladığı işlerden',
+    gorseller: {
+      araziSalihli: 'Arazi GES · Salihli / Manisa · 32.101 kWp · Haziran 2025',
+      catiSalihli: 'Çatı GES · Salihli / Manisa · 1.584 kWp · Kasım 2024',
+      catiTurgutlu: 'Çatı GES · Turgutlu / Manisa · 501,6 kWp · Mart 2025',
+      otelKutahya: 'Otel çatısı GES · Kütahya · 238,5 kWp · Mart 2023',
+      akaryakit: 'Akaryakıt istasyonu çatısı GES · 60,06 kWp · Kasım 2024',
+      termal: 'Termal kamerayla panel kontrolü',
+      pano: 'Elektrik panosunda ölçüm',
+    },
+    not: 'Fotoğraflar ve rakamlar anlaşmalı mühendislik firmamızın tamamladığı projelerdendir. Gizlilik için firma ve müşteri adları yazılmamıştır.',
+    teklifeDon: 'Teklif formuna dön',
+  },
   bulunamadi: {
     seo: 'Sayfa bulunamadı | CargeWay',
     baslik: 'Sayfa bulunamadı',
@@ -454,6 +496,48 @@ const en: Mesajlar = {
     gonderHata: 'Your request could not be sent right now. Please try again shortly.',
     gonder: 'Request a quote',
   },
+  kurulumEkibi: {
+    ust: 'Installation team',
+    baslik: 'Installed by an experienced electrical engineering team',
+    giris:
+      'For charger installations we work with a partner engineering company active in renewable energy and electrical installations. The company is involved in every stage: design, installation and maintenance.',
+    hizmetler: [
+      {
+        baslik: 'Charger installation',
+        metin: 'Chargers for homes, residential complexes and workplaces; licensing, consulting and smart system integration.',
+      },
+      {
+        baslik: 'Measurement and reporting',
+        metin:
+          'Charging station inspection, earthing measurement, residual current device (RCD) checks and indoor wiring inspection. Reports are prepared by engineers registered with the Chamber of Electrical Engineers (EMO).',
+      },
+      {
+        baslik: 'Thermal imaging checks',
+        metin: 'Overheating spots in panels and cables are detected with a thermal camera.',
+      },
+      {
+        baslik: 'Solar power (PV)',
+        metin: 'Design, installation and periodic maintenance of rooftop and ground-mounted solar power plants.',
+      },
+    ],
+    rakamlar: [
+      { deger: '14', metin: 'solar power plant references' },
+      { deger: '16', metin: 'transformer substation projects (100–1250 kVA)' },
+      { deger: 'EMO', metin: 'registered engineers for measurements and reports' },
+    ],
+    galeriBaslik: 'Selected completed projects',
+    gorseller: {
+      araziSalihli: 'Ground-mounted PV · Salihli / Manisa · 32,101 kWp · June 2025',
+      catiSalihli: 'Rooftop PV · Salihli / Manisa · 1,584 kWp · November 2024',
+      catiTurgutlu: 'Rooftop PV · Turgutlu / Manisa · 501.6 kWp · March 2025',
+      otelKutahya: 'Hotel rooftop PV · Kütahya · 238.5 kWp · March 2023',
+      akaryakit: 'Fuel station rooftop PV · 60.06 kWp · November 2024',
+      termal: 'Thermal camera inspection of PV panels',
+      pano: 'Measurement at an electrical panel',
+    },
+    not: "Photos and figures are from projects completed by our partner engineering company. Company and customer names are omitted for confidentiality.",
+    teklifeDon: 'Back to the quote form',
+  },
   bulunamadi: {
     seo: 'Page not found | CargeWay',
     baslik: 'Page not found',
@@ -686,6 +770,48 @@ const az: Mesajlar = {
       'Adımın, telefonumun, e-poçtumun, məkanımın və quraşdırma məlumatlarımın təklif hazırlanması üçün CargeWay-in tərəfdaş quraşdırıcıları ilə paylaşılmasına və bu şirkətlərin mənimlə əlaqə saxlamasına açıq razılıq verirəm.',
     gonderHata: 'Sorğunuz hazırda göndərilə bilmədi. Zəhmət olmasa, bir az sonra yenidən cəhd edin.',
     gonder: 'Təklif istə',
+  },
+  kurulumEkibi: {
+    ust: 'Quraşdırma komandası',
+    baslik: 'Quraşdırmanı təcrübəli elektrik mühəndisliyi komandası həyata keçirir',
+    giris:
+      'Şarj cihazlarının quraşdırılmasında bərpa olunan enerji və elektrik təsisatı sahəsində çalışan tərəfdaş mühəndislik şirkəti ilə birlikdə işləyirik. Şirkət layihələndirmə, quraşdırma və texniki xidmət mərhələlərinin hamısında iştirak edir.',
+    hizmetler: [
+      {
+        baslik: 'Şarj cihazının quraşdırılması',
+        metin: 'Ev, yaşayış kompleksi və iş yeri üçün şarj cihazları; lisenziyalaşdırma, məsləhət və ağıllı sistem inteqrasiyası.',
+      },
+      {
+        baslik: 'Ölçmə və hesabat',
+        metin:
+          'Şarj stansiyasının yoxlanması, torpaqlama ölçməsi, sızma cərəyanı relesinin (RCD) yoxlanması və daxili elektrik təsisatının yoxlanması. Hesabatlar Türkiyə Elektrik Mühəndisləri Palatasında (EMO) qeydiyyatda olan mühəndislər tərəfindən hazırlanır.',
+      },
+      {
+        baslik: 'Termal kamera ilə yoxlama',
+        metin: 'Panel və kabellərdə həddindən artıq qızan nöqtələr termal kamera ilə aşkarlanır.',
+      },
+      {
+        baslik: 'Günəş enerjisi (GES)',
+        metin: 'Dam və torpaq üzərində günəş elektrik stansiyalarının layihələndirilməsi, quraşdırılması və dövri texniki xidməti.',
+      },
+    ],
+    rakamlar: [
+      { deger: '14', metin: 'günəş elektrik stansiyası referansı' },
+      { deger: '16', metin: 'transformator yarımstansiyası layihəsi (100–1250 kVA)' },
+      { deger: 'EMO', metin: 'qeydiyyatlı mühəndislər tərəfindən ölçmə və hesabat' },
+    ],
+    galeriBaslik: 'Komandanın tamamladığı işlərdən',
+    gorseller: {
+      araziSalihli: 'Torpaq üzərində GES · Salihli / Manisa · 32.101 kWp · İyun 2025',
+      catiSalihli: 'Dam üzərində GES · Salihli / Manisa · 1.584 kWp · Noyabr 2024',
+      catiTurgutlu: 'Dam üzərində GES · Turgutlu / Manisa · 501,6 kWp · Mart 2025',
+      otelKutahya: 'Otel damında GES · Kütahya · 238,5 kWp · Mart 2023',
+      akaryakit: 'Yanacaqdoldurma məntəqəsinin damında GES · 60,06 kWp · Noyabr 2024',
+      termal: 'Panellərin termal kamera ilə yoxlanması',
+      pano: 'Elektrik panelində ölçmə',
+    },
+    not: 'Fotolar və rəqəmlər tərəfdaş mühəndislik şirkətimizin tamamladığı layihələrdəndir. Məxfilik üçün şirkət və müştəri adları yazılmayıb.',
+    teklifeDon: 'Təklif formasına qayıt',
   },
   bulunamadi: {
     seo: 'Səhifə tapılmadı | CargeWay',

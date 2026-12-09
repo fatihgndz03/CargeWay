@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import KurulumEkibi from '../components/KurulumEkibi';
 import { useSeo } from '../lib/seo';
 import { supabase } from '../lib/supabase';
 import { ILLER } from '../data/iller';
@@ -420,6 +421,7 @@ export default function InstallationPage() {
             )}
           </div>
         </div>
+        <KurulumEkibi formaDon={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
       </main>
       <Footer />
     </div>
