@@ -59,15 +59,53 @@ def yumusak(a, b, x):
     return t * t * (3 - 2 * t)
 
 
+def _egimler(noktalar):
+    """Monoton kübik Hermite (Fritsch–Carlson / PCHIP) teğetleri: aşma (overshoot) yok, düz bölümler düz kalır."""
+    xs = [p[0] for p in noktalar]
+    vs = [p[1] for p in noktalar]
+    n = len(xs)
+    d = [(vs[i + 1] - vs[i]) / (xs[i + 1] - xs[i]) for i in range(n - 1)]
+    m = [0.0] * n
+    m[0], m[-1] = d[0], d[-1]
+    for i in range(1, n - 1):
+        if d[i - 1] * d[i] <= 0:
+            m[i] = 0.0  # yerel tepe / çukur ya da düz bölüm
+        else:
+            h0, h1 = xs[i] - xs[i - 1], xs[i + 1] - xs[i]
+            w1, w2 = 2 * h1 + h0, h1 + 2 * h0
+            m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i])
+    return m
+
+
+_EGIM_ONBELLEK = {}
+
+
 def egri(noktalar, x):
-    """Parçalı doğrusal + yumuşatılmış ara değer: [(x, değer), ...] (x artan)."""
+    """Kontrol noktalarından geçen yumuşak eğri: [(x, değer), ...] (x artan).
+
+    Adım 43: önceden her aralıkta ayrı smoothstep kullanılıyordu; bu, HER kontrol noktasında eğimi sıfıra
+    indiriyordu → alçalan kaput / bel çizgisinde basamak (kaputun ön ortasındaki "dalga"). Artık monoton
+    kübik Hermite: eğim noktalar arasında süreklidir, eğri yine noktalardan geçer ve aşma yapmaz.
+    """
     if x <= noktalar[0][0]:
         return noktalar[0][1]
-    for (x0, v0), (x1, v1) in zip(noktalar, noktalar[1:]):
+    if x >= noktalar[-1][0]:
+        return noktalar[-1][1]
+    anahtar = tuple(noktalar)
+    m = _EGIM_ONBELLEK.get(anahtar)
+    if m is None:
+        m = _EGIM_ONBELLEK[anahtar] = _egimler(noktalar)
+    for i, ((x0, v0), (x1, v1)) in enumerate(zip(noktalar, noktalar[1:])):
         if x <= x1:
-            t = (x - x0) / (x1 - x0)
-            t = t * t * (3 - 2 * t)
-            return v0 + (v1 - v0) * t
+            h = x1 - x0
+            t = (x - x0) / h
+            t2, t3 = t * t, t * t * t
+            return (
+                (2 * t3 - 3 * t2 + 1) * v0
+                + (t3 - 2 * t2 + t) * h * m[i]
+                + (-2 * t3 + 3 * t2) * v1
+                + (t3 - t2) * h * m[i + 1]
+            )
     return noktalar[-1][1]
 
 
@@ -374,9 +412,29 @@ def derz_boslugu(bm):
             v.co.z += DERZ
 
 
+def burun_yumusat(govde, iterasyon=None):
+    """Adım 43: burun ucunda kesitler simetri düzleminde tek çizgiye kapandığı için (kutup) kaputun ön
+    ortasında, ışık şeridinin üstünde küçük bir "V" sıkışması kalıyordu. Alt bölümlemeden sonra yalnızca
+    burun ucundaki köşeler, uca yaklaştıkça artan sayıda Laplace yumuşatmasından geçer (kapılar etkilenmez)."""
+    iterasyon = int(os.environ.get("BURUN_YUMUSAT", 10)) if iterasyon is None else iterasyon
+    if iterasyon <= 0:
+        return
+    bm = bmesh.new()
+    bm.from_mesh(govde.data)
+    for k in range(iterasyon):
+        # Uca yakın bölge daha çok yumuşar: sınır her turda biraz öne kayar (yumuşak geçiş, kenar izi yok)
+        sinir = ON_UC - 0.30 + 0.20 * k / max(iterasyon - 1, 1)
+        vs = [v for v in bm.verts if v.co.x > sinir and v.co.z > 0.38]
+        bmesh.ops.smooth_vert(bm, verts=vs, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bm.to_mesh(govde.data)
+    bm.free()
+    govde.data.update()
+
+
 def kapilari_ayir(govde):
     """Alt bölümleme uygulandıktan sonra bölge katmanına göre 4 kapıyı ayrı nesneye ayırır."""
     uygula(govde)
+    burun_yumusat(govde)
     me = govde.data
     bolge = me.attributes.get("bolge")
     kapilar = {}

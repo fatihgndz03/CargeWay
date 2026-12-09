@@ -56,7 +56,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 40. Blender modeli: kapı derz boşluğu (çizgi değil gerçek aralık) ve ön yüz ayrıntısı (ince, köşelere sarılan ışık şeridi; alt hava girişi paneli; burunda bel / omuz kırışıkları yumuşatıldı).
 - [x] 41. Renk seçenekleri: beş nötr gövde rengi (titanyum gri, beyaz, siyah, lacivert, koyu yeşil — marka imza rengi değil); sahnenin altında düğmeler (dış / iç görünümde), seçim `?renk=` ile adreste; TR/EN/AZ; yalnızca Blender modelinde.
 - [x] 42. İç mekânın Blender gövdesine uyumu: ön cama ve yan duvara ışınla oturan gösterge paneli (trim bandı, yeşil ortam ışığı, orta tünel), kapı döşemeleri (kol dayama, cam kenarı pedi, yeşil ışık çizgisi; önde hoparlör ve çekme kolu), zemin kabine kırpıldı.
-- [ ] 43. Burun kapanmasının yeniden yapılması (kaputun ön ortasındaki hafif dalga).
+- [x] 43. Kaputtaki dalga: silüet eğrileri her kontrol noktasında eğimi sıfırlayan smoothstep yerine monoton kübik (PCHIP) ara değerle; burun ucundaki kutupta kademeli Laplace yumuşatma.
 - [ ] 44. Arka yüz: kalın stop bandı yerine köşelere sarılan ince stop şeridi ve alt difüzör paneli (adım 40'ın arka karşılığı).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
@@ -725,3 +725,13 @@ Ekran: `arac-3d-ekran/2026-12-08-adim41-renkler.webp` (beyaz, siyah, koyu yeşil
 **Boyut:** GLB 0,53 → 0,61 MB (gzip ~0,27 → ~0,33 MB; yalnızca 3D açılınca).
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader, `vite preview`): `/deneme/arac-3d` (dış, "İçeri gir", `?gorunum=parcalar`) ve `/araclar/togg-t10f` — 1366 / 390, konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-09-adim42-ic-mekan-once-sonra.webp` (sol önce, sağ sonra: sürücü koltuğu, açık kapıdan, yolcu koltuğundan sürücü kapısına).
+
+### 2026-12-09 (2) — Adım 43: kaputtaki dalga
+**Tespit:** kaputa yansıma açısından (önden, üstten, çapraz) bakınca kaputu enlemesine kesen iki basamak ve burnun tam ortasında, ışık şeridinin üstünde küçük bir "V" sıkışması görülüyordu (adım 40'ta "kesitlerin simetri düzleminde birleşmesi" sanılmıştı).
+**Kök neden 1 — basamaklar:** `egri()` her iki kontrol noktası arasını ayrı bir smoothstep ile dolduruyordu; smoothstep'in uçlarda eğimi sıfır olduğu için eğri HER kontrol noktasında bir an düzleşiyordu. Alçalan kaputta (`BEL` 1,9 / 2,25 ve `TAVAN` 2,0 / 2,25 noktaları) bu düzlükler yansımada basamak olarak görünüyordu.
+**Çözüm:** `egri()` artık monoton kübik Hermite (Fritsch–Carlson / PCHIP): eğri aynı noktalardan geçer, eğim noktalarda süreklidir, aşma (overshoot) yapmaz; yerel tepe / düz bölümler (ör. tavanın düz kısmı) yine düz kalır. Tüm silüet eğrilerini (HW, TABAN, BEL, TAVAN) etkiler; yan / ön / arka genel görünümler eski modelle yan yana karşılaştırıldı — silüet aynı, tavanın arka inişi biraz daha akıcı.
+**Kök neden 2 — "V":** burun ucunda kesit noktaları simetri düzleminde tek çizgiye kapanıyor (kutup). Kafes yapısını değiştirmek yerine `burun_yumusat()`: alt bölümlemeden sonra yalnızca burun ucundaki köşeler (x > uç − 0,30, z > 0,38) Laplace yumuşatmasından geçer; 10 turda sınır uca doğru kayar (uca yakın köşeler daha çok yumuşar, bölge sınırında iz kalmaz). Işık şeridi ve hava girişi yumuşatılmış yüzeye sonradan ışınla oturduğu için yerinde. `BURUN_YUMUSAT=0` ile kapatılabilir.
+**Denenen:** (1) yalnızca PCHIP → basamaklar gitti, "V" kaldı. (2) PCHIP + 10 tur yumuşatma → "V" gitti; yandan bakışta burun biçimi değişmedi (aynı açıdan karşılaştırıldı). Kafesin uç kapanmasını yeniden kurmak (ör. son istasyonu açık bırakıp kapak) adım 38'de düz levha / çukur verdiği için denenmedi.
+**Boyut:** GLB 0,61 MB (değişmedi).
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): `/deneme/arac-3d`, `?gorunum=parcalar&akis=ac`, `/en/araclar/kia-ev9` — 1366 / 390, konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-09-adim43-kaput-once-sonra.webp` (sol önce, sağ sonra; üstte önden, altta üstten).
