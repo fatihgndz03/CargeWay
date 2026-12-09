@@ -55,7 +55,9 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 39. Blender modeli: yan aynalar (ön kapılara bağlı, gövde renginde kabuk + ayna camı + koyu ayak) ve dört kapıda gömme kapı kolu; kapıyla birlikte açılırlar.
 - [x] 40. Blender modeli: kapı derz boşluğu (çizgi değil gerçek aralık) ve ön yüz ayrıntısı (ince, köşelere sarılan ışık şeridi; alt hava girişi paneli; burunda bel / omuz kırışıkları yumuşatıldı).
 - [x] 41. Renk seçenekleri: beş nötr gövde rengi (titanyum gri, beyaz, siyah, lacivert, koyu yeşil — marka imza rengi değil); sahnenin altında düğmeler (dış / iç görünümde), seçim `?renk=` ile adreste; TR/EN/AZ; yalnızca Blender modelinde.
-- [ ] 42. Blender modelinde ince ayar (kullanıcı geri bildirimine göre): iç mekânın yeni gövdeye uyumu vb.
+- [x] 42. İç mekânın Blender gövdesine uyumu: ön cama ve yan duvara ışınla oturan gösterge paneli (trim bandı, yeşil ortam ışığı, orta tünel), kapı döşemeleri (kol dayama, cam kenarı pedi, yeşil ışık çizgisi; önde hoparlör ve çekme kolu), zemin kabine kırpıldı.
+- [ ] 43. Burun kapanmasının yeniden yapılması (kaputun ön ortasındaki hafif dalga).
+- [ ] 44. Arka yüz: kalın stop bandı yerine köşelere sarılan ince stop şeridi ve alt difüzör paneli (adım 40'ın arka karşılığı).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -708,3 +710,18 @@ Ekran: `arac-3d-ekran/2026-12-08-adim40-on-yuz-derz.webp` (sol önce, orta sonra
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): `/deneme/arac-3d?renk=beyaz|siyah|yesil` 1366, `?renk=lacivert` 390, düğmeyle renk değiştirme (390 deneme sayfası → `?renk=yesil`; 1366 `/en/araclar/kia-ev9` → `?renk=beyaz`), `/az/araclar/togg-t10f` 390, "Parçaları göster" 1366 — konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-08-adim41-renkler.webp` (beyaz, siyah, koyu yeşil; EN düğme satırı; telefon).
 
+### 2026-12-09 — Adım 42: iç mekânın yeni gövdeye uyumu
+**Durum:** SORULAR.md'de yeni yanıt yok (22–38); `veriler/` içinde yeni veri yok.
+**Tespit (önce):** geliştirme sunucusunda sahneye eklenen `window.__arac3d` kancasıyla (yalnızca `import.meta.env.DEV`; üretim paketinde yok — `dist` içinde aratıldı) kamera istenen açıya konup ekran görüntüsü alındı. Blender gövdesinin iç ölçüleri de ışınla ölçüldü:
+- Gösterge panelinin üst ön kenarı (x 1,06, y 1,01) ile ön camın iç yüzü (aynı yükseklikte x ≈ 1,33) arasında ~27 cm boşluk: dışarıdan ön camdan bakınca panel "havada" duruyordu.
+- Kapı iç yüzleri tamamen düz (döşeme rengi tek yüzey); kol dayama, cam kenarı yok.
+- Zemin plakası (x −1,68 … 0,88, ±0,81) arka tekerlek bölgesine giriyordu (orada gövde altı 0,66 m'ye yükseliyor; tekerleğin iç kenarı |z| 0,69).
+- Kabin önde A direklerine doğru daralıyor (x 1,1'de bel hizasında yarım genişlik 0,64): düz kutu panel yanlarda gövdeye girerdi.
+**Yöntem (`arac_modeli.py`):**
+- `gosterge_paneli()`: 11 noktalı yan kesit (`PANEL_KESIT`) kabin genişliğinde 10 istasyona (sol yarı, y 0 … 0,88) yayılır. Her istasyonda ön üst noktalar ön camın iç yüzüne +x ışınla bulunup 2 cm geride durur; her nokta o (x, z) hizasında yan duvara (kapı iç yüzü dahil) ışınla bakılıp 1,2 cm içeri çekilir. Ayna + alt bölümleme (2), trim bandı kenarlarında kırışık. Trim bandı açık gri (`ic-trim`), üst kenarında ince yeşil ortam ışığı (`ic-isik`, #22c55e), altta orta konsola uzanan tünel. Ayrı düğüm `ic-panel`: sitede iç mekân grubuna eklenir, patlatılmış görünümde onunla gizlenir.
+- `kapi_dosemesi()`: parçalar (x, derinlik, z) olarak kurulur, her köşe kapının iç yüzüne yandan ışınla oturtulur → kapı eğimini izler. Kol dayama + altında destek, cam kenarı pedi (bel hizası), yeşil ışık çizgisi; ön kapılarda hoparlör ızgarası ve krom çekme kolu. Kapıya birleşir (kapıyla açılır). Panel, kapı döşemelerinden ÖNCE kurulur (yan duvar ölçüsü döşemeye değil kapı yüzeyine göre).
+**Sitede:** `modelArac.ts` yeni malzemeler (`ic-panel`, `ic-trim`, `ic-isik`); `ic.ts` → `icMekanOlustur({ modelPaneli })`: modelde kutu panel / trim / şerit çizilmez, zemin x −1,02 … 0,95'e kırpılır (arka tekerleğin önü), sürücü göstergesi yeni panelin üst kenarına (y 1,07) alınır. Kodla üretilen yedek araç değişmedi.
+**Denenen:** (1) panel kesitini sabit genişlikte (±0,88) kurmak → A direği bölgesinde panel ucu gövdeden dışarı taşıyordu (yan duvar x 1,1'de 0,64); nokta başına yan duvar ışını ile çözüldü. (2) Paneli kapı döşemelerinden sonra kurmak → kol dayama yan duvar sayıldı, panelin ucu x 0,75–0,84'te içe göçtü; sıra değiştirildi. (3) Çekme kolunu yüzeyden 6–8 cm içeride bağımsız çubuk yapmak → havada asılı duruyordu; yüzeye bitişik, 3,4 cm derinlikte.
+**Boyut:** GLB 0,53 → 0,61 MB (gzip ~0,27 → ~0,33 MB; yalnızca 3D açılınca).
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader, `vite preview`): `/deneme/arac-3d` (dış, "İçeri gir", `?gorunum=parcalar`) ve `/araclar/togg-t10f` — 1366 / 390, konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-09-adim42-ic-mekan-once-sonra.webp` (sol önce, sağ sonra: sürücü koltuğu, açık kapıdan, yolcu koltuğundan sürücü kapısına).

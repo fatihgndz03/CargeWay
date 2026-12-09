@@ -5,7 +5,8 @@
  *
  * GLB'deki düğümler: `govde` (cam ev, tavan, ışık şeritleri dahil), `kapi-{on,arka}-{sol,sag}`,
  * `teker-{on,arka}-{sol,sag}`. Malzemeler adlarına göre burada three.js malzemeleriyle değiştirilir
- * (boya, cam, krom, siyah-parlak, plastik, far, stop, doseme, lastik, jant, disk, jant-koyu, ayna).
+ * (boya, cam, krom, siyah-parlak, plastik, far, stop, doseme, lastik, jant, disk, jant-koyu, ayna,
+ * ic-panel, ic-trim, ic-isik). İç mekânda `ic-panel` (gösterge paneli) ve kapı döşemeleri Blender'dan gelir (adım 42).
  * Ön kapılarda yan ayna, tüm kapılarda gömme kol vardır (adım 39); kapıyla birlikte açılırlar.
  *
  * Dönen yapı kodla üretilen araçla (govde.ts → aracOlustur) aynıdır; sahne ikisiyle de çalışır.
@@ -18,6 +19,7 @@ import {
   Group,
   type Material,
   Mesh,
+  MeshBasicMaterial,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
   type Object3D,
@@ -98,6 +100,10 @@ function malzemeler() {
     jant: new MeshStandardMaterial({ color: 0xb9bfc5, roughness: 0.22, metalness: 1, side: DoubleSide }),
     disk: new MeshStandardMaterial({ color: 0x5c6066, roughness: 0.45, metalness: 1, side: DoubleSide }),
     'jant-koyu': new MeshStandardMaterial({ color: 0x1c1f22, roughness: 0.35, metalness: 0.9, side: DoubleSide }),
+    // İç mekân (adım 42): Blender'daki gösterge paneli ve kapı döşemeleri
+    'ic-panel': new MeshStandardMaterial({ color: 0x15171a, roughness: 0.72, metalness: 0.08, side: DoubleSide }),
+    'ic-trim': new MeshStandardMaterial({ color: 0x4a4f55, roughness: 0.5, metalness: 0.25 }),
+    'ic-isik': new MeshBasicMaterial({ color: 0x22c55e }),
     /** Çamurluk içi astarı */
     astar: new MeshStandardMaterial({ color: 0x0b0b0b, roughness: 0.8, metalness: 0.1, side: DoubleSide }),
   };
@@ -169,8 +175,14 @@ export function modeldenArac(
     };
   });
 
-  // İç mekân (kodla üretilen araçla aynı)
-  const icMekan = icMekanOlustur();
+  // İç mekân: koltuklar, direksiyon, ekran kodla (ic.ts); gösterge paneli Blender'dan (adım 42) —
+  // iç mekân grubuna eklenir ki patlatılmış görünümde onunla birlikte gizlensin. Eski GLB'de yoksa kodla.
+  const panel = model.getObjectByName('ic-panel');
+  const icMekan = icMekanOlustur({ modelPaneli: Boolean(panel) });
+  if (panel) {
+    malzemeAta(panel, mz);
+    icMekan.kok.add(panel);
+  }
   kok.add(icMekan.kok);
 
   // Çamurluk içi: tekerleğin üstünde koyu yarım silindir astar + iç tarafta kapatma diski

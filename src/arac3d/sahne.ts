@@ -1275,6 +1275,11 @@ export function sahneKur(kap: HTMLElement, sec: SahneSecenekleri = {}): Sahne {
     // Üstte uyarı etiketi / sıfırla düğmesi; altta ipucu ve düğmeler; masaüstünde sağda bilgi kartı
     return { sol: 8, sag: yanda && kartAcik ? 344 : 8, ust: yanda ? 50 : 84, alt: yanda ? 56 : 104 };
   };
+  // Yalnızca geliştirme sunucusunda: modeli istenen açıdan incelemek için (Playwright ekran görüntüleri).
+  // Üretim paketinde import.meta.env.DEV false olduğu için bu blok tamamen atılır.
+  if (import.meta.env.DEV) {
+    (window as unknown as Record<string, unknown>).__arac3d = { kamera, kontrol, arac, sahne, isaretle };
+  }
   let oncekiCizildi = false;
   renderer.setAnimationLoop(() => {
     const simdi = performance.now();

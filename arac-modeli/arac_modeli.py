@@ -234,6 +234,10 @@ def malzemeleri_kur():
         "disk": malzeme("disk", (0.35, 0.36, 0.37), metal=1.0, puruz=0.45),
         "doseme": malzeme("doseme", (0.05, 0.052, 0.056), puruz=0.8),
         "ayna": malzeme("ayna", (0.55, 0.58, 0.6), metal=1.0, puruz=0.04),
+        # İç mekân (adım 42): yumuşak dokulu koyu panel, açık gri trim, yeşil (#22c55e) ortam ışığı
+        "ic-panel": malzeme("ic-panel", (0.022, 0.024, 0.027), puruz=0.75),
+        "ic-trim": malzeme("ic-trim", (0.16, 0.17, 0.18), metal=0.1, puruz=0.55),
+        "ic-isik": malzeme("ic-isik", (0.13, 0.77, 0.37), yayma=(0.13, 0.77, 0.37)),
     }
 
 
@@ -606,6 +610,186 @@ def kapiya_ekle(kapi, parcalar):
 
 
 # ---------------------------------------------------------------------------
+# İç mekân: gösterge paneli ve kapı döşemeleri (adım 42)
+# Koltuklar, direksiyon, orta ekran sitede kodla (src/arac3d/ic.ts) üretilir; panel ve kapı döşemeleri
+# gövdenin iç yüzeyine ışınla oturması gerektiği için burada. Panel ayrı düğüm (`ic-panel`, sitede
+# iç mekân grubuna eklenir, patlatılmış görünümde gizlenir); kapı döşemeleri kapıya birleşir.
+# ---------------------------------------------------------------------------
+
+def agac_olustur(*nesneler):
+    bm = bmesh.new()
+    for ob in nesneler:
+        gecici = bmesh.new()
+        gecici.from_mesh(ob.data)
+        gecici.transform(ob.matrix_world)
+        me = bpy.data.meshes.new("gecici")
+        gecici.to_mesh(me)
+        gecici.free()
+        bm.from_mesh(me)
+        bpy.data.meshes.remove(me)
+    agac = BVHTree.FromBMesh(bm)
+    bm.free()
+    return agac
+
+
+def isin(agac, baslangic, yon):
+    konum, _, _, _ = agac.ray_cast(Vector(baslangic), Vector(yon))
+    return konum
+
+
+# Panel kesiti (x, z): aşağıda önden başlayıp sürücüye bakan yüzden yukarı, üstten öne.
+# Arka yüz x ≈ 0,74–0,80: orta ekran (x 0,76) ve sürücü göstergesi (x 0,80) sitede bu yüze oturur.
+PANEL_KESIT = [
+    (1.30, 0.44),  # 0 ön alt (gövde içinde, görünmez)
+    (0.98, 0.44),  # 1 diz altı
+    (0.92, 0.60),  # 2 alt yüz (sürücüye doğru eğik)
+    (0.82, 0.79),  # 3 diz paneli üstü
+    (0.775, 0.845),  # 4 trim alt kenarı
+    (0.76, 0.875),  # 5 trim üst kenarı
+    (0.75, 0.935),  # 6 üst arka yüz
+    (0.80, 0.99),  # 7 üst arka kenar (yuvarlanır)
+    (1.02, 1.012),  # 8 üst yüz
+    (None, 1.0),  # 9 ön cam altına kadar (x ışınla)
+    (None, 0.80),  # 10 ön yüz (cam altında, görünmez)
+]
+
+
+def gosterge_paneli(mz, govde, kapilar):
+    """Kabin genişliğinde, ön camın altına kadar uzanan panel (sol yarı kurulur, aynalanır)."""
+    agac = agac_olustur(govde, *kapilar.values())
+    ys = [0.0, 0.12, 0.24, 0.36, 0.48, 0.58, 0.68, 0.76, 0.83, 0.88]
+    bm = bmesh.new()
+    halkalar = []
+    for y in ys:
+        halka = []
+        for (x, z) in PANEL_KESIT:
+            if x is None:
+                # Ön camın / torpidonun iç yüzeyine 2 cm kala dur
+                h = isin(agac, (0.7, y, z), (1, 0, 0))
+                x = (h.x - 0.02) if h is not None else 1.3
+            # Yan duvar: o (x, z) hizasında kabin bu kadar geniş değilse içeri çek
+            h = isin(agac, (x, 0.0, z), (0, 1, 0))
+            yy = min(y, h.y - 0.012) if h is not None else y
+            halka.append(bm.verts.new((x, yy, z)))
+        halkalar.append(halka)
+    n = len(PANEL_KESIT)
+    yuzler = []
+    for i in range(len(ys) - 1):
+        for j in range(n):
+            f = bm.faces.new((halkalar[i][j], halkalar[i][(j + 1) % n], halkalar[i + 1][(j + 1) % n], halkalar[i + 1][j]))
+            f.material_index = 1 if j == 4 else 0  # 4–5 arası: açık renk trim bandı
+            yuzler.append(f)
+    bm.faces.new(halkalar[-1])  # dış uç kapağı
+    crease = bm.edges.layers.float.new("crease_edge")
+    for i in range(len(ys) - 1):
+        for j, c in ((4, 0.9), (5, 0.9), (1, 1.0), (0, 1.0)):
+            e = bm.edges.get((halkalar[i][j], halkalar[i + 1][j]))
+            if e:
+                e[crease] = c
+    panel = nesne("ic-panel", bm, [mz["ic-panel"], mz["ic-trim"]])
+    ayna = panel.modifiers.new("ayna", "MIRROR")
+    ayna.use_axis = (False, True, False)
+    ayna.use_clip = True
+    ayna.use_mirror_merge = True
+    alt = panel.modifiers.new("alt", "SUBSURF")
+    alt.levels = 2
+    uygula(panel)
+    for p in panel.data.polygons:
+        p.use_smooth = True
+    # İnce yeşil ortam ışığı: trim bandının üst kenarı boyunca
+    bm = bmesh.new()
+    kutu_bm(bm, (0.762, 0.0, 0.873), (0.006, 1.2, 0.006))
+    isik = nesne("ic-isik", bm, [mz["ic-isik"]])
+    # Orta tünel: panelden orta konsola (sitede x ≤ 0,62) uzanan alt gövde
+    bm = bmesh.new()
+    kutu_bm(bm, (0.79, 0.0, 0.53), (0.42, 0.21, 0.2))
+    for v in bm.verts:
+        if v.co.x < 0.7:
+            v.co.z -= 0.03  # arkaya doğru alçalır
+    tunel = nesne("ic-tunel", bm, [mz["ic-panel"]])
+    pah = tunel.modifiers.new("pah", "BEVEL")
+    pah.width = 0.03
+    pah.segments = 4
+    uygula(tunel)
+    for p in tunel.data.polygons:
+        p.use_smooth = True
+    bpy.ops.object.select_all(action="DESELECT")
+    for p in (isik, tunel):
+        p.select_set(True)
+    panel.select_set(True)
+    bpy.context.view_layer.objects.active = panel
+    bpy.ops.object.join()
+    return panel
+
+
+def kapi_dosemesi(mz, kapi, on, sol):
+    """Kapının iç yüzüne oturan döşeme: kol dayama, cam kenarı pedi, yeşil ışık çizgisi, hoparlör, çekme kolu.
+
+    Parçalar (x, derinlik, z) olarak kurulur; her köşe kapının iç yüzeyine yandan gönderilen ışınla
+    oturtulur (y = yüzey − derinlik). Böylece kapının eğimini izler.
+    """
+    isaret = 1 if sol else -1
+    agac = agac_olustur(kapi)
+    x0, x1 = ON_KAPI if on else ARKA_KAPI
+    bel = egri(BEL, (x0 + x1) / 2)
+
+    def oturt(ob):
+        me = ob.data
+        for v in me.vertices:
+            h = isin(agac, (v.co.x, 0.0, v.co.z), (0, isaret, 0))
+            yuzey = h.y if h is not None else isaret * 0.92
+            v.co.y = yuzey - isaret * v.co.y
+        if not sol:
+            bm = bmesh.new()
+            bm.from_mesh(me)
+            bmesh.ops.reverse_faces(bm, faces=bm.faces)
+            bm.to_mesh(me)
+            bm.free()
+        me.update()
+        return ob
+
+    def parca(ad, merkez, boyut, malzeme, pah_genislik=0.0, bolum=1):
+        bm = bmesh.new()
+        kutu_bm(bm, merkez, boyut)
+        if bolum > 1:
+            bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if abs(e.verts[0].co.x - e.verts[1].co.x) > 1e-4], cuts=bolum, use_grid_fill=True)
+        ob = nesne(ad, bm, [malzeme])
+        if pah_genislik:
+            pah = ob.modifiers.new("pah", "BEVEL")
+            pah.width = pah_genislik
+            pah.segments = 3
+            uygula(ob)
+        for p in ob.data.polygons:
+            p.use_smooth = True
+        return ob
+
+    # Derinlik ekseni y (0 = yüzey, + = kabine doğru). Kutular yüzeyin biraz içinden başlar (−0,01).
+    on_bosluk, arka_bosluk = (0.14, 0.09) if on else (0.10, 0.16)
+    xa, xb = x0 + arka_bosluk, x1 - on_bosluk
+    parcalar = [
+        # Kol dayama: yatay ped
+        parca("kol-dayama", ((xa + xb) / 2, 0.03, 0.765), (xb - xa, 0.08, 0.05), mz["ic-trim"], 0.014, 6),
+        # Kol dayamanın altında kapıya inen eğik destek
+        parca("kol-destek", ((xa + xb) / 2, 0.012, 0.71), (xb - xa - 0.04, 0.044, 0.08), mz["doseme"], 0.01, 6),
+        # Cam kenarı pedi (bel hizasının hemen altı)
+        parca("cam-pedi", ((x0 + x1) / 2, 0.012, bel - 0.035), (x1 - x0 - 0.06, 0.044, 0.045), mz["ic-trim"], 0.012, 8),
+        # Yeşil ortam ışığı çizgisi
+        parca("kapi-isik", ((x0 + x1) / 2 + 0.02, 0.002, bel - 0.085), (x1 - x0 - 0.2, 0.012, 0.005), mz["ic-isik"], 0, 8),
+    ]
+    if on:
+        # Hoparlör ızgarası (ön alt köşe) ve çekme kolu (kol dayamanın önünde)
+        bm = bmesh.new()
+        bmesh.ops.create_circle(bm, cap_ends=True, segments=32, radius=0.075)
+        for v in bm.verts:
+            v.co = Vector((x1 - 0.2 + v.co.x, 0.004, 0.52 + v.co.y))
+        parcalar.append(nesne("hoparlor", bm, [mz["plastik"]]))
+        parcalar.append(parca("cekme-kolu", (xb - 0.08, 0.016, 0.85), (0.13, 0.034, 0.026), mz["krom"], 0.008))
+    for p in parcalar:
+        oturt(p)
+    return parcalar
+
+
+# ---------------------------------------------------------------------------
 # Tekerlek
 # ---------------------------------------------------------------------------
 
@@ -725,6 +909,9 @@ def olustur():
         for p in ob.data.polygons:
             if adlar[p.material_index] != "cam" and p.normal.y * isaret < -0.25:
                 p.material_index = adlar.index("doseme")
+    # Gösterge paneli (adım 42): kapı donanımından önce — panel yan duvara kapı döşemesi değil kapı
+    # yüzeyi referans alınarak oturtulsun
+    gosterge_paneli(mz, govde, kapilar)
     # Kapı donanımı (adım 39): ön kapılarda yan ayna, tüm kapılarda gömme kol (arka kenara yakın)
     for ad, ob in kapilar.items():
         sol = ad.endswith("sol")
@@ -732,6 +919,7 @@ def olustur():
         ekler = [kapi_kolu(mz, ob, (ON_KAPI[0] + 0.21) if on else (ARKA_KAPI[0] + 0.24), sol)]
         if on:
             ekler += yan_ayna(mz, ob, sol)
+        ekler += kapi_dosemesi(mz, ob, on, sol)
         kapiya_ekle(ob, ekler)
     tekerler = []
     for x, on in ((ON_AKS, True), (ARKA_AKS, False)):

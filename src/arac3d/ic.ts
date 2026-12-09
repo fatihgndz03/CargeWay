@@ -123,14 +123,25 @@ export type IcMekan = {
   malzemeler: Material[];
 };
 
-export function icMekanOlustur(): IcMekan {
+export type IcSecenekleri = {
+  /**
+   * Blender modeli kendi gösterge panelini (ön cama ve yan duvara oturan `ic-panel`) getirir (adım 42);
+   * o zaman buradaki kutu panel, trim ve ışık şeridi çizilmez, zemin kabine göre kırpılır.
+   */
+  modelPaneli?: boolean;
+};
+
+export function icMekanOlustur(sec: IcSecenekleri = {}): IcMekan {
   const m = icMalzemeler();
   const kok = new Group();
   kok.name = 'ic-mekan';
 
-  // Taban
-  const taban = new Mesh(new BoxGeometry(2.55, 0.06, 1.62), m.zemin);
-  taban.position.set(-0.4, 0.37, 0);
+  // Taban. Blender gövdesinde arka tekerlek bölgesinde gövde altı yükseldiği için uzun zemin
+  // tekerleklere girip gövdenin altından görünüyordu → modelde arka tekerleğin önünden ön tekerleğin arkasına (x −1,02 … 0,95) kırpılır.
+  const taban = sec.modelPaneli
+    ? new Mesh(new BoxGeometry(1.97, 0.06, 1.7), m.zemin)
+    : new Mesh(new BoxGeometry(2.55, 0.06, 1.62), m.zemin);
+  taban.position.set(sec.modelPaneli ? -0.035 : -0.4, 0.37, 0);
   kok.add(taban);
 
   // Ön koltuklar
@@ -177,7 +188,7 @@ export function icMekanOlustur(): IcMekan {
   // Panel önündeki açık renkli trim
   const trim = new Mesh(new BoxGeometry(0.02, 0.04, 1.5), m.panelAcik);
   trim.position.set(0.76, 0.84, 0);
-  kok.add(panelAlt, panelUst, serit, trim);
+  if (!sec.modelPaneli) kok.add(panelAlt, panelUst, serit, trim);
 
   // Orta ekran (yüzü sürücüye/yolcuya dönük, hafif arkaya yatık)
   const ekranDoku = ekranDokusu();
@@ -194,7 +205,9 @@ export function icMekanOlustur(): IcMekan {
 
   // Sürücü göstergesi (direksiyonun arkasında küçük koyu ekran)
   const gosterge = new Mesh(new BoxGeometry(0.02, 0.07, 0.24), m.panelAcik);
-  gosterge.position.set(0.8, 1.04, -KOLTUK.z);
+  // Modelde panelin üst arka kenarı yuvarlak ve biraz yüksek: gösterge kenarın üstüne oturur
+  if (sec.modelPaneli) gosterge.position.set(0.79, 1.07, -KOLTUK.z);
+  else gosterge.position.set(0.8, 1.04, -KOLTUK.z);
   gosterge.rotation.z = -0.2;
   kok.add(gosterge);
 
