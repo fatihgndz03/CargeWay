@@ -285,6 +285,9 @@ def malzemeleri_kur():
         "koltuk-orta": malzeme("koltuk-orta", (0.055, 0.058, 0.064), puruz=0.92),
         # Ekran yüzleri (adım 49): sitede tuval dokusuyla değiştirilir; önizlemede koyu, hafif parlayan cam
         "ekran-yuz": malzeme("ekran-yuz", (0.02, 0.04, 0.035), puruz=0.1, yayma=(0.02, 0.12, 0.06)),
+        # Tavan döşemesi (adım 50): mat koyu gri kumaş; tavan lambası sıcak beyaz
+        "tavan": malzeme("tavan", (0.07, 0.075, 0.08), puruz=0.95),
+        "tavan-lamba": malzeme("tavan-lamba", (0.9, 0.85, 0.78), yayma=(1.0, 0.92, 0.8)),
         "gosterge-yuz": malzeme("gosterge-yuz", (0.02, 0.04, 0.035), puruz=0.1, yayma=(0.02, 0.12, 0.06)),
     }
 
@@ -1246,6 +1249,150 @@ def ekranlar(mz):
 
 
 # ---------------------------------------------------------------------------
+# Tavan döşemesi ve B direği kaplaması (adım 50)
+# ---------------------------------------------------------------------------
+# İçeriden bakınca tavan, gövdenin parlak siyah tavan yüzeyinin iç tarafıydı (tavan lambası onu beyaz
+# yansıtıyordu); B direğinin iç yüzü de çıplak gövdeydi. Döşeme ve kaplama gövdeye ışınla oturtulur.
+TAVAN_X = (-0.70, 0.38)  # ön / arka camın tavana birleştiği yerler (ışınla ölçüldü: aradaki tavan cam değil)
+TAVAN_Y = 0.60
+TAVAN_BOSLUK = 0.018  # döşemenin tavanın altındaki mesafesi
+
+
+def tavan_dosemesi(mz, agac):
+    """Tavanın altında ince kumaş döşeme (kenarlarda aşağı kıvrılır) + tavan lambası."""
+    nx, ny = 24, 10
+    bm = bmesh.new()
+    izgara = []
+    for i in range(nx + 1):
+        tx = i / nx
+        x = TAVAN_X[0] + (TAVAN_X[1] - TAVAN_X[0]) * tx
+        satir = []
+        for j in range(ny + 1):
+            ty = j / ny
+            # Köşeler yuvarlak: uçlarda genişlik azalır
+            kose = 1 - 0.07 * (1 - math.sin(math.pi * tx)) ** 4
+            y = TAVAN_Y * kose * ty
+            h = isin(agac, (x, y, 1.0), (0, 0, 1))
+            z = (h.z if h is not None else 1.55) - TAVAN_BOSLUK
+            # Kenar (son satır / uç sütunlar) 2 cm aşağı kıvrılır: tavanla arası görünmesin
+            if j == ny or i in (0, nx):
+                z -= 0.02
+            satir.append(bm.verts.new((x, y, z)))
+        izgara.append(satir)
+    for i in range(nx):
+        for j in range(ny):
+            bm.faces.new((izgara[i][j], izgara[i + 1][j], izgara[i + 1][j + 1], izgara[i][j + 1]))
+    ob = nesne("tavan-doseme", bm, [mz["tavan"]])
+    for f in ob.data.polygons:
+        f.use_smooth = True
+    ayna = ob.modifiers.new("ayna", "MIRROR")
+    ayna.use_axis = (False, True, False)
+    ayna.use_mirror_merge = True
+    ayna.merge_threshold = 0.001
+    uygula(ob)
+    # Normaller aşağı (kabine) baksın
+    for p in ob.data.polygons:
+        if p.normal.z > 0:
+            p.flip()
+    # Tavan lambası: sitedeki nokta ışığın (three.js x −0,35) hizasında, köşeleri yuvarlak ince panel
+    h = isin(agac, (-0.35, 0.0, 1.0), (0, 0, 1))
+    zl = (h.z if h is not None else 1.57) - TAVAN_BOSLUK - 0.004
+    bm = bmesh.new()
+    halka = [bm.verts.new((-0.35 + a, b, zl)) for (a, b) in _yuvarlak_dikdortgen(0.11, 0.22, 0.025)]
+    bm.faces.new(halka[::-1])
+    cerceve = [bm.verts.new((-0.35 + a, b, zl + 0.003)) for (a, b) in _yuvarlak_dikdortgen(0.13, 0.24, 0.03)]
+    for k in range(len(halka)):
+        f = bm.faces.new((cerceve[k], cerceve[(k + 1) % len(halka)], halka[(k + 1) % len(halka)], halka[k]))
+        f.material_index = 1
+    lamba = nesne("tavan-lamba", bm, [mz["tavan-lamba"], mz["ic-trim"]])
+    for p in lamba.data.polygons:
+        if p.normal.z > 0:
+            p.flip()
+    return [ob, lamba]
+
+
+def b_diregi(mz, agac, sol=True):
+    """B direğinin iç kaplaması: direğe ışınla oturan, aşağıda genişleyen panel + emniyet kemeri."""
+    isaret = 1 if sol else -1
+    zs = [0.98, 1.08, 1.18, 1.28, 1.38, 1.48, 1.56]
+    bm = bmesh.new()
+    on_k, arka_k = [], []
+    for z in zs:
+        h = isin(agac, (0.006, 0.0, z), (0, isaret, 0))
+        yy = (abs(h.y) if h is not None else 0.7) - 0.022
+        t = (z - zs[0]) / (zs[-1] - zs[0])
+        yarim = 0.085 - 0.022 * t  # aşağıda geniş, yukarıda dar
+        for liste, dx in ((on_k, yarim), (arka_k, -yarim)):
+            liste.append((0.006 + dx, yy, z))
+    # Panel: iç yüz (kabine bakan) + kenarlarda gövdeye doğru 2 cm dönüş
+    ic_on = [bm.verts.new((x, isaret * y, z)) for (x, y, z) in on_k]
+    ic_arka = [bm.verts.new((x, isaret * y, z)) for (x, y, z) in arka_k]
+    dis_on = [bm.verts.new((x + 0.004, isaret * (y + 0.024), z)) for (x, y, z) in on_k]
+    dis_arka = [bm.verts.new((x - 0.004, isaret * (y + 0.024), z)) for (x, y, z) in arka_k]
+    for k in range(len(zs) - 1):
+        bm.faces.new((ic_arka[k], ic_on[k], ic_on[k + 1], ic_arka[k + 1]))
+        bm.faces.new((ic_on[k], dis_on[k], dis_on[k + 1], ic_on[k + 1]))
+        bm.faces.new((dis_arka[k], ic_arka[k], ic_arka[k + 1], dis_arka[k + 1]))
+    bm.faces.new((ic_on[0], ic_arka[0], dis_arka[0], dis_on[0]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    panel = nesne(f"b-diregi-{'sol' if sol else 'sag'}", bm, [mz["ic-panel"]])
+    for f in panel.data.polygons:
+        f.use_smooth = True
+    # Normaller kabine (−isaret y) baksın
+    for f in panel.data.polygons:
+        if f.normal.y * isaret > 0.5:
+            f.flip()
+    parcalar = [panel]
+    # Emniyet kemeri: üstte trim çerçeveli ayarlanabilir bağlantı, aşağı inen koyu kemer kayışı
+    def yuz(z, dy=0.0):
+        h = isin(agac, (0.006, 0.0, z), (0, isaret, 0))
+        return (abs(h.y) if h is not None else 0.7) - 0.022 - dy
+    bm = bmesh.new()
+    z0, z1 = 1.33, 1.39
+    kutu = []
+    for z in (z0, z1):
+        y = yuz(z, 0.006)
+        for dx in (-0.016, 0.016):
+            kutu.append((0.006 + dx, isaret * y, z))
+    for z in (z0, z1):
+        y = yuz(z, -0.001)
+        for dx in (-0.019, 0.019):
+            kutu.append((0.006 + dx, isaret * y, z))
+    vs = [bm.verts.new(c) for c in kutu]
+    for f in ((0, 1, 3, 2), (4, 0, 2, 6), (1, 5, 7, 3), (0, 4, 5, 1), (2, 3, 7, 6)):
+        bm.faces.new([vs[k] for k in f])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    baglanti = nesne("kemer-baglanti", bm, [mz["plastik"]])
+    for f in baglanti.data.polygons:
+        if f.normal.y * isaret > 0.5:
+            f.flip()
+    parcalar.append(baglanti)
+    bm = bmesh.new()
+    kz = [1.35, 1.25, 1.15, 1.05, 0.96]
+    sol_k, sag_k = [], []
+    for z in kz:
+        y = yuz(z, 0.009)
+        sol_k.append(bm.verts.new((0.006 - 0.022, isaret * y, z)))
+        sag_k.append(bm.verts.new((0.006 + 0.022, isaret * y, z)))
+    for k in range(len(kz) - 1):
+        bm.faces.new((sol_k[k], sag_k[k], sag_k[k + 1], sol_k[k + 1]))
+    kemer = nesne("kemer", bm, [mz["koltuk-orta"]])
+    kal = kemer.modifiers.new("kal", "SOLIDIFY")
+    kal.thickness = 0.0025
+    uygula(kemer)
+    parcalar.append(kemer)
+    return parcalar
+
+
+def tavan_ve_direkler(mz, govde):
+    agac = agac_olustur(govde)
+    parcalar = tavan_dosemesi(mz, agac)
+    for sol in (True, False):
+        parcalar += b_diregi(mz, agac, sol)
+    return _birlestir(parcalar, "ic-tavan")
+
+
+# ---------------------------------------------------------------------------
 # Direksiyon (adım 47)
 # ---------------------------------------------------------------------------
 # Sitedeki iç mekânla aynı yer (src/arac3d/ic.ts): merkez three.js (0,55, 0,96, −0,37) → Blender
@@ -1583,6 +1730,7 @@ def olustur():
     direksiyon(mz)
     orta_konsol(mz)
     ekranlar(mz)
+    tavan_ve_direkler(mz, govde)
     # Kapı donanımı (adım 39): ön kapılarda yan ayna, tüm kapılarda gömme kol (arka kenara yakın)
     for ad, ob in kapilar.items():
         sol = ad.endswith("sol")

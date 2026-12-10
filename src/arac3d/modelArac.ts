@@ -110,6 +110,9 @@ function malzemeler() {
     'ic-panel': new MeshStandardMaterial({ color: 0x15171a, roughness: 0.72, metalness: 0.08, side: DoubleSide }),
     'ic-trim': new MeshStandardMaterial({ color: 0x4a4f55, roughness: 0.5, metalness: 0.25 }),
     'ic-isik': new MeshBasicMaterial({ color: 0x22c55e }),
+    // Tavan döşemesi (adım 50): mat kumaş; tavan lambası sıcak beyaz panel
+    tavan: new MeshStandardMaterial({ color: 0x2c2f33, roughness: 0.96, metalness: 0, side: DoubleSide }),
+    'tavan-lamba': new MeshBasicMaterial({ color: 0xfff1dc }),
     /** Çamurluk içi astarı */
     astar: new MeshStandardMaterial({ color: 0x0b0b0b, roughness: 0.8, metalness: 0.1, side: DoubleSide }),
   };
@@ -181,7 +184,7 @@ export function modeldenArac(
     };
   });
 
-  // İç mekân: gösterge paneli (adım 42), koltuklar (46), direksiyon (47), orta konsol (48), ekranlar (49) Blender'dan —
+  // İç mekân: gösterge paneli (adım 42), koltuklar (46), direksiyon (47), orta konsol (48), ekranlar (49), tavan döşemesi ve B direkleri (50) Blender'dan —
   // iç mekân grubuna eklenir ki patlatılmış görünümde onunla birlikte gizlensin. Eski GLB'de yoksa kodla.
   const panel = model.getObjectByName('ic-panel');
   // Koltuklar da Blender'dan (adım 46); eski GLB'de yoksa kodla
@@ -192,6 +195,8 @@ export function modeldenArac(
   const konsol = model.getObjectByName('ic-konsol');
   // Orta ekran ve sürücü göstergesi de Blender'dan (adım 49); yüzlerine ic.ts'teki tuval dokuları bağlanır
   const ekran = model.getObjectByName('ic-ekran');
+  // Tavan döşemesi, tavan lambası, B direği kaplamaları ve emniyet kemerleri (adım 50)
+  const tavan = model.getObjectByName('ic-tavan');
   const icMekan = icMekanOlustur({
     modelPaneli: Boolean(panel),
     modelKoltuklari: Boolean(koltuk),
@@ -200,7 +205,7 @@ export function modeldenArac(
     modelEkrani: Boolean(ekran),
   });
   const icMz = { ...mz, ...icMekan.ekranYuzleri } as ModelMalzemeleri;
-  for (const n of [panel, koltuk, direksiyon, konsol, ekran]) {
+  for (const n of [panel, koltuk, direksiyon, konsol, ekran, tavan]) {
     if (!n) continue;
     malzemeAta(n, icMz);
     icMekan.kok.add(n);

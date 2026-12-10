@@ -34,7 +34,8 @@ GORUNUM=0,1,2,3,4 python3 arac-modeli/arac_modeli.py --onizleme /tmp/onizleme --
 | `ic-direksiyon` | Direksiyon: D biçimli simit, üç kol, logosuz göbek, kolon kapağı (adım 47) |
 | `ic-konsol` | Orta konsol: yumuşak gövde, iki bardaklık (boolean oyuk), telefon yuvası + yeşil ışık çizgisi, dikişli kol dayama (adım 48) |
 | `ic-ekran` | Orta ekran + sürücü göstergesi: ince gövde, parlak siyah çerçeve, UV'li yüz (`ekran-yuz`, `gosterge-yuz` — sitede tuval dokusu), koyu ayaklar (adım 49) |
+| `ic-tavan` | Tavan döşemesi (kenarları kıvrık), tavan lambası, B direği iç kaplamaları + emniyet kemerleri (adım 50) |
 | `kaliper-{on,arka}-{sol,sag}` | Fren kaliperi; tekerlekle aynı merkezde, dönmez (adım 45) |
 
-Malzeme adları (`boya`, `cam`, `krom`, `siyah-parlak`, `plastik`, `far`, `stop`, `doseme`, `lastik`, `jant`, `jant-ic`, `disk`, `jant-koyu`, `kaliper`, `ayna`, `koltuk`, `koltuk-orta`, `ekran-yuz`, `gosterge-yuz`)
+Malzeme adları (`boya`, `cam`, `krom`, `siyah-parlak`, `plastik`, `far`, `stop`, `doseme`, `lastik`, `jant`, `jant-ic`, `disk`, `jant-koyu`, `kaliper`, `ayna`, `koltuk`, `koltuk-orta`, `ekran-yuz`, `gosterge-yuz`, `tavan`, `tavan-lamba`)
 sitede `src/arac3d/modelArac.ts` içinde three.js malzemeleriyle değiştirilir.

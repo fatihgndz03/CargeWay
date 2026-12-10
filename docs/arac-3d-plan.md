@@ -63,7 +63,8 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 47. Direksiyon Blender'da: altı düzleşen simit (elips tutuş kesiti, yanlarda kalınlaşır), pahlı üç kol (çanak), logosuz göbek yastığı + ince trim halkası, kolon kapağı; tek düğüm `ic-direksiyon`.
 - [x] 48. Orta konsol Blender'da: panelin altından kol dayamaya uzanan yumuşak gövde (yan trim bandı), boolean ile oyulmuş iki bardaklık (trim halka, kauçuk taban), sığ telefon yuvası + ön kenarında yeşil ışık çizgisi, dikişli iki tonlu kol dayama yastığı; panelin eski orta tüneli kaldırıldı; tek düğüm `ic-konsol`.
 - [x] 49. Orta ekran ve sürücü göstergesi Blender'da: ince, köşeleri yuvarlak, kenarı pahlı ekran gövdesi, parlak siyah çerçeve, UV'li ekran yüzü (`ekran-yuz`, `gosterge-yuz`; sitede tuval dokusu, yazı / rakam yok), panele oturan koyu ayaklar; gösterge direksiyon simidinin üstünden görünecek yükseklikte; tek düğüm `ic-ekran`.
-- [ ] 50. Blender modelinde ince ayar (kullanıcı geri bildirimine göre; ör. B direği iç kaplaması, tavan döşemesi).
+- [x] 50. Tavan döşemesi ve B direği: tavanın altına ışınla oturan, kenarları aşağı kıvrılan mat kumaş döşeme (`tavan`), sitedeki tavan ışığı hizasında küçük tavan lambası (`tavan-lamba`), B direklerinde aşağıda genişleyen iç kaplama + emniyet kemeri bağlantısı ve kayışı; tek düğüm `ic-tavan`.
+- [ ] 51. Blender modelinde ince ayar (kullanıcı geri bildirimine göre; ör. C direği / arka raf, açık renk iç mekân seçeneği — soru 40).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -819,3 +820,16 @@ Ekran: `arac-3d-ekran/2026-12-10-adim48-konsol-once-sonra.webp` (sol önce, sağ
 **Boyut:** GLB 0,76 → 0,76 MB (gzip 410 → 418 kB).
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): geliştirme sunucusunda sürücü, yolcu, ekran yakın planı ve gösterge bakışları; `vite preview` ile `/deneme/arac-3d` (dış, "İçeri gir", `?gorunum=parcalar&akis=dc`) ve `/en/araclar/kia-ev9` — 1366 / 390, konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-10-adim49-ekranlar-once-sonra.webp` (sol önce, sağ sonra; üstte sürücü bakışı, altta yolcu koltuğundan).
+
+### 2026-12-10 (3) — Adım 50: tavan döşemesi ve B direği
+**Tespit (önce):** içeriden tavana bakınca gövdenin parlak siyah tavan yüzeyinin iç tarafı görünüyordu; sitedeki tavan ışığı (nokta ışık, three.js y 1,42) onu geniş, bembeyaz bir leke olarak yansıtıyordu. B direğinin iç yüzü çıplak gövdeydi (kapılar arasında ince gri şerit).
+**Ölçüm:** gövdeye yukarı ışın: tavan x −0,70 … 0,38 arasında cam değil (öndeki / arkadaki camlar bu sınırlarda başlıyor), |y| ≈ 0,62'ye kadar; B direği x −0,05 … 0,06 (kapı kenarları), iç yüz y 0,68 (üst) … 0,78 (bel).
+**Yöntem (`arac_modeli.py` → `tavan_dosemesi()`, `b_diregi()`, `tavan_ve_direkler()`):**
+- **Döşeme:** 24 × 10 ızgara, her köşe tavanın 1,8 cm altına ışınla; uçlarda köşeler yuvarlanır, kenar sırası 2 cm aşağı kıvrılır (tavanla arası görünmez); aynalanır, normaller kabine. Malzeme `tavan`: mat koyu gri kumaş (sitede DoubleSide, pürüz 0,96).
+- **Tavan lambası:** sitedeki ışığın hizasında (x −0,35) 11 × 22 cm köşeleri yuvarlak panel (`tavan-lamba`, sitede sıcak beyaz MeshBasic) + ince trim çerçeve.
+- **B direği:** 7 yükseklikte direğin iç yüzüne ışınla 2,2 cm içeride, aşağıda 17 cm yukarıda 12,6 cm genişliğinde panel; kenarları gövdeye doğru döner (`ic-panel`). Üstte küçük koyu kemer bağlantısı, aşağı inen 4,4 cm genişliğinde kayış (`koltuk-orta`, koyu panelde okunsun diye bir ton açık).
+**Sitede:** `modelArac.ts` → yeni malzemeler `tavan`, `tavan-lamba`; `ic-tavan` iç mekân grubuna (patlatılmış görünümde gizli). Kodla üretilen yedek araç değişmedi.
+**Denenen:** (1) lamba 16 × 30 cm → tavanın büyük kısmını kaplayan "tavan lambası paneli" gibi duruyordu → 11 × 22 cm. (2) kemer bağlantısı açık gri `ic-trim`, kayış koyu `koltuk` → bağlantı büyük açık bir dikdörtgen gibi göze batıyordu, kayış görünmüyordu → bağlantı küçük ve koyu (`plastik`), kayış bir ton açık.
+**Boyut:** GLB 0,76 → 0,77 MB (gzip 418 → 424 kB).
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): geliştirme sunucusunda tavan, B direği (iki açı), arka sıra bakışları önce / sonra; `vite preview` ile `/deneme/arac-3d` (dış, "İçeri gir", `?gorunum=parcalar&akis=surus`) ve `/az/araclar/togg-t10f` — 1366 / 390, konsol hatası 0, yatay taşma 0; dış görünüşte döşeme camdan görünmüyor / taşmıyor.
+Ekran: `arac-3d-ekran/2026-12-10-adim50-tavan-direk-once-sonra.webp` (sol önce, sağ sonra; üstte B direği, altta arka sıradan tavan).
