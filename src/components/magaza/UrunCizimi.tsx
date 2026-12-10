@@ -30,6 +30,32 @@ export default function UrunCizimi({ urun, className = '' }: { urun: MagazaUrunu
       </svg>
     );
   }
+  if (urun.kategori === 'inverter') {
+    // Markasız inverter: yassı kutu, soğutma kanatları, küçük ekran, altta kablo girişleri
+    return (
+      <svg viewBox="0 0 200 160" className={className} role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id={`inv-${urun.slug}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#e5e7eb" />
+            <stop offset="1" stopColor="#b8bec5" />
+          </linearGradient>
+        </defs>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <rect key={i} x={136} y={30 + i * 15} width="10" height="9" rx="2" fill="#6b7280" />
+        ))}
+        <rect x="46" y="18" width="94" height="118" rx="10" fill={`url(#inv-${urun.slug})`} />
+        <rect x="70" y="40" width="46" height="22" rx="4" fill="#0b0f14" />
+        <rect x="76" y="48" width="20" height="5" rx="2.5" fill="#22c55e" />
+        <circle cx="93" cy="82" r="3" fill="#22c55e" />
+        <circle cx="83" cy="82" r="3" fill="#9ca3af" />
+        <circle cx="103" cy="82" r="3" fill="#9ca3af" />
+        {[62, 78, 94, 110].map((x) => (
+          <rect key={x} x={x} y="136" width="8" height="12" rx="2" fill="#1f2937" />
+        ))}
+        <path d="M18 34 l10 -10 M14 46 h12 M18 58 l10 10" stroke="#fbbf24" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
+      </svg>
+    );
+  }
   const kablolu = urun.baglanti === 'kablolu';
   return (
     <svg viewBox="0 0 200 160" className={className} role="img" aria-hidden="true">

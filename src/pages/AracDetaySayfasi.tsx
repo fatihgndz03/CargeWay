@@ -1,0 +1,178 @@
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/DilLink';
+import { ArrowLeft, ExternalLink, Info, PlugZap, Sun } from 'lucide-react';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import UrunKarti from '../components/magaza/UrunKarti';
+import { KURULUM_YOLU } from '../components/InstallCta';
+import { useSeo } from '../lib/seo';
+import { bicim, useDil, useT } from '../i18n';
+import { ARAC_DETAYLARI, aracAdi, aracBul, markaAdi } from '../data/aracDetaylari';
+import { ARAC_GORSELLERI } from '../data/aracGorselleri';
+import { MAGAZA_URUNLERI } from '../data/magaza';
+import { aracAcMaks, aracaUygunUniteler, TEK_FAZ_SINIRI_KW } from '../lib/uyum';
+import NotFoundPage from './NotFound';
+
+/**
+ * /araclar/:slug — araç sayfası (kullanıcı kararı, 10 Aralık 2026: ağırlık araç modelleri ve şarj üniteleri).
+ * Üretici kaynaklı teknik bilgiler + aracın AC şarj sınırına göre mağazadaki uygun şarj üniteleri + teklif.
+ * 3D görünüm yok (3D çalışması PR #5'te bekliyor).
+ */
+export default function AracDetaySayfasi() {
+  const { slug } = useParams();
+  const arac = aracBul(slug);
+  const t = useT();
+  const dil = useDil();
+  const d = t.aracDetay;
+  const a = t.araclarSayfa;
+  const ad = arac ? aracAdi(arac) : '';
+  useSeo(arac ? bicim(d.seoBaslik, { arac: ad }) : t.bulunamadi.baslik, arac ? bicim(d.seoAciklama, { arac: ad }) : undefined);
+  if (!arac) return <NotFoundPage />;
+
+  const sayi = (n: number) => n.toLocaleString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
+  const tarih = (s: string) =>
+    s.length === 7
+      ? new Date(`${s}-01`).toLocaleDateString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR', { year: 'numeric', month: 'long' })
+      : new Date(s).toLocaleDateString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
+
+  const satirlar: [string, string][] = [];
+  if (arac.bataryaKwh)
+    satirlar.push([a.batarya, `${sayi(arac.bataryaKwh)} kWh${arac.bataryaTuru ? ` (${a[arac.bataryaTuru]})` : ''}`]);
+  if (arac.acKw?.length) satirlar.push([a.acSarj, `${arac.acKw.map(sayi).join(' / ')} kW`]);
+  if (arac.dcKw) satirlar.push([a.dcSarj, `${sayi(arac.dcKw)} kW`]);
+  if (arac.cekis) satirlar.push([a.cekis, a.cekisler[arac.cekis]]);
+  if (arac.motorSayisi) satirlar.push([a.motor, String(arac.motorSayisi)]);
+  if (arac.soket) satirlar.push([a.soket, arac.soket]);
+
+  const ac = aracAcMaks(arac);
+  const uygun = ac !== undefined ? aracaUygunUniteler(MAGAZA_URUNLERI, arac) : MAGAZA_URUNLERI.filter((u) => u.kategori === 'wallbox');
+  const gunesVar = uygun.some((u) => u.gunes);
+  const kwMetni = ac !== undefined ? `${sayi(ac)} kW` : '';
+  const teklifYolu = `${KURULUM_YOLU}?urun=${encodeURIComponent(bicim(d.teklifNotu, { arac: ad }))}`;
+  const gorsel = ARAC_GORSELLERI[Math.max(0, ARAC_DETAYLARI.indexOf(arac)) % ARAC_GORSELLERI.length];
+
+  return (
+    <div className="bg-black min-h-screen flex flex-col">
+      <Header />
+      <main className="flex-1 pt-28 pb-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Link to="/araclar" className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-green-400">
+            <ArrowLeft className="w-4 h-4" /> {d.geri}
+          </Link>
+
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2 items-start">
+            <div className="min-w-0">
+              <div className="relative overflow-hidden rounded-3xl border border-gray-800">
+                <img src={gorsel} alt="" className="aspect-[16/9] w-full object-cover" />
+                <span className="absolute left-3 top-3 rounded-md bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-green-400">
+                  {a.temsili}
+                </span>
+              </div>
+              <p className="mt-2 text-xs text-gray-500">{a.temsiliNot}</p>
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold uppercase tracking-wider text-green-400">
+                {markaAdi(arac.marka)} · {d.ust}
+              </p>
+              <h1 className="mt-2 text-3xl sm:text-4xl font-black text-white leading-tight">{arac.gorunenModel ?? arac.model}</h1>
+
+              <h2 className="mt-8 text-xl font-bold text-white">{d.bilgiler}</h2>
+              <p className="mt-1 text-sm text-gray-400">{d.bilgiAciklama}</p>
+              {satirlar.length > 0 ? (
+                <dl className="mt-3 divide-y divide-gray-800 rounded-2xl border border-gray-800 bg-gray-950">
+                  {satirlar.map(([k, v]) => (
+                    <div key={k} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-4 py-2.5 text-sm">
+                      <dt className="text-gray-400">{k}</dt>
+                      <dd className="font-semibold text-white">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <p className="mt-3 text-sm text-gray-500">{a.bilgiYok}</p>
+              )}
+
+              {arac.notlar && arac.notlar.length > 0 && (
+                <>
+                  <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-gray-400">{d.notlar}</h3>
+                  <ul className="mt-2 space-y-1.5 text-sm text-gray-300 list-disc pl-5">
+                    {arac.notlar.map((n) => (
+                      <li key={n.tr}>{n[dil]}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
+              <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-gray-400">{d.kaynaklar}</h3>
+              <ul className="mt-2 space-y-2 text-sm">
+                {arac.kaynaklar.map((k) => (
+                  <li key={k.url}>
+                    <a
+                      href={k.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-start gap-1.5 text-green-400 hover:underline break-words"
+                    >
+                      <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                      <span className="min-w-0">{k.ad}</span>
+                    </a>
+                    <span className="block pl-5 text-xs text-gray-500">
+                      {k.tarih ? `${d.belgeTarihi}: ${tarih(k.tarih)} · ` : ''}
+                      {d.erisim}: {tarih(k.erisim)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8">
+                <Link
+                  to={teklifYolu}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-green-500 hover:bg-green-400 text-black font-bold"
+                >
+                  <PlugZap className="w-4 h-4" /> {d.teklif}
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Bu araca uygun şarj üniteleri */}
+          <section className="mt-16">
+            <h2 className="text-2xl font-bold text-white">{d.uygunUniteler}</h2>
+            <div className="mt-3 max-w-3xl space-y-2 text-sm text-gray-300">
+              {ac !== undefined ? (
+                <>
+                  <p>{bicim(d.oneri, { kw: kwMetni })}</p>
+                  <p className="flex gap-2 text-gray-400">
+                    <Info className="w-4 h-4 shrink-0 mt-0.5 text-green-400" />
+                    {ac > TEK_FAZ_SINIRI_KW + 1e-9 ? bicim(d.ucFaz, { kw: kwMetni }) : d.tekFaz}
+                  </p>
+                </>
+              ) : (
+                <p>{d.acYok}</p>
+              )}
+              {gunesVar && (
+                <p className="flex gap-2 text-gray-400">
+                  <Sun className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
+                  <span>
+                    {d.gunesNotu}{' '}
+                    <Link to="/gunes-enerjisi" className="text-green-400 hover:underline">
+                      {t.magaza.gesSayfasi}
+                    </Link>
+                  </span>
+                </p>
+              )}
+            </div>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {uygun.map((u) => (
+                <UrunKarti key={u.slug} urun={u} />
+              ))}
+            </div>
+            <Link to="/urunler" className="mt-4 inline-flex items-center gap-1.5 text-sm text-green-400 hover:underline">
+              {d.tumUniteler}
+            </Link>
+          </section>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}

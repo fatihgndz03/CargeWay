@@ -82,7 +82,8 @@ export default function InstallationPage() {
   const [arama] = useSearchParams();
   const [not, setNot] = useState(() => (arama.get('urun') ?? '').slice(0, 300));
   const [yukYonetimi, setYukYonetimi] = useState(false);
-  const [gesIlgi, setGesIlgi] = useState(false);
+  // /gunes-enerjisi sayfasından ?ges=1 ile gelinirse GES ilgisi işaretli başlar
+  const [gesIlgi, setGesIlgi] = useState(() => arama.get('ges') === '1');
   const [kvkk, setKvkk] = useState(false);
   const [paylasim, setPaylasim] = useState(false);
   const [hataMesaji, setHataMesaji] = useState('');

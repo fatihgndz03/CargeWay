@@ -26,6 +26,8 @@ const ProductDetailPage = lazy(() => import('./pages/ProductDetail'));
 const InstallationPage = lazy(() => import('./pages/Installation'));
 const PartnerPage = lazy(() => import('./pages/Partner'));
 const VehiclesPage = lazy(() => import('./pages/Vehicles'));
+const AracDetaySayfasi = lazy(() => import('./pages/AracDetaySayfasi'));
+const GunesEnerjisiSayfasi = lazy(() => import('./pages/GunesEnerjisi'));
 const NotFoundPage = lazy(() => import('./pages/NotFound'));
 const KvkkPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.KvkkPage })));
 const PrivacyPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.PrivacyPage })));
@@ -120,6 +122,8 @@ function DilSayfalari({ dil }: { dil: Dil }) {
             <Route path="sarj-haritasi" element={<MapRoute />} />
             <Route path="istasyon/:slug" element={<StationDetailPage />} />
             <Route path="araclar" element={<VehiclesPage />} />
+            <Route path="araclar/:slug" element={<AracDetaySayfasi />} />
+            <Route path="gunes-enerjisi" element={<GunesEnerjisiSayfasi />} />
             <Route path="sarj-unitesi-kurulumu" element={<InstallationPage />} />
             <Route path="is-ortagi-ol" element={<PartnerPage />} />
             <Route path="rehber" element={<GuidesIndexPage />} />

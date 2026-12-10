@@ -27,9 +27,10 @@ export default function Footer() {
     [
       a.platform,
       [
-        { label: a.urunler, to: '/urunler' },
-        { label: a.kurulum, to: '/sarj-unitesi-kurulumu' },
         { label: a.araclar, to: '/araclar' },
+        { label: a.urunler, to: '/urunler' },
+        { label: a.gunes, to: '/gunes-enerjisi' },
+        { label: a.kurulum, to: '/sarj-unitesi-kurulumu' },
         { label: a.harita, to: '/sarj-haritasi' },
         ...(dil === 'tr'
           ? [

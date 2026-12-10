@@ -1,5 +1,5 @@
 import { Link } from '../DilLink';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sun } from 'lucide-react';
 import { useDil, useT } from '../../i18n';
 import { MAGAZA_SATIS_ACIK, type MagazaUrunu } from '../../data/magaza';
 import UrunCizimi from './UrunCizimi';
@@ -28,6 +28,11 @@ export default function UrunKarti({ urun }: { urun: MagazaUrunu }) {
               {e}
             </li>
           ))}
+          {urun.gunes && (
+            <li className="inline-flex items-center gap-1 rounded-md border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-xs text-amber-200">
+              <Sun className="h-3 w-3" /> {m.gunesEtiket}
+            </li>
+          )}
         </ul>
         <p className="mt-4 text-sm font-semibold text-gray-400">
           {satilabilir ? `${urun.fiyat!.tl.toLocaleString('tr-TR')} TL` : m.fiyatYok}

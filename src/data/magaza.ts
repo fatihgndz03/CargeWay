@@ -13,7 +13,7 @@
 import type { Dil } from '../i18n';
 
 export type Ceviri = Record<Dil, string>;
-export type MagazaKategori = 'wallbox' | 'kablo';
+export type MagazaKategori = 'wallbox' | 'kablo' | 'inverter';
 
 /** Online satış (sepet + ödeme) açık mı? Ödeme sağlayıcısı, fiyatlar ve yasal metinler gelene kadar kapalı. */
 export const MAGAZA_SATIS_ACIK = false;
@@ -26,7 +26,8 @@ export interface MagazaUrunu {
   /** Desteklenen güç değerleri (kW). Kaynakta kW yoksa boş. */
   gucKw?: number[];
   faz?: '1' | '3' | '1/3';
-  baglanti: 'soketli' | 'kablolu' | 'ikisi';
+  /** Şarj ünitesinin bağlantısı (inverterde yok) */
+  baglanti?: 'soketli' | 'kablolu' | 'ikisi';
   /** Kablo uzunluğu (m), metin olarak ("5", "5 / 7") */
   kabloM?: string;
   ip?: string;
@@ -48,12 +49,24 @@ export interface MagazaUrunu {
   /** Kaynaktaki notlar / belirsizlikler (üç dilde) */
   notlar?: Ceviri[];
   kaynak: { url: string; tur: 'urunSayfasi' | 'veriSayfasi'; erisim: string };
+  /**
+   * Güneş enerjisiyle (GES fazlası) şarj — YALNIZCA üreticinin kaynağında açıkça yazıyorsa (10 Aralık 2026).
+   * Not: özelliğin adı ve gereken ek donanım (sayaç, inverter, enerji yöneticisi) kaynaktaki gibi.
+   */
+  gunes?: { not: Ceviri; kaynakUrl: string };
+  /** İnverter: en yüksek verim (kaynaktaki biçimde, ör. "%98,6") */
+  verim?: string;
+  /** İnverter: MPPT sayısı */
+  mppt?: number;
+  /** İnverter: bağlanabilen bataryalar (kaynaktaki adlarıyla) */
+  batarya?: string;
   /** Kullanıcının verdiği tarihli fiyat (TL, KDV dahil) — şimdilik hiçbiri yok */
   fiyat?: { tl: number; tarih: string };
   one?: boolean;
 }
 
 const ERISIM = '2026-12-09';
+const ERISIM2 = '2026-12-10';
 
 export const MAGAZA_URUNLERI: MagazaUrunu[] = [
   {
@@ -83,7 +96,11 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
         az: 'Soketli və kabelli, 7,4 / 11 / 22 kW variantları var; Ethernet "ağıllı" variantlarda standartdır.',
       },
     ],
-    kaynak: { url: 'https://statik.vestel.com.tr/webfiles/20292743_k.pdf', tur: 'veriSayfasi', erisim: ERISIM },
+    kaynak: {
+      url: 'https://statik.vestel.com.tr/webfiles/20292743_k.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM,
+    },
     one: true,
   },
   {
@@ -144,6 +161,14 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
         az: '7,4 kW bir faza; 11 / 22 kW üç faza. Statik və dinamik yük idarəetməsi, günəş enerjisi ilə şarj (şərtləri mənbədə aydın deyil).',
       },
     ],
+    gunes: {
+      not: {
+        tr: 'Güneşle şarj (eski adı Eco-Smart): "Eco" modu güneş fazlasını şebekeyle karıştırır, "Full green" yalnızca güneşle şarj eder. Wallbox\'ın sattığı enerji sayacı gerekir; inverter kurulumcu tarafından "Export" ayarına alınmalıdır. Full green tek fazda yaklaşık 1,4 kW, üç fazda yaklaşık 4,1 kW fazla olduğunda başlar.',
+        en: 'Solar charging (formerly Eco-Smart): "Eco" mode blends solar surplus with grid power, "Full green" charges on solar only. Requires an energy meter sold by Wallbox; the installer must set the inverter to "Export". Full green starts at roughly 1.4 kW surplus on single phase and roughly 4.1 kW on three phase.',
+        az: 'Günəşlə şarj (köhnə adı Eco-Smart): "Eco" rejimi günəş artığını şəbəkə ilə qarışdırır, "Full green" yalnız günəşlə şarj edir. Wallbox-un satdığı enerji sayğacı lazımdır; inverter quraşdırıcı tərəfindən "Export" rejiminə qoyulmalıdır. Full green bir fazada təxminən 1,4 kW, üç fazada təxminən 4,1 kW artıq olduqda başlayır.',
+      },
+      kaynakUrl: 'https://support.wallbox.com/na/knowledge-base/how-to-activate-and-use-eco-smart',
+    },
     kaynak: {
       url: 'https://support.wallbox.com/wp-content/uploads/ht_kb/2025/06/Wallbox_Datasheet_PulsarPlus_Tethered_EN_b.pdf',
       tur: 'veriSayfasi',
@@ -168,6 +193,14 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     yukYonetimi: 'opsiyonel',
     olculer: '204 × 313 × 143 mm',
     agirlik: '2,5 kg',
+    gunes: {
+      not: {
+        tr: 'Veri sayfasında opsiyonel özellik olarak "solar charging" var. Wallbox\'a göre güneşle şarj uyumlu bir enerji sayacıyla çalışır.',
+        en: 'The datasheet lists "solar charging" as an optional feature. According to Wallbox, solar charging works with a compatible energy meter.',
+        az: 'Məlumat vərəqində opsional xüsusiyyət kimi "solar charging" var. Wallbox-a görə günəşlə şarj uyğun enerji sayğacı ilə işləyir.',
+      },
+      kaynakUrl: 'https://wallbox.com/media/landings/ecosmart-inbound/EN_INT_20221007_Eco-Smart_Pamphlet_A5_EN.pdf',
+    },
     kaynak: {
       url: 'https://support.wallbox.com/wp-content/uploads/ht_kb/2025/06/Wallbox_Datasheet_PulsarPlusSocket_EN_b.pdf',
       tur: 'veriSayfasi',
@@ -198,6 +231,14 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
         az: 'Bir fazalı və üç fazalı ayrı modellərdir. Dinamik yük idarəetməsi xarici sayğac tələb edir.',
       },
     ],
+    gunes: {
+      not: {
+        tr: 'Wallbox\'a göre "solar-ready": Wallbox enerji sayacıyla birlikte güneşle şarja uyumlu (veri sayfası: harici sayaç gerekir).',
+        en: 'According to Wallbox it is "solar-ready": compatible with solar charging when paired with a Wallbox power meter (datasheet: requires an external meter).',
+        az: 'Wallbox-a görə "solar-ready"dir: Wallbox enerji sayğacı ilə birlikdə günəşlə şarja uyğundur (məlumat vərəqi: xarici sayğac lazımdır).',
+      },
+      kaynakUrl: 'https://support.wallbox.com/en/knowledge-base/pulsar-max-products-overview/',
+    },
     kaynak: {
       url: 'https://support.wallbox.com/wp-content/uploads/ht_kb/2025/06/Wallbox_Datasheet_PulsarMax_Tethered_Socket_EN_b.pdf',
       tur: 'veriSayfasi',
@@ -221,7 +262,7 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     rfid: true,
     notlar: [
       {
-        tr: 'İşyeri / otopark tipi. Üretici sayfasına göre satış 31.03.2027\'de sona eriyor.',
+        tr: "İşyeri / otopark tipi. Üretici sayfasına göre satış 31.03.2027'de sona eriyor.",
         en: 'Workplace / car park type. According to the manufacturer, sales end on 31.03.2027.',
         az: 'İş yeri / dayanacaq tipi. İstehsalçıya görə satış 31.03.2027-də başa çatır.',
       },
@@ -251,11 +292,19 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     agirlik: '6,8 kg',
     notlar: [
       {
-        tr: 'Kaynak cihaz için kW değeri vermiyor; akım kurulumda 32 A\'e kadar ayarlanır. Tek faz 230 V ya da üç faz 400 V.',
+        tr: "Kaynak cihaz için kW değeri vermiyor; akım kurulumda 32 A'e kadar ayarlanır. Tek faz 230 V ya da üç faz 400 V.",
         en: 'The source gives no kW rating; current is set up to 32 A during installation. Single phase 230 V or three phase 400 V.',
         az: 'Mənbə cihaz üçün kW dəyəri vermir; cərəyan quraşdırmada 32 A-ə qədər tənzimlənir. Bir faza 230 V və ya üç faza 400 V.',
       },
     ],
+    gunes: {
+      not: {
+        tr: 'Tesla "Charge on Solar": fazla güneş enerjisiyle şarj; Tesla Powerwall 2 veya 3 şart. Tesla\'nın sayfaları araç uyumluluğu konusunda farklı şeyler söylüyor ve özelliğin Türkiye\'de kullanılabilirliği yazmıyor — kurulumdan önce doğrulanmalı.',
+        en: 'Tesla "Charge on Solar": charging with excess solar energy; a Tesla Powerwall 2 or 3 is required. Tesla\'s pages differ on vehicle compatibility and do not state availability in Türkiye — verify before installation.',
+        az: 'Tesla "Charge on Solar": artıq günəş enerjisi ilə şarj; Tesla Powerwall 2 və ya 3 şərtdir. Tesla-nın səhifələri avtomobil uyğunluğu barədə fərqli şeylər deyir və xüsusiyyətin Türkiyədə istifadəsi yazılmayıb — quraşdırmadan əvvəl yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://www.tesla.com/en_ca/support/charging/wall-connector/rate-plan-charging',
+    },
     kaynak: {
       url: 'https://energylibrary.tesla.com/docs/Public/Charging/WallConnector/Gen3/Install/3PT2/MID/en-us/GUID-E64AD189-C626-4201-9E0B-8B430EF4F6DB.html',
       tur: 'veriSayfasi',
@@ -284,7 +333,7 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     garanti: { tr: '5 yıl', en: '5 years', az: '5 il' },
     notlar: [
       {
-        tr: 'Güç ayarlanabilir: tek faz 1,4–7,4 kW, üç faz 4,1–22 kW. Türkiye\'de satışı doğrulanmadı.',
+        tr: "Güç ayarlanabilir: tek faz 1,4–7,4 kW, üç faz 4,1–22 kW. Türkiye'de satışı doğrulanmadı.",
         en: 'Adjustable power: single phase 1.4–7.4 kW, three phase 4.1–22 kW. Availability in Türkiye not verified.',
         az: 'Güc tənzimlənir: bir faza 1,4–7,4 kW, üç faza 4,1–22 kW. Türkiyədə satışı təsdiqlənməyib.',
       },
@@ -315,12 +364,24 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     agirlik: '1,6 kg',
     notlar: [
       {
-        tr: '22 kW yalnızca üç faz TN şebekede. Türkiye\'de satışı doğrulanmadı.',
+        tr: "22 kW yalnızca üç faz TN şebekede. Türkiye'de satışı doğrulanmadı.",
         en: '22 kW only on three-phase TN networks. Availability in Türkiye not verified.',
         az: '22 kW yalnız üç fazalı TN şəbəkəsində. Türkiyədə satışı təsdiqlənməyib.',
       },
     ],
-    kaynak: { url: 'https://help.zaptec.com/hc/article_attachments/36068564256401', tur: 'veriSayfasi', erisim: ERISIM },
+    gunes: {
+      not: {
+        tr: 'Zaptec: güneş sistemleriyle entegrasyon ve tek / üç faz geçişi destekleniyor. Adlandırılmış bir güneş modu yok; şarj akımı güneş üretimine göre dinamik yük dengeleme ya da OCPP 1.6J ile ayarlanıyor (bunu yapan enerji yöneticisi ayrıca gerekir).',
+        en: 'Zaptec: integration with solar systems and 1-to-3 phase switching are supported. There is no named solar mode; the charging current is adjusted to solar output via dynamic load balancing or OCPP 1.6J (an energy manager doing this is needed separately).',
+        az: 'Zaptec: günəş sistemləri ilə inteqrasiya və bir / üç faza keçidi dəstəklənir. Adlandırılmış günəş rejimi yoxdur; şarj cərəyanı günəş istehsalına görə dinamik yük balanslaşdırması və ya OCPP 1.6J ilə tənzimlənir (bunu edən enerji idarəedicisi ayrıca lazımdır).',
+      },
+      kaynakUrl: 'https://docs.zaptec.com/docs/solar-integration-and-zaptec',
+    },
+    kaynak: {
+      url: 'https://help.zaptec.com/hc/article_attachments/36068564256401',
+      tur: 'veriSayfasi',
+      erisim: ERISIM,
+    },
   },
   {
     slug: 'schneider-evlink-kablo-5m',
@@ -367,6 +428,241 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       erisim: ERISIM,
     },
   },
+  // 10 Aralık 2026: güneş enerjisi (GES) entegre şarj üniteleri ve hibrit inverterler — yalnızca üretici kaynakları.
+  {
+    slug: 'sma-echarger-22',
+    kategori: 'wallbox',
+    marka: 'SMA',
+    model: 'eCharger 22',
+    gucKw: [22],
+    faz: '1/3',
+    baglanti: 'soketli',
+    ip: 'IP54',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    rfid: true,
+    olculer: '270 × 495 × 190 mm',
+    agirlik: '5,0 kg',
+    garanti: {
+      tr: '5 yıl',
+      en: '5 years',
+      az: '5 il',
+    },
+    notlar: [
+      {
+        tr: 'Güç 1,38–22 kW arasında ayarlanabilir (en fazla 32 A); şifreyle sınırlanabilir (ör. 11 kW). Tip 2 soket; şarj kablosu opsiyonel (5 / 7,5 / 10 m). OCPP 1.6 JSON veri sayfasında "hazırlanıyor" (sonraki yazılım güncellemesi).',
+        en: 'Power adjustable from 1.38 to 22 kW (max 32 A); can be capped with a password (e.g. 11 kW). Type 2 socket; charging cable optional (5 / 7.5 / 10 m). OCPP 1.6 JSON is "in preparation" in the datasheet (next software update).',
+        az: 'Güc 1,38–22 kW arasında tənzimlənir (ən çox 32 A); şifrə ilə məhdudlaşdırıla bilər (məs. 11 kW). Tip 2 soket; şarj kabeli opsionaldır (5 / 7,5 / 10 m). OCPP 1.6 JSON məlumat vərəqində "hazırlanır" (növbəti proqram yeniləməsi).',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'SMA Sunny Home Manager 2.0 ile akıllı şarj modları; otomatik faz geçişiyle tek fazda da güneş fazlasıyla şarj.',
+        en: 'Intelligent charging modes with the SMA Sunny Home Manager 2.0; automatic phase switching allows single-phase solar surplus charging.',
+        az: 'SMA Sunny Home Manager 2.0 ilə ağıllı şarj rejimləri; avtomatik faza keçidi ilə bir fazada da günəş artığı ilə şarj.',
+      },
+      kaynakUrl: 'https://files.sma.de/downloads/eCharger-DS-en-20.pdf',
+    },
+    kaynak: {
+      url: 'https://files.sma.de/downloads/eCharger-DS-en-20.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM2,
+    },
+  },
+  {
+    slug: 'huawei-scharger',
+    kategori: 'wallbox',
+    marka: 'Huawei',
+    model: 'SCharger-7KS-S0 / 22KT-S0',
+    gucKw: [7.4, 22],
+    faz: '1/3',
+    baglanti: 'soketli',
+    ip: 'IP54',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    bluetooth: true,
+    ocpp: '1.6',
+    rfid: true,
+    olculer: '335 × 180 × 145 mm',
+    agirlik: '3 / 3,1 kg',
+    notlar: [
+      {
+        tr: '7KS tek faz (1,4–7,4 kW), 22KT üç faz (1,4–22 kW; tek fazla da şarj edebilir). Tip 2 soket. Yalnızca konut kullanımı için; OCPP ile ticari faturalama desteklenmiyor. Kaçak akım: Tip A (30 mA) + dahili DC 6 mA algılama.',
+        en: '7KS single phase (1.4–7.4 kW), 22KT three phase (1.4–22 kW; can also charge on one phase). Type 2 socket. For residential use only; commercial billing via OCPP is not supported. Residual current: Type A (30 mA) + integrated DC 6 mA detection.',
+        az: '7KS bir faza (1,4–7,4 kW), 22KT üç faza (1,4–22 kW; bir faza ilə də şarj edə bilər). Tip 2 soket. Yalnız yaşayış istifadəsi üçün; OCPP ilə kommersiya hesablaşması dəstəklənmir. Sızma cərəyanı: Tip A (30 mA) + daxili DC 6 mA aşkarlama.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: '"PV Power Preferred" (güneş öncelikli) şarj modu. Huawei inverter / sayaç şartı kaynakta yazmıyor; kurulumda doğrulanmalı.',
+        en: '"PV Power Preferred" charging mode. The source does not state whether a Huawei inverter / meter is required; verify at installation.',
+        az: '"PV Power Preferred" (günəş prioritetli) şarj rejimi. Huawei inverter / sayğac şərti mənbədə yazılmayıb; quraşdırmada yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://solar.huawei.com/en/products/SCharger-7KS-S0-22KT-S0/specs/',
+    },
+    kaynak: {
+      url: 'https://solar.huawei.com/en/products/SCharger-7KS-S0-22KT-S0/specs/',
+      tur: 'urunSayfasi',
+      erisim: ERISIM2,
+    },
+  },
+  {
+    slug: 'goodwe-hca-g3',
+    kategori: 'wallbox',
+    marka: 'GoodWe',
+    model: 'HCA G3',
+    gucKw: [7, 11, 22],
+    faz: '1/3',
+    baglanti: 'ikisi',
+    kabloM: '7,5',
+    ip: 'IP65 (soketli: IP54)',
+    ik: 'IK09',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    lte: true,
+    bluetooth: true,
+    ocpp: '1.6J',
+    rfid: true,
+    olculer: '235 × 360 × 110 mm',
+    agirlik: '6,0–7,0 kg (kablolu), 3,5–4,0 kg (soketli)',
+    notlar: [
+      {
+        tr: '7 kW tek faz (32 A), 11 kW üç faz (16 A), 22 kW üç faz (32 A). 4G için SIM kart dahil değil. Kaçak akım: AC 30 mA + DC 6 mA.',
+        en: '7 kW single phase (32 A), 11 kW three phase (16 A), 22 kW three phase (32 A). SIM card for 4G not included. Residual current: AC 30 mA + DC 6 mA.',
+        az: '7 kW bir faza (32 A), 11 kW üç faza (16 A), 22 kW üç faza (32 A). 4G üçün SIM kart daxil deyil. Sızma cərəyanı: AC 30 mA + DC 6 mA.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: '"PV Priority" ve "PV + BAT" modları; tek / üç faz geçişi entegre. Akıllı enerji özellikleri için GoodWe EzManager3000 enerji yöneticisi gerekir.',
+        en: '"PV Priority" and "PV + BAT" modes; integrated 1/3-phase switching. The GoodWe EzManager3000 energy manager is required for smart energy features.',
+        az: '"PV Priority" və "PV + BAT" rejimləri; bir / üç faza keçidi inteqrasiya olunub. Ağıllı enerji funksiyaları üçün GoodWe EzManager3000 enerji idarəedicisi lazımdır.',
+      },
+      kaynakUrl: 'https://en.goodwe.com/hca-g3',
+    },
+    kaynak: {
+      url: 'https://en.goodwe.com/Skippower/downloadFileF?id=4832&mid=60',
+      tur: 'veriSayfasi',
+      erisim: ERISIM2,
+    },
+  },
+  {
+    slug: 'huawei-sun2000-ktl-m1',
+    kategori: 'inverter',
+    marka: 'Huawei',
+    model: 'SUN2000-3–10KTL-M1',
+    gucKw: [3, 4, 5, 6, 8, 10],
+    faz: '3',
+    verim: '%98,2 – %98,6',
+    mppt: 2,
+    batarya: 'Huawei LUNA2000-5/10/15-S0, LUNA2000-7/14/21-S1',
+    ip: 'IP65',
+    olculer: '525 × 470 × 146,5 mm',
+    agirlik: '17 kg',
+    notlar: [
+      {
+        tr: 'Üç fazlı ev tipi hibrit inverter serisi. En yüksek verim modele göre: 3 kW %98,2 · 4 kW %98,3 · 5 kW %98,4 · 6 / 8 / 10 kW %98,6. Garanti üretici sayfasında yazmıyor.',
+        en: 'Three-phase residential hybrid inverter series. Max efficiency by model: 3 kW 98.2% · 4 kW 98.3% · 5 kW 98.4% · 6 / 8 / 10 kW 98.6%. Warranty is not stated on the manufacturer page.',
+        az: 'Üç fazalı ev tipli hibrid inverter seriyası. Ən yüksək səmərəlilik modelə görə: 3 kW %98,2 · 4 kW %98,3 · 5 kW %98,4 · 6 / 8 / 10 kW %98,6. Zəmanət istehsalçı səhifəsində yazılmayıb.',
+      },
+    ],
+    kaynak: {
+      url: 'https://solar.huawei.com/en/products/sun2000-3-4-5-6-8-10ktl-m1/specs/',
+      tur: 'urunSayfasi',
+      erisim: ERISIM2,
+    },
+  },
+  {
+    slug: 'fronius-symo-gen24-plus',
+    kategori: 'inverter',
+    marka: 'Fronius',
+    model: 'Symo GEN24 10.0 Plus',
+    gucKw: [10],
+    faz: '3',
+    verim: '%98,2',
+    mppt: 2,
+    batarya: 'Fronius Reserva / Reserva Pro, BYD Battery-Box HVS/HVM, HVS+/HVM+, LG FLEX',
+    ip: 'IP66',
+    olculer: '529 × 595 × 180 mm',
+    agirlik: '23,38 kg',
+    notlar: [
+      {
+        tr: "Değerler serinin 10.0 Plus modeline ait; seride 3.0 / 4.0 / 5.0 / 6.0 / 8.0 / 10.0 Plus ve 12.0 Plus SC var (diğerlerinin değerleri burada yok). Avrupa verimi (ηEU) %97,9. Fronius'un Türkiye'de resmi sitesi ve İstanbul ofisi var.",
+        en: "Values are for the series' 10.0 Plus; the series also has 3.0 / 4.0 / 5.0 / 6.0 / 8.0 / 10.0 Plus and 12.0 Plus SC (their values are not listed here). European efficiency (ηEU) 97.9%. Fronius has an official Türkiye website and an Istanbul office.",
+        az: 'Dəyərlər seriyanın 10.0 Plus modelinə aiddir; seriyada 3.0 / 4.0 / 5.0 / 6.0 / 8.0 / 10.0 Plus və 12.0 Plus SC var (digərlərinin dəyərləri burada yoxdur). Avropa səmərəliliyi (ηEU) %97,9. Fronius-un Türkiyədə rəsmi saytı və İstanbul ofisi var.',
+      },
+    ],
+    kaynak: {
+      url: 'https://www.fronius.com/en/help-center/solar-energy/products/solar-inverters/gen24/symo-gen24-plus/fronius-symo-gen24-10-0-plus',
+      tur: 'urunSayfasi',
+      erisim: ERISIM2,
+    },
+  },
+  {
+    slug: 'sma-sunny-tripower-smart-energy',
+    kategori: 'inverter',
+    marka: 'SMA',
+    model: 'Sunny Tripower Smart Energy',
+    gucKw: [5, 6, 8, 10],
+    faz: '3',
+    verim: '%98,1 – %98,2',
+    mppt: 2,
+    batarya: 'SMA onaylı yüksek voltaj Li-ion bataryalar (tek batarya)',
+    ip: 'IP65',
+    olculer: '500 × 598 × 173 mm',
+    agirlik: '30 kg',
+    garanti: {
+      tr: '5 yıl (koşullu 5 yıl ücretsiz uzatma)',
+      en: '5 years (free 5-year extension on conditions)',
+      az: '5 il (şərtlə 5 il pulsuz uzadılma)',
+    },
+    notlar: [
+      {
+        tr: "STP5.0 / 6.0 / 8.0 / 10.0-3SE-40. Elektrikli araçla akıllı kullanım için SMA Sunny Home Manager 2.0 gerekir. Uyumlu bataryalar SMA'nın onaylı batarya listesinde.",
+        en: "STP5.0 / 6.0 / 8.0 / 10.0-3SE-40. The SMA Sunny Home Manager 2.0 is required for smart use with an electric car. Compatible batteries are on SMA's approved battery list.",
+        az: 'STP5.0 / 6.0 / 8.0 / 10.0-3SE-40. Elektrik avtomobili ilə ağıllı istifadə üçün SMA Sunny Home Manager 2.0 lazımdır. Uyğun batareyalar SMA-nın təsdiqlənmiş batareya siyahısındadır.',
+      },
+    ],
+    kaynak: {
+      url: 'https://files.sma.de/downloads/STPxx-3SE-40-DS-en-20.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM2,
+    },
+  },
+  {
+    slug: 'goodwe-et-plus',
+    kategori: 'inverter',
+    marka: 'GoodWe',
+    model: 'ET PLUS+ (16A)',
+    gucKw: [5, 6.5, 8, 10],
+    faz: '3',
+    verim: '%98,0 – %98,2',
+    mppt: 2,
+    batarya: 'Li-ion, 180–600 V (GoodWe batarya listesi)',
+    ip: 'IP66',
+    olculer: '415 × 516 × 180 mm',
+    agirlik: '24 kg',
+    notlar: [
+      {
+        tr: "GW5KN / 6.5KN / 8KN / 10KN-ET. En yüksek verim: 5 / 6,5 kW %98,0 · 8 / 10 kW %98,2. Garanti veri sayfasında yazmıyor. GoodWe'nin İzmir'de Türkiye ofisi var.",
+        en: 'GW5KN / 6.5KN / 8KN / 10KN-ET. Max efficiency: 5 / 6.5 kW 98.0% · 8 / 10 kW 98.2%. Warranty is not stated in the datasheet. GoodWe has a Türkiye office in Izmir.',
+        az: 'GW5KN / 6.5KN / 8KN / 10KN-ET. Ən yüksək səmərəlilik: 5 / 6,5 kW %98,0 · 8 / 10 kW %98,2. Zəmanət məlumat vərəqində yazılmayıb. GoodWe-nin İzmirdə Türkiyə ofisi var.',
+      },
+    ],
+    kaynak: {
+      url: 'https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_ET%20PLUS+%20(16A)_Datasheet-EN.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM2,
+    },
+  },
 ];
+
+/** Güneş enerjisiyle şarj bilgisi kaynakta olan şarj üniteleri */
+export const gunesUyumluMu = (u: MagazaUrunu) => Boolean(u.gunes);
 
 export const magazaUrunuBul = (slug: string | undefined) => MAGAZA_URUNLERI.find((u) => u.slug === slug);

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from '../components/DilLink';
-import { BookOpen, CheckCircle2, Info } from 'lucide-react';
+import { BookOpen, CheckCircle2, Info, Sun } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import InstallCta from '../components/InstallCta';
@@ -20,11 +20,15 @@ export default function ProductsPage() {
   const dil = useDil();
   const m = t.magaza;
   useSeo(m.seoBaslik, m.seoAciklama);
-  const [secili, setSecili] = useState<MagazaKategori | 'tumu'>('tumu');
-  const urunler = MAGAZA_URUNLERI.filter((u) => secili === 'tumu' || u.kategori === secili);
-  const sekmeler: { slug: MagazaKategori | 'tumu'; ad: string }[] = [
+  const [secili, setSecili] = useState<MagazaKategori | 'tumu' | 'gunes'>('tumu');
+  const urunler = MAGAZA_URUNLERI.filter(
+    (u) => secili === 'tumu' || (secili === 'gunes' ? Boolean(u.gunes) : u.kategori === secili),
+  );
+  const sekmeler: { slug: MagazaKategori | 'tumu' | 'gunes'; ad: string }[] = [
     { slug: 'tumu', ad: m.tumu },
     { slug: 'wallbox', ad: m.kategoriler.wallbox },
+    { slug: 'gunes', ad: m.gunesSekme },
+    { slug: 'inverter', ad: m.kategoriler.inverter },
     { slug: 'kablo', ad: m.kategoriler.kablo },
   ];
 
@@ -63,6 +67,17 @@ export default function ProductsPage() {
             ))}
           </div>
 
+          {(secili === 'gunes' || secili === 'inverter') && (
+            <p className="mt-5 flex gap-2 text-sm text-gray-400 max-w-3xl">
+              <Sun className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
+              <span>
+                {secili === 'inverter' ? m.inverterNotu : t.gunes.unitelerAciklama}{' '}
+                <Link to="/gunes-enerjisi" className="text-green-400 hover:underline">
+                  {m.gesSayfasi}
+                </Link>
+              </span>
+            </p>
+          )}
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {urunler.map((u) => (
               <UrunKarti key={u.slug} urun={u} />

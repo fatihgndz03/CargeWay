@@ -8,12 +8,13 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const t = useT();
   const dil = useDil();
-  // Kullanıcı kararı (9 Aralık 2026): site ürün satışına odaklı → Ürünler ve Kurulum önde ve üç dilde.
-  // Haberler ve rehberler Türkiye'ye özel, yalnızca Türkçe.
+  // Kullanıcı kararı (10 Aralık 2026): ağırlık araç modelleri, şarj üniteleri ve güneş enerjisi (GES) →
+  // menüde bu sırayla önde; diğer öğeler kalır. Haberler ve rehberler Türkiye'ye özel, yalnızca Türkçe.
   const navItems = [
-    { label: t.ust.urunler, href: '/urunler' },
-    { label: t.ust.kurulum, href: '/sarj-unitesi-kurulumu' },
     { label: t.ust.araclar, href: '/araclar' },
+    { label: t.ust.urunler, href: '/urunler' },
+    { label: t.ust.gunes, href: '/gunes-enerjisi' },
+    { label: t.ust.kurulum, href: '/sarj-unitesi-kurulumu' },
     { label: t.ust.harita, href: '/sarj-haritasi' },
     ...(dil === 'tr'
       ? [
@@ -37,13 +38,13 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-1">
             {navItems.map((item) => (
               !item.href.includes('#') ? (
                 <Link
                   key={item.label}
                   to={item.href}
-                  className="px-4 py-2 text-sm text-gray-400 hover:text-green-400 hover:bg-green-500/10 rounded-lg transition-all duration-200 font-medium"
+                  className="px-3 py-2 text-sm whitespace-nowrap text-gray-400 hover:text-green-400 hover:bg-green-500/10 rounded-lg transition-all duration-200 font-medium"
                 >
                   {item.label}
                 </Link>
@@ -51,7 +52,7 @@ export default function Header() {
                 <a
                   key={item.label}
                   href={hashHref(item.href)}
-                  className="px-4 py-2 text-sm text-gray-400 hover:text-green-400 hover:bg-green-500/10 rounded-lg transition-all duration-200 font-medium"
+                  className="px-3 py-2 text-sm whitespace-nowrap text-gray-400 hover:text-green-400 hover:bg-green-500/10 rounded-lg transition-all duration-200 font-medium"
                 >
                   {item.label}
                 </a>
@@ -59,11 +60,11 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-3">
             <DilSecici />
             <Link
               to="/sarj-haritasi"
-              className="px-5 py-2 bg-green-500 hover:bg-green-400 text-black text-sm font-semibold rounded-lg transition-all duration-200 shadow-lg shadow-green-500/20 hover:shadow-green-400/30"
+              className="px-5 py-2 whitespace-nowrap bg-green-500 hover:bg-green-400 text-black text-sm font-semibold rounded-lg transition-all duration-200 shadow-lg shadow-green-500/20 hover:shadow-green-400/30"
             >
               {t.ortak.haritayiAc}
             </Link>
@@ -71,7 +72,7 @@ export default function Header() {
 
           <button
             aria-label={menuOpen ? t.ust.menuKapat : t.ust.menuAc}
-            className="md:hidden text-gray-400 hover:text-white transition-colors"
+            className="xl:hidden text-gray-400 hover:text-white transition-colors"
             onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -80,7 +81,7 @@ export default function Header() {
       </div>
 
       {menuOpen && (
-        <div className="md:hidden bg-black border-t border-green-500/20 px-4 py-4 space-y-1">
+        <div className="xl:hidden bg-black border-t border-green-500/20 px-4 py-4 space-y-1">
           {navItems.map((item) => (
             !item.href.includes('#') ? (
               <Link

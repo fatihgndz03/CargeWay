@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
-import { ArrowLeft, ExternalLink, Info, PlugZap } from 'lucide-react';
+import { ArrowLeft, CarFront, ExternalLink, Info, PlugZap, Sun } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import UrunCizimi from '../components/magaza/UrunCizimi';
@@ -8,6 +8,8 @@ import { fiyatIstemeYolu, teknikSatirlar } from '../components/magaza/ozellikler
 import { useSeo } from '../lib/seo';
 import { useDil, useT } from '../i18n';
 import { MAGAZA_SATIS_ACIK, magazaUrunuBul } from '../data/magaza';
+import { ARAC_DETAYLARI, aracAdi } from '../data/aracDetaylari';
+import { uniteyeUygunAraclar } from '../lib/uyum';
 import NotFoundPage from './NotFound';
 
 /** /urunler/:slug — ürün detayı: teknik bilgiler (üretici kaynaklı), fiyat / kurulumlu teklif isteği. */
@@ -23,6 +25,7 @@ export default function ProductDetailPage() {
   );
   if (!urun) return <NotFoundPage />;
   const satirlar = teknikSatirlar(urun, m, dil);
+  const uygunAraclar = urun.kategori === 'wallbox' ? uniteyeUygunAraclar(ARAC_DETAYLARI, urun) : [];
   const tarih = new Date(urun.kaynak.erisim).toLocaleDateString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
 
   return (
@@ -80,6 +83,25 @@ export default function ProductDetailPage() {
                 ))}
               </dl>
 
+              {urun.gunes && (
+                <div className="mt-6 rounded-2xl border border-amber-400/25 bg-amber-400/5 p-4">
+                  <h3 className="flex items-center gap-2 font-semibold text-white">
+                    <Sun className="w-4 h-4 text-amber-400" /> {m.alanlar.gunes}
+                  </h3>
+                  <p className="mt-2 text-sm text-gray-300">{urun.gunes.not[dil]}</p>
+                  <p className="mt-2 text-xs text-gray-500">
+                    <a href={urun.gunes.kaynakUrl} target="_blank" rel="noopener noreferrer" className="text-green-400 hover:underline inline-flex items-center gap-1">
+                      {m.gunesKaynak} <ExternalLink className="w-3 h-3" />
+                    </a>{' '}
+                    ·{' '}
+                    <Link to="/gunes-enerjisi" className="text-green-400 hover:underline">
+                      {m.gesSayfasi}
+                    </Link>
+                  </p>
+                </div>
+              )}
+              {urun.kategori === 'inverter' && <p className="mt-6 text-sm text-gray-400">{m.inverterNotu}</p>}
+
               {urun.notlar && urun.notlar.length > 0 && (
                 <>
                   <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-gray-400">{m.notlar}</h3>
@@ -100,6 +122,27 @@ export default function ProductDetailPage() {
               </p>
             </div>
           </div>
+
+          {uygunAraclar.length > 0 && (
+            <section className="mt-14">
+              <h2 className="flex items-center gap-2 text-xl font-bold text-white">
+                <CarFront className="w-5 h-5 text-green-400" /> {m.uygunAraclar}
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm text-gray-400">{m.uygunAraclarAciklama}</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {uygunAraclar.map((a) => (
+                  <li key={a.slug}>
+                    <Link
+                      to={`/araclar/${a.slug}`}
+                      className="inline-block rounded-lg border border-gray-800 bg-gray-950 px-3 py-1.5 text-sm text-gray-200 hover:border-green-500/50 hover:text-green-400"
+                    >
+                      {aracAdi(a)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </main>
       <Footer />

@@ -2,18 +2,13 @@ import { Link } from './DilLink';
 import { ExternalLink, PlugZap } from 'lucide-react';
 import { useDil, useT } from '../i18n';
 import type { AracDetayi } from '../data/aracDetaylari';
-import titanyum from '../assets/araclar/temsili-titanyum.webp';
-import beyaz from '../assets/araclar/temsili-beyaz.webp';
-import siyah from '../assets/araclar/temsili-siyah.webp';
-import lacivert from '../assets/araclar/temsili-lacivert.webp';
-import yesil from '../assets/araclar/temsili-yesil.webp';
+import { ARAC_GORSELLERI as GORSELLER } from '../data/aracGorselleri';
 
 /**
  * /araclar kartı (kullanıcı kararı, 9 Aralık 2026): görsel = CargeWay'in markasız 3D modelinden alınmış
  * temsili görüntü (üretici fotoğrafı telifli); teknik değerler yalnızca src/data/aracDetaylari.ts'deki
  * üretici kaynaklı alanlar. Kaynakta olmayan alan gösterilmez.
  */
-const GORSELLER = [titanyum, beyaz, lacivert, siyah, yesil];
 
 export default function AracKarti({
   markaAd,
@@ -56,7 +51,15 @@ export default function AracKarti({
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">{markaAd}</p>
-        <h3 className="text-lg font-bold text-white">{detay?.gorunenModel ?? model}</h3>
+        <h3 className="text-lg font-bold text-white">
+          {detay ? (
+            <Link to={`/araclar/${detay.slug}`} className="hover:text-green-400">
+              {detay.gorunenModel ?? model}
+            </Link>
+          ) : (
+            model
+          )}
+        </h3>
         {satirlar.length > 0 ? (
           <dl className="mt-3 space-y-1.5 text-sm">
             {satirlar.map(([ad, deger]) => (
@@ -90,8 +93,11 @@ export default function AracKarti({
           </a>
         )}
         <div className="mt-auto pt-4">
-          <Link to="/urunler" className="inline-flex items-center gap-1.5 text-sm font-semibold text-green-400 hover:text-green-300">
-            <PlugZap className="h-4 w-4" /> {a.uygunWallbox}
+          <Link
+            to={detay ? `/araclar/${detay.slug}` : '/urunler'}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-green-400 hover:text-green-300"
+          >
+            <PlugZap className="h-4 w-4" /> {detay ? a.detay : a.uygunWallbox}
           </Link>
         </div>
       </div>
