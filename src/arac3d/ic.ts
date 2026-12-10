@@ -99,6 +99,50 @@ function ekranDokusu(): CanvasTexture {
   return d;
 }
 
+/**
+ * Sürücü göstergesi görüntüsü (adım 49): yay biçiminde güç göstergesi ve batarya çubuğu — yalnızca
+ * biçimsel; rakam, yazı ya da birim YOK (sahte veri gösterilmesin diye).
+ */
+function gostergeDokusu(): CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 164;
+  const x = c.getContext('2d');
+  if (x) {
+    x.fillStyle = '#05080a';
+    x.fillRect(0, 0, 512, 164);
+    // Solda yay: soluk iz + yeşil dolgu
+    x.lineCap = 'round';
+    x.lineWidth = 10;
+    x.strokeStyle = 'rgba(255,255,255,0.12)';
+    x.beginPath();
+    x.arc(110, 98, 58, Math.PI * 0.8, Math.PI * 2.2);
+    x.stroke();
+    x.strokeStyle = '#22c55e';
+    x.beginPath();
+    x.arc(110, 98, 58, Math.PI * 0.8, Math.PI * 1.45);
+    x.stroke();
+    // Ortada üstten araç silüeti
+    x.strokeStyle = 'rgba(229,249,236,0.7)';
+    x.lineWidth = 4;
+    x.beginPath();
+    x.roundRect(222, 52, 68, 36, 14);
+    x.stroke();
+    // Sağda batarya çubuğu
+    x.fillStyle = 'rgba(255,255,255,0.12)';
+    x.beginPath();
+    x.roundRect(336, 72, 130, 20, 10);
+    x.fill();
+    x.fillStyle = '#22c55e';
+    x.beginPath();
+    x.roundRect(336, 72, 86, 20, 10);
+    x.fill();
+  }
+  const d = new CanvasTexture(c);
+  d.colorSpace = SRGBColorSpace;
+  return d;
+}
+
 function koltuk(m: ReturnType<typeof icMalzemeler>, genislik: number): Group {
   const g = new Group();
   const minder = new Mesh(new RoundedBoxGeometry(0.5, 0.13, genislik, 3, 0.05), m.kumas);
@@ -121,6 +165,11 @@ export type IcMekan = {
   kok: Group;
   /** Sahne kapanırken GPU kaynaklarını temizlemek için */
   malzemeler: Material[];
+  /**
+   * Blender modelindeki ekran yüzlerinin (`ekran-yuz`, `gosterge-yuz`; adım 49) malzemeleri: tuval
+   * dokulu. glTF UV'leri için doku ters çevrilmez (flipY = false).
+   */
+  ekranYuzleri: Record<string, Material>;
 };
 
 export type IcSecenekleri = {
@@ -135,6 +184,8 @@ export type IcSecenekleri = {
   modelDireksiyon?: boolean;
   /** Blender modeli orta konsolu (`ic-konsol`) getirir (adım 48): kodla konsol ve kol dayama çizilmez. */
   modelKonsolu?: boolean;
+  /** Blender modeli orta ekranı ve sürücü göstergesini (`ic-ekran`) getirir (adım 49): kod ekranları çizilmez. */
+  modelEkrani?: boolean;
 };
 
 export function icMekanOlustur(sec: IcSecenekleri = {}): IcMekan {
@@ -206,7 +257,7 @@ export function icMekanOlustur(sec: IcSecenekleri = {}): IcMekan {
   ekranGrup.add(cerceve, ekran);
   ekranGrup.position.set(0.76, 1.1, 0);
   ekranGrup.rotation.z = -0.18; // üst kenar öne yatık
-  kok.add(ekranGrup);
+  if (!sec.modelEkrani) kok.add(ekranGrup);
 
   // Sürücü göstergesi (direksiyonun arkasında küçük koyu ekran)
   const gosterge = new Mesh(new BoxGeometry(0.02, 0.07, 0.24), m.panelAcik);
@@ -214,7 +265,17 @@ export function icMekanOlustur(sec: IcSecenekleri = {}): IcMekan {
   if (sec.modelPaneli) gosterge.position.set(0.79, 1.07, -KOLTUK.z);
   else gosterge.position.set(0.8, 1.04, -KOLTUK.z);
   gosterge.rotation.z = -0.2;
-  kok.add(gosterge);
+  if (!sec.modelEkrani) kok.add(gosterge);
+
+  // Blender ekranlarının yüzleri (adım 49): aynı orta ekran dokusu + sürücü göstergesi dokusu
+  const ekranYuzleri: Record<string, Material> = {};
+  if (sec.modelEkrani) {
+    const ekranDoku2 = ekranDokusu();
+    const gostergeDoku = gostergeDokusu();
+    for (const d of [ekranDoku2, gostergeDoku]) d.flipY = false;
+    ekranYuzleri['ekran-yuz'] = new MeshBasicMaterial({ map: ekranDoku2, toneMapped: false });
+    ekranYuzleri['gosterge-yuz'] = new MeshBasicMaterial({ map: gostergeDoku, toneMapped: false });
+  }
 
   // Direksiyon (sürücü tarafı, −z): simit + göbek + 3 kol + kolon
   const direksiyon = new Group();
@@ -244,6 +305,6 @@ export function icMekanOlustur(sec: IcSecenekleri = {}): IcMekan {
   lamba.position.set(-0.35, 1.42, 0);
   kok.add(lamba);
 
-  const malzemeler = [...Object.values(m), ekranMalz];
-  return { kok, malzemeler };
+  const malzemeler = [...Object.values(m), ekranMalz, ...Object.values(ekranYuzleri)];
+  return { kok, malzemeler, ekranYuzleri };
 }

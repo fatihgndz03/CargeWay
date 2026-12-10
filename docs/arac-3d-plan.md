@@ -62,7 +62,7 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 46. Koltuklar Blender'da: yanaklı (bolster) oturak ve sırt, bir ton açık orta panel ve panel sınırında kırışık dikiş hattı, bel desteği, omuzda daralan sırt, krom çubuklu baş destekleri, koyu kaide; üç kişilik arka sıra (iki dış oturuş yeri, orta yer); tek düğüm `ic-koltuk`.
 - [x] 47. Direksiyon Blender'da: altı düzleşen simit (elips tutuş kesiti, yanlarda kalınlaşır), pahlı üç kol (çanak), logosuz göbek yastığı + ince trim halkası, kolon kapağı; tek düğüm `ic-direksiyon`.
 - [x] 48. Orta konsol Blender'da: panelin altından kol dayamaya uzanan yumuşak gövde (yan trim bandı), boolean ile oyulmuş iki bardaklık (trim halka, kauçuk taban), sığ telefon yuvası + ön kenarında yeşil ışık çizgisi, dikişli iki tonlu kol dayama yastığı; panelin eski orta tüneli kaldırıldı; tek düğüm `ic-konsol`.
-- [ ] 49. Orta ekran ve sürücü göstergesi Blender'da: ince çerçeveli, köşeleri yuvarlak ekranlar; ekran yüzü UV'li ayrı malzeme (sitede tuval dokusu).
+- [x] 49. Orta ekran ve sürücü göstergesi Blender'da: ince, köşeleri yuvarlak, kenarı pahlı ekran gövdesi, parlak siyah çerçeve, UV'li ekran yüzü (`ekran-yuz`, `gosterge-yuz`; sitede tuval dokusu, yazı / rakam yok), panele oturan koyu ayaklar; gösterge direksiyon simidinin üstünden görünecek yükseklikte; tek düğüm `ic-ekran`.
 - [ ] 50. Blender modelinde ince ayar (kullanıcı geri bildirimine göre; ör. B direği iç kaplaması, tavan döşemesi).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
@@ -807,3 +807,15 @@ Ekran: `arac-3d-ekran/2026-12-09-adim47-direksiyon-once-sonra.webp` (sol önce, 
 **Boyut:** GLB 0,73 → 0,76 MB (gzip 393 → 410 kB; yalnızca 3D açılınca).
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): geliştirme sunucusunda iç mekân 4 bakış (sürücü, konsol üstü, arka sıra, yolcu) önce / sonra; `vite preview` ile `/deneme/arac-3d` (dış, "İçeri gir", `?gorunum=parcalar&akis=ac`) ve `/araclar/togg-t10f` — 1366 / 390, konsol hatası 0, yatay taşma 0; patlatılmış görünümde konsol gizli.
 Ekran: `arac-3d-ekran/2026-12-10-adim48-konsol-once-sonra.webp` (sol önce, sağ sonra; üstte konsol üstü, altta yolcu koltuğundan).
+
+### 2026-12-10 (2) — Adım 49: orta ekran ve sürücü göstergesi
+**Tespit (önce):** orta ekran 2 cm kalın, köşeleri keskin kutu çerçeve + düz düzlem; sürücü göstergesi düz, açık gri bir kutu (ekran gibi okunmuyordu) ve sürücü bakışında direksiyon simidinin arkasında kalıyordu.
+**Yöntem (`arac_modeli.py` → `ekranlar()`, `ekran_paneli()`, `_yuvarlak_dikdortgen()`, `_cubuk()`):**
+- Ekran yerel ekseni (sağ, yukarı, arka) üst kenarı öne yatık olacak şekilde kurulur (orta ekran 0,18 rad, gösterge 0,2 rad — sitedekiyle aynı). Gövde: köşeleri yuvarlak dikdörtgenden 4 halka (önde 1,5 mm pah, arkada 4 mm daralma) + arka kapak, yanlar yumuşak gölgeli `ic-panel`; önde parlak siyah çerçeve halkası (`siyah-parlak`; orta ekranda 8 mm, göstergede 6 mm); yüz ayrı malzeme (`ekran-yuz` / `gosterge-yuz`) ve UV'li (yüz düzleminde sağ / yukarı → u / v).
+- Orta ekran 29 × 18 cm, 1,1 cm kalın; arkasından panelin üst yüzüne iki kısa koyu ayak.
+- Sürücü göstergesi 25 × 8 cm. Yükseklik hesabı: sürücü gözü (x 0, z 1,23) ile simidin üst noktası (x ≈ 0,62, z ≈ 1,12) doğrultusu x 0,80'de z ≈ 1,09 → gösterge merkezi z 1,13 (alt kenar ≈ 1,09); panelin üst kenarına tek kalın koyu ayakla bağlanır.
+**Sitede:** `ic.ts` → `modelEkrani`: kod ekranı ve gösterge kutusu çizilmez; `ekranYuzleri` ile iki tuval malzemesi döner — orta ekran mevcut doku, sürücü göstergesi için yeni `gostergeDokusu()` (yay biçiminde güç göstergesi, üstten araç silüeti, batarya çubuğu; yazı / rakam / birim YOK). glTF UV'leri için dokularda `flipY = false`. `modelArac.ts` → `ic-ekran` düğümü malzemeleri bu yüzlerle birlikte atanır; iç mekân grubunda (patlatılmış görünümde gizli). Eski GLB'de yoksa kod ekranları.
+**Denenen:** (1) göstergeyi eskisi gibi panelin üst kenarına oturtmak (merkez z 1,072) → sürücü bakışında simit ve göbek göstergenin neredeyse tamamını örtüyordu. (2) z 1,13 + iki ince açık gri (`ic-trim`) ayak → görünür ama ayaklar cılız, "havada" duruyordu. (3) z 1,13 + tek kalın koyu ayak → seçildi; orta ekranın ayakları da koyu yapıldı.
+**Boyut:** GLB 0,76 → 0,76 MB (gzip 410 → 418 kB).
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): geliştirme sunucusunda sürücü, yolcu, ekran yakın planı ve gösterge bakışları; `vite preview` ile `/deneme/arac-3d` (dış, "İçeri gir", `?gorunum=parcalar&akis=dc`) ve `/en/araclar/kia-ev9` — 1366 / 390, konsol hatası 0, yatay taşma 0.
+Ekran: `arac-3d-ekran/2026-12-10-adim49-ekranlar-once-sonra.webp` (sol önce, sağ sonra; üstte sürücü bakışı, altta yolcu koltuğundan).

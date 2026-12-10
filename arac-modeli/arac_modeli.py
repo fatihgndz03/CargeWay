@@ -283,6 +283,9 @@ def malzemeleri_kur():
         # Koltuklar (adım 46): koyu yanaklar, bir ton açık orta panel, koyu plastik taban
         "koltuk": malzeme("koltuk", (0.022, 0.024, 0.027), puruz=0.85),
         "koltuk-orta": malzeme("koltuk-orta", (0.055, 0.058, 0.064), puruz=0.92),
+        # Ekran yüzleri (adım 49): sitede tuval dokusuyla değiştirilir; önizlemede koyu, hafif parlayan cam
+        "ekran-yuz": malzeme("ekran-yuz", (0.02, 0.04, 0.035), puruz=0.1, yayma=(0.02, 0.12, 0.06)),
+        "gosterge-yuz": malzeme("gosterge-yuz", (0.02, 0.04, 0.035), puruz=0.1, yayma=(0.02, 0.12, 0.06)),
     }
 
 
@@ -1151,6 +1154,98 @@ def orta_konsol(mz):
 
 
 # ---------------------------------------------------------------------------
+# Ekranlar (adım 49)
+# ---------------------------------------------------------------------------
+# Sitede kodla yapılan kutu çerçeveli ekranların (src/arac3d/ic.ts) yerine ince çerçeveli, köşeleri
+# yuvarlak ekranlar. Yer ve eğim eskisiyle aynı: orta ekran three.js (0,76, 1,10, 0), sürücü göstergesi
+# (0,79, 1,07, −0,37). Ekran yüzleri UV'li ayrı malzeme (`ekran-yuz`, `gosterge-yuz`): sitede tuvalde
+# çizilen arayüz dokusu bağlanır (yazı / rakam yok).
+
+
+def _yuvarlak_dikdortgen(W, H, r, n_kose=6):
+    """Merkezli, köşeleri r yarıçaplı dikdörtgen çevresi [(a, b)] (saat yönünün tersine)."""
+    nok = []
+    for (cx, cy, a0) in ((W / 2 - r, H / 2 - r, 0), (-W / 2 + r, H / 2 - r, 90), (-W / 2 + r, -H / 2 + r, 180), (W / 2 - r, -H / 2 + r, 270)):
+        for k in range(n_kose + 1):
+            a = math.radians(a0 + 90 * k / n_kose)
+            nok.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return nok
+
+
+def ekran_paneli(mz, ad, merkez, egim, W, H, r, kalinlik, cerceve, yuz_malz):
+    """İnce, köşeleri yuvarlak ekran: kenarı pahlı gövde (`ic-panel`), parlak siyah çerçeve, UV'li yüz.
+    merkez: Blender (x, y, z); egim: üst kenarın öne yatıklığı (rad). Yüz sürücüye (−x) bakar."""
+    ileri = Vector((math.cos(egim), 0, -math.sin(egim)))  # ekranın arkası (+x)
+    yukari = Vector((math.sin(egim), 0, math.cos(egim)))
+    sag = Vector((0, -1, 0))  # içeriden bakana göre sağ (Blender +y aracın solu)
+    M = Vector(merkez)
+
+    def p(a, b, d):
+        return M + sag * a + yukari * b + ileri * d
+
+    dis = _yuvarlak_dikdortgen(W, H, r)
+    bm = bmesh.new()
+    # Gövde halkaları: ön (hafif içeride, pah), tam boy, arka (daralır)
+    halkalar = []
+    for (ic, d) in ((0.0015, 0.0), (0.0, 0.0018), (0.0, kalinlik * 0.7), (0.004, kalinlik)):
+        h = []
+        for (a, b) in _yuvarlak_dikdortgen(W - 2 * ic, H - 2 * ic, max(r - ic, 0.002)):
+            h.append(bm.verts.new(p(a, b, d)))
+        halkalar.append(h)
+    n = len(dis)
+    for k in range(len(halkalar) - 1):
+        for i in range(n):
+            bm.faces.new((halkalar[k][i], halkalar[k + 1][i], halkalar[k + 1][(i + 1) % n], halkalar[k][(i + 1) % n]))
+    bm.faces.new(halkalar[-1][::-1])  # arka kapak
+    # Ön yüz: çerçeve halkası (dış pah halkası → yüzün kenarı)
+    yuz_kenar = [bm.verts.new(p(a, b, -0.0004)) for (a, b) in _yuvarlak_dikdortgen(W - 2 * cerceve, H - 2 * cerceve, max(r - cerceve, 0.002))]
+    for i in range(n):
+        f = bm.faces.new((halkalar[0][i], halkalar[0][(i + 1) % n], yuz_kenar[(i + 1) % n], yuz_kenar[i]))
+        f.material_index = 1
+    yuz = bm.faces.new(yuz_kenar)
+    yuz.material_index = 2
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    # UV: yüz düzleminde (sağ, yukarı) → (u, v); v = 1 üst kenar
+    uv = bm.loops.layers.uv.new("UVMap")
+    for f in bm.faces:
+        for l in f.loops:
+            q = l.vert.co - M
+            l[uv].uv = ((q.dot(sag) + W / 2) / W, (q.dot(yukari) + H / 2) / H)
+    for f in bm.faces:
+        f.smooth = f.material_index == 0
+    return nesne(ad, bm, [mz["ic-panel"], mz["siyah"], yuz_malz])
+
+
+def _cubuk(ad, a, b, r, mz_, seg=20):
+    """a → b arasında silindir (lathe Y ekseni → a-b doğrultusu)."""
+    a, b = Vector(a), Vector(b)
+    L = (b - a).length
+    ob = lathe(ad, [(0.0, 0.0), (r, 0.0), (r, L), (0.0, L)], seg=seg, mz=mz_)
+    q = (b - a).normalized().to_track_quat("Y", "Z")
+    for v in ob.data.vertices:
+        v.co = a + q @ v.co
+    return ob
+
+
+def ekranlar(mz):
+    """Tek düğüm `ic-ekran`: orta ekran + panele oturan ayağı, sürücü göstergesi."""
+    parcalar = []
+    # Orta ekran: 29 × 18 cm, 1,1 cm kalın, 8 mm çerçeve; three.js (0,76, 1,10, 0) → Blender (0,76, 0, 1,10)
+    E_M, E_EGIM = (0.765, 0.0, 1.10), 0.18
+    parcalar.append(ekran_paneli(mz, "orta-ekran", E_M, E_EGIM, 0.29, 0.18, 0.014, 0.011, 0.008, mz["ekran-yuz"]))
+    # Ayak: ekranın arka alt kısmından panelin üst yüzüne inen yassı çubuk
+    for yy in (-0.035, 0.035):
+        parcalar.append(_cubuk("ekran-ayak", (0.79, yy, 1.06), (0.84, yy, 0.985), 0.011, mz["ic-panel"]))
+    # Sürücü göstergesi: direksiyon simidinin ÜSTÜNDEN görünsün. Sürücü gözü (x 0, z 1,23) ile simidin
+    # üst noktası (x ≈ 0,62, z ≈ 1,12) doğrultusu x 0,80'de z ≈ 1,09 → alt kenar bunun üstünde; panelin
+    # üst kenarına iki kısa ayakla bağlanır.
+    G_M, G_EGIM = (0.80, KOLTUK_Y, 1.13), 0.2
+    parcalar.append(ekran_paneli(mz, "gosterge", G_M, G_EGIM, 0.25, 0.08, 0.012, 0.009, 0.006, mz["gosterge-yuz"]))
+    parcalar.append(_cubuk("gosterge-ayak", (0.815, KOLTUK_Y, 1.115), (0.835, KOLTUK_Y, 0.985), 0.017, mz["ic-panel"]))
+    return _birlestir(parcalar, "ic-ekran")
+
+
+# ---------------------------------------------------------------------------
 # Direksiyon (adım 47)
 # ---------------------------------------------------------------------------
 # Sitedeki iç mekânla aynı yer (src/arac3d/ic.ts): merkez three.js (0,55, 0,96, −0,37) → Blender
@@ -1487,6 +1582,7 @@ def olustur():
     koltuklar(mz)
     direksiyon(mz)
     orta_konsol(mz)
+    ekranlar(mz)
     # Kapı donanımı (adım 39): ön kapılarda yan ayna, tüm kapılarda gömme kol (arka kenara yakın)
     for ad, ob in kapilar.items():
         sol = ad.endswith("sol")
@@ -1554,7 +1650,7 @@ def onizleme(klasor, ad="onizleme"):
             if ob.name.startswith("kapi-"):
                 ob.hide_render = True
     os.makedirs(klasor, exist_ok=True)
-    gorunumler = (((5.6, 4.4, 1.8), (0, 0, 0.75)), ((-5.2, 4.6, 2.2), (0, 0, 0.7)), ((0.2, 7.5, 1.0), (0, 0, 0.75)), ((7.2, 0, 1.2), (0, 0, 0.75)), ((4.6, 1.9, 1.05), (1.8, 0, 0.62)), ((2.4, 3.1, 1.35), (0.35, 0.9, 0.88)), ((3.4, -4.6, 1.7), (0.2, 0, 0.8)), ((2.25, 2.9, 0.62), (1.45, 0.9, 0.42)), ((0.35, 2.5, 1.45), (-0.4, 0.0, 0.78)), ((0.62, -0.05, 1.3), (-1.2, 0.0, 0.75)), ((-0.05, 0.42, 1.2), (0.9, 0.3, 0.92)), ((-0.35, 0.0, 1.3), (0.5, 0.0, 0.55)), ((0.3, 1.1, 0.95), (0.35, 0.0, 0.55)))
+    gorunumler = (((5.6, 4.4, 1.8), (0, 0, 0.75)), ((-5.2, 4.6, 2.2), (0, 0, 0.7)), ((0.2, 7.5, 1.0), (0, 0, 0.75)), ((7.2, 0, 1.2), (0, 0, 0.75)), ((4.6, 1.9, 1.05), (1.8, 0, 0.62)), ((2.4, 3.1, 1.35), (0.35, 0.9, 0.88)), ((3.4, -4.6, 1.7), (0.2, 0, 0.8)), ((2.25, 2.9, 0.62), (1.45, 0.9, 0.42)), ((0.35, 2.5, 1.45), (-0.4, 0.0, 0.78)), ((0.62, -0.05, 1.3), (-1.2, 0.0, 0.75)), ((-0.05, 0.42, 1.2), (0.9, 0.3, 0.92)), ((-0.35, 0.0, 1.3), (0.5, 0.0, 0.55)), ((0.3, 1.1, 0.95), (0.35, 0.0, 0.55)), ((0.35, -0.25, 1.2), (0.8, 0.05, 1.08)), ((0.6, 0.5, 1.35), (0.85, 0.0, 1.0)))
     secili = [int(v) for v in os.environ.get("GORUNUM", "0,1,2,3").split(",")]
     for i, (konum, hedef) in enumerate(gorunumler):
         if i not in secili:
