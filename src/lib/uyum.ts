@@ -43,3 +43,21 @@ export function aracaUygunUniteler(urunler: MagazaUrunu[], a: AracDetayi): Magaz
 export function uniteyeUygunAraclar(araclar: AracDetayi[], u: MagazaUrunu): AracDetayi[] {
   return araclar.filter((a) => uniteAracaUygun(u, a));
 }
+
+/**
+ * /araclar listesindeki AC filtresi sınıfları (odak planı adım 1, 10 Aralık 2026).
+ * k7: tek faza sığan güçler (≤ 7,4 kW) · k11: 7,4 kW üstü – 11 kW (10,5 kW dahil) · k22: 11 kW üstü.
+ * Yalnızca kaynaklı acKw değerleri kullanılır; aracın birden çok paketi varsa her değer kendi sınıfına girer.
+ */
+export type AcSinifi = 'k7' | 'k11' | 'k22';
+export const AC_SINIFLARI: AcSinifi[] = ['k7', 'k11', 'k22'];
+
+export function acSinifi(kw: number): AcSinifi {
+  if (kw <= TEK_FAZ_SINIRI_KW + 1e-9) return 'k7';
+  if (kw <= 11 + 1e-9) return 'k11';
+  return 'k22';
+}
+
+export function aracAcSinifindaMi(a: AracDetayi | undefined, s: AcSinifi): boolean {
+  return !!a?.acKw?.some((kw) => acSinifi(kw) === s);
+}

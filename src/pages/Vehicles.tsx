@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
 import { MapPin, Search, X } from 'lucide-react';
 import Header from '../components/Header';
@@ -10,6 +11,7 @@ import IlgiliRehberler from '../components/IlgiliRehberler';
 import { MARKALAR, MODELLER } from '../data/araclar';
 import { ARAC_DETAYLARI } from '../data/aracDetaylari';
 import AracKarti from '../components/AracKarti';
+import { AC_SINIFLARI, aracAcSinifindaMi, type AcSinifi } from '../lib/uyum';
 
 const detayBul = (marka: string, model: string) => ARAC_DETAYLARI.find((d) => d.marka === marka && d.model === model);
 
@@ -26,26 +28,63 @@ export default function VehiclesPage() {
 
   const [marka, setMarka] = useState<string>('tumu');
   const [arama, setArama] = useState('');
+  // AC filtresi, "yalnızca kaynaklı" ve sıralama adreste tutulur (ör. ana sayfadan /araclar?ac=k22 bağlantısı)
+  const [params, setParams] = useSearchParams();
+  const acParam = params.get('ac');
+  const ac: AcSinifi | null = AC_SINIFLARI.includes(acParam as AcSinifi) ? (acParam as AcSinifi) : null;
+  const yalnizKaynakli = params.get('kaynakli') === '1';
+  const dcSirala = params.get('sira') === 'dc';
+  const paramAyarla = (ad: string, deger: string | null) => {
+    const yeni = new URLSearchParams(params);
+    if (deger) yeni.set(ad, deger);
+    else yeni.delete(ad);
+    setParams(yeni, { replace: true });
+  };
+  const filtreVar = !!ac || yalnizKaynakli || dcSirala || marka !== 'tumu' || !!arama;
+  const temizle = () => {
+    setMarka('tumu');
+    setArama('');
+    setParams(new URLSearchParams(), { replace: true });
+  };
+
+  // Marka dışındaki filtrelerden geçen modeller (marka düğmelerindeki sayılar bunlardan)
+  const filtreli = useMemo(() => {
+    const q = normalize(arama.trim());
+    return MODELLER.map((v) => ({ v, detay: detayBul(v.marka, v.ad), markaAd: MARKALAR.find((b) => b.slug === v.marka)?.ad ?? v.marka }))
+      .filter(({ v, detay, markaAd }) => {
+        if (q && !normalize(`${markaAd} ${v.ad}`).includes(q)) return false;
+        if (yalnizKaynakli && !detay) return false;
+        if (ac && !aracAcSinifindaMi(detay, ac)) return false;
+        return true;
+      });
+  }, [arama, yalnizKaynakli, ac]);
 
   const sayilar = useMemo(() => {
     const m: Record<string, number> = {};
-    for (const v of MODELLER) m[v.marka] = (m[v.marka] ?? 0) + 1;
+    for (const { v } of filtreli) m[v.marka] = (m[v.marka] ?? 0) + 1;
     return m;
-  }, []);
+  }, [filtreli]);
 
-  const gruplar = useMemo(() => {
-    const q = normalize(arama.trim());
-    return MARKALAR.filter((b) => marka === 'tumu' || b.slug === marka)
-      .map((b) => ({
-        marka: b,
-        modeller: MODELLER.filter(
-          (v) => v.marka === b.slug && (!q || normalize(`${b.ad} ${v.ad}`).includes(q)),
-        ),
-      }))
-      .filter((g) => g.modeller.length > 0);
-  }, [marka, arama]);
+  const secili = useMemo(() => filtreli.filter(({ v }) => marka === 'tumu' || v.marka === marka), [filtreli, marka]);
 
-  const toplam = gruplar.reduce((n, g) => n + g.modeller.length, 0);
+  const gruplar = useMemo(
+    () =>
+      MARKALAR.map((b) => ({ marka: b, modeller: secili.filter(({ v }) => v.marka === b.slug).map(({ v }) => v) })).filter(
+        (g) => g.modeller.length > 0,
+      ),
+    [secili],
+  );
+
+  // DC sıralaması: kaynaklı DC gücü yüksekten düşüğe; DC'si kaynakta olmayanlar sonda (kendi sıralarıyla)
+  const dcSirali = useMemo(
+    () =>
+      secili
+        .map((x, i) => ({ ...x, i }))
+        .sort((p, q) => (q.detay?.dcKw ?? -1) - (p.detay?.dcKw ?? -1) || p.i - q.i),
+    [secili],
+  );
+
+  const toplam = secili.length;
 
   return (
     <div className="bg-black min-h-screen flex flex-col">
@@ -80,15 +119,20 @@ export default function VehiclesPage() {
           <div className="mt-5 flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
             {[{ slug: 'tumu', ad: a.tumu }, ...MARKALAR].map((b) => {
               const aktif = marka === b.slug;
-              const sayi = b.slug === 'tumu' ? MODELLER.length : sayilar[b.slug];
+              const sayi = b.slug === 'tumu' ? filtreli.length : (sayilar[b.slug] ?? 0);
+              const bos = !aktif && b.slug !== 'tumu' && sayi === 0;
               return (
                 <button
                   key={b.slug}
                   onClick={() => setMarka(b.slug)}
+                  disabled={bos}
+                  aria-pressed={aktif}
                   className={`shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
                     aktif
                       ? 'bg-green-500 text-black'
-                      : 'bg-gray-900 border border-gray-800 text-gray-300 hover:border-green-500/50'
+                      : bos
+                        ? 'bg-gray-950 border border-gray-900 text-gray-600 cursor-not-allowed'
+                        : 'bg-gray-900 border border-gray-800 text-gray-300 hover:border-green-500/50'
                   }`}
                 >
                   {b.ad} <span className={aktif ? 'text-black/60' : 'text-gray-500'}>{sayi}</span>
@@ -97,13 +141,77 @@ export default function VehiclesPage() {
             })}
           </div>
 
+          <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-wider text-gray-500" id="ac-filtre-baslik">
+                {a.acFiltre}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="ac-filtre-baslik">
+                {([null, ...AC_SINIFLARI] as (AcSinifi | null)[]).map((s) => {
+                  const aktif = ac === s;
+                  return (
+                    <button
+                      key={s ?? 'tumu'}
+                      onClick={() => paramAyarla('ac', s)}
+                      aria-pressed={aktif}
+                      className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors ${
+                        aktif
+                          ? 'bg-green-500 text-black'
+                          : 'bg-gray-900 border border-gray-800 text-gray-300 hover:border-green-500/50'
+                      }`}
+                    >
+                      {a.acSecenekler[s ?? 'tumu']}
+                    </button>
+                  );
+                })}
+              </div>
+              {ac && <p className="mt-2 max-w-2xl text-xs text-gray-500">{a.acIpucu}</p>}
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-300">
+                <input
+                  type="checkbox"
+                  checked={yalnizKaynakli}
+                  onChange={(e) => paramAyarla('kaynakli', e.target.checked ? '1' : null)}
+                  className="h-4 w-4 accent-green-500"
+                />
+                {a.yalnizKaynakli}
+              </label>
+              <label className="inline-flex items-center gap-2 text-sm text-gray-300">
+                {a.sirala}
+                <select
+                  value={dcSirala ? 'dc' : 'marka'}
+                  onChange={(e) => paramAyarla('sira', e.target.value === 'dc' ? 'dc' : null)}
+                  className="rounded-lg border border-gray-800 bg-gray-900 px-3 py-1.5 text-sm text-white focus:border-green-500/60 focus:outline-none"
+                >
+                  <option value="marka">{a.siralar.marka}</option>
+                  <option value="dc">{a.siralar.dc}</option>
+                </select>
+              </label>
+              {filtreVar && (
+                <button onClick={temizle} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-white">
+                  <X className="h-4 w-4" /> {a.filtreTemizle}
+                </button>
+              )}
+            </div>
+          </div>
+
           <p className="mt-6 text-sm text-gray-500">
             {bicim(a.modelSayisi, { n: toplam })} · {bicim(a.kaynakliSayi, { n: ARAC_DETAYLARI.length })}
           </p>
           <p className="mt-2 text-xs text-gray-500 max-w-3xl">{a.temsiliNot}</p>
 
-          {gruplar.length === 0 ? (
+          {toplam === 0 ? (
             <div className="mt-10 text-center text-gray-400">{a.bos}</div>
+          ) : dcSirala ? (
+            <>
+              <p className="mt-2 text-xs text-gray-500">{a.dcSonNot}</p>
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {dcSirali.map(({ v, detay, markaAd }, i) => (
+                  <AracKarti key={`${v.marka}-${v.ad}`} markaAd={markaAd} model={v.ad} detay={detay} sira={i} />
+                ))}
+              </div>
+            </>
           ) : (
             <div className="mt-4 space-y-10">
               {gruplar.map((g) => (
