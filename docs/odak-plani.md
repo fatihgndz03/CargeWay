@@ -32,6 +32,14 @@ Aynı gün verilen yanıtlar:
   Vestel EVC04, ABB Terra AC, Schneider EVlink Pro AC kaynaklarında güneş özelliği yok → işaretsiz. Easee Charge Core:
   Easee'nin genel makalesi Equalizer ile güneş şarjından söz ediyor ama Charge Core adını anmıyor → işaretsiz.
 
+### 2026-12-10 (zamanlanmış çalışma) — adım 1–3 (PR #4)
+- `b22f1e0` `/araclar`: AC filtresi (7,4 kW'a kadar / 10,5–11 kW / 22 kW; paket farkı varsa her değer kendi sınıfında),
+  "yalnızca kaynaklı modeller", DC gücüne göre sıralama (DC'si kaynakta olmayanlar sonda). Filtreler adreste: `?ac=k22&kaynakli=1&sira=dc`.
+- `e3b56ad` Araç sayfası: evde yaklaşık şarj süresi tablosu (7,4 tek faz / 11 / 22 üç faz). Süre = batarya ÷ aracın alacağı güç;
+  yalnızca kesin olan satırlar hesaplanır (üç fazlı araç + üç fazlı ünite; tek fazlı araç + 7,4 kW). Varsayımlar sayfada.
+- Ana sayfa: ürün vitrininin altına "Araçlar" (AC gücüne göre kısayollar + kaynaklı 6 örnek araç; tembel yüklenir) ve
+  "Güneş enerjisi + şarj" bölümleri. Eski statik araç kartları (kaynaksız "SUV / Sedan" etiketleri) kaldırıldı.
+
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
 2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
@@ -49,11 +57,14 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 ## Sıradaki adımlar (zamanlanmış görev bu listeden sırayla 2–3 adım yapar)
 - [x] 1. `/araclar` listesinde filtre: AC gücüne göre (7,4 / 11 / 22 kW) ve "yalnızca kaynaklı modeller"; kartta DC'ye göre sıralama.
 - [x] 2. Araç sayfasında yaklaşık ev şarj süresi (kaynaklı batarya kWh ÷ AC kW; varsayımlar açık yazılı) — her ünite gücü için.
-- [ ] 3. Ana sayfa: "Araçlar" ve "Güneş enerjisi + şarj" bölümleri (mevcut ürün odaklı hero korunur).
+- [x] 3. Ana sayfa: "Araçlar" ve "Güneş enerjisi + şarj" bölümleri (mevcut ürün odaklı hero korunur).
 - [ ] 4. Kaynağı bulunamayan modelleri yeniden dene (Fiat 600e teknik sayfa, Dacia Spring, Cupra Tavascan, Peugeot E-3008, VW ID.4/ID.7); yeni Türkiye lansmanlarını tara.
 - [ ] 5. Fronius Wattpilot (AB veri sayfası) ve SolarEdge Home EV Charger (3 faz AB) — resmi veri sayfası açılırsa mağazaya.
 - [ ] 6. Güneş sayfasına kurulum ekibinin GES referans fotoğrafları (kurulum sayfasındakiyle aynı izin durumunda; yazılı izin gelince).
 - [ ] 7. Araç ↔ ünite karşılaştırma tablosu (deneme sayfasız; `/araclar` altında).
+- [ ] 8. Ürün (şarj ünitesi) sayfasında da yaklaşık şarj süresi: "bu üniteyle uygun araçların süreleri" (adım 2'deki aynı hesap).
+- [ ] 9. `/araclar` kartlarında AC sınıfı rozeti ve araç sayfasından "aynı AC sınıfındaki araçlar" bağlantısı.
+- [ ] 10. Sitemap / SEO: `/araclar?ac=…` filtre adresleri canonical'da `/araclar`'a dönüyor mu kontrol; araç sayfalarına yapılandırılmış veri (Product/Vehicle şeması yalnızca kaynaklı alanlarla).
 
 ## Bilgisayara aktarılacak
 (Boş — 10 Aralık notları ILERLEME.md ve SORULAR.md 42–44'e aktarıldı.)

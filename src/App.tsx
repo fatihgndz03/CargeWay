@@ -4,7 +4,7 @@ import Header from './components/Header';
 import UrunVitrini from './components/magaza/UrunVitrini';
 import Hero from './components/Hero';
 import News from './components/News';
-import Vehicles from './components/Vehicles';
+import GunesBolumu from './components/GunesBolumu';
 import WhyCargeWay from './components/WhyCargeWay';
 import MapTeaser from './components/MapTeaser';
 import Footer from './components/Footer';
@@ -28,6 +28,8 @@ const PartnerPage = lazy(() => import('./pages/Partner'));
 const VehiclesPage = lazy(() => import('./pages/Vehicles'));
 const AracDetaySayfasi = lazy(() => import('./pages/AracDetaySayfasi'));
 const GunesEnerjisiSayfasi = lazy(() => import('./pages/GunesEnerjisi'));
+// Ana sayfa araç bölümü: araç verisi ana paketi büyütmesin diye ayrı dosya
+const Vehicles = lazy(() => import('./components/Vehicles'));
 const NotFoundPage = lazy(() => import('./pages/NotFound'));
 const KvkkPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.KvkkPage })));
 const PrivacyPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.PrivacyPage })));
@@ -76,12 +78,16 @@ function Home() {
       <Hero />
       {/* Kullanıcı kararı (9 Aralık 2026): ana sayfa ürün satışına odaklı — önce ürünler ve kurulum */}
       <UrunVitrini />
+      {/* Kullanıcı kararı (10 Aralık 2026): ağırlık araç modelleri, şarj üniteleri ve güneş enerjisi */}
+      <Suspense fallback={<section id="araclar" className="min-h-[900px] bg-black border-t border-gray-800" />}>
+        <Vehicles />
+      </Suspense>
+      <GunesBolumu />
       <InstallCta />
       <MapTeaser />
       <HowItWorks />
       {/* Haberler Türkiye kaynaklı ve Türkçe; EN/AZ sürümünde gösterilmez */}
       {dil === 'tr' && <News />}
-      <Vehicles />
       <WhyCargeWay />
       <Footer />
     </div>
