@@ -133,6 +133,8 @@ export type IcSecenekleri = {
   modelKoltuklari?: boolean;
   /** Blender modeli direksiyonu (`ic-direksiyon`) getirir (adım 47): kodla direksiyon çizilmez. */
   modelDireksiyon?: boolean;
+  /** Blender modeli orta konsolu (`ic-konsol`) getirir (adım 48): kodla konsol ve kol dayama çizilmez. */
+  modelKonsolu?: boolean;
 };
 
 export function icMekanOlustur(sec: IcSecenekleri = {}): IcMekan {
@@ -176,10 +178,9 @@ export function icMekanOlustur(sec: IcSecenekleri = {}): IcMekan {
   // Orta konsol (ön koltukların arası)
   const konsol = new Mesh(new RoundedBoxGeometry(0.72, 0.2, 0.22, 3, 0.04), m.panel);
   konsol.position.set(0.26, 0.5, 0);
-  kok.add(konsol);
   const kolDayama = new Mesh(new RoundedBoxGeometry(0.3, 0.06, 0.2, 3, 0.025), m.kumasKoyu);
   kolDayama.position.set(0.0, 0.63, 0);
-  kok.add(kolDayama);
+  if (!sec.modelKonsolu) kok.add(konsol, kolDayama);
 
   // Gösterge paneli: alt gövde (geniş) + üst kısım (cam evin içine sığacak kadar dar)
   const panelAlt = new Mesh(new BoxGeometry(0.34, 0.5, 1.62), m.panel);

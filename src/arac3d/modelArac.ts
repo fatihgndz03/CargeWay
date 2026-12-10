@@ -181,19 +181,22 @@ export function modeldenArac(
     };
   });
 
-  // İç mekân: ekran, orta konsol kodla (ic.ts); gösterge paneli (adım 42), koltuklar (46), direksiyon (47) Blender'dan —
+  // İç mekân: ekran kodla (ic.ts); gösterge paneli (adım 42), koltuklar (46), direksiyon (47), orta konsol (48) Blender'dan —
   // iç mekân grubuna eklenir ki patlatılmış görünümde onunla birlikte gizlensin. Eski GLB'de yoksa kodla.
   const panel = model.getObjectByName('ic-panel');
   // Koltuklar da Blender'dan (adım 46); eski GLB'de yoksa kodla
   const koltuk = model.getObjectByName('ic-koltuk');
   // Direksiyon da Blender'dan (adım 47)
   const direksiyon = model.getObjectByName('ic-direksiyon');
+  // Orta konsol da Blender'dan (adım 48): bardaklıklar, telefon yuvası, dikişli kol dayama
+  const konsol = model.getObjectByName('ic-konsol');
   const icMekan = icMekanOlustur({
     modelPaneli: Boolean(panel),
     modelKoltuklari: Boolean(koltuk),
     modelDireksiyon: Boolean(direksiyon),
+    modelKonsolu: Boolean(konsol),
   });
-  for (const n of [panel, koltuk, direksiyon]) {
+  for (const n of [panel, koltuk, direksiyon, konsol]) {
     if (!n) continue;
     malzemeAta(n, mz);
     icMekan.kok.add(n);

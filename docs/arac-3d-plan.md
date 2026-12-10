@@ -61,7 +61,9 @@ batarya, motor ve şarj sistemi incelenir. Ayrıntı isteyen resmi YouTube video
 - [x] 45. Jant: göbekten yüz halkasına uzanan 5 geniş, ortası oluklu kol (bombeli kesit, pahlı), parlak dudak, koyu mat namlu, 5 bijon + düz göbek kapağı (logo yok), havalandırmalı disk + şapka, dönmeyen grafit fren kaliperi (`kaliper-*` düğümü); dört tekerlek tek ağı paylaşır (sağ taraf ayna ölçekli düğüm).
 - [x] 46. Koltuklar Blender'da: yanaklı (bolster) oturak ve sırt, bir ton açık orta panel ve panel sınırında kırışık dikiş hattı, bel desteği, omuzda daralan sırt, krom çubuklu baş destekleri, koyu kaide; üç kişilik arka sıra (iki dış oturuş yeri, orta yer); tek düğüm `ic-koltuk`.
 - [x] 47. Direksiyon Blender'da: altı düzleşen simit (elips tutuş kesiti, yanlarda kalınlaşır), pahlı üç kol (çanak), logosuz göbek yastığı + ince trim halkası, kolon kapağı; tek düğüm `ic-direksiyon`.
-- [ ] 48. Blender modelinde ince ayar (kullanıcı geri bildirimine göre; ör. orta konsol / ekran çerçevesi, B direği iç kaplaması).
+- [x] 48. Orta konsol Blender'da: panelin altından kol dayamaya uzanan yumuşak gövde (yan trim bandı), boolean ile oyulmuş iki bardaklık (trim halka, kauçuk taban), sığ telefon yuvası + ön kenarında yeşil ışık çizgisi, dikişli iki tonlu kol dayama yastığı; panelin eski orta tüneli kaldırıldı; tek düğüm `ic-konsol`.
+- [ ] 49. Orta ekran ve sürücü göstergesi Blender'da: ince çerçeveli, köşeleri yuvarlak ekranlar; ekran yüzü UV'li ayrı malzeme (sitede tuval dokusu).
+- [ ] 50. Blender modelinde ince ayar (kullanıcı geri bildirimine göre; ör. B direği iç kaplaması, tavan döşemesi).
 - [ ] 11. (Kullanıcı çekim yaparsa) `veriler/arac-turlari/<slug>/` altındaki kendi 360 fotoğrafları + iç panorama ile gerçek 360° tur görüntüleyici.
 
 ## Deneme günlüğü
@@ -790,3 +792,18 @@ Ekran: `arac-3d-ekran/2026-12-09-adim46-koltuk-once-sonra.webp` (sol önce, sağ
 **Boyut:** GLB 0,70 → 0,73 MB (gzip 373 → 393 kB; gün başına göre +74 kB: jant +18, koltuk +36, direksiyon +20).
 **Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): sürücü bakışı önce / sonra (geliştirme sunucusu); `vite preview` ile `/deneme/arac-3d` (dış, "İçeri gir", `?gorunum=parcalar&akis=ac`) ve `/az/araclar/togg-t10f` — 1366 / 390, konsol hatası 0, yatay taşma 0.
 Ekran: `arac-3d-ekran/2026-12-09-adim47-direksiyon-once-sonra.webp` (sol önce, sağ sonra).
+
+### 2026-12-10 — Adım 48: orta konsol
+**Durum:** SORULAR.md'de yeni yanıt yok (22–40); `sorular.xlsx`'te yeni yanıt yok (8–10, 13, 16, 18–31 boş); `veriler/` içinde yeni veri yok. `origin/gelistirme` zaten dalda. Eski adım 48 ("ince ayar") bölündü: 48 konsol, 49 ekranlar, 50 ince ayar.
+**Tespit (önce):** iç mekânda kodla kalan en kaba parça orta konsoldu: düz yuvarlatılmış kutu + üstünde ayrı kutu kol dayama; panelin altındaki Blender tüneliyle de ayrı parça gibi duruyordu.
+**Yöntem (`arac_modeli.py` → `orta_konsol()`, `_konsol_govdesi()`, `_oy()`):**
+- **Gövde:** x −0,25 … 0,97 boyunca 13 kapalı kesit (alt düz, yanlar hafif bombeli, üst omuzlar yuvarlak); üst yükseklik `KONSOL_UST` eğrisi (arkada 0,575, ortada 0,565, önde panelin alt yüzüne 0,75'e yükselir → panelle kaynaşır), yarım genişlik 0,10–0,11 (koltuk yanaklarına değmez). Yan üst bantta açık `ic-trim`, alt kenarlarda kırışık; alt bölümleme.
+- **Bardaklıklar:** x 0,265 ve 0,375'te yarıçap 3,7 cm, 6,5 cm derin; lathe silindir boolean (EXACT) ile oyulur, oyuk duvarı `plastik`; üstte ince trim halka, altta ortası hafif çukur kauçuk taban diski.
+- **Telefon yuvası:** öne yükselen kısımda 17 × 14,4 cm, 1,6 cm derin, köşeleri pahlı kutu boolean'ı; kutunun alt köşeleri yüzeye ışınla oturtulur (yuvanın tabanı yüzeyin eğimini izler). Ön kenarında ince yeşil (`ic-isik`) ışık çizgisi — panel ve kapılardaki ortam ışığıyla aynı.
+- **Kol dayama:** koltuklarla aynı `_yastik()` (koyu kenar, bir ton açık orta panel, sınırda dikiş kırışığı).
+- `gosterge_paneli()` içindeki eski orta tünel kaldırıldı (konsolun ön ucu onun yerini alıyor).
+**Sitede:** `modelArac.ts` → `ic-konsol` iç mekân grubuna (patlatılmış görünümde gizlenir); `ic.ts` → `modelKonsolu`: kod konsolu ve kol dayaması çizilmez. Eski GLB'de yoksa kodla.
+**Denenen:** (1) lathe kesiciyi −90° döndürmek → kesici zeminin altına düştü, oyuk yok (dönüş yönü +90°). (2) kesiciyi normalleri düzeltmeden kullanmak → boolean oyuk açmadı; `_oy()` önce ekseni üst üste binen köşeleri birleştirip normalleri dışa çeviriyor. (3) kesicinin kapağı birleşmede düştüğü için oyuk dipsiz kalıyor, konsolun iç yüzü görünüyordu → ayrı taban diski. (4) Işık çizgisini tek yüzlü şerit yapmak → sitede kesik kesik göründü (yüz yönü / yüzeye gömülme) → kapalı ince tüp, yüzeyin 0,5 mm üstünde. (5) alt bölümleme 2 ↔ 1: sitedeki bakış uzaklığında aynı (yan yana karşılaştırıldı), seviye 1 GLB gzip'te 15 kB küçük → `KONSOL_ALT=1`.
+**Boyut:** GLB 0,73 → 0,76 MB (gzip 393 → 410 kB; yalnızca 3D açılınca).
+**Kontroller:** typecheck, lint, build sorunsuz. Playwright (swiftshader): geliştirme sunucusunda iç mekân 4 bakış (sürücü, konsol üstü, arka sıra, yolcu) önce / sonra; `vite preview` ile `/deneme/arac-3d` (dış, "İçeri gir", `?gorunum=parcalar&akis=ac`) ve `/araclar/togg-t10f` — 1366 / 390, konsol hatası 0, yatay taşma 0; patlatılmış görünümde konsol gizli.
+Ekran: `arac-3d-ekran/2026-12-10-adim48-konsol-once-sonra.webp` (sol önce, sağ sonra; üstte konsol üstü, altta yolcu koltuğundan).

@@ -768,21 +768,9 @@ def gosterge_paneli(mz, govde, kapilar):
     bm = bmesh.new()
     kutu_bm(bm, (0.762, 0.0, 0.873), (0.006, 1.2, 0.006))
     isik = nesne("ic-isik", bm, [mz["ic-isik"]])
-    # Orta tünel: panelden orta konsola (sitede x ≤ 0,62) uzanan alt gövde
-    bm = bmesh.new()
-    kutu_bm(bm, (0.79, 0.0, 0.53), (0.42, 0.21, 0.2))
-    for v in bm.verts:
-        if v.co.x < 0.7:
-            v.co.z -= 0.03  # arkaya doğru alçalır
-    tunel = nesne("ic-tunel", bm, [mz["ic-panel"]])
-    pah = tunel.modifiers.new("pah", "BEVEL")
-    pah.width = 0.03
-    pah.segments = 4
-    uygula(tunel)
-    for p in tunel.data.polygons:
-        p.use_smooth = True
+    # Panelin altındaki orta tünel adım 48'den beri orta konsolun (`ic-konsol`) ön ucu
     bpy.ops.object.select_all(action="DESELECT")
-    for p in (isik, tunel):
+    for p in (isik,):
         p.select_set(True)
     panel.select_set(True)
     bpy.context.view_layer.objects.active = panel
@@ -1017,6 +1005,149 @@ def koltuklar(mz):
     parcalar += koltuk_takimi(mz, KOLTUK_ARKA_X, 1.3, [-KOLTUK_Y, 0.0, KOLTUK_Y], "koltuk-arka", [-KOLTUK_Y, KOLTUK_Y], yanak=0.04)
     ob = _birlestir(parcalar, "ic-koltuk")
     return ob
+
+
+# ---------------------------------------------------------------------------
+# Orta konsol (adım 48)
+# ---------------------------------------------------------------------------
+# Sitede kodla yapılan kutu konsolun (src/arac3d/ic.ts) yerine: ön koltukların arasından gösterge
+# panelinin altına uzanan, üstü yumuşak konsol. Yer ve genişlik eskisiyle aynı (x −0,24 … 0,95,
+# |y| ≤ 0,115; koltuk iç kenarları |y| 0,11'den başlar). Taban üstü z 0,40.
+KONSOL_UST = [(-0.25, 0.575), (0.14, 0.58), (0.22, 0.565), (0.50, 0.57), (0.66, 0.60), (0.84, 0.69), (0.97, 0.75)]
+KONSOL_W = [(-0.25, 0.105), (0.10, 0.11), (0.60, 0.108), (0.97, 0.10)]
+KONSOL_ALT = int(os.environ.get("KONSOL_ALT", 1))  # seviye 2 ile görünüm aynı, GLB gzip +15 kB
+BARDAK = [(0.265, 0.0), (0.375, 0.0)]  # bardaklık merkezleri (x, y)
+BARDAK_R = 0.037
+
+
+def _konsol_govdesi(mz):
+    """Konsol gövdesi: x boyunca kapalı kesitler (alt düz, yanlar hafif bombeli, üst omuzlar yuvarlak)."""
+    xs = [-0.25, -0.2, -0.05, 0.14, 0.22, 0.36, 0.50, 0.58, 0.66, 0.75, 0.84, 0.91, 0.97]
+    bm = bmesh.new()
+    halkalar = []
+    for x in xs:
+        z1 = egri(KONSOL_UST, x)
+        w = egri(KONSOL_W, x)
+        z0 = 0.395
+        h = z1 - z0
+        # Kesit (y, z) — sol yarı + sağ yarı, alt ortadan başlayıp saat yönünün tersine
+        yarim = [(0.0, z0), (w * 0.92, z0), (w, z0 + 0.06 * h), (w * 1.02, z0 + 0.55 * h), (w * 0.97, z0 + 0.88 * h), (w * 0.82, z1), (w * 0.35, z1 + 0.004), (0.0, z1 + 0.005)]
+        nokta = yarim + [(-y, z) for (y, z) in reversed(yarim[1:-1])]
+        halkalar.append([bm.verts.new((x, y, z)) for (y, z) in nokta])
+    m = len(halkalar[0])
+    for k in range(len(halkalar) - 1):
+        for i in range(m):
+            f = bm.faces.new((halkalar[k][i], halkalar[k][(i + 1) % m], halkalar[k + 1][(i + 1) % m], halkalar[k + 1][i]))
+            # Yan yüzün üst bandı (3–4 / sağda simetriği) açık renk trim
+            f.material_index = 1 if i in (3, m - 4) and 0.0 < xs[k] < 0.80 else 0
+    bm.faces.new(halkalar[0][::-1])
+    bm.faces.new(halkalar[-1])
+    crease = bm.edges.layers.float.new("crease_edge")
+    for k in range(len(halkalar) - 1):
+        for i in (1, m - 1):  # alt kenarlar keskin
+            e = bm.edges.get((halkalar[k][i], halkalar[k + 1][i]))
+            if e:
+                e[crease] = 0.9
+    for e in bm.edges:
+        fs = e.link_faces
+        if len(fs) == 2 and fs[0].material_index != fs[1].material_index:
+            e[crease] = 0.8
+    ob = nesne("konsol-govde", bm, [mz["ic-panel"], mz["ic-trim"]])
+    alt = ob.modifiers.new("alt", "SUBSURF")
+    alt.levels = KONSOL_ALT
+    uygula(ob)
+    for p in ob.data.polygons:
+        p.use_smooth = True
+    return ob
+
+
+def _oy(ob, kesici):
+    """ob'dan kesiciyi çıkarır (boolean fark); oyuk yüzleri kesicinin malzemesini alır."""
+    bm = bmesh.new()
+    bm.from_mesh(kesici.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)  # lathe ekseninde üst üste binen köşeler
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(kesici.data)
+    bm.free()
+    b = ob.modifiers.new("oy", "BOOLEAN")
+    b.operation = "DIFFERENCE"
+    b.object = kesici
+    b.solver = "EXACT"
+    uygula(ob)
+    bpy.data.objects.remove(kesici, do_unlink=True)
+
+
+def orta_konsol(mz):
+    """Tek düğüm `ic-konsol`: gövde, dikişli kol dayama yastığı, iki bardaklık, telefon yuvası, yeşil ışık çizgisi."""
+    govde = _konsol_govdesi(mz)
+    agac = agac_olustur(govde)
+    parcalar = []
+    # --- Bardaklıklar: yüzeyden 6,5 cm derin silindir oyuk + trim halka + koyu taban
+    for (bx, by) in BARDAK:
+        ust = isin(agac, (bx, by, 1.0), (0, 0, -1))
+        zu = ust.z if ust is not None else 0.57
+        kes = lathe("bardak-kes", [(0.0, zu - 0.065), (BARDAK_R, zu - 0.065), (BARDAK_R, zu + 0.05), (0.0, zu + 0.05)], seg=40, mz=mz["plastik"])
+        kes.rotation_euler = (math.pi / 2, 0, 0)  # lathe ekseni Y → Z
+        kes.location = (bx, by, 0)
+        uygula(kes)
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        _oy(govde, kes)
+        halka = lathe("bardak-halka", [(BARDAK_R + 0.0045, zu - 0.001), (BARDAK_R + 0.004, zu + 0.0025), (BARDAK_R + 0.001, zu + 0.003), (BARDAK_R - 0.0005, zu - 0.004)], seg=40, mz=mz["ic-trim"])
+        halka.rotation_euler = (math.pi / 2, 0, 0)
+        halka.location = (bx, by, 0)
+        parcalar.append(halka)
+        # Taban: kesicinin kapağı kaynaşmada düştüğü için ayrı koyu disk (ortası hafif çukur kauçuk)
+        taban = lathe("bardak-taban", [(0.0, zu - 0.062), (BARDAK_R * 0.7, zu - 0.0635), (BARDAK_R + 0.001, zu - 0.0605)], seg=40, mz=mz["plastik"])
+        taban.rotation_euler = (math.pi / 2, 0, 0)
+        taban.location = (bx, by, 0)
+        parcalar.append(taban)
+    # --- Telefon yuvası (kablosuz şarj yeri): konsolun öne yükselen kısmında sığ, köşeleri yuvarlak oyuk
+    yx0, yx1, yw, yd = 0.53, 0.70, 0.072, 0.016
+    bm = bmesh.new()
+    kutu_bm(bm, ((yx0 + yx1) / 2, 0.0, 0.66), (yx1 - yx0, 2 * yw, 0.2))
+    kes = nesne("yuva-kes", bm, [mz["plastik"]])
+    p_ = kes.modifiers.new("pah", "BEVEL")
+    p_.width = 0.018
+    p_.segments = 4
+    p_.affect = "EDGES"
+    uygula(kes)
+    # Kutunun altı yüzeyi izlesin: her köşe yüzeyin yd altına indirilir (alttaki köşeler)
+    for v in kes.data.vertices:
+        if v.co.z < 0.66:
+            h = isin(agac, (v.co.x, v.co.y * 0.98, 1.0), (0, 0, -1))
+            if h is not None:
+                v.co.z = h.z - yd + (v.co.z - 0.56) * 0.2
+    _oy(govde, kes)
+    # Yuvanın ön kenarında ince yeşil ışık çizgisi (panel ve kapılardaki ortam ışığıyla aynı): yüzeyin
+    # 2 mm üstünde, kapalı ince tüp (her yönden görünür)
+    bm = bmesh.new()
+    n = 12
+    halkalar = []
+    for i in range(n + 1):
+        yy = -yw * 0.8 + 1.6 * yw * i / n
+        h = isin(agac, (yx1 + 0.014, yy, 1.0), (0, 0, -1))
+        zz = (h.z if h is not None else 0.62) + 0.0005
+        xx = yx1 + 0.014
+        halkalar.append([bm.verts.new((xx + dx, yy, zz + dz)) for (dx, dz) in ((-0.002, 0.0), (0.0, 0.0022), (0.002, 0.0), (0.0, -0.002))])
+    for i in range(n):
+        for j in range(4):
+            bm.faces.new((halkalar[i][j], halkalar[i][(j + 1) % 4], halkalar[i + 1][(j + 1) % 4], halkalar[i + 1][j]))
+    bm.faces.new(halkalar[0])
+    bm.faces.new(halkalar[-1][::-1])
+    parcalar.append(nesne("konsol-isik", bm, [mz["ic-isik"]]))
+    # --- Kol dayama yastığı: konsolun arka kısmında, dikişli orta panel (koltuklarla aynı malzemeler)
+    def ist(t):
+        x = 0.15 - 0.42 * t
+        return lambda yy, h: Vector((x, yy, 0.565 + h))
+    def ust(t, yy, w):
+        uc = yumusak(0.0, 0.12, t) * yumusak(1.0, 0.88, t)
+        return 0.012 + 0.058 * (0.35 + 0.65 * uc) * (1 - 0.35 * (yy / w) ** 4)
+    yastik = _yastik("konsol-kol", [(t, ist(t)) for t in (0.0, 0.05, 0.15, 0.5, 0.85, 0.95, 1.0)], lambda t: 0.118, ust, alt=0.0, n=9, orta_fn=lambda yy, w: abs(yy) < w * 0.55, mz=mz)
+    parcalar.append(yastik)
+    for p in parcalar:
+        uygula(p)
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    return _birlestir([govde] + parcalar, "ic-konsol")
 
 
 # ---------------------------------------------------------------------------
@@ -1355,6 +1486,7 @@ def olustur():
     gosterge_paneli(mz, govde, kapilar)
     koltuklar(mz)
     direksiyon(mz)
+    orta_konsol(mz)
     # Kapı donanımı (adım 39): ön kapılarda yan ayna, tüm kapılarda gömme kol (arka kenara yakın)
     for ad, ob in kapilar.items():
         sol = ad.endswith("sol")
@@ -1422,7 +1554,7 @@ def onizleme(klasor, ad="onizleme"):
             if ob.name.startswith("kapi-"):
                 ob.hide_render = True
     os.makedirs(klasor, exist_ok=True)
-    gorunumler = (((5.6, 4.4, 1.8), (0, 0, 0.75)), ((-5.2, 4.6, 2.2), (0, 0, 0.7)), ((0.2, 7.5, 1.0), (0, 0, 0.75)), ((7.2, 0, 1.2), (0, 0, 0.75)), ((4.6, 1.9, 1.05), (1.8, 0, 0.62)), ((2.4, 3.1, 1.35), (0.35, 0.9, 0.88)), ((3.4, -4.6, 1.7), (0.2, 0, 0.8)), ((2.25, 2.9, 0.62), (1.45, 0.9, 0.42)), ((0.35, 2.5, 1.45), (-0.4, 0.0, 0.78)), ((0.62, -0.05, 1.3), (-1.2, 0.0, 0.75)), ((-0.05, 0.42, 1.2), (0.9, 0.3, 0.92)))
+    gorunumler = (((5.6, 4.4, 1.8), (0, 0, 0.75)), ((-5.2, 4.6, 2.2), (0, 0, 0.7)), ((0.2, 7.5, 1.0), (0, 0, 0.75)), ((7.2, 0, 1.2), (0, 0, 0.75)), ((4.6, 1.9, 1.05), (1.8, 0, 0.62)), ((2.4, 3.1, 1.35), (0.35, 0.9, 0.88)), ((3.4, -4.6, 1.7), (0.2, 0, 0.8)), ((2.25, 2.9, 0.62), (1.45, 0.9, 0.42)), ((0.35, 2.5, 1.45), (-0.4, 0.0, 0.78)), ((0.62, -0.05, 1.3), (-1.2, 0.0, 0.75)), ((-0.05, 0.42, 1.2), (0.9, 0.3, 0.92)), ((-0.35, 0.0, 1.3), (0.5, 0.0, 0.55)), ((0.3, 1.1, 0.95), (0.35, 0.0, 0.55)))
     secili = [int(v) for v in os.environ.get("GORUNUM", "0,1,2,3").split(",")]
     for i, (konum, hedef) in enumerate(gorunumler):
         if i not in secili:
