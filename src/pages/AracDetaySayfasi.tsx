@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
-import { ArrowLeft, ExternalLink, Info, PlugZap, Sun } from 'lucide-react';
+import { ArrowLeft, Clock, ExternalLink, Info, PlugZap, Sun } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import UrunKarti from '../components/magaza/UrunKarti';
@@ -10,7 +10,7 @@ import { bicim, useDil, useT } from '../i18n';
 import { ARAC_DETAYLARI, aracAdi, aracBul, markaAdi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI } from '../data/aracGorselleri';
 import { MAGAZA_URUNLERI } from '../data/magaza';
-import { aracAcMaks, aracaUygunUniteler, TEK_FAZ_SINIRI_KW } from '../lib/uyum';
+import { aracAcMaks, aracaUygunUniteler, evSarjSureleri, TEK_FAZ_SINIRI_KW } from '../lib/uyum';
 import NotFoundPage from './NotFound';
 
 /**
@@ -49,6 +49,16 @@ export default function AracDetaySayfasi() {
   const gunesVar = uygun.some((u) => u.gunes);
   const kwMetni = ac !== undefined ? `${sayi(ac)} kW` : '';
   const teklifYolu = `${KURULUM_YOLU}?urun=${encodeURIComponent(bicim(d.teklifNotu, { arac: ad }))}`;
+  const sureler = evSarjSureleri(arac);
+  const sureMetni = (saat: number) => {
+    // 5 dakikaya yuvarlanır (yaklaşık değer)
+    const toplamDk = Math.max(5, Math.round((saat * 60) / 5) * 5);
+    const sa = Math.floor(toplamDk / 60);
+    const dk = toplamDk % 60;
+    if (sa === 0) return bicim(d.sureDk, { d: dk });
+    if (dk === 0) return bicim(d.sureSaat, { s: sa });
+    return bicim(d.sureSaatDk, { s: sa, d: dk });
+  };
   const gorsel = ARAC_GORSELLERI[Math.max(0, ARAC_DETAYLARI.indexOf(arac)) % ARAC_GORSELLERI.length];
 
   return (
@@ -133,6 +143,55 @@ export default function AracDetaySayfasi() {
               </div>
             </div>
           </div>
+
+          {/* Evde yaklaşık şarj süresi (kaynaklı batarya ÷ AC gücü; varsayımlar açık) */}
+          {sureler && arac.bataryaKwh && (
+            <section className="mt-16">
+              <h2 className="flex items-center gap-2 text-2xl font-bold text-white">
+                <Clock className="h-6 w-6 text-green-400" /> {d.sureBaslik}
+              </h2>
+              <p className="mt-3 max-w-3xl text-sm text-gray-300">
+                {bicim(d.sureAciklama, { kwh: `${sayi(arac.bataryaKwh)} kWh` })}
+              </p>
+              <div className="mt-5 max-w-3xl overflow-hidden rounded-2xl border border-gray-800 bg-gray-950">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-gray-900 text-xs uppercase tracking-wider text-gray-400">
+                    <tr>
+                      <th scope="col" className="px-4 py-3 font-semibold">{d.sureUnite}</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">{d.sureAracGucu}</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">{d.sureSure}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-800">
+                    {sureler.map((r) => (
+                      <tr key={r.uniteKw}>
+                        <th scope="row" className="px-4 py-3 font-semibold text-white">
+                          {sayi(r.uniteKw)} kW <span className="block text-xs font-normal text-gray-500 sm:inline">({d.fazEtiket[r.faz]})</span>
+                        </th>
+                        {r.saat !== undefined && r.aracKw !== undefined ? (
+                          <>
+                            <td className="px-4 py-3 text-gray-300">{sayi(r.aracKw)} kW</td>
+                            <td className="px-4 py-3 font-semibold text-green-400">≈ {sureMetni(r.saat)}</td>
+                          </>
+                        ) : (
+                          <td colSpan={2} className="px-4 py-3 text-xs text-gray-500">
+                            {d.sureBos}
+                          </td>
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <ul className="mt-4 max-w-3xl list-disc space-y-1 pl-5 text-xs text-gray-400">
+                {d.sureVarsayimlar.map((v) => (
+                  <li key={v}>{v}</li>
+                ))}
+                {arac.bataryaTuru === 'brut' && <li>{d.sureBrut}</li>}
+                {(arac.acKw?.length ?? 0) > 1 && <li>{bicim(d.surePaket, { kw: `${arac.acKw!.map(sayi).join(' / ')} kW` })}</li>}
+              </ul>
+            </section>
+          )}
 
           {/* Bu araca uygun şarj üniteleri */}
           <section className="mt-16">

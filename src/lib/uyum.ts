@@ -61,3 +61,38 @@ export function acSinifi(kw: number): AcSinifi {
 export function aracAcSinifindaMi(a: AracDetayi | undefined, s: AcSinifi): boolean {
   return !!a?.acKw?.some((kw) => acSinifi(kw) === s);
 }
+
+/**
+ * Evde yaklaşık şarj süresi (odak planı adım 2, 10 Aralık 2026). Yalnızca kaynaklı batarya kWh ve AC kW ile basit bölme:
+ * süre = batarya ÷ aracın alacağı güç (boştan doluya, kayıpsız — sayfada varsayım olarak yazılı).
+ * Aracın alacağı güç yalnızca kesin olduğu durumda hesaplanır:
+ *  - Üç fazlı ünite (11 / 22 kW), aracın en yüksek AC gücü 7,4 kW üstü → min(ünite, araç).
+ *  - Tek fazlı 7,4 kW ünite, aracın en yüksek AC gücü 7,4 kW'a kadar → min(ünite, araç).
+ * Diğer durumlarda (aracın tek fazda ya da üç fazda alabildiği güç kaynakta yok) satır boş kalır.
+ */
+export interface SureSatiri {
+  uniteKw: number;
+  faz: '1' | '3';
+  /** Aracın bu ünitede alacağı güç (kW); kesin değilse boş. */
+  aracKw?: number;
+  /** Yaklaşık süre (saat); hesaplanamıyorsa boş. */
+  saat?: number;
+}
+
+export const SURE_UNITELERI: { kw: number; faz: '1' | '3' }[] = [
+  { kw: 7.4, faz: '1' },
+  { kw: 11, faz: '3' },
+  { kw: 22, faz: '3' },
+];
+
+export function evSarjSureleri(a: AracDetayi): SureSatiri[] | undefined {
+  const ac = aracAcMaks(a);
+  if (!a.bataryaKwh || ac === undefined) return undefined;
+  const aracUcFaz = ac > TEK_FAZ_SINIRI_KW + 1e-9;
+  return SURE_UNITELERI.map(({ kw, faz }) => {
+    const kesin = faz === '3' ? aracUcFaz : !aracUcFaz;
+    if (!kesin) return { uniteKw: kw, faz };
+    const aracKw = Math.min(kw, ac);
+    return { uniteKw: kw, faz, aracKw, saat: a.bataryaKwh! / aracKw };
+  });
+}

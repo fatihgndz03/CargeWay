@@ -48,7 +48,7 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 
 ## Sıradaki adımlar (zamanlanmış görev bu listeden sırayla 2–3 adım yapar)
 - [x] 1. `/araclar` listesinde filtre: AC gücüne göre (7,4 / 11 / 22 kW) ve "yalnızca kaynaklı modeller"; kartta DC'ye göre sıralama.
-- [ ] 2. Araç sayfasında yaklaşık ev şarj süresi (kaynaklı batarya kWh ÷ AC kW; varsayımlar açık yazılı) — her ünite gücü için.
+- [x] 2. Araç sayfasında yaklaşık ev şarj süresi (kaynaklı batarya kWh ÷ AC kW; varsayımlar açık yazılı) — her ünite gücü için.
 - [ ] 3. Ana sayfa: "Araçlar" ve "Güneş enerjisi + şarj" bölümleri (mevcut ürün odaklı hero korunur).
 - [ ] 4. Kaynağı bulunamayan modelleri yeniden dene (Fiat 600e teknik sayfa, Dacia Spring, Cupra Tavascan, Peugeot E-3008, VW ID.4/ID.7); yeni Türkiye lansmanlarını tara.
 - [ ] 5. Fronius Wattpilot (AB veri sayfası) ve SolarEdge Home EV Charger (3 faz AB) — resmi veri sayfası açılırsa mağazaya.
