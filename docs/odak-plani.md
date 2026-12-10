@@ -55,11 +55,5 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [ ] 6. Güneş sayfasına kurulum ekibinin GES referans fotoğrafları (kurulum sayfasındakiyle aynı izin durumunda; yazılı izin gelince).
 - [ ] 7. Araç ↔ ünite karşılaştırma tablosu (deneme sayfasız; `/araclar` altında).
 
-## Bilgisayara aktarılacak (10 Aralık canlı oturum — bilgisayar bağlı değildi)
-**ILERLEME.md (en üste):** "2026-12-10 (canlı oturum) — Odak değişti: araç modelleri, şarj üniteleri, güneş enerjisi.
-3D durduruldu (PR #5 bekliyor). `gelistirme`'ye `aaf9b28`: menü sırası, 15 yeni araç (toplam 31), araç sayfaları + uygun
-ünite önerisi, /gunes-enerjisi, mağazada inverter + güneşle şarj. Önizleme: https://carge-way-git-gelistirme-fatihgndz03-6279s-projects.vercel.app/araclar
-ve …/gunes-enerjisi. Ayrıntı: docs/odak-plani.md."
-**SORULAR.md:** 42. "Doğrulanması gerekenler" listesi (yukarıdaki 1–6). 43. Mağazaya hangi güneş paneli / inverter
-markalarını koyalım (anlaşmalı firmanın kullandığı markalar)? 44. Güneş sayfasında kurulum ekibinin GES fotoğrafları
-gösterilsin mi (yazılı izin gelince)?
+## Bilgisayara aktarılacak
+(Boş — 10 Aralık notları ILERLEME.md ve SORULAR.md 42–44'e aktarıldı.)
