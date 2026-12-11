@@ -67,6 +67,7 @@ export interface MagazaUrunu {
 
 const ERISIM = '2026-12-09';
 const ERISIM2 = '2026-12-10';
+const ERISIM3 = '2026-12-11';
 
 export const MAGAZA_URUNLERI: MagazaUrunu[] = [
   {
@@ -549,6 +550,80 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       url: 'https://en.goodwe.com/Skippower/downloadFileF?id=4832&mid=60',
       tur: 'veriSayfasi',
       erisim: ERISIM2,
+    },
+  },
+  // 11 Aralık 2026 (odak planı adım 5): güneşle şarj odaklı iki ünite daha.
+  {
+    slug: 'fronius-wattpilot-flex-home',
+    kategori: 'wallbox',
+    marka: 'Fronius',
+    model: 'Wattpilot Flex Home 11 C6 / 22 C6',
+    gucKw: [11, 22],
+    faz: '1/3',
+    baglanti: 'kablolu',
+    kabloM: '6',
+    ip: 'IP66',
+    wifi: true,
+    ethernet: true,
+    olculer: '325 × 195 × 105 mm',
+    agirlik: '4,1 / 5,4 kg',
+    notlar: [
+      {
+        tr: "11 kW ve 22 kW sürümleri; 1 ve 3 faz arasında otomatik geçiş. Tip 2 fişli 6 m sabit kablo. \"Home\" sürümünde MID sayaç yok (\"Pro\" sürümünde var). Ürün sayfasında IK sınıfı, DC 6 mA algılama, OCPP ve garanti yazmıyor. Türkiye'de satışı doğrulanmadı.",
+        en: 'Available in 11 kW and 22 kW; automatic switching between 1 and 3 phases. 6 m tethered cable with Type 2 plug. The "Home" version has no MID meter (the "Pro" version does). The product page does not state IK rating, DC 6 mA detection, OCPP or warranty. Availability in Türkiye not verified.',
+        az: '11 kW və 22 kW versiyaları; 1 və 3 faza arasında avtomatik keçid. Tip 2 fişli 6 m sabit kabel. "Home" versiyasında MID sayğac yoxdur ("Pro" versiyasında var). Məhsul səhifəsində IK sinfi, DC 6 mA aşkarlama, OCPP və zəmanət yazılmayıb. Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Güneş fazlasıyla 1,38 kW\'tan 11 / 22 kW\'a kadar şarj. Üretici, güneş fazlasıyla şarj için ek bileşenler gerektiğini yazıyor (ayrıntı kullanım kılavuzunda); hangi inverter / sayaç olduğu ürün sayfasında yok, kurulumda doğrulanmalı.',
+        en: 'Charges with solar surplus from 1.38 kW up to 11 / 22 kW. The manufacturer states that additional components are required for surplus PV charging (details in the operating instructions); the product page does not name the inverter / meter, so verify at installation.',
+        az: 'Günəş artığı ilə 1,38 kW-dan 11 / 22 kW-a qədər şarj. İstehsalçı günəş artığı ilə şarj üçün əlavə komponentlər lazım olduğunu yazır (təfərrüat istifadə təlimatında); hansı inverter / sayğac olduğu məhsul səhifəsində yoxdur, quraşdırmada yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://www.fronius.com/en/solar-energy/solar-solutions/e-mobility/wattpilot-flex',
+    },
+    kaynak: {
+      url: 'https://www.fronius.com/en/solar-energy/solar-solutions/e-mobility/wattpilot-flex',
+      tur: 'urunSayfasi',
+      erisim: ERISIM3,
+    },
+  },
+  {
+    slug: 'solaredge-home-ev-charger',
+    kategori: 'wallbox',
+    marka: 'SolarEdge',
+    model: 'Home EV Charger (EU, 22 kW)',
+    gucKw: [4.6, 7.4, 11, 22],
+    faz: '1/3',
+    baglanti: 'ikisi',
+    kabloM: '6',
+    ip: 'IP54',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    olculer: '643 / 495 × 240 × 142 mm',
+    agirlik: '7,8 / 5 kg',
+    garanti: { tr: '3 yıl', en: '3 years', az: '3 il' },
+    notlar: [
+      {
+        tr: 'Veri sayfası DS-000191-EU (17 Haziran 2024). Akım 10 / 13 / 16 / 20 / 25 / 32 A ayarlanabilir, tek ya da üç faz. Kablolu (6 m) ve soketli sürümler; ölçü ve ağırlık "kablolu / soketli". RFID ve MID sayaç yalnızca bazı sürümlerde (SE-EVK22CRM-01, SE-EVK22SRM-01). OCPP: "SolarEdge OCPP önceden yapılandırılmış"; sürüm numarası yazmıyor. Türkiye\'de satışı doğrulanmadı.',
+        en: 'Datasheet DS-000191-EU (17 June 2024). Current configurable at 10 / 13 / 16 / 20 / 25 / 32 A, single or three phase. Tethered (6 m) and socket versions; dimensions and weight are "tethered / socket". RFID and MID meter only on some versions (SE-EVK22CRM-01, SE-EVK22SRM-01). OCPP: "SolarEdge OCPP pre-configured"; no version number given. Availability in Türkiye not verified.',
+        az: 'Məlumat vərəqi DS-000191-EU (17 iyun 2024). Cərəyan 10 / 13 / 16 / 20 / 25 / 32 A tənzimlənir, bir və ya üç faza. Kabelli (6 m) və soketli versiyalar; ölçü və çəki "kabelli / soketli". RFID və MID sayğac yalnız bəzi versiyalarda (SE-EVK22CRM-01, SE-EVK22SRM-01). OCPP: "SolarEdge OCPP əvvəlcədən konfiqurasiya edilib"; versiya nömrəsi yazılmayıb. Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Fazla güneş enerjisiyle araç şarjı. SetApp ile yapılandırılan uyumlu SolarEdge konut inverteri gerekir (veri sayfasında: Home Hub, Home Wave, Short String, Three Phase SE16K / SE17K); bir sahada en fazla üç ünite, inverter yazılımı 4.21 ve üstü.',
+        en: 'Charges the car with excess PV. Requires a compatible SolarEdge residential inverter configured with SetApp (per the datasheet: Home Hub, Home Wave, Short String, Three Phase SE16K / SE17K); up to three chargers per site, inverter firmware 4.21 or later.',
+        az: 'Artıq günəş enerjisi ilə avtomobil şarjı. SetApp ilə konfiqurasiya edilən uyğun SolarEdge yaşayış inverteri lazımdır (məlumat vərəqində: Home Hub, Home Wave, Short String, Three Phase SE16K / SE17K); bir obyektdə ən çox üç cihaz, inverter proqramı 4.21 və yuxarı.',
+      },
+      kaynakUrl: 'https://knowledge-center.solaredge.com/sites/kc/files/se-ev-charger-datasheet-eu.pdf',
+    },
+    kaynak: {
+      url: 'https://knowledge-center.solaredge.com/sites/kc/files/se-ev-charger-datasheet-eu.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM3,
     },
   },
   {

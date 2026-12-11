@@ -50,6 +50,12 @@ Aynı gün verilen yanıtlar:
   Ford Explorer EV (teknik föy Ağustos 2026'da net 52/58/79 kWh ve DC 105/145/185 var ama metinden sütun eşleşmesi kesin
   çıkarılamadı → PDF'i görsel olarak açan bir çalışmada eklenmeli), Kia EV4 (TR sayfası yalnızca 81,4 kWh; şarj gücü yok).
 
+### 2026-12-11 — adım 5 (PR #4)
+- Mağazaya 2 güneşle şarj uyumlu ünite: **Fronius Wattpilot Flex Home 11 C6 / 22 C6** (ürün sayfası: 11/22 kW, 1↔3 faz otomatik,
+  6 m Tip 2 kablo, IP66, LAN + Wi-Fi; güneş fazlasıyla 1,38–11/22 kW, "ek bileşen gerekir") ve **SolarEdge Home EV Charger (EU)**
+  (veri sayfası DS-000191-EU, 17 Haziran 2024: 4,6–22 kW, IP54 / IK10, RDC-DD ≥ 6 mA, 3 yıl; uyumlu SolarEdge inverter şartı).
+  İkisinde de "Türkiye'de satışı doğrulanmadı" notu. Wattpilot kullanım kılavuzu PDF'i okunamadı (IK, DC 6 mA, OCPP boş).
+
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
 2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
@@ -71,7 +77,7 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 2. Araç sayfasında yaklaşık ev şarj süresi (kaynaklı batarya kWh ÷ AC kW; varsayımlar açık yazılı) — her ünite gücü için.
 - [x] 3. Ana sayfa: "Araçlar" ve "Güneş enerjisi + şarj" bölümleri (mevcut ürün odaklı hero korunur).
 - [x] 4. Kaynağı bulunamayan modelleri yeniden dene (Fiat 600e teknik sayfa, Dacia Spring, Cupra Tavascan, Peugeot E-3008, VW ID.4/ID.7); yeni Türkiye lansmanlarını tara.
-- [ ] 5. Fronius Wattpilot (AB veri sayfası) ve SolarEdge Home EV Charger (3 faz AB) — resmi veri sayfası açılırsa mağazaya.
+- [x] 5. Fronius Wattpilot (AB veri sayfası) ve SolarEdge Home EV Charger (3 faz AB) — resmi veri sayfası açılırsa mağazaya.
 - [ ] 6. Güneş sayfasına kurulum ekibinin GES referans fotoğrafları (kurulum sayfasındakiyle aynı izin durumunda; yazılı izin gelince).
 - [ ] 7. Araç ↔ ünite karşılaştırma tablosu (deneme sayfasız; `/araclar` altında).
 - [ ] 8. Ürün (şarj ünitesi) sayfasında da yaklaşık şarj süresi: "bu üniteyle uygun araçların süreleri" (adım 2'deki aynı hesap).
