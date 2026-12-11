@@ -67,3 +67,20 @@ export function applyAlternates(alternates: { hreflang: string; path: string }[]
   alternates.forEach((a) => ekle(a.hreflang, a.path));
   ekle('x-default', varsayilan);
 }
+
+/**
+ * Sayfaya JSON-LD yapılandırılmış veri ekler; bileşen ekrandan çıkınca kaldırır.
+ * Yalnızca kaynaklı alanlar verilmelidir (uydurma / çıkarım değer yazılmaz).
+ */
+export function useJsonLd(id: string, veri: Record<string, unknown> | null) {
+  const json = veri ? JSON.stringify(veri) : null;
+  useEffect(() => {
+    if (!json) return;
+    const el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.id = id;
+    el.textContent = json;
+    document.head.appendChild(el);
+    return () => el.remove();
+  }, [id, json]);
+}

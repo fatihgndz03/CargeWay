@@ -1,13 +1,13 @@
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
 import { ArrowLeft, Clock, ExternalLink, Info, PlugZap, Sun } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import UrunKarti from '../components/magaza/UrunKarti';
 import { KURULUM_YOLU } from '../components/InstallCta';
-import { useSeo } from '../lib/seo';
+import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
 import { bicim, useDil, useT } from '../i18n';
-import { ARAC_DETAYLARI, aracAdi, aracBul, markaAdi } from '../data/aracDetaylari';
+import { ARAC_DETAYLARI, aracAdi, aracBul, markaAdi, type AracDetayi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI } from '../data/aracGorselleri';
 import { MAGAZA_URUNLERI } from '../data/magaza';
 import { AC_SINIFLARI, aracAcMaks, aracAcSinifindaMi, aracaUygunUniteler, evSarjSureleri, sureParcalari, TEK_FAZ_SINIRI_KW } from '../lib/uyum';
@@ -18,6 +18,37 @@ import NotFoundPage from './NotFound';
  * Üretici kaynaklı teknik bilgiler + aracın AC şarj sınırına göre mağazadaki uygun şarj üniteleri + teklif.
  * 3D görünüm yok (3D çalışması PR #5'te bekliyor).
  */
+/**
+ * Yapılandırılmış veri (odak planı adım 10, 11 Aralık 2026): schema.org Car, yalnızca kaynaklı alanlar.
+ * Batarya / AC / DC gücü additionalProperty (UN/CEFACT birim kodları: KWH, KWT); kaynakta olmayan alan eklenmez.
+ */
+const CEKIS_SEMA = {
+  arka: 'https://schema.org/RearWheelDriveConfiguration',
+  on: 'https://schema.org/FrontWheelDriveConfiguration',
+  dortCeker: 'https://schema.org/AllWheelDriveConfiguration',
+} as const;
+
+function aracJsonLd(arac: AracDetayi, ad: string, url: string): Record<string, unknown> {
+  const ozellik = (name: string, value: number, unitCode: string) => ({ '@type': 'PropertyValue', name, value, unitCode });
+  const ozellikler: Record<string, unknown>[] = [];
+  if (arac.bataryaKwh)
+    ozellikler.push(
+      ozellik(arac.bataryaTuru === 'brut' ? 'Battery capacity (gross)' : arac.bataryaTuru === 'net' ? 'Battery capacity (net)' : 'Battery capacity', arac.bataryaKwh, 'KWH'),
+    );
+  if (arac.acKw?.length) ozellikler.push(ozellik('Maximum AC charging power', Math.max(...arac.acKw), 'KWT'));
+  if (arac.dcKw) ozellikler.push(ozellik('Maximum DC charging power', arac.dcKw, 'KWT'));
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Car',
+    name: ad,
+    brand: { '@type': 'Brand', name: markaAdi(arac.marka) },
+    model: arac.gorunenModel ?? arac.model,
+    url,
+    ...(arac.cekis ? { driveWheelConfiguration: CEKIS_SEMA[arac.cekis] } : {}),
+    ...(ozellikler.length ? { additionalProperty: ozellikler } : {}),
+  };
+}
+
 export default function AracDetaySayfasi() {
   const { slug } = useParams();
   const arac = aracBul(slug);
@@ -27,6 +58,8 @@ export default function AracDetaySayfasi() {
   const a = t.araclarSayfa;
   const ad = arac ? aracAdi(arac) : '';
   useSeo(arac ? bicim(d.seoBaslik, { arac: ad }) : t.bulunamadi.baslik, arac ? bicim(d.seoAciklama, { arac: ad }) : undefined);
+  const { pathname } = useLocation();
+  useJsonLd('arac-jsonld', arac ? aracJsonLd(arac, ad, `${SITE_URL}${pathname.replace(/\/+$/, '')}`) : null);
   if (!arac) return <NotFoundPage />;
 
   const sayi = (n: number) => n.toLocaleString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
