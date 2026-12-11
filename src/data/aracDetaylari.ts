@@ -952,6 +952,92 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
       },
     ],
   },
+  // 11 Aralık 2026: odak planı adım 4 — yeniden denenen / yeni modeller. Yalnızca resmi Türkiye kaynakları.
+  {
+    marka: "peugeot",
+    model: "E-3008",
+    slug: "peugeot-e-3008",
+    bataryaKwh: 73,
+    acKw: [11],
+    dcKw: 160,
+    kaynaklar: [
+      {
+        ad: "Peugeot Türkiye — 3008 teknik broşür (\"Elektrik 210 hp\" sütunu)",
+        url: "https://www.peugeot.com.tr/content/dam/peugeot/turkey/b2c/brosurler/2025/Ekim_3008_Teknik_Brosur.pdf",
+        erisim: "2026-12-11",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Peugeot Türkiye basın bülteni — Yeni Peugeot 3008 Türkiye'de",
+        url: "https://basin.peugeot.com.tr/yeni-peugeot-3008-turkiyede",
+        tarih: "2024-09-06",
+        erisim: "2026-12-11",
+        alanlar: ["bataryaKwh", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Değerler teknik broşürün "Elektrik 210 hp" sütunundan: "Batarya Kapasitesi (kWsa) 73", "Maksimum AC Şarj Kapasitesi (kW) 11", "Maksimum DC Şarj Kapasitesi (kW) 160" ve "11kW Araca Entegre Şarj Cihazı (OBC)". Broşür Peugeot Türkiye\'nin broşür sayfasında 3008 için listelenen güncel dosya (adresinde "2025/Ekim"); belgenin üzerinde yalnızca doldurulmamış bir şablon tarihi var, bu yüzden belge tarihi boş. Dikkat: 6 Eylül 2024 tarihli Türkiye lansman bülteni "7.4 kW AC şarj" süresi veriyor; burada daha yeni olan broşürdeki 11 kW gösteriliyor. Çekiş, motor sayısı, brüt / net ayrımı ve soket türü iki kaynakta da yok.',
+        en: 'Values are from the brochure\'s "Electric 210 hp" column: "Battery capacity (kWh) 73", "Maximum AC charging capacity (kW) 11", "Maximum DC charging capacity (kW) 160" and "11kW on-board charger (OBC)". The brochure is the current 3008 file on Peugeot Türkiye\'s brochure page ("2025/Ekim" in its address); the document itself only carries an unfilled template date, so the document date is blank. Note: the 6 September 2024 Turkish launch release gives a charging time with "7.4 kW AC"; the 11 kW shown here is from the newer brochure. Drive layout, motor count, gross/net split and connector type are in neither source.',
+        az: 'Dəyərlər broşürün "Elektrik 210 hp" sütunundandır: "Batareya tutumu (kWs) 73", "Maksimum AC şarj tutumu (kW) 11", "Maksimum DC şarj tutumu (kW) 160" və "11kW daxili şarj cihazı (OBC)". Broşür Peugeot Türkiyənin broşür səhifəsində 3008 üçün göstərilən cari fayldır (ünvanında "2025/Ekim"); sənədin üzərində yalnız doldurulmamış şablon tarixi var, ona görə sənəd tarixi boşdur. Diqqət: 6 sentyabr 2024 tarixli Türkiyə təqdimat bülleteni "7.4 kW AC şarj" müddəti verir; burada daha yeni broşürdəki 11 kW göstərilir. Çəkiş, mühərrik sayı, brüt / net ayrımı və soket növü heç bir mənbədə yoxdur.',
+      },
+    ],
+  },
+  {
+    marka: "ford",
+    model: "Puma Gen-E",
+    slug: "ford-puma-gen-e",
+    cekis: "on",
+    bataryaKwh: 43,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 100,
+    kaynaklar: [
+      {
+        ad: "Ford Türkiye — Puma Gen-E teknik föy",
+        url: "https://cdnepws.azureedge.net/getmedia/95508e06-2b46-4cba-96ed-d5692d872220/Puma-Gen-E-teknikfoy-Haziran2025-(1).pdf.aspx",
+        tarih: "2025-06",
+        erisim: "2026-12-11",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Ford Türkiye — Puma Gen-E model sayfası",
+        url: "https://www.ford.com.tr/otomobiller/puma-gen-e",
+        erisim: "2026-12-11",
+        alanlar: [],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Teknik föy (Premium): "Kullanılabilir batarya kapasitesi (kWh) 43", "Maksimum DC şarj kapasitesi, kW 100", "Çekiş 4X2 (Önden Çekiş)". Ayrı bir "azami AC" satırı yok; 11 kW, "11kW\'lık AC şarj ile %0\'dan %100\'e dolum süresi" satırından. Föy, model sayfasındaki bağlantıdan açıldı. Motor sayısı ve soket türü yazmıyor.',
+        en: 'Technical sheet (Premium): "Usable battery capacity (kWh) 43", "Maximum DC charging capacity, kW 100", "Drive 4X2 (front-wheel drive)". There is no separate "maximum AC" row; 11 kW comes from the "0–100% charging time with 11kW AC" row. The sheet was opened from the link on the model page. Motor count and connector type are not stated.',
+        az: 'Texniki vərəq (Premium): "İstifadə olunan batareya tutumu (kWh) 43", "Maksimum DC şarj tutumu, kW 100", "Çəkiş 4X2 (ön çəkiş)". Ayrıca "maksimum AC" sətri yoxdur; 11 kW "11kW AC şarj ilə %0-dan %100-ə dolma müddəti" sətrindəndir. Vərəq model səhifəsindəki keçiddən açıldı. Mühərrik sayı və soket növü yazılmayıb.',
+      },
+    ],
+  },
+  {
+    marka: "volkswagen",
+    model: "ID. Buzz Pure",
+    slug: "volkswagen-id-buzz",
+    bataryaKwh: 63,
+    acKw: [11],
+    dcKw: 165,
+    kaynaklar: [
+      {
+        ad: "Volkswagen Ticari Araç Türkiye — ID. Buzz Pure",
+        url: "https://ticariarac.vw.com.tr/idbuzz-pure-detay",
+        erisim: "2026-12-11",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Sayfada: "Batarya Kapasitesi 63 kWh", "AC Şarj Gücü 11 kW" ve "DC Şarj Kapasitesi 165 kW\'a kadar". Brüt / net ayrımı, çekiş, motor sayısı ve araç üzerindeki soket türü yazmıyor (sayfa yalnızca birlikte gelen "Type 2" kabloları sayıyor). Sayfada tarih yok.',
+        en: 'The page states: "Battery capacity 63 kWh", "AC charging power 11 kW" and "DC charging capacity up to 165 kW". Gross/net split, drive layout, motor count and the car\'s inlet type are not stated (the page only lists the supplied "Type 2" cables). The page carries no date.',
+        az: 'Səhifədə: "Batareya tutumu 63 kWh", "AC şarj gücü 11 kW" və "DC şarj tutumu 165 kW-a qədər". Brüt / net ayrımı, çəkiş, mühərrik sayı və avtomobilin üzərindəki soket növü yazılmayıb (səhifə yalnız birlikdə gələn "Type 2" kabellərini sadalayır). Səhifədə tarix yoxdur.',
+      },
+    ],
+  },
 ];
 
 export function aracBul(slug: string | undefined) {

@@ -40,16 +40,28 @@ Aynı gün verilen yanıtlar:
 - Ana sayfa: ürün vitrininin altına "Araçlar" (AC gücüne göre kısayollar + kaynaklı 6 örnek araç; tembel yüklenir) ve
   "Güneş enerjisi + şarj" bölümleri. Eski statik araç kartları (kaynaksız "SUV / Sedan" etiketleri) kaldırıldı.
 
+### 2026-12-11 (zamanlanmış çalışma) — adım 4 (PR #4)
+- 3 yeni kaynaklı araç (toplam 34): **Peugeot E-3008** (3008 teknik broşürü "Elektrik 210 hp": 73 kWsa, AC 11, DC 160),
+  **Ford Puma Gen-E** (teknik föy Haziran 2025: net 43 kWh, önden çekiş, DC 100; AC 11 şarj süresi satırından),
+  **Volkswagen ID. Buzz Pure** (VW Ticari Türkiye: 63 kWh, AC 11, "DC Şarj Kapasitesi 165 kW'a kadar").
+- Yeniden denenip yine eklenemeyenler: Fiat 600e (TR teknik sayfa batarya / AC yazmıyor; "100kw'lık DC hızlı şarj soketi"
+  ifadesi istasyon mu araç mı belirsiz), Dacia Spring (tablo hâlâ JS ile yükleniyor), Cupra Tavascan (TR kaynağı bulunamadı),
+  VW ID.4 (TR sayfası yalnızca 125 kW / menzil; batarya, şarj yok), VW ID.7 (TR model listesinde yok),
+  Ford Explorer EV (teknik föy Ağustos 2026'da net 52/58/79 kWh ve DC 105/145/185 var ama metinden sütun eşleşmesi kesin
+  çıkarılamadı → PDF'i görsel olarak açan bir çalışmada eklenmeli), Kia EV4 (TR sayfası yalnızca 81,4 kWh; şarj gücü yok).
+
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
 2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
 3. **MINI Countryman E / BMW iX1 / Citroën ë-C3**: AC iki değer (11 / 22, 7,4 / 11); hangisi standart, kaynakta yok.
 4. **Kia EV3, Škoda Elroq / Enyaq**: AC 11 kW yalnızca şarj süresi satırının başlığından.
 5. **Tesla "Charge on Solar"**: Powerwall şartı; Türkiye'de kullanılabilirliği yazmıyor.
+7. **Peugeot E-3008**: 2024 lansman bülteni "7.4 kW AC", güncel broşür "Maksimum AC 11 kW" → sayfada 11 kW + not.
 6. Değerler araştırmada sayfa özetleyiciyle okundu (kritik olanlar ikinci kez kelime kelime kontrol edildi; Sealion 7 ve
    iX1 ayrıca doğrudan doğrulandı). Yayından önce kaynak bağlantılarına bir kez göz atılmalı.
 
 ## Kaynağı bulunamayanlar (resmi Türkiye kaynağı yok ya da açılamadı)
+Fiat 600e, Dacia Spring, Cupra Tavascan, VW ID.4 / ID.7, Ford Explorer EV (sütun eşleşmesi), Kia EV4 (11 Aralık'ta yeniden denendi),
 MG4 / MG ZS EV (broşürler tarihsiz, modeller MG Türkiye listesinde yok), MG S5, Smart #1 / #3, Zeekr, Leapmotor, Omoda E5 /
 Jaecoo EV, Xpeng G6, Fiat 600e (teknik sayfa açılamadı), Dacia Spring (tablo JS ile yükleniyor), Cupra Born (katalog 2024,
 model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj gücü yok), Mercedes EQA, VW, Audi, Toyota, Honda.
@@ -58,13 +70,16 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 1. `/araclar` listesinde filtre: AC gücüne göre (7,4 / 11 / 22 kW) ve "yalnızca kaynaklı modeller"; kartta DC'ye göre sıralama.
 - [x] 2. Araç sayfasında yaklaşık ev şarj süresi (kaynaklı batarya kWh ÷ AC kW; varsayımlar açık yazılı) — her ünite gücü için.
 - [x] 3. Ana sayfa: "Araçlar" ve "Güneş enerjisi + şarj" bölümleri (mevcut ürün odaklı hero korunur).
-- [ ] 4. Kaynağı bulunamayan modelleri yeniden dene (Fiat 600e teknik sayfa, Dacia Spring, Cupra Tavascan, Peugeot E-3008, VW ID.4/ID.7); yeni Türkiye lansmanlarını tara.
+- [x] 4. Kaynağı bulunamayan modelleri yeniden dene (Fiat 600e teknik sayfa, Dacia Spring, Cupra Tavascan, Peugeot E-3008, VW ID.4/ID.7); yeni Türkiye lansmanlarını tara.
 - [ ] 5. Fronius Wattpilot (AB veri sayfası) ve SolarEdge Home EV Charger (3 faz AB) — resmi veri sayfası açılırsa mağazaya.
 - [ ] 6. Güneş sayfasına kurulum ekibinin GES referans fotoğrafları (kurulum sayfasındakiyle aynı izin durumunda; yazılı izin gelince).
 - [ ] 7. Araç ↔ ünite karşılaştırma tablosu (deneme sayfasız; `/araclar` altında).
 - [ ] 8. Ürün (şarj ünitesi) sayfasında da yaklaşık şarj süresi: "bu üniteyle uygun araçların süreleri" (adım 2'deki aynı hesap).
 - [ ] 9. `/araclar` kartlarında AC sınıfı rozeti ve araç sayfasından "aynı AC sınıfındaki araçlar" bağlantısı.
 - [ ] 10. Sitemap / SEO: `/araclar?ac=…` filtre adresleri canonical'da `/araclar`'a dönüyor mu kontrol; araç sayfalarına yapılandırılmış veri (Product/Vehicle şeması yalnızca kaynaklı alanlarla).
+
+- [ ] 11. Ford Explorer EV: teknik föy PDF'ini sayfa görüntüsü olarak açıp sütun eşleşmesini doğrula, sonra ekle.
+- [ ] 12. Kia EV4 / EV5, Renault 4 E-Tech, Toyota bZ4X için Türkiye teknik föyü çıkınca yeniden dene.
 
 ## Bilgisayara aktarılacak
 (Boş — 10 Aralık notları ILERLEME.md ve SORULAR.md 42–44'e aktarıldı.)
