@@ -1,0 +1,111 @@
+# Odak planı — araç modelleri, şarj üniteleri, güneş enerjisi (GES)
+
+**Site sahibinin kararı (10 Aralık 2026):** "Araç geliştirmeyi (3D) durdur, siteyi geliştir, site yapısını düzenle,
+yeni araç modelleri ekle, araçlara uygun şarj ünitelerini araştır. Ağırlığımız: araç modelleri, şarj üniteleri, solar yapılar."
+
+Aynı gün verilen yanıtlar:
+- Menü: yalnızca sıra değişsin → Araçlar · Ürünler · Güneş Enerjisi · Kurulum · Şarj Haritası (+ TR'de Haberler · Rehber).
+- 3D araç (PR #5, `arac-3d` dalı): **tamamen beklesin**, dokunulmaz. Araç sayfaları `gelistirme`'de 3D'siz yeniden kuruldu.
+- Araca uygun ünite: araç sayfasında öneri (aracın AC gücüne göre) + ürün sayfasında "uygun araçlar".
+- Solar: GES + şarj tanıtım sayfası, mağazada solar ürünler, güneşle şarj uyumlu ünitelerin işaretlenmesi.
+
+## Kurallar (CLAUDE.md'de de)
+- Araç değerleri yalnızca üreticinin **resmi Türkiye** kaynağından (kaynak + belge tarihi + erişim tarihi). Kaynakta
+  ayrıca yazmayan alan boş; çıkarım yazılmaz (ör. "arkadan itiş" → motor sayısı yazılmaz).
+- İstasyon gücüyle verilen süre ("100 kW istasyonda 26 dk") aracın en yüksek DC gücü sayılmaz → DC boş.
+- Ürün değerleri üreticinin ürün / veri sayfasından; fiyat yok. Güneşle şarj işareti yalnızca üretici kaynağında açıkça
+  yazıyorsa, gereken ek donanımla (sayaç, enerji yöneticisi, Powerwall vb.).
+- Tasarruf / geri ödeme / üretim rakamı kaynaksız yazılmaz.
+
+## Yapılanlar
+### 2026-12-10 — `aaf9b28` (PR #4)
+- Menü sırası; masaüstü menü 1280 px üstü (1024'te öğeler iki satıra kırılıyordu).
+- 15 yeni kaynaklı araç (toplam 31): BYD Atto 2 / Seal U / Sealion 7, Kia EV3, Hyundai Inster, Škoda Elroq / Enyaq,
+  Opel Frontera Elektrik, Citroën ë-C3, Peugeot E-208, Renault 5 E-Tech, Mercedes CLA 200+, BMW iX1 eDrive20,
+  Volvo EX40, MINI Countryman E. Marka eklendi: Škoda, Opel, Citroën, MINI.
+- `/araclar/:slug` (TR/EN/AZ): bilgiler, kaynaklar, uygun şarj üniteleri (`src/lib/uyum.ts`), teklif bağlantısı ("Aracım: …").
+- Ürün sayfasında "bu üniteyle tam AC gücünde şarj olabilen araçlar".
+- `/gunes-enerjisi` (TR/EN/AZ); mağazada "Hibrit inverter" kategorisi ve "Güneşle şarj uyumlu" sekmesi; teklif formu `?ges=1`.
+- Yeni ürünler: SMA eCharger 22, Huawei SCharger-7KS/22KT, GoodWe HCA G3 (şarj); Huawei SUN2000-3–10KTL-M1,
+  Fronius Symo GEN24 10.0 Plus, SMA Sunny Tripower Smart Energy, GoodWe ET PLUS+ (inverter).
+- Güneşle şarj bilgisi eklenen mevcut üniteler: Wallbox Pulsar Plus / Plus Socket / Max, Zaptec Go 2, Tesla Wall Connector.
+  Vestel EVC04, ABB Terra AC, Schneider EVlink Pro AC kaynaklarında güneş özelliği yok → işaretsiz. Easee Charge Core:
+  Easee'nin genel makalesi Equalizer ile güneş şarjından söz ediyor ama Charge Core adını anmıyor → işaretsiz.
+
+### 2026-12-10 (zamanlanmış çalışma) — adım 1–3 (PR #4)
+- `b22f1e0` `/araclar`: AC filtresi (7,4 kW'a kadar / 10,5–11 kW / 22 kW; paket farkı varsa her değer kendi sınıfında),
+  "yalnızca kaynaklı modeller", DC gücüne göre sıralama (DC'si kaynakta olmayanlar sonda). Filtreler adreste: `?ac=k22&kaynakli=1&sira=dc`.
+- `e3b56ad` Araç sayfası: evde yaklaşık şarj süresi tablosu (7,4 tek faz / 11 / 22 üç faz). Süre = batarya ÷ aracın alacağı güç;
+  yalnızca kesin olan satırlar hesaplanır (üç fazlı araç + üç fazlı ünite; tek fazlı araç + 7,4 kW). Varsayımlar sayfada.
+- Ana sayfa: ürün vitrininin altına "Araçlar" (AC gücüne göre kısayollar + kaynaklı 6 örnek araç; tembel yüklenir) ve
+  "Güneş enerjisi + şarj" bölümleri. Eski statik araç kartları (kaynaksız "SUV / Sedan" etiketleri) kaldırıldı.
+
+### 2026-12-11 (zamanlanmış çalışma) — adım 4 (PR #4)
+- 3 yeni kaynaklı araç (toplam 34): **Peugeot E-3008** (3008 teknik broşürü "Elektrik 210 hp": 73 kWsa, AC 11, DC 160),
+  **Ford Puma Gen-E** (teknik föy Haziran 2025: net 43 kWh, önden çekiş, DC 100; AC 11 şarj süresi satırından),
+  **Volkswagen ID. Buzz Pure** (VW Ticari Türkiye: 63 kWh, AC 11, "DC Şarj Kapasitesi 165 kW'a kadar").
+- Yeniden denenip yine eklenemeyenler: Fiat 600e (TR teknik sayfa batarya / AC yazmıyor; "100kw'lık DC hızlı şarj soketi"
+  ifadesi istasyon mu araç mı belirsiz), Dacia Spring (tablo hâlâ JS ile yükleniyor), Cupra Tavascan (TR kaynağı bulunamadı),
+  VW ID.4 (TR sayfası yalnızca 125 kW / menzil; batarya, şarj yok), VW ID.7 (TR model listesinde yok),
+  Ford Explorer EV (teknik föy Ağustos 2026'da net 52/58/79 kWh ve DC 105/145/185 var ama metinden sütun eşleşmesi kesin
+  çıkarılamadı → PDF'i görsel olarak açan bir çalışmada eklenmeli), Kia EV4 (TR sayfası yalnızca 81,4 kWh; şarj gücü yok).
+
+### 2026-12-11 — adım 5 (PR #4)
+- Mağazaya 2 güneşle şarj uyumlu ünite: **Fronius Wattpilot Flex Home 11 C6 / 22 C6** (ürün sayfası: 11/22 kW, 1↔3 faz otomatik,
+  6 m Tip 2 kablo, IP66, LAN + Wi-Fi; güneş fazlasıyla 1,38–11/22 kW, "ek bileşen gerekir") ve **SolarEdge Home EV Charger (EU)**
+  (veri sayfası DS-000191-EU, 17 Haziran 2024: 4,6–22 kW, IP54 / IK10, RDC-DD ≥ 6 mA, 3 yıl; uyumlu SolarEdge inverter şartı).
+  İkisinde de "Türkiye'de satışı doğrulanmadı" notu. Wattpilot kullanım kılavuzu PDF'i okunamadı (IK, DC 6 mA, OCPP boş).
+
+### 2026-12-11 — adım 7 (PR #4)
+- `/araclar/sarj-tablosu` (TR/EN/AZ): batarya + AC'si kaynaklı tüm araçlar tek tabloda — 7,4 kW (tek faz) / 11 / 22 kW (üç faz)
+  ünitede aracın alacağı güç ve yaklaşık süre (araç sayfasındaki `evSarjSureleri` ile aynı), uygun ünite sayısı, sıralama
+  (ad / AC / 11 kW süresi). Mobilde tablo kendi içinde kayar, araç sütunu sabit. `/araclar` ve araç sayfalarından bağlantı; sitemap'te.
+- Adım 6 atlandı: firmanın yazılı görsel izni gelmeden yapılamaz.
+
+### 2026-12-11 (akşam) — adım 8, 9, 10 (PR #4)
+- `a005349` Ürün (şarj ünitesi) sayfası: "bu üniteyle tam AC gücünde şarj olabilen araçlar" artık tablo — batarya, aracın alacağı güç,
+  boştan doluya yaklaşık süre (`uniteIleSure`: batarya ÷ aracın en yüksek AC gücü; araç sayfasıyla aynı hesap), kısadan uzuna.
+  Bataryası kaynakta olmayan araçta süre "—". Varsayımlar sayfada; mobilde tablo kendi içinde kayar, araç sütunu sabit.
+- `53205d0` `/araclar` kartlarında "Ev şarjı 10,5–11 kW" gibi AC sınıfı rozeti (paket farkında her sınıf ayrı; tıklayınca filtre);
+  araç sayfasında bilgi tablosunun altında "Aynı ev şarj gücü sınıfı: … · N araç daha" → `/araclar?ac=…`.
+- Adım 10: canonical zaten yalnızca yol (`/araclar?ac=k22` → `https://cargeway.com/araclar`) — değişiklik gerekmedi.
+  Araç sayfalarına JSON-LD `Car`: ad, marka, model, adres, çekiş (kaynakta varsa) ve batarya / en yüksek AC / DC gücü
+  (`additionalProperty`, KWH / KWT); kaynakta olmayan alan eklenmez. Sayfadan çıkınca etiket kaldırılır.
+
+## Kullanıcının doğrulaması gerekenler (yayından önce)
+1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
+2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
+3. **MINI Countryman E / BMW iX1 / Citroën ë-C3**: AC iki değer (11 / 22, 7,4 / 11); hangisi standart, kaynakta yok.
+4. **Kia EV3, Škoda Elroq / Enyaq**: AC 11 kW yalnızca şarj süresi satırının başlığından.
+5. **Tesla "Charge on Solar"**: Powerwall şartı; Türkiye'de kullanılabilirliği yazmıyor.
+7. **Peugeot E-3008**: 2024 lansman bülteni "7.4 kW AC", güncel broşür "Maksimum AC 11 kW" → sayfada 11 kW + not.
+6. Değerler araştırmada sayfa özetleyiciyle okundu (kritik olanlar ikinci kez kelime kelime kontrol edildi; Sealion 7 ve
+   iX1 ayrıca doğrudan doğrulandı). Yayından önce kaynak bağlantılarına bir kez göz atılmalı.
+
+## Kaynağı bulunamayanlar (resmi Türkiye kaynağı yok ya da açılamadı)
+Fiat 600e, Dacia Spring, Cupra Tavascan, VW ID.4 / ID.7, Ford Explorer EV (sütun eşleşmesi), Kia EV4 (11 Aralık'ta yeniden denendi),
+MG4 / MG ZS EV (broşürler tarihsiz, modeller MG Türkiye listesinde yok), MG S5, Smart #1 / #3, Zeekr, Leapmotor, Omoda E5 /
+Jaecoo EV, Xpeng G6, Fiat 600e (teknik sayfa açılamadı), Dacia Spring (tablo JS ile yükleniyor), Cupra Born (katalog 2024,
+model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj gücü yok), Mercedes EQA, VW, Audi, Toyota, Honda.
+
+## Sıradaki adımlar (zamanlanmış görev bu listeden sırayla 2–3 adım yapar)
+- [x] 1. `/araclar` listesinde filtre: AC gücüne göre (7,4 / 11 / 22 kW) ve "yalnızca kaynaklı modeller"; kartta DC'ye göre sıralama.
+- [x] 2. Araç sayfasında yaklaşık ev şarj süresi (kaynaklı batarya kWh ÷ AC kW; varsayımlar açık yazılı) — her ünite gücü için.
+- [x] 3. Ana sayfa: "Araçlar" ve "Güneş enerjisi + şarj" bölümleri (mevcut ürün odaklı hero korunur).
+- [x] 4. Kaynağı bulunamayan modelleri yeniden dene (Fiat 600e teknik sayfa, Dacia Spring, Cupra Tavascan, Peugeot E-3008, VW ID.4/ID.7); yeni Türkiye lansmanlarını tara.
+- [x] 5. Fronius Wattpilot (AB veri sayfası) ve SolarEdge Home EV Charger (3 faz AB) — resmi veri sayfası açılırsa mağazaya.
+- [ ] 6. (Bekliyor: firmanın yazılı izni, SORULAR 44) Güneş sayfasına kurulum ekibinin GES referans fotoğrafları (kurulum sayfasındakiyle aynı izin durumunda; yazılı izin gelince).
+- [x] 7. Araç ↔ ünite karşılaştırma tablosu (deneme sayfasız; `/araclar` altında).
+- [x] 8. Ürün (şarj ünitesi) sayfasında da yaklaşık şarj süresi: "bu üniteyle uygun araçların süreleri" (adım 2'deki aynı hesap).
+- [x] 9. `/araclar` kartlarında AC sınıfı rozeti ve araç sayfasından "aynı AC sınıfındaki araçlar" bağlantısı.
+- [x] 10. Sitemap / SEO: `/araclar?ac=…` filtre adresleri canonical'da `/araclar`'a dönüyor mu kontrol; araç sayfalarına yapılandırılmış veri (Product/Vehicle şeması yalnızca kaynaklı alanlarla).
+
+- [ ] 13. Şarj tablosunda "uygun ünite" sütunu çoğu araçta aynı sayı (mağazadaki ünitelerin çoğu 22 kW) → sütunu "güneşle şarj uyumlu ünite sayısı" ya da en uygun 2 ünite adıyla değiştirmeyi düşün.
+- [ ] 11. Ford Explorer EV: teknik föy PDF'ini sayfa görüntüsü olarak açıp sütun eşleşmesini doğrula, sonra ekle.
+- [ ] 12. Kia EV4 / EV5, Renault 4 E-Tech, Toyota bZ4X için Türkiye teknik föyü çıkınca yeniden dene.
+
+- [ ] 14. Ürün sayfalarına da yapılandırılmış veri (schema.org Product, yalnızca üretici kaynaklı güç / faz / IP; fiyat ve stok yok → `offers` eklenmez; Google'ın Product zengin sonucu `offers` / `review` istediği için yalnızca temel bilgi olur).
+- [ ] 15. Güneş sayfasından "güneşle şarj uyumlu üniteler" kartları ile her ünitenin gerektirdiği ek donanım tek tabloda (sayaç / enerji yöneticisi / inverter markası şartı).
+
+## Bilgisayara aktarılacak
+(Boş — 10 Aralık notları ILERLEME.md ve SORULAR.md 42–44'e aktarıldı.)

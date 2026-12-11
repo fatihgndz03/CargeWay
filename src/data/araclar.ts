@@ -2,6 +2,8 @@
  * Türkiye'de satılan / bilinen tam elektrikli (BEV) modeller.
  * Kaynak: önceki Bolt sürümündeki katalog. Fiyat, puan ve menzil değerleri
  * doğrulanmadığı için bilerek ALINMADI; yalnızca marka ve model adı var. Klasik hibritler (şarj edilemez) çıkarıldı.
+ *
+ * Kaynaklı teknik bilgiler ayrı dosyada: src/data/aracDetaylari.ts (yalnızca araç detay sayfasında yüklenir).
  */
 export interface Model {
   marka: string;
@@ -29,6 +31,10 @@ export const MARKALAR: Marka[] = [
   { slug: "ford", ad: "Ford" },
   { slug: "toyota", ad: "Toyota" },
   { slug: "honda", ad: "Honda" },
+  { slug: "skoda", ad: "Škoda" },
+  { slug: "opel", ad: "Opel" },
+  { slug: "citroen", ad: "Citroën" },
+  { slug: "mini", ad: "MINI" },
 ];
 
 export const MODELLER: Model[] = [
@@ -41,27 +47,45 @@ export const MODELLER: Model[] = [
   { marka: "bmw", ad: "iX xDrive50" },
   { marka: "bmw", ad: "i4 eDrive40" },
   { marka: "bmw", ad: "i5 eDrive40" },
+  { marka: "bmw", ad: "iX1 eDrive20" },
   { marka: "mercedes", ad: "EQE 350+" },
   { marka: "mercedes", ad: "EQB 350 4MATIC" },
+  { marka: "mercedes", ad: "CLA 200+" },
   { marka: "hyundai", ad: "Ioniq 5 Long Range" },
   { marka: "hyundai", ad: "Ioniq 6" },
   { marka: "hyundai", ad: "Kona Electric" },
+  { marka: "hyundai", ad: "Inster" },
   { marka: "kia", ad: "EV6 GT-Line" },
   { marka: "kia", ad: "EV9 Earth" },
+  { marka: "kia", ad: "EV3" },
   { marka: "byd", ad: "Atto 3" },
   { marka: "byd", ad: "Seal" },
   { marka: "byd", ad: "Dolphin" },
+  { marka: "byd", ad: "Atto 2" },
+  { marka: "byd", ad: "Seal U" },
+  { marka: "byd", ad: "Sealion 7" },
   { marka: "volkswagen", ad: "ID.4 Pro" },
   { marka: "volkswagen", ad: "ID.3 Pro S" },
+  { marka: "volkswagen", ad: "ID. Buzz Pure" },
   { marka: "audi", ad: "Q8 e-tron 55" },
   { marka: "audi", ad: "Q4 e-tron 40" },
   { marka: "volvo", ad: "EX30 Twin" },
   { marka: "volvo", ad: "EX90" },
+  { marka: "volvo", ad: "EX40" },
   { marka: "peugeot", ad: "e-2008" },
   { marka: "peugeot", ad: "e-308" },
+  { marka: "peugeot", ad: "E-208" },
+  { marka: "peugeot", ad: "E-3008" },
   { marka: "renault", ad: "Megane E-Tech" },
   { marka: "renault", ad: "Scenic E-Tech" },
+  { marka: "renault", ad: "5 E-Tech" },
   { marka: "ford", ad: "Mustang Mach-E" },
+  { marka: "ford", ad: "Puma Gen-E" },
   { marka: "toyota", ad: "bZ4X" },
   { marka: "honda", ad: "e:Ny1" },
+  { marka: "skoda", ad: "Elroq" },
+  { marka: "skoda", ad: "Enyaq" },
+  { marka: "opel", ad: "Frontera Elektrik" },
+  { marka: "citroen", ad: "ë-C3" },
+  { marka: "mini", ad: "Countryman E" },
 ];

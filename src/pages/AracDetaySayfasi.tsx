@@ -1,0 +1,291 @@
+import { useLocation, useParams } from 'react-router-dom';
+import { Link } from '../components/DilLink';
+import { ArrowLeft, Clock, ExternalLink, Info, PlugZap, Sun } from 'lucide-react';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import UrunKarti from '../components/magaza/UrunKarti';
+import { KURULUM_YOLU } from '../components/InstallCta';
+import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
+import { bicim, useDil, useT } from '../i18n';
+import { ARAC_DETAYLARI, aracAdi, aracBul, markaAdi, type AracDetayi } from '../data/aracDetaylari';
+import { ARAC_GORSELLERI } from '../data/aracGorselleri';
+import { MAGAZA_URUNLERI } from '../data/magaza';
+import { AC_SINIFLARI, aracAcMaks, aracAcSinifindaMi, aracaUygunUniteler, evSarjSureleri, sureParcalari, TEK_FAZ_SINIRI_KW } from '../lib/uyum';
+import NotFoundPage from './NotFound';
+
+/**
+ * /araclar/:slug — araç sayfası (kullanıcı kararı, 10 Aralık 2026: ağırlık araç modelleri ve şarj üniteleri).
+ * Üretici kaynaklı teknik bilgiler + aracın AC şarj sınırına göre mağazadaki uygun şarj üniteleri + teklif.
+ * 3D görünüm yok (3D çalışması PR #5'te bekliyor).
+ */
+/**
+ * Yapılandırılmış veri (odak planı adım 10, 11 Aralık 2026): schema.org Car, yalnızca kaynaklı alanlar.
+ * Batarya / AC / DC gücü additionalProperty (UN/CEFACT birim kodları: KWH, KWT); kaynakta olmayan alan eklenmez.
+ */
+const CEKIS_SEMA = {
+  arka: 'https://schema.org/RearWheelDriveConfiguration',
+  on: 'https://schema.org/FrontWheelDriveConfiguration',
+  dortCeker: 'https://schema.org/AllWheelDriveConfiguration',
+} as const;
+
+function aracJsonLd(arac: AracDetayi, ad: string, url: string): Record<string, unknown> {
+  const ozellik = (name: string, value: number, unitCode: string) => ({ '@type': 'PropertyValue', name, value, unitCode });
+  const ozellikler: Record<string, unknown>[] = [];
+  if (arac.bataryaKwh)
+    ozellikler.push(
+      ozellik(arac.bataryaTuru === 'brut' ? 'Battery capacity (gross)' : arac.bataryaTuru === 'net' ? 'Battery capacity (net)' : 'Battery capacity', arac.bataryaKwh, 'KWH'),
+    );
+  if (arac.acKw?.length) ozellikler.push(ozellik('Maximum AC charging power', Math.max(...arac.acKw), 'KWT'));
+  if (arac.dcKw) ozellikler.push(ozellik('Maximum DC charging power', arac.dcKw, 'KWT'));
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Car',
+    name: ad,
+    brand: { '@type': 'Brand', name: markaAdi(arac.marka) },
+    model: arac.gorunenModel ?? arac.model,
+    url,
+    ...(arac.cekis ? { driveWheelConfiguration: CEKIS_SEMA[arac.cekis] } : {}),
+    ...(ozellikler.length ? { additionalProperty: ozellikler } : {}),
+  };
+}
+
+export default function AracDetaySayfasi() {
+  const { slug } = useParams();
+  const arac = aracBul(slug);
+  const t = useT();
+  const dil = useDil();
+  const d = t.aracDetay;
+  const a = t.araclarSayfa;
+  const ad = arac ? aracAdi(arac) : '';
+  useSeo(arac ? bicim(d.seoBaslik, { arac: ad }) : t.bulunamadi.baslik, arac ? bicim(d.seoAciklama, { arac: ad }) : undefined);
+  const { pathname } = useLocation();
+  useJsonLd('arac-jsonld', arac ? aracJsonLd(arac, ad, `${SITE_URL}${pathname.replace(/\/+$/, '')}`) : null);
+  if (!arac) return <NotFoundPage />;
+
+  const sayi = (n: number) => n.toLocaleString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
+  const tarih = (s: string) =>
+    s.length === 7
+      ? new Date(`${s}-01`).toLocaleDateString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR', { year: 'numeric', month: 'long' })
+      : new Date(s).toLocaleDateString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
+
+  const satirlar: [string, string][] = [];
+  if (arac.bataryaKwh)
+    satirlar.push([a.batarya, `${sayi(arac.bataryaKwh)} kWh${arac.bataryaTuru ? ` (${a[arac.bataryaTuru]})` : ''}`]);
+  if (arac.acKw?.length) satirlar.push([a.acSarj, `${arac.acKw.map(sayi).join(' / ')} kW`]);
+  if (arac.dcKw) satirlar.push([a.dcSarj, `${sayi(arac.dcKw)} kW`]);
+  if (arac.cekis) satirlar.push([a.cekis, a.cekisler[arac.cekis]]);
+  if (arac.motorSayisi) satirlar.push([a.motor, String(arac.motorSayisi)]);
+  if (arac.soket) satirlar.push([a.soket, arac.soket]);
+
+  const ac = aracAcMaks(arac);
+  const uygun = ac !== undefined ? aracaUygunUniteler(MAGAZA_URUNLERI, arac) : MAGAZA_URUNLERI.filter((u) => u.kategori === 'wallbox');
+  const gunesVar = uygun.some((u) => u.gunes);
+  const kwMetni = ac !== undefined ? `${sayi(ac)} kW` : '';
+  const teklifYolu = `${KURULUM_YOLU}?urun=${encodeURIComponent(bicim(d.teklifNotu, { arac: ad }))}`;
+  const sureler = evSarjSureleri(arac);
+  const sureMetni = (saat: number) => {
+    // 5 dakikaya yuvarlanır (yaklaşık değer)
+    const { sa, dk } = sureParcalari(saat);
+    if (sa === 0) return bicim(d.sureDk, { d: dk });
+    if (dk === 0) return bicim(d.sureSaat, { s: sa });
+    return bicim(d.sureSaatDk, { s: sa, d: dk });
+  };
+  // Aynı ev şarj gücü sınıfındaki diğer araçlar (odak planı adım 9) → /araclar?ac=… filtresi
+  const siniflar = AC_SINIFLARI.filter((sn) => aracAcSinifindaMi(arac, sn)).map((sn) => ({
+    sn,
+    n: ARAC_DETAYLARI.filter((x) => x !== arac && aracAcSinifindaMi(x, sn)).length,
+  })).filter(({ n }) => n > 0);
+  const gorsel = ARAC_GORSELLERI[Math.max(0, ARAC_DETAYLARI.indexOf(arac)) % ARAC_GORSELLERI.length];
+
+  return (
+    <div className="bg-black min-h-screen flex flex-col">
+      <Header />
+      <main className="flex-1 pt-28 pb-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Link to="/araclar" className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-green-400">
+            <ArrowLeft className="w-4 h-4" /> {d.geri}
+          </Link>
+
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2 items-start">
+            <div className="min-w-0">
+              <div className="relative overflow-hidden rounded-3xl border border-gray-800">
+                <img src={gorsel} alt="" className="aspect-[16/9] w-full object-cover" />
+                <span className="absolute left-3 top-3 rounded-md bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-green-400">
+                  {a.temsili}
+                </span>
+              </div>
+              <p className="mt-2 text-xs text-gray-500">{a.temsiliNot}</p>
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold uppercase tracking-wider text-green-400">
+                {markaAdi(arac.marka)} · {d.ust}
+              </p>
+              <h1 className="mt-2 text-3xl sm:text-4xl font-black text-white leading-tight">{arac.gorunenModel ?? arac.model}</h1>
+
+              <h2 className="mt-8 text-xl font-bold text-white">{d.bilgiler}</h2>
+              <p className="mt-1 text-sm text-gray-400">{d.bilgiAciklama}</p>
+              {satirlar.length > 0 ? (
+                <dl className="mt-3 divide-y divide-gray-800 rounded-2xl border border-gray-800 bg-gray-950">
+                  {satirlar.map(([k, v]) => (
+                    <div key={k} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-4 py-2.5 text-sm">
+                      <dt className="text-gray-400">{k}</dt>
+                      <dd className="font-semibold text-white">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <p className="mt-3 text-sm text-gray-500">{a.bilgiYok}</p>
+              )}
+
+              {siniflar.length > 0 && (
+                <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm text-gray-400">
+                  <span>{d.ayniSinif}</span>
+                  {siniflar.map(({ sn, n }) => (
+                    <Link
+                      key={sn}
+                      to={`/araclar?ac=${sn}`}
+                      className="rounded-md border border-green-500/30 bg-green-500/5 px-2 py-0.5 text-xs font-semibold text-green-400 hover:bg-green-500/10"
+                    >
+                      {bicim(d.ayniSinifBag, { sinif: a.acSecenekler[sn], n })}
+                    </Link>
+                  ))}
+                </p>
+              )}
+
+              {arac.notlar && arac.notlar.length > 0 && (
+                <>
+                  <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-gray-400">{d.notlar}</h3>
+                  <ul className="mt-2 space-y-1.5 text-sm text-gray-300 list-disc pl-5">
+                    {arac.notlar.map((n) => (
+                      <li key={n.tr}>{n[dil]}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
+              <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-gray-400">{d.kaynaklar}</h3>
+              <ul className="mt-2 space-y-2 text-sm">
+                {arac.kaynaklar.map((k) => (
+                  <li key={k.url}>
+                    <a
+                      href={k.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-start gap-1.5 text-green-400 hover:underline break-words"
+                    >
+                      <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                      <span className="min-w-0">{k.ad}</span>
+                    </a>
+                    <span className="block pl-5 text-xs text-gray-500">
+                      {k.tarih ? `${d.belgeTarihi}: ${tarih(k.tarih)} · ` : ''}
+                      {d.erisim}: {tarih(k.erisim)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8">
+                <Link
+                  to={teklifYolu}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-green-500 hover:bg-green-400 text-black font-bold"
+                >
+                  <PlugZap className="w-4 h-4" /> {d.teklif}
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Evde yaklaşık şarj süresi (kaynaklı batarya ÷ AC gücü; varsayımlar açık) */}
+          {sureler && arac.bataryaKwh && (
+            <section className="mt-16">
+              <h2 className="flex items-center gap-2 text-2xl font-bold text-white">
+                <Clock className="h-6 w-6 text-green-400" /> {d.sureBaslik}
+              </h2>
+              <p className="mt-3 max-w-3xl text-sm text-gray-300">
+                {bicim(d.sureAciklama, { kwh: `${sayi(arac.bataryaKwh)} kWh` })}
+              </p>
+              <div className="mt-5 max-w-3xl overflow-hidden rounded-2xl border border-gray-800 bg-gray-950">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-gray-900 text-xs uppercase tracking-wider text-gray-400">
+                    <tr>
+                      <th scope="col" className="px-4 py-3 font-semibold">{d.sureUnite}</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">{d.sureAracGucu}</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">{d.sureSure}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-800">
+                    {sureler.map((r) => (
+                      <tr key={r.uniteKw}>
+                        <th scope="row" className="px-4 py-3 font-semibold text-white">
+                          {sayi(r.uniteKw)} kW <span className="block text-xs font-normal text-gray-500 sm:inline">({d.fazEtiket[r.faz]})</span>
+                        </th>
+                        {r.saat !== undefined && r.aracKw !== undefined ? (
+                          <>
+                            <td className="px-4 py-3 text-gray-300">{sayi(r.aracKw)} kW</td>
+                            <td className="px-4 py-3 font-semibold text-green-400">≈ {sureMetni(r.saat)}</td>
+                          </>
+                        ) : (
+                          <td colSpan={2} className="px-4 py-3 text-xs text-gray-500">
+                            {d.sureBos}
+                          </td>
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <ul className="mt-4 max-w-3xl list-disc space-y-1 pl-5 text-xs text-gray-400">
+                {d.sureVarsayimlar.map((v) => (
+                  <li key={v}>{v}</li>
+                ))}
+                {arac.bataryaTuru === 'brut' && <li>{d.sureBrut}</li>}
+                {(arac.acKw?.length ?? 0) > 1 && <li>{bicim(d.surePaket, { kw: `${arac.acKw!.map(sayi).join(' / ')} kW` })}</li>}
+              </ul>
+              <Link to="/araclar/sarj-tablosu" className="mt-3 inline-block text-sm text-green-400 hover:underline">
+                {t.sarjTablosu.tabloyaGit} →
+              </Link>
+            </section>
+          )}
+
+          {/* Bu araca uygun şarj üniteleri */}
+          <section className="mt-16">
+            <h2 className="text-2xl font-bold text-white">{d.uygunUniteler}</h2>
+            <div className="mt-3 max-w-3xl space-y-2 text-sm text-gray-300">
+              {ac !== undefined ? (
+                <>
+                  <p>{bicim(d.oneri, { kw: kwMetni })}</p>
+                  <p className="flex gap-2 text-gray-400">
+                    <Info className="w-4 h-4 shrink-0 mt-0.5 text-green-400" />
+                    {ac > TEK_FAZ_SINIRI_KW + 1e-9 ? bicim(d.ucFaz, { kw: kwMetni }) : d.tekFaz}
+                  </p>
+                </>
+              ) : (
+                <p>{d.acYok}</p>
+              )}
+              {gunesVar && (
+                <p className="flex gap-2 text-gray-400">
+                  <Sun className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
+                  <span>
+                    {d.gunesNotu}{' '}
+                    <Link to="/gunes-enerjisi" className="text-green-400 hover:underline">
+                      {t.magaza.gesSayfasi}
+                    </Link>
+                  </span>
+                </p>
+              )}
+            </div>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {uygun.map((u) => (
+                <UrunKarti key={u.slug} urun={u} />
+              ))}
+            </div>
+            <Link to="/urunler" className="mt-4 inline-flex items-center gap-1.5 text-sm text-green-400 hover:underline">
+              {d.tumUniteler}
+            </Link>
+          </section>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}

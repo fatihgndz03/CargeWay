@@ -1,0 +1,1054 @@
+/**
+ * F adım 8 (30 Kasım 2026): araç detay sayfaları için kaynaklı teknik bilgi.
+ * Yalnızca üreticinin (ya da Türkiye distribütörünün) sayfası / broşürü / kullanım kılavuzunda yazanlar;
+ * kaynakların nasıl okunduğu docs/arac-3d-plan.md → Deneme günlüğünde.
+ * Bu dosya yalnızca tembel yüklenen detay sayfasında kullanılır (ana paket büyümesin).
+ */
+import type { Dil } from '../i18n';
+import { MARKALAR } from './araclar';
+
+/** Üç dilde kısa metin (kaynak notları için). */
+export type Ceviri = Record<Dil, string>;
+
+/** Çekiş türü — 3D sahnedeki yerleşim varyantlarıyla aynı adlar (src/arac3d/bilesenler.ts → Cekis). */
+export type AracCekis = 'arka' | 'on' | 'dortCeker';
+/** Şarj soketi yeri (araca göre, sürücü solda) — 3D sahnedeki SoketYeri ile aynı adlar. */
+export type AracSoketYeri = 'arkaSol' | 'arkaSag' | 'onSol' | 'onSag';
+/** Kaynakla desteklenebilen alanlar. */
+export type AracAlani = 'motorSayisi' | 'cekis' | 'bataryaKwh' | 'acKw' | 'dcKw' | 'soket' | 'soketYeri';
+
+export interface AracKaynagi {
+  /** Kaynağın adı (üretici sayfası / broşür / kullanım kılavuzu). */
+  ad: string;
+  /** Üreticinin (ya da Türkiye distribütörünün) kendi adresi. */
+  url: string;
+  /** Belgenin üzerinde yazan düzenleme tarihi (YYYY-AA-GG; belgede yalnızca ay varsa YYYY-AA); belgede tarih yoksa boş. */
+  tarih?: string;
+  /** Bizim kaynağı okuduğumuz tarih (YYYY-AA-GG). */
+  erisim: string;
+  /** Bu kaynaktan alınan alanlar. */
+  alanlar: AracAlani[];
+}
+
+/**
+ * Araca özel teknik bilgi. KURAL (docs/arac-3d-plan.md): her değer yalnızca üretici kaynağından,
+ * kaynak + tarih ile; kaynakta yoksa alan BOŞ bırakılır — tahmin, ortalama ya da başka siteden değer yazılmaz.
+ */
+export interface AracDetayi {
+  /** src/data/araclar.ts → MARKALAR slug'ı */
+  marka: string;
+  /** src/data/araclar.ts → MODELLER içindeki model adı */
+  model: string;
+  /** Adres: /araclar/:slug */
+  slug: string;
+  /**
+   * Sayfada gösterilen model adı, katalog adı kaynakta olmayan bir iddia içeriyorsa (ör. "RWD", "Twin").
+   * Yoksa `model` kullanılır.
+   */
+  gorunenModel?: string;
+  motorSayisi?: number;
+  cekis?: AracCekis;
+  /** Batarya kapasitesi (kWh). */
+  bataryaKwh?: number;
+  /** Kaynakta brüt/net belirtilmişse. */
+  bataryaTuru?: 'net' | 'brut';
+  /** En yüksek AC şarj gücü (kW). Donanım paketine göre değişiyorsa her paket için bir değer. */
+  acKw?: number[];
+  /** En yüksek DC şarj gücü (kW). */
+  dcKw?: number;
+  /** Soket türü, kaynaktaki adıyla (ör. "Tip 2 / CCS2"). */
+  soket?: string;
+  soketYeri?: AracSoketYeri;
+  kaynaklar: AracKaynagi[];
+  /** Kaynağa dair açıklamalar (hangi pakete ait, kaynakta ne yok vb.). */
+  notlar?: Ceviri[];
+  /**
+   * YALNIZCA üreticinin resmi YouTube kanalındaki video (kimliği, ör. "dQw4w9WgXcQ" biçiminde 11 karakter).
+   * Sayfada tıklanınca youtube-nocookie.com'dan yüklenir. Kanalın resmî olduğu doğrulanmadan eklenmez.
+   */
+  video?: { id: string; baslik: string; kanal: string };
+}
+
+/**
+ * Araç detay sayfasının uzun metinleri (kısa etiketler messages.ts → aracDetay).
+ * Ana paket büyümesin diye burada: bu dosya yalnızca detay / deneme sayfasıyla yüklenir.
+ */
+export const DETAY_METINLERI: Record<Dil, Record<'bilgiAciklama' | 'uc3dAciklama' | 'yerlesimKaynakli' | 'yerlesimGenel' | 'wallboxAc' | 'wallboxAcYok' | 'videoAciklama' | 'akisSurus' | 'akisAc' | 'akisDc' | 'akisKaynak', string>> = {
+  tr: {
+    bilgiAciklama:
+      'Yalnızca üreticinin kendi kaynağında yazan değerler. Kaynakta olmayan alanı boş bırakıyoruz.',
+    uc3dAciklama:
+      'Aşağıdaki araç markasız, temsili bir modeldir; bu aracın görünümünü ya da parçalarını birebir göstermez. Elektrikli araçlardaki sistemler benzer prensiple çalışır.',
+    yerlesimKaynakli:
+      'Yerleşim kaynaktaki bilgiye göre seçildi: {ozellik}. Parçaların konumu ve boyutu temsilidir.',
+    yerlesimGenel:
+      'Kaynakta çekiş türü ve soket yeri birlikte yer almadığı için eksik olan kısım genel bir yerleşimle gösteriliyor.',
+    wallboxAc:
+      "Üretici kaynağına göre bu araç AC ile en fazla {kw} şarj olur. Wallbox'ın gücü bunun üstündeyse araç yine bu sınırda şarj olur. Uygun gücü evinizin elektrik altyapısı da (tek faz / üç faz, sigorta) belirler.",
+    wallboxAcYok:
+      "Bu aracın AC şarj gücü üretici kaynağında yok. Uygun wallbox gücü, aracın AC şarj sınırına ve evinizin elektrik altyapısına (tek faz / üç faz, sigorta) bağlıdır; kurulum firması bunları birlikte değerlendirir.",
+    videoAciklama:
+      "Video, yalnızca oynat düğmesine bastığınızda YouTube'un gizlilik geliştirilmiş modundan (youtube-nocookie.com) yüklenir.",
+    akisSurus: '{ad} için üretici kaynağında: {deger}.',
+    akisAc: '{ad}, üretici kaynağına göre AC ile en fazla {kw} şarj olur. Daha güçlü bir wallbox bu sınırı aşmaz.',
+    akisDc: '{ad}, üretici kaynağına göre DC ile en fazla {kw} şarj olur. Bu en yüksek değerdir; batarya doldukça ve istasyona göre güç düşer.',
+    akisKaynak: 'Kaynak: {kaynak}',
+  },
+  en: {
+    bilgiAciklama:
+      "Only values stated in the manufacturer's own source. Fields the source does not cover are left blank.",
+    uc3dAciklama:
+      "The car below is an unbranded, representative model; it does not depict this vehicle's design or parts exactly. Systems in electric cars work on similar principles.",
+    yerlesimKaynakli:
+      'Layout chosen from the source: {ozellik}. Part positions and sizes are representative.',
+    yerlesimGenel:
+      'The source does not give both the drive layout and the charge port location, so the missing part is shown with a generic layout.',
+    wallboxAc:
+      "According to the manufacturer's source, this car charges at up to {kw} on AC. A more powerful wallbox will still charge it at this limit. Your home's electrical supply (single / three phase, fuses) also determines the right power.",
+    wallboxAcYok:
+      "This car's AC charging power is not in the manufacturer's source. The right wallbox power depends on the car's AC limit and your home's electrical supply (single / three phase, fuses); the installer assesses both together.",
+    videoAciklama:
+      "The video loads from YouTube's privacy-enhanced mode (youtube-nocookie.com) only when you press play.",
+    akisSurus: "The manufacturer's source for the {ad} states: {deger}.",
+    akisAc: "According to the manufacturer's source, the {ad} charges at up to {kw} on AC. A more powerful wallbox won't exceed this limit.",
+    akisDc: "According to the manufacturer's source, the {ad} charges at up to {kw} on DC. This is the peak value; power drops as the battery fills and depends on the station.",
+    akisKaynak: 'Source: {kaynak}',
+  },
+  az: {
+    bilgiAciklama:
+      'Yalnız istehsalçının öz mənbəyində yazılan dəyərlər. Mənbədə olmayan sahəni boş saxlayırıq.',
+    uc3dAciklama:
+      'Aşağıdakı avtomobil markasız, təmsili modeldir; bu avtomobilin görünüşünü və ya hissələrini olduğu kimi göstərmir. Elektrik avtomobillərindəki sistemlər oxşar prinsiplə işləyir.',
+    yerlesimKaynakli:
+      'Yerləşmə mənbədəki məlumata görə seçildi: {ozellik}. Hissələrin yeri və ölçüsü təmsilidir.',
+    yerlesimGenel:
+      'Mənbədə çəkiş növü və soketin yeri birlikdə olmadığı üçün çatışmayan hissə ümumi yerləşmə ilə göstərilir.',
+    wallboxAc:
+      'İstehsalçının mənbəyinə görə bu avtomobil AC ilə ən çox {kw} şarj olur. Wallbox-un gücü bundan yüksəkdirsə, avtomobil yenə bu həddə şarj olur. Uyğun gücü evinizin elektrik təchizatı da (bir faza / üç faza, qoruyucu) müəyyən edir.',
+    wallboxAcYok:
+      'Bu avtomobilin AC şarj gücü istehsalçının mənbəyində yoxdur. Uyğun wallbox gücü avtomobilin AC həddindən və evinizin elektrik təchizatından (bir faza / üç faza, qoruyucu) asılıdır; quraşdırma şirkəti bunları birlikdə qiymətləndirir.',
+    videoAciklama:
+      "Video yalnız oynat düyməsinə basdığınız zaman YouTube-un məxfiliyi gücləndirilmiş rejimindən (youtube-nocookie.com) yüklənir.",
+    akisSurus: '{ad} üçün istehsalçının mənbəyində: {deger}.',
+    akisAc: 'İstehsalçının mənbəyinə görə {ad} AC ilə ən çox {kw} şarj olur. Daha güclü wallbox bu həddi aşmır.',
+    akisDc: 'İstehsalçının mənbəyinə görə {ad} DC ilə ən çox {kw} şarj olur. Bu ən yüksək dəyərdir; batareya doldukca və stansiyadan asılı olaraq güc azalır.',
+    akisKaynak: 'Mənbə: {kaynak}',
+  },
+};
+
+export const ARAC_DETAYLARI: AracDetayi[] = [
+  {
+    marka: "togg",
+    model: "T10X V2 RWD",
+    slug: "togg-t10x-v2",
+    cekis: "arka",
+    bataryaKwh: 89.6,
+    bataryaTuru: "brut",
+    acKw: [11],
+    dcKw: 180,
+    kaynaklar: [
+      {
+        ad: "Togg — T10X katalog (Teknik Veriler)",
+        url: "https://trumore-cdn.togg.cloud/ToggT10XKatalog.pdf",
+        tarih: "2026-06-15",
+        erisim: "2026-12-08",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Togg Medya Merkezi — T10X (V2 teknik bilgileri)",
+        url: "https://mediacenter.togg.com.tr/t10x",
+        erisim: "2026-11-30",
+        alanlar: ["dcKw"],
+      },
+      {
+        ad: "Togg — T10X ürün sayfası",
+        url: "https://www.togg.com.tr/en/t10x",
+        erisim: "2026-11-30",
+        alanlar: ["dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler katalogdaki \"V2 RWD Uzun Menzil\" sütununa ait; çekiş aynı satırda \"Arkadan itiş\". Katalogun diğer sütunları: \"V1 RWD Standart Menzil\" (52,4 kWh), \"V1 RWD Uzun Menzil\" ve \"V2 4More Obsidiyen\" (ayrı sayfada). Batarya değeri katalog dipnotuna göre brüt. AC değeri \"Dahili AC Şarj (OBC) Gücü\" satırı; katalogun şarj bölümündeki \"22 kW\" ve ürün sayfasındaki \"22kW AC\" ifadesi Trugo şarj ağının kapasitesiyle birlikte geçtiği için aracın AC sınırı olarak kullanılmadı. DC değeri %20–80 şarj süresi satırının koşulu (\"DC (180 kW)\") ve \"Maksimum seviyelerdir\" notlu \"180 kW\". Motor sayısı, soket türü ve yeri katalogda yok.",
+        en: "Values are from the catalogue's \"V2 RWD Long Range\" column; the same column gives the drive as \"rear-wheel drive\". The other columns are \"V1 RWD Standard Range\" (52.4 kWh), \"V1 RWD Long Range\" and \"V2 4More Obsidiyen\" (separate page). The battery figure is gross, per the catalogue footnote. The AC figure is the \"on-board AC charger (OBC) power\" row; the \"22 kW\" in the catalogue's charging section and \"22kW AC\" on the product page appear alongside the Trugo charging network, so they are not used as the car's AC limit. The DC figure is the condition of the 20–80% charging-time row (\"DC (180 kW)\") and the \"180 kW\" marked \"maximum levels\". Motor count, connector type and port location are not in the catalogue.",
+        az: "Dəyərlər kataloqdakı \"V2 RWD Uzun Menzil\" sütununa aiddir; çəkiş eyni sütunda \"Arxa çəkiş\" kimi verilib. Kataloqun digər sütunları: \"V1 RWD Standart Menzil\" (52,4 kWh), \"V1 RWD Uzun Menzil\" və \"V2 4More Obsidiyen\" (ayrı səhifədə). Batareya dəyəri kataloqun qeydinə görə brütdür. AC dəyəri \"Daxili AC şarj (OBC) gücü\" sətiridir; kataloqun şarj bölməsindəki \"22 kW\" və məhsul səhifəsindəki \"22kW AC\" ifadəsi Trugo şarj şəbəkəsinin tutumu ilə birlikdə keçdiyi üçün avtomobilin AC həddi kimi istifadə olunmayıb. DC dəyəri %20–80 şarj müddəti sətirinin şərti (\"DC (180 kW)\") və \"Maksimum səviyyələrdir\" qeydli \"180 kW\"-dır. Mühərrik sayı, soket növü və yeri kataloqda yoxdur.",
+      },
+    ],
+  },
+  {
+    marka: "togg",
+    model: "T10X AWD",
+    gorunenModel: "T10X V2 4More",
+    slug: "togg-t10x-4more",
+    cekis: "dortCeker",
+    bataryaKwh: 89.6,
+    bataryaTuru: "brut",
+    acKw: [11],
+    dcKw: 180,
+    kaynaklar: [
+      {
+        ad: "Togg — T10X katalog (Teknik Veriler)",
+        url: "https://trumore-cdn.togg.cloud/ToggT10XKatalog.pdf",
+        tarih: "2026-06-15",
+        erisim: "2026-12-08",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler katalogdaki \"V2 4More Obsidiyen\" sütununa ait; \"Çekiş sistemi\" satırında \"4 tekerden çekiş\" yazıyor. Batarya değeri katalog dipnotuna göre brüt. AC değeri \"Dahili AC Şarj (OBC) Gücü\" satırı; DC değeri %20–80 şarj süresi satırının koşulu (\"DC (180 kW)\") ve \"Maksimum seviyelerdir\" notlu \"180 kW\". Katalogda motor sayısını veren bir satır yok; 3D görünümdeki iki motor dört tekerden çekişin temsili yerleşimidir. Soket türü ve yeri katalogda yok. Eski kataloğumuzdaki \"T10X AWD\" adı kaynakta geçmediği için başlıkta katalogdaki sürüm adı kullanılıyor.",
+        en: "Values are from the catalogue's \"V2 4More Obsidiyen\" column; the \"drive system\" row says \"all-wheel drive\". The battery figure is gross, per the catalogue footnote. The AC figure is the \"on-board AC charger (OBC) power\" row; the DC figure is the condition of the 20–80% charging-time row (\"DC (180 kW)\") and the \"180 kW\" marked \"maximum levels\". No row in the catalogue gives the motor count; the two motors in the 3D view are a representative all-wheel-drive layout. Connector type and port location are not in the catalogue. Our earlier catalogue name \"T10X AWD\" does not appear in the source, so the title uses the catalogue's version name.",
+        az: "Dəyərlər kataloqdakı \"V2 4More Obsidiyen\" sütununa aiddir; \"Çəkiş sistemi\" sətirində \"dörd təkər çəkişi\" yazılıb. Batareya dəyəri kataloqun qeydinə görə brütdür. AC dəyəri \"Daxili AC şarj (OBC) gücü\" sətiridir; DC dəyəri %20–80 şarj müddəti sətirinin şərti (\"DC (180 kW)\") və \"Maksimum səviyyələrdir\" qeydli \"180 kW\"-dır. Kataloqda mühərrik sayını verən sətir yoxdur; 3D görünüşdəki iki mühərrik dörd təkər çəkişinin təmsili yerləşməsidir. Soket növü və yeri kataloqda yoxdur. Köhnə kataloqumuzdakı \"T10X AWD\" adı mənbədə keçmədiyi üçün başlıqda kataloqdakı versiya adı istifadə olunur.",
+      },
+    ],
+  },
+  {
+    marka: "togg",
+    model: "T10F",
+    slug: "togg-t10f",
+    bataryaKwh: 89.6,
+    bataryaTuru: "brut",
+    acKw: [11],
+    dcKw: 180,
+    kaynaklar: [
+      {
+        ad: "Togg — T10F katalog (Teknik Veriler)",
+        url: "https://trumore-cdn.togg.cloud/ToggT10FKatalog.pdf",
+        tarih: "2026-10-21",
+        erisim: "2026-12-08",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Togg — T10F ürün sayfası",
+        url: "https://www.togg.com.tr/t10f",
+        erisim: "2026-12-08",
+        alanlar: ["dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Katalogda dört sürüm var: \"V1 RWD Standart Menzil\", \"V1 RWD Uzun Menzil\", \"V2 RWD Uzun Menzil\" ve \"V2 4More\". Batarya değeri uzun menzilli üç sürüme ait (katalog dipnotuna göre brüt); Standart Menzil sürümünde 52,4 kWh (brüt). \"Dahili AC Şarj (OBC) Gücü\" dört sürümde de 11 kW. DC değeri katalogda \"180 kW DC\" olarak ve \"Maksimum seviyelerdir\" notuyla geçiyor; %20–80 şarj süresi satırının koşulu da 180 kW. Çekiş sürüme göre değiştiği (üç sürümde arkadan itiş, V2 4More'da dört tekerden çekiş) için boş; motor sayısı tabloda, soket türü ve yeri katalogda yok.",
+        en: "The catalogue lists four versions: \"V1 RWD Standard Range\", \"V1 RWD Long Range\", \"V2 RWD Long Range\" and \"V2 4More\". The battery figure is for the three long-range versions (gross, per the catalogue footnote); the Standard Range version has 52.4 kWh (gross). The \"on-board AC charger (OBC) power\" is 11 kW on all four. The DC figure appears in the catalogue as \"180 kW DC\" with the note \"maximum levels\"; the 20–80% charging-time row also uses 180 kW. The drive layout varies by version (rear-wheel drive on three, all-wheel drive on the V2 4More), so it is blank; the motor count is not in the table, and the connector type and port location are not in the catalogue.",
+        az: "Kataloqda dörd versiya var: \"V1 RWD Standart Menzil\", \"V1 RWD Uzun Menzil\", \"V2 RWD Uzun Menzil\" və \"V2 4More\". Batareya dəyəri uzun menzilli üç versiyaya aiddir (kataloqun qeydinə görə brüt); Standart Menzil versiyasında 52,4 kWh (brüt). \"Daxili AC şarj (OBC) gücü\" dörd versiyada da 11 kW-dır. DC dəyəri kataloqda \"180 kW DC\" kimi və \"Maksimum səviyyələrdir\" qeydi ilə keçir; %20–80 şarj müddəti sətirinin şərti də 180 kW-dır. Çəkiş versiyaya görə dəyişdiyi üçün (üç versiyada arxa çəkiş, V2 4More-da dörd təkər çəkişi) boşdur; mühərrik sayı cədvəldə, soket növü və yeri kataloqda yoxdur.",
+      },
+    ],
+  },
+  {
+    marka: "tesla",
+    model: "Model Y Long Range",
+    // Kaynak (kılavuz) tüm Model Y'ler için; katalogdaki "Long Range" kaynakta geçmiyor (adım 16 kuralı)
+    gorunenModel: "Model Y",
+    slug: "tesla-model-y",
+    soketYeri: "arkaSol",
+    kaynaklar: [
+      {
+        ad: "Tesla — Model Y kullanıcı kılavuzu (Türkçe), Şarj Talimatları",
+        url: "https://www.tesla.com/ownersmanual/modely/tr_tr/GUID-BEE08D47-0CE0-4BDD-83F2-9854FB3D578F.html",
+        erisim: "2026-11-30",
+        alanlar: ["soketYeri"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Kılavuz, şarj kapağının aracın solunda, arka far grubunda olduğunu yazıyor. Tesla Türkiye'nin Model Y sayfasındaki teknik tablo sayfa açıldıktan sonra yüklendiği için okunamadı; diğer alanlar bu nedenle boş.",
+        en: "The manual says the charge port is on the left side of the car, in the rear light cluster. The spec table on Tesla Turkey's Model Y page loads after the page opens and could not be read, so the other fields are blank.",
+        az: "Təlimat şarj qapağının avtomobilin solunda, arxa fənər blokunda olduğunu yazır. Tesla Türkiyənin Model Y səhifəsindəki texniki cədvəl səhifə açıldıqdan sonra yükləndiyi üçün oxuna bilmədi; digər sahələr buna görə boşdur.",
+      },
+    ],
+  },
+  {
+    marka: "hyundai",
+    model: "Kona Electric",
+    slug: "hyundai-kona-electric",
+    cekis: "on",
+    bataryaKwh: 48.6,
+    acKw: [10.5],
+    kaynaklar: [
+      {
+        ad: "Hyundai Türkiye — KONA Elektrik performans sayfası",
+        url: "https://www.hyundai.com/tr/tr/modeller/kona-elektrik/performans.html",
+        erisim: "2026-11-30",
+        alanlar: ["cekis", "bataryaKwh", "acKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler sayfadaki \"Standart Menzilli\" sürüme ait. AC değeri araç içi şarj cihazının (OBC) gücü. Sayfa DC şarj için bir yerde 100 kW, başka bir yerde 101 kW istasyon değeri veriyor ve en yüksek DC gücünü ayrıca yazmıyor; bu yüzden DC alanı boş.",
+        en: "Values are for the \"Standard Range\" version on the page. The AC figure is the on-board charger (OBC) power. For DC the page mentions a 100 kW station in one place and 101 kW in another and does not state the maximum DC power, so the DC field is blank.",
+        az: "Dəyərlər səhifədəki \"Standart Menzilli\" versiyaya aiddir. AC dəyəri avtomobildaxili şarj cihazının (OBC) gücüdür. Səhifə DC üçün bir yerdə 100 kW, başqa yerdə 101 kW stansiya dəyəri verir və ən yüksək DC gücünü ayrıca yazmır; ona görə DC sahəsi boşdur.",
+      },
+    ],
+  },
+  {
+    marka: "hyundai",
+    model: "Ioniq 6",
+    gorunenModel: "IONIQ 6",
+    slug: "hyundai-ioniq-6",
+    cekis: "arka",
+    bataryaKwh: 84,
+    acKw: [11],
+    kaynaklar: [
+      {
+        ad: "Hyundai Türkiye — IONIQ 6 broşürü (teknik özellikler tablosu)",
+        url: "https://dmassets.hyundai.com/is/content/hyundaiautoever/ioniq-6-digital-brosurpdf",
+        tarih: "2026-07",
+        erisim: "2026-12-03",
+        alanlar: ["bataryaKwh", "acKw"],
+      },
+      {
+        ad: "Hyundai Türkiye — IONIQ 6 menzil ve şarj sayfası",
+        url: "https://www.hyundai.com/tr/tr/modeller/ioniq-6/menzil-ve-sarj.html",
+        erisim: "2026-12-03",
+        alanlar: ["cekis"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler broşürdeki \"84 kWh Batarya\" sütununa ait; broşürde bir de 63 kWh sütunu var (AC şarj ikisinde de 11 kW). AC değeri \"Dâhili AC Şarj (OBC) Gücü\" satırı. Broşürde çekiş yalnızca \"4x2\" yazıyor; arkadan itiş, menzil ve şarj sayfasında 84 kWh'lik sürüm için yazılı. Broşürdeki \"DC 350 kW\" ve \"DC 50 kW\" şarj süresi satırlarında geçen değerler istasyonun gücü; aracın en yüksek DC şarj gücü yazılmadığı için DC alanı boş. Motor sayısı, brüt/net ayrımı, soket türü ve yeri iki kaynakta da yok.",
+        en: "Values are for the brochure's \"84 kWh Batarya\" column; the brochure also has a 63 kWh column (AC charging is 11 kW in both). The AC figure is the \"Built-in AC charging (OBC) power\" row. The brochure gives the drive only as \"4x2\"; rear-wheel drive is stated for the 84 kWh version on the range and charging page. The \"DC 350 kW\" and \"DC 50 kW\" charging-time rows give the station's power; the car's maximum DC charging power is not stated, so the DC field is blank. Motor count, gross/net split, connector type and port location are in neither source.",
+        az: "Dəyərlər broşürdəki \"84 kWh Batarya\" sütununa aiddir; broşürdə 63 kWh sütunu da var (AC şarj hər ikisində 11 kW). AC dəyəri \"Daxili AC şarj (OBC) gücü\" sətiridir. Broşürdə çəkiş yalnız \"4x2\" kimi yazılıb; arxa çəkiş menzil və şarj səhifəsində 84 kWh-lıq versiya üçün yazılıb. Broşürdəki \"DC 350 kW\" və \"DC 50 kW\" şarj müddəti sətirlərindəki dəyərlər stansiyanın gücüdür; avtomobilin ən yüksək DC şarj gücü yazılmadığı üçün DC sahəsi boşdur. Mühərrik sayı, brüt/net ayrımı, soket növü və yeri heç bir mənbədə yoxdur.",
+      },
+    ],
+  },
+  {
+    marka: "hyundai",
+    model: "Ioniq 5 Long Range",
+    gorunenModel: "IONIQ 5",
+    slug: "hyundai-ioniq-5",
+    cekis: "arka",
+    bataryaKwh: 84,
+    acKw: [11],
+    kaynaklar: [
+      {
+        ad: "Hyundai Türkiye — IONIQ 5 broşürü (teknik özellikler tablosu)",
+        url: "https://dmassets.hyundai.com/is/content/hyundaiautoever/ioniq5-digital-brosur",
+        tarih: "2025-06",
+        erisim: "2026-12-04",
+        alanlar: ["cekis", "bataryaKwh", "acKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler broşürdeki \"84 kWh Batarya\" sütununa ait (katalogdaki \"Long Range\"); broşürde bir de 63 kWh sütunu var (AC şarj ikisinde de 11 kW). AC değeri \"Dahili AC Şarj (OBC) Gücü\" satırı. Çekiş broşürde \"4x2 (Arkadan İtişli)\" olarak yazılı; broşürde dört çeker sürüm yer almıyor. Broşürdeki \"DC 50 kW\" ve \"DC 350 kW\" şarj süresi satırlarında geçen değerler istasyonun gücü; aracın en yüksek DC şarj gücü yazılmadığı için DC alanı boş. Motor sayısı, brüt/net ayrımı, soket türü ve yeri broşürde yok.",
+        en: "Values are for the brochure's \"84 kWh Batarya\" column (the catalogue's \"Long Range\"); the brochure also has a 63 kWh column (AC charging is 11 kW in both). The AC figure is the \"Built-in AC charging (OBC) power\" row. The drive is given as \"4x2 (rear-wheel drive)\"; no all-wheel-drive version appears in the brochure. The \"DC 50 kW\" and \"DC 350 kW\" charging-time rows give the station's power; the car's maximum DC charging power is not stated, so the DC field is blank. Motor count, gross/net split, connector type and port location are not in the brochure.",
+        az: "Dəyərlər broşürdəki \"84 kWh Batarya\" sütununa aiddir (kataloqdakı \"Long Range\"); broşürdə 63 kWh sütunu da var (AC şarj hər ikisində 11 kW). AC dəyəri \"Daxili AC şarj (OBC) gücü\" sətiridir. Çəkiş broşürdə \"4x2 (arxa çəkiş)\" kimi yazılıb; broşürdə tam ötürücülü versiya yoxdur. Broşürdəki \"DC 50 kW\" və \"DC 350 kW\" şarj müddəti sətirlərindəki dəyərlər stansiyanın gücüdür; avtomobilin ən yüksək DC şarj gücü yazılmadığı üçün DC sahəsi boşdur. Mühərrik sayı, brüt/net ayrımı, soket növü və yeri broşürdə yoxdur.",
+      },
+    ],
+  },
+  {
+    marka: "byd",
+    model: "Atto 3",
+    slug: "byd-atto-3",
+    cekis: "on",
+    bataryaKwh: 60.48,
+    acKw: [11],
+    dcKw: 110,
+    soket: "Tip 2 / CCS2",
+    kaynaklar: [
+      {
+        ad: "BYD Türkiye — ATTO 3 teknik özellikler ve donanım tablosu",
+        url: "https://www.bydauto.com.tr/storage/pdf/byd-atto-3-teknik-ozellikler-ve-donanim-tablosu-210525.pdf",
+        tarih: "2025-05-21",
+        erisim: "2026-11-30",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Tabloda AC için \"Mod 3 tip 2 şarj kablosu\", DC için \"CCS2 DC çıkışlı şarj ünitesi\" geçiyor. Motor sayısı tabloda ayrıca yazmıyor (yalnızca motor tipi).",
+        en: "The table lists a \"Mode 3 Type 2 charging cable\" for AC and a \"CCS2 DC output charger\" for DC. The motor count is not stated separately (only the motor type).",
+        az: "Cədvəldə AC üçün \"Mod 3 tip 2 şarj kabeli\", DC üçün \"CCS2 DC çıxışlı şarj qurğusu\" göstərilir. Mühərrik sayı cədvəldə ayrıca yazılmayıb (yalnız mühərrik tipi).",
+      },
+    ],
+  },
+  {
+    marka: "renault",
+    model: "Megane E-Tech",
+    slug: "renault-megane-e-tech",
+    bataryaKwh: 60,
+    bataryaTuru: "net",
+    acKw: [7.4, 22],
+    dcKw: 130,
+    kaynaklar: [
+      {
+        ad: "Renault Türkiye — Megane E-Tech teknik broşür (EV60 220 hp)",
+        url: "https://cdn.group.renault.com/ren/tr/brochures/megane-bcb-ph1/MEGANE-E-TECH-BCB-PH1-TEKNIK-BROSUR-06012025.pdf.asset.pdf/c506b7961b.pdf",
+        erisim: "2026-11-30",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "AC şarj gücü donanıma göre değişiyor: techno 7,4 kW, iconic 22 kW. Broşürde çekiş türü, motor sayısı ve soket türü yazmıyor; belgenin içinde tarih yok (dosya adında 06012025 geçiyor).",
+        en: "AC charging power depends on the trim: techno 7.4 kW, iconic 22 kW. The brochure does not give the drive layout, motor count or connector type; the document itself is undated (its file name contains 06012025).",
+        az: "AC şarj gücü komplektasiyaya görə dəyişir: techno 7,4 kW, iconic 22 kW. Broşürdə çəkiş növü, mühərrik sayı və soket növü yazılmayıb; sənədin içində tarix yoxdur (fayl adında 06012025 var).",
+      },
+    ],
+  },
+  {
+    marka: "byd",
+    model: "Seal",
+    slug: "byd-seal",
+    cekis: "arka",
+    bataryaKwh: 61.4,
+    acKw: [11],
+    dcKw: 110,
+    soket: "CCS2",
+    kaynaklar: [
+      {
+        ad: "BYD Türkiye — SEAL teknik özellikler ve donanım tablosu",
+        url: "https://www.bydauto.com.tr/storage/pdf/teknik/byd-seal-teknik-ozellikler-ve-donanim-tablosu-23-01-26.pdf",
+        tarih: "2026-01-21",
+        erisim: "2026-12-01",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler tablodaki \"Design\" donanımına (arkadan itiş, tek arka motor) ait. Aynı tablodaki \"AWD Excellence\" dört tekerlekten çekişli (ön ve arka motor), 82,5 kWsa bataryalı ve en yüksek DC şarjı 150 kW; AC iki donanımda da 11 kW. Tabloda soketin yeri yazmıyor.",
+        en: "Values are for the \"Design\" trim in the table (rear-wheel drive, single rear motor). The \"AWD Excellence\" trim in the same table is all-wheel drive (front and rear motor), has an 82.5 kWh battery and charges at up to 150 kW DC; AC is 11 kW for both. The table does not give the charge port location.",
+        az: "Dəyərlər cədvəldəki \"Design\" komplektasiyasına (arxa çəkiş, tək arxa mühərrik) aiddir. Eyni cədvəldəki \"AWD Excellence\" dörd təkər çəkişli (ön və arxa mühərrik), 82,5 kWs batareyalı və ən yüksək DC şarjı 150 kW-dır; AC hər ikisində 11 kW. Cədvəldə soketin yeri yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "byd",
+    model: "Dolphin",
+    slug: "byd-dolphin",
+    cekis: "on",
+    bataryaKwh: 60.4,
+    acKw: [11],
+    dcKw: 110,
+    soket: "CCS2",
+    kaynaklar: [
+      {
+        ad: "BYD Türkiye — DOLPHIN teknik özellikler ve donanım tablosu",
+        url: "https://www.bydauto.com.tr/storage/pdf/teknik/byd-dolphin-teknik-ozellikler-ve-donanim-tablosu-01-02-26.pdf",
+        tarih: "2026-01-27",
+        erisim: "2026-12-01",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Tabloda tek donanım (\"Comfort\") var. Motor sayısı ayrıca yazmıyor (yalnızca motor tipi); soketin yeri belirtilmemiş.",
+        en: "The table lists a single trim (\"Comfort\"). The motor count is not stated separately (only the motor type); the charge port location is not given.",
+        az: "Cədvəldə tək komplektasiya (\"Comfort\") var. Mühərrik sayı ayrıca yazılmayıb (yalnız mühərrik tipi); soketin yeri göstərilməyib.",
+      },
+    ],
+  },
+  {
+    marka: "volvo",
+    model: "EX30 Twin",
+    gorunenModel: "EX30",
+    slug: "volvo-ex30",
+    cekis: "dortCeker",
+    bataryaKwh: 69,
+    acKw: [22],
+    dcKw: 175,
+    kaynaklar: [
+      {
+        ad: "Volvo Car Türkiye — EX30 teknik özellikler sayfası",
+        url: "https://www.volvocars.com/tr/cars/ex30-electric/specifications/",
+        erisim: "2026-12-01",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler sayfadaki \"P8 AWD\" sürümüne ait (çift motorlu sürüm; sayfa motor sayısını ayrıca yazmıyor). Batarya değeri sayfada \"nominal\" olarak geçiyor. AC değeri şarj özellikleri listesindeki \"22 kW yerleşik şarj cihazı (OBC)\"; sayfa bunun standart mı opsiyonel mi olduğunu belirtmiyor. DC değeri şarj süresinin koşulu olarak yazılı (\"%10–80, DC 175 kW\"). Soket türü ve yeri sayfada yok.",
+        en: "Values are for the \"P8 AWD\" version on the page (the twin-motor version; the page does not state the motor count separately). The battery figure is given as \"nominal\". The AC figure is the \"22 kW on-board charger (OBC)\" in the charging feature list; the page does not say whether it is standard or optional. The DC figure is the condition for the charging time (\"10–80%, DC 175 kW\"). Connector type and port location are not on the page.",
+        az: "Dəyərlər səhifədəki \"P8 AWD\" versiyasına aiddir (iki mühərrikli versiya; səhifə mühərrik sayını ayrıca yazmır). Batareya dəyəri səhifədə \"nominal\" kimi verilir. AC dəyəri şarj xüsusiyyətləri siyahısındakı \"22 kW daxili şarj cihazı (OBC)\"-dir; səhifə bunun standart, yoxsa əlavə olduğunu göstərmir. DC dəyəri şarj müddətinin şərti kimi yazılıb (\"%10–80, DC 175 kW\"). Soket növü və yeri səhifədə yoxdur.",
+      },
+    ],
+  },
+  {
+    marka: "kia",
+    model: "EV6 GT-Line",
+    gorunenModel: "EV6",
+    slug: "kia-ev6",
+    cekis: "arka",
+    bataryaKwh: 63,
+    acKw: [11],
+    dcKw: 195,
+    kaynaklar: [
+      {
+        ad: "Kia Türkiye — Yeni EV6 teknik özellikler sayfası",
+        url: "https://www.kia.com/tr/modeller/yeni-ev6/teknik-ozellikler.html",
+        erisim: "2026-12-02",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Sayfada tek sürüm var: \"Elegance RWD\" (arkadan itiş sürüm adından). AC değeri şarj süresi satırının koşulu (\"AC 11 kW (3 faz) %10-%100\"); DC değeri \"Maksimum şarj gücü (kW)\" satırı. Sayfada motor sayısı, brüt/net batarya ayrımı, soket türü ve yeri ile tarih yok. Katalogdaki \"GT-Line\" donanımı bu sayfada yer almadığı için başlıkta yalnızca \"EV6\" yazıyor.",
+        en: "The page lists a single version: \"Elegance RWD\" (rear-wheel drive per the version name). The AC figure is the condition in the charging-time row (\"AC 11 kW (3 phase) 10–100%\"); the DC figure is the \"Maximum charging power (kW)\" row. The page gives no motor count, gross/net battery split, connector type or location, and no date. The catalogue's \"GT-Line\" trim is not on this page, so the title shows only \"EV6\".",
+        az: "Səhifədə tək versiya var: \"Elegance RWD\" (arxa çəkiş versiya adından). AC dəyəri şarj müddəti sətirinin şərtidir (\"AC 11 kW (3 faza) %10-%100\"); DC dəyəri \"Maksimum şarj gücü (kW)\" sətiridir. Səhifədə mühərrik sayı, brüt/net batareya ayrımı, soket növü və yeri, tarix yoxdur. Kataloqdakı \"GT-Line\" komplektasiyası bu səhifədə olmadığı üçün başlıqda yalnız \"EV6\" yazılır.",
+      },
+    ],
+  },
+  {
+    marka: "kia",
+    model: "EV9 Earth",
+    gorunenModel: "EV9",
+    slug: "kia-ev9",
+    bataryaKwh: 99.8,
+    acKw: [11],
+    dcKw: 210,
+    kaynaklar: [
+      {
+        ad: "Kia Türkiye — EV9 teknik özellikler sayfası",
+        url: "https://www.kia.com/tr/modeller/ev9/teknik-ozellikler.html",
+        erisim: "2026-12-07",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Sayfada üç sürüm var: \"Prestige RWD\", \"GT-Line AWD 6 Koltuk\" ve \"GT-Line AWD 7 Koltuk\". Batarya / şarj tablosunda değerler yalnızca \"Prestige RWD\" sütununda yazıyor, GT-Line AWD hücreleri boş; bu yüzden değerler Prestige RWD için verildi. Çekiş sürüme göre değiştiği (RWD / AWD) ve motor sayısı yazmadığı için bu alanlar boş. AC değeri şarj süresi satırının koşulu (\"AC 11 kW (3 faz) %10-%100\"); DC değeri \"Maksimum şarj gücü (kW)\" satırı. Sayfada brüt/net batarya ayrımı, soket türü ve yeri ile tarih yok. Katalogdaki \"Earth\" donanımı bu sayfada yer almadığı için başlıkta yalnızca \"EV9\" yazıyor.",
+        en: "The page lists three versions: \"Prestige RWD\", \"GT-Line AWD 6 seats\" and \"GT-Line AWD 7 seats\". In the battery / charging table the values appear only in the \"Prestige RWD\" column and the GT-Line AWD cells are empty, so the values are given for the Prestige RWD. The drive layout varies by version (RWD / AWD) and the motor count is not stated, so those fields are blank. The AC figure is the condition in the charging-time row (\"AC 11 kW (3 phase) 10–100%\"); the DC figure is the \"Maximum charging power (kW)\" row. The page gives no gross/net battery split, connector type or location, and no date. The catalogue's \"Earth\" trim is not on this page, so the title shows only \"EV9\".",
+        az: "Səhifədə üç versiya var: \"Prestige RWD\", \"GT-Line AWD 6 oturacaq\" və \"GT-Line AWD 7 oturacaq\". Batareya / şarj cədvəlində dəyərlər yalnız \"Prestige RWD\" sütununda yazılıb, GT-Line AWD xanaları boşdur; buna görə dəyərlər Prestige RWD üçün verilib. Çəkiş versiyaya görə dəyişdiyi (RWD / AWD) və mühərrik sayı yazılmadığı üçün bu sahələr boşdur. AC dəyəri şarj müddəti sətirinin şərtidir (\"AC 11 kW (3 faza) %10-%100\"); DC dəyəri \"Maksimum şarj gücü (kW)\" sətiridir. Səhifədə brüt/net batareya ayrımı, soket növü və yeri, tarix yoxdur. Kataloqdakı \"Earth\" komplektasiyası bu səhifədə olmadığı üçün başlıqda yalnız \"EV9\" yazılır.",
+      },
+    ],
+  },
+  {
+    marka: "renault",
+    model: "Scenic E-Tech",
+    slug: "renault-scenic-e-tech",
+    bataryaKwh: 87,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 150,
+    kaynaklar: [
+      {
+        ad: "Renault Türkiye — Scenic E-Tech teknik broşür (EV87 220 hp)",
+        url: "https://cdn.group.renault.com/ren/tr/brochures/scenic-hcb-ph1/SCENIC-HCB-PH1-TEKNIK-BROSUR-22042026.pdf.asset.pdf/edfe067b52.pdf",
+        tarih: "2026-04",
+        erisim: "2026-12-02",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Broşürde tek donanım var (esprit Alpine, EV87 220 hp). AC ve DC değerleri \"maksimum şarj gücü\" başlığı altında; broşüre göre ılıman hava (20°C) temel alınmıştır. Broşürde çekiş türü, motor sayısı, soket türü ve yeri yazmıyor; tarih yalnızca ay olarak verilmiş (Nisan 2026).",
+        en: "The brochure lists a single trim (esprit Alpine, EV87 220 hp). AC and DC figures are under \"maximum charging power\"; per the brochure they assume mild weather (20°C). The brochure does not give the drive layout, motor count, connector type or port location; it is dated by month only (April 2026).",
+        az: "Broşürdə tək komplektasiya var (esprit Alpine, EV87 220 hp). AC və DC dəyərləri \"maksimum şarj gücü\" başlığı altındadır; broşürə görə mülayim hava (20°C) əsas götürülüb. Broşürdə çəkiş növü, mühərrik sayı, soket növü və yeri yazılmayıb; tarix yalnız ay kimi verilib (Aprel 2026).",
+      },
+    ],
+  },
+  {
+    marka: "peugeot",
+    model: "e-2008",
+    gorunenModel: "E-2008",
+    slug: "peugeot-e-2008",
+    bataryaKwh: 54,
+    acKw: [7.4, 11],
+    kaynaklar: [
+      {
+        ad: "Peugeot Türkiye — E-2008 teknik broşür (Model Broşürü ve Teknik Föy)",
+        url: "https://www.peugeot.com.tr/content/dam/peugeot/turkey/b2c/brosurler/2025/ocak/0009_E_2008_Teknik_Brosur.pdf",
+        tarih: "2025-01",
+        erisim: "2026-12-07",
+        alanlar: ["bataryaKwh", "acKw"],
+      },
+      {
+        ad: "Peugeot Türkiye — 2008 SUV model sayfası (E-2008 bölümü)",
+        url: "https://www.peugeot.com.tr/peugeot-modelleri/2008.html",
+        erisim: "2026-12-07",
+        alanlar: ["bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler broşürdeki \"156 hp (115 kW)\" sütununa ait; model sayfası da bugün 115 kW (156 hp) ve 54 kWsa veriyor. Broşürde bir de 136 hp / 50 kWsa sütunu var. AC değerleri şarj süresi satırlarında geçen \"Araca Entegre Şarj Cihazı (OBC) 7,4kW/11kW\" ibaresinden: iki farklı araç içi şarj cihazı; broşür hangisinin hangi donanımda olduğunu yazmıyor. \"DC şarj süresi (100kW)\" satırındaki değer istasyonun gücü; aracın en yüksek DC şarj gücü yazmadığı için DC alanı boş. Çekiş, motor sayısı, brüt/net ayrımı, soket türü ve yeri iki kaynakta da yok.",
+        en: "Values are for the brochure's \"156 hp (115 kW)\" column; the model page also lists 115 kW (156 hp) and 54 kWh today. The brochure has a 136 hp / 50 kWh column as well. The AC figures come from the \"on-board charger (OBC) 7.4kW/11kW\" wording in the charging-time rows: two different on-board chargers; the brochure does not say which trim has which. The figure in the \"DC charging time (100kW)\" row is the station's power; the car's maximum DC charging power is not stated, so the DC field is blank. Drive layout, motor count, gross/net split, connector type and port location are in neither source.",
+        az: "Dəyərlər broşürdəki \"156 hp (115 kW)\" sütununa aiddir; model səhifəsi də bu gün 115 kW (156 hp) və 54 kWh göstərir. Broşürdə 136 hp / 50 kWh sütunu da var. AC dəyərləri şarj müddəti sətirlərindəki \"Avtomobilə inteqrasiya olunmuş şarj cihazı (OBC) 7,4kW/11kW\" ifadəsindəndir: iki fərqli daxili şarj cihazı; broşür hansının hansı komplektasiyada olduğunu yazmır. \"DC şarj müddəti (100kW)\" sətirindəki dəyər stansiyanın gücüdür; avtomobilin ən yüksək DC şarj gücü yazılmadığı üçün DC sahəsi boşdur. Çəkiş, mühərrik sayı, brüt/net ayrımı, soket növü və yeri heç bir mənbədə yoxdur.",
+      },
+    ],
+  },
+  // 10 Aralık 2026: yeni modeller (kullanıcı isteği: araç modelleri ağırlıklı). Yalnızca resmi Türkiye kaynakları.
+  {
+    marka: "byd",
+    model: "Atto 2",
+    slug: "byd-atto-2",
+    cekis: "on",
+    bataryaKwh: 45.1,
+    acKw: [11],
+    dcKw: 65,
+    soket: "CCS2",
+    kaynaklar: [
+      {
+        ad: "BYD Türkiye — ATTO 2 teknik özellikler ve donanım tablosu",
+        url: "https://bydauto.mncdn.com/storage/pdf/teknik-brosur/byd-atto-2-teknik-ozellikler-ve-donanim-tablosu-02-12-26.pdf",
+        erisim: "2026-12-10",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+        tarih: "2026-12-01",
+      },
+    ],
+    notlar: [
+      {
+        tr: "Tabloda teknik değerler donanıma (Comfort, Boost, Boost Comfort) göre ayrılmamış. Batarya için brüt / net ayrımı ve motor sayısı yazmıyor.",
+        en: "The table does not split technical values by trim (Comfort, Boost, Boost Comfort). It does not say whether the battery figure is gross or net, nor the motor count.",
+        az: "Cədvəldə texniki dəyərlər komplektasiyaya (Comfort, Boost, Boost Comfort) görə ayrılmayıb. Batareya üçün brüt / net ayrımı və mühərrik sayı yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "byd",
+    model: "Seal U",
+    slug: "byd-seal-u",
+    cekis: "on",
+    bataryaKwh: 87,
+    acKw: [11],
+    dcKw: 140,
+    soket: "CCS2",
+    kaynaklar: [
+      {
+        ad: "BYD Türkiye — SEAL U EV teknik özellikler ve donanım tablosu",
+        url: "https://bydauto.mncdn.com/storage/pdf/teknik-brosur/byd-seal-u-ev-teknik-ozellikler-ve-donanim-tablosu-02-12-26.pdf",
+        erisim: "2026-12-10",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+        tarih: "2026-12-01",
+      },
+    ],
+    notlar: [
+      {
+        tr: "Tamamen elektrikli SEAL U (Design donanımı). Batarya için brüt / net ayrımı ve motor sayısı tabloda yazmıyor.",
+        en: "The fully electric SEAL U (Design trim). The table does not say whether the battery figure is gross or net, nor the motor count.",
+        az: "Tam elektrikli SEAL U (Design komplektasiyası). Batareya üçün brüt / net ayrımı və mühərrik sayı cədvəldə yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "byd",
+    model: "Sealion 7",
+    slug: "byd-sealion-7",
+    cekis: "arka",
+    bataryaKwh: 71.8,
+    acKw: [11],
+    dcKw: 180,
+    soket: "CCS2",
+    kaynaklar: [
+      {
+        ad: "BYD Türkiye — SEALION 7 teknik özellikler ve donanım tablosu",
+        url: "https://bydauto.mncdn.com/storage/pdf/teknik-brosur/byd-sealion-7-teknik-ozellikler-ve-donanim-tablosu-02-12-26.pdf",
+        erisim: "2026-12-10",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+        tarih: "2026-12-01",
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Değerler tablodaki "160 kW / 71,8 kWsa" donanımına (arkadan itiş) ait. Aynı tablodaki "390 kW / 91,3 kWsa AWD" dört tekerlekten çekişli, en yüksek DC şarjı 230 kW; AC ikisinde de 11 kW. Dikkat: BYD\'nin model sayfası 160 kW donanım için DC 150 kW yazıyor; burada daha yeni ve tarihli olan teknik tablodaki 180 kW gösteriliyor.',
+        en: 'Values are for the "160 kW / 71.8 kWh" trim in the table (rear-wheel drive). The "390 kW / 91.3 kWh AWD" trim in the same table is all-wheel drive with up to 230 kW DC; AC is 11 kW for both. Note: BYD\'s model page lists 150 kW DC for the 160 kW trim; the 180 kW shown here is from the newer, dated technical table.',
+        az: 'Dəyərlər cədvəldəki "160 kW / 71,8 kWs" komplektasiyasına (arxa çəkiş) aiddir. Eyni cədvəldəki "390 kW / 91,3 kWs AWD" dörd təkər çəkişlidir, ən yüksək DC şarjı 230 kW; AC hər ikisində 11 kW. Diqqət: BYD-nin model səhifəsi 160 kW komplektasiya üçün DC 150 kW yazır; burada daha yeni və tarixli texniki cədvəldəki 180 kW göstərilir.',
+      },
+    ],
+  },
+  {
+    marka: "kia",
+    model: "EV3",
+    slug: "kia-ev3",
+    bataryaKwh: 58.3,
+    acKw: [11],
+    dcKw: 101,
+    kaynaklar: [
+      {
+        ad: "Kia Türkiye — EV3 teknik özellikler",
+        url: "https://www.kia.com/tr/modeller/ev3/teknik-ozellikler.html",
+        erisim: "2026-12-10",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Değerler standart menzilli sürüme (58,3 kWh) ait; Long Range sürümünde batarya 81,4 kWh, en yüksek DC şarj 128 kW. Sayfada ayrı bir "azami AC" satırı yok; 11 kW, "AC 11 kW (3 faz) %10-%100 şarj süresi" satırından. Çekiş, motor sayısı ve soket türü yazmıyor.',
+        en: 'Values are for the standard-range version (58.3 kWh); the Long Range has an 81.4 kWh battery and up to 128 kW DC. The page has no separate "maximum AC" row; 11 kW comes from the "AC 11 kW (3 phase) 10–100% charging time" row. Drive layout, motor count and connector type are not stated.',
+        az: 'Dəyərlər standart məsafəli versiyaya (58,3 kWh) aiddir; Long Range versiyasında batareya 81,4 kWh, ən yüksək DC şarj 128 kW-dır. Səhifədə ayrıca "maksimum AC" sətri yoxdur; 11 kW "AC 11 kW (3 faza) %10-%100 şarj müddəti" sətrindəndir. Çəkiş, mühərrik sayı və soket növü yazılmayıb.',
+      },
+    ],
+  },
+  {
+    marka: "hyundai",
+    model: "Inster",
+    slug: "hyundai-inster",
+    acKw: [10.5],
+    kaynaklar: [
+      {
+        ad: "Hyundai Türkiye — INSTER broşürü",
+        url: "https://www.hyundai.com/content/dam/hyundai/tr/tr/data/marketing/brochure/product/inster/inster-brosur.pdf",
+        erisim: "2026-12-10",
+        alanlar: ["acKw"],
+        tarih: "2025-12",
+      },
+    ],
+    notlar: [
+      {
+        tr: 'AC değeri broşürdeki "Dâhili AC Şarj (OBC) Gücü (kW) 10,5" satırından. Broşürde 42 ve 49 kWh batarya geçiyor ama hangisinin hangi donanımda olduğu açık değil; bu yüzden batarya alanı boş. Aracın en yüksek DC şarj gücü yazmıyor (yalnızca 50 / 350 kW istasyonlarda şarj süreleri var).',
+        en: 'The AC value is from the brochure row "On-board AC charger (OBC) power (kW) 10.5". The brochure mentions 42 and 49 kWh batteries but does not clearly map them to trims, so the battery field is blank. The car\'s maximum DC charging power is not stated (only charging times at 50 / 350 kW stations).',
+        az: 'AC dəyəri broşürdəki "Daxili AC şarj (OBC) gücü (kW) 10,5" sətrindəndir. Broşürdə 42 və 49 kWh batareya var, amma hansının hansı komplektasiyada olduğu aydın deyil; ona görə batareya sahəsi boşdur. Avtomobilin ən yüksək DC şarj gücü yazılmayıb (yalnız 50 / 350 kW stansiyalarda şarj müddətləri var).',
+      },
+    ],
+  },
+  {
+    marka: "skoda",
+    model: "Elroq",
+    slug: "skoda-elroq",
+    gorunenModel: "Elroq e-Prestige 60",
+    bataryaKwh: 61,
+    acKw: [11],
+    dcKw: 105,
+    kaynaklar: [
+      {
+        ad: "Škoda Türkiye — Elroq model sayfası",
+        url: "https://www.skoda.com.tr/modeller/elroq",
+        erisim: "2026-12-10",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Sayfadaki tek sürüm "e-Prestige 60". AC 11 kW, "AC 11 kW Şarj Süresi (0%-100%)" satırından; DC 105 kW, "DC Şarj Süresi (%10-%80) 26 dakika / 105 kW" satırından. Brüt / net ayrımı, çekiş, motor sayısı ve soket türü yazmıyor.',
+        en: 'The page lists a single version, "e-Prestige 60". AC 11 kW is from the "AC 11 kW charging time (0–100%)" row; DC 105 kW from "DC charging time (10–80%) 26 minutes / 105 kW". Gross/net, drive layout, motor count and connector type are not stated.',
+        az: 'Səhifədəki yeganə versiya "e-Prestige 60"dır. AC 11 kW "AC 11 kW şarj müddəti (0%-100%)" sətrindən; DC 105 kW "DC şarj müddəti (%10-%80) 26 dəqiqə / 105 kW" sətrindəndir. Brüt / net, çəkiş, mühərrik sayı və soket növü yazılmayıb.',
+      },
+    ],
+  },
+  {
+    marka: "skoda",
+    model: "Enyaq",
+    slug: "skoda-enyaq",
+    gorunenModel: "Enyaq e-Prestige 60",
+    bataryaKwh: 61,
+    acKw: [11],
+    dcKw: 105,
+    kaynaklar: [
+      {
+        ad: "Škoda Türkiye — Enyaq model sayfası",
+        url: "https://www.skoda.com.tr/modeller/enyaq",
+        erisim: "2026-12-10",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Sayfadaki tek sürüm "e-Prestige 60". AC 11 kW, "AC 11 kW Şarj Süresi (0%-100%)" satırından; DC 105 kW, "DC Şarj Süresi (%10-%80) 26 dakika / 105 kW" satırından. Brüt / net ayrımı, çekiş, motor sayısı ve soket türü yazmıyor.',
+        en: 'The page lists a single version, "e-Prestige 60". AC 11 kW is from the "AC 11 kW charging time (0–100%)" row; DC 105 kW from "DC charging time (10–80%) 26 minutes / 105 kW". Gross/net, drive layout, motor count and connector type are not stated.',
+        az: 'Səhifədəki yeganə versiya "e-Prestige 60"dır. AC 11 kW "AC 11 kW şarj müddəti (0%-100%)" sətrindən; DC 105 kW "DC şarj müddəti (%10-%80) 26 dəqiqə / 105 kW" sətrindəndir. Brüt / net, çəkiş, mühərrik sayı və soket növü yazılmayıb.',
+      },
+    ],
+  },
+  {
+    marka: "opel",
+    model: "Frontera Elektrik",
+    slug: "opel-frontera-elektrik",
+    bataryaKwh: 44,
+    bataryaTuru: "net",
+    acKw: [11],
+    kaynaklar: [
+      {
+        ad: "Opel Türkiye — Yeni Opel Frontera Türkiye'de (haber)",
+        url: "https://www.opel.com.tr/opel-hakkinda/opelden-haberler/her-guenuen-macerasna-hazr-yeni-opel-frontera-tuerkiye-de-.html",
+        erisim: "2026-12-10",
+        alanlar: ["bataryaKwh", "acKw"],
+        tarih: "2025-05-17",
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Kaynakta "44 kWs kullanılabilir batarya kapasitesi" ve "11 kW yerleşik şarj cihazı" yazıyor. "100 kW\'lık doğru akım şarj istasyonu" istasyonun gücü olduğu için DC alanı boş. Opel fiyat listesinde 54 kWh "Uzun Menzil" sürümü de var; onun şarj gücü kaynakta yok.',
+        en: 'The source states a "44 kWh usable battery capacity" and an "11 kW on-board charger". The "100 kW DC charging station" is the station\'s power, so the DC field is blank. Opel\'s price list also has a 54 kWh "Long Range" version; its charging power is not in the source.',
+        az: 'Mənbədə "44 kWs istifadə oluna bilən batareya tutumu" və "11 kW daxili şarj cihazı" yazılıb. "100 kW-lıq sabit cərəyan şarj stansiyası" stansiyanın gücü olduğu üçün DC sahəsi boşdur. Opel qiymət siyahısında 54 kWh "Uzun məsafə" versiyası da var; onun şarj gücü mənbədə yoxdur.',
+      },
+    ],
+  },
+  {
+    marka: "citroen",
+    model: "ë-C3",
+    slug: "citroen-e-c3",
+    bataryaKwh: 44,
+    acKw: [7.4, 11],
+    kaynaklar: [
+      {
+        ad: "Citroën Türkiye — C3 / ë-C3 model sayfası",
+        url: "https://www.citroen.com.tr/araclar/c3.html",
+        erisim: "2026-12-10",
+        alanlar: ["bataryaKwh", "acKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Sayfada AC için "AC-7,4 kW" ve "AC-11kW" ile şarj süreleri var; hangisinin standart, hangisinin opsiyon / donanım olduğu yazmıyor. "100 kW DC şarj ile" ifadesi istasyon gücüyle verilen süre olduğu için DC alanı boş. Brüt / net, çekiş ve soket türü yazmıyor.',
+        en: 'The page gives charging times at "AC-7.4 kW" and "AC-11kW"; it does not say which is standard and which is an option / trim. "With 100 kW DC charging" is a time given at a station power, so the DC field is blank. Gross/net, drive layout and connector type are not stated.',
+        az: 'Səhifədə AC üçün "AC-7,4 kW" və "AC-11kW" ilə şarj müddətləri var; hansının standart, hansının opsiya / komplektasiya olduğu yazılmayıb. "100 kW DC şarj ilə" ifadəsi stansiya gücü ilə verilən müddət olduğu üçün DC sahəsi boşdur. Brüt / net, çəkiş və soket növü yazılmayıb.',
+      },
+    ],
+  },
+  {
+    marka: "peugeot",
+    model: "E-208",
+    slug: "peugeot-e-208",
+    gorunenModel: "E-208 GT",
+    bataryaKwh: 50,
+    acKw: [7.4],
+    kaynaklar: [
+      {
+        ad: "Peugeot Türkiye — 208 model sayfası",
+        url: "https://www.peugeot.com.tr/peugeot-modelleri/208.html",
+        erisim: "2026-12-10",
+        alanlar: ["bataryaKwh"],
+      },
+      {
+        ad: "Peugeot Türkiye basın — Elektrikli Peugeot 208 Türkiye'de yollara çıktı",
+        url: "https://basin.peugeot.com.tr/elektrikli-peugeot-208-turkiyede-yollara-cikti",
+        erisim: "2026-12-10",
+        alanlar: ["acKw"],
+        tarih: "2024-03-14",
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Basın bültenine göre elektrikli sürüm yalnızca GT donanımında ve "standart olarak 7,4 kW tek fazlı şarj cihazı" var. Model sayfasındaki "Hızlı Şarj (≥100 kW)" istasyon gücü olduğu için DC alanı boş. Çekiş ve soket türü yazmıyor.',
+        en: 'According to the press release, the electric version comes only in GT trim with a "7.4 kW single-phase charger as standard". "Fast charging (≥100 kW)" on the model page is a station power, so the DC field is blank. Drive layout and connector type are not stated.',
+        az: 'Mətbuat bülleteninə görə elektrikli versiya yalnız GT komplektasiyasındadır və "standart olaraq 7,4 kW bir fazalı şarj cihazı" var. Model səhifəsindəki "Sürətli şarj (≥100 kW)" stansiya gücü olduğu üçün DC sahəsi boşdur. Çəkiş və soket növü yazılmayıb.',
+      },
+    ],
+  },
+  {
+    marka: "renault",
+    model: "5 E-Tech",
+    slug: "renault-5-e-tech",
+    gorunenModel: "5 E-Tech (52 kWh)",
+    cekis: "on",
+    bataryaKwh: 52,
+    acKw: [11],
+    dcKw: 100,
+    kaynaklar: [
+      {
+        ad: "Renault Türkiye — R5 E-Tech elektrikli teknik bilgiler",
+        url: "https://www.renault.com.tr/elektrikli-araclar/r5-e-tech-elektrikli/teknik-bilgiler.html",
+        erisim: "2026-12-10",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Değerler Techno donanımı, "EV52 150 hp" sürüme ait ("100 kW DC / 11 kW AC şarj gücü"). Sayfada "çok yakında" olarak 40 kWh / AC 11 kW / DC 80 kW sürüm de var. Brüt / net, motor sayısı ve soket türü yazmıyor.',
+        en: 'Values are for the Techno trim, "EV52 150 hp" version ("100 kW DC / 11 kW AC charging power"). The page also lists a "coming soon" 40 kWh / AC 11 kW / DC 80 kW version. Gross/net, motor count and connector type are not stated.',
+        az: 'Dəyərlər Techno komplektasiyası, "EV52 150 hp" versiyasına aiddir ("100 kW DC / 11 kW AC şarj gücü"). Səhifədə "tezliklə" kimi 40 kWh / AC 11 kW / DC 80 kW versiya da var. Brüt / net, mühərrik sayı və soket növü yazılmayıb.',
+      },
+    ],
+  },
+  {
+    marka: "mercedes",
+    model: "CLA 200+",
+    slug: "mercedes-cla-elektrikli",
+    gorunenModel: "CLA 200+ (elektrikli)",
+    cekis: "arka",
+    bataryaKwh: 85,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 320,
+    kaynaklar: [
+      {
+        ad: "Mercedes-Benz Türkiye — CLA elektrikli, tüm teknik veriler",
+        url: "https://www.mercedes-benz.com.tr/passengercars/models/saloon/cla-electric/overview.html",
+        erisim: "2026-12-10",
+        alanlar: ["bataryaKwh", "acKw", "dcKw", "cekis"],
+      },
+      {
+        ad: "Mercedes-Benz Türkiye basın — Yeni CLA, Türkiye'ye özel versiyonuyla satışta",
+        url: "https://medya.mercedes-benz.com.tr/yeni-cla-turkiyeye-ozel-versiyonuyla-satista/",
+        erisim: "2026-12-10",
+        alanlar: ["cekis"],
+        tarih: "2026-05-08",
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Model sayfasında CLA 200+ için "Akü kullanılabilir enerji" 85 kWh, "Azami şarj gücü AC" 11 kW, "DC" 320 kW. Basın bülteni "AC şarj süresi, üç fazlı (22 kW)" satırı da veriyor; 22 kW\'ın opsiyon olup olmadığı yazmadığı için burada model sayfasındaki 11 kW gösteriliyor. Bültene göre arkadan itiş; e-motor satırında "iki hızlı" senkron makine yazıyor (motor sayısı ayrıca belirtilmediği için boş).',
+        en: 'The model page lists, for the CLA 200+, "usable battery energy" 85 kWh, "maximum AC charging power" 11 kW and DC 320 kW. The press release also has an "AC charging time, three-phase (22 kW)" row; it does not say whether 22 kW is an option, so the model page\'s 11 kW is shown here. Per the release: rear-wheel drive; the e-motor row lists a "two-speed" synchronous machine (the motor count is not stated separately, so it is blank).',
+        az: 'Model səhifəsində CLA 200+ üçün "istifadə oluna bilən akkumulyator enerjisi" 85 kWh, "maksimum AC şarj gücü" 11 kW, DC 320 kW. Mətbuat bülleteni "AC şarj müddəti, üç fazalı (22 kW)" sətri də verir; 22 kW-ın opsiya olub-olmadığı yazılmadığı üçün burada model səhifəsindəki 11 kW göstərilir. Bülletenə görə arxa çəkiş; e-mühərrik sətrində "iki sürətli" sinxron maşın yazılıb (mühərrik sayı ayrıca göstərilmədiyi üçün boşdur).',
+      },
+    ],
+  },
+  {
+    marka: "bmw",
+    model: "iX1 eDrive20",
+    slug: "bmw-ix1",
+    cekis: "on",
+    bataryaKwh: 64.8,
+    acKw: [11, 22],
+    dcKw: 130,
+    kaynaklar: [
+      {
+        ad: "BMW Türkiye — iX1 teknik veriler",
+        url: "https://www.bmw.com.tr/tr/all-models/i-series/ix1/bmw-ix1-technical-data.html",
+        erisim: "2026-12-10",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Değerler iX1 eDrive20 (önden çekiş) için. Sayfada AC "11 / 22" kW yazıyor; 22 kW\'ın hangi donanım ya da opsiyonla geldiği yazmıyor. iX1 xDrive30 (dört çeker) aynı batarya ve şarj değerlerine sahip. Brüt / net, motor sayısı ve soket türü yazmıyor.',
+        en: 'Values are for the iX1 eDrive20 (front-wheel drive). The page lists AC as "11 / 22" kW without saying which trim or option gives 22 kW. The iX1 xDrive30 (all-wheel drive) has the same battery and charging values. Gross/net, motor count and connector type are not stated.',
+        az: 'Dəyərlər iX1 eDrive20 (ön çəkiş) üçündür. Səhifədə AC "11 / 22" kW yazılıb; 22 kW-ın hansı komplektasiya və ya opsiya ilə gəldiyi yazılmayıb. iX1 xDrive30 (dörd təkər çəkişli) eyni batareya və şarj dəyərlərinə malikdir. Brüt / net, mühərrik sayı və soket növü yazılmayıb.',
+      },
+    ],
+  },
+  {
+    marka: "volvo",
+    model: "EX40",
+    slug: "volvo-ex40",
+    gorunenModel: "EX40 Single Motor Extended Range",
+    cekis: "arka",
+    motorSayisi: 1,
+    bataryaKwh: 82,
+    acKw: [11],
+    kaynaklar: [
+      {
+        ad: "Volvo Türkiye — EX40 teknik özellikler",
+        url: "https://www.volvocars.com/tr/cars/ex40-electric/specifications/",
+        erisim: "2026-12-10",
+        alanlar: ["cekis", "motorSayisi", "bataryaKwh"],
+      },
+      {
+        ad: "Volvo Türkiye destek — EX40 şarj süreleri (model yılı 2027)",
+        url: "https://www.volvocars.com/tr/support/car/ex40/article/0ed816eed33d98cac0a8cc377bc12bc7-83c0c849d91ad5fac0a8cc3751bbe62b-8664b2fa77a7e089c0a8296870d1a409/",
+        erisim: "2026-12-10",
+        alanlar: ["acKw"],
+        tarih: "2026-10-12",
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Single Motor Extended Range arkadan itişli; Twin Motor sürümü dört çeker (iki motor), bataryası yine 82 kWh (nominal). Destek sayfası: "Aracın ulaşabileceği maksimum şarj gücü 11 kW\'tır" (AC). DC tarafında yalnızca istasyon gücüne göre süreler var ve "DC çıkış gücü batarya tipine ve pazara göre değişebilir" deniyor; bu yüzden DC alanı boş.',
+        en: 'The Single Motor Extended Range is rear-wheel drive; the Twin Motor is all-wheel drive (two motors), also with an 82 kWh (nominal) battery. Support page: "the maximum charging power the car can reach is 11 kW" (AC). For DC it only gives times by station power and says "DC output may vary by battery type and market", so the DC field is blank.',
+        az: 'Single Motor Extended Range arxa çəkişlidir; Twin Motor versiyası dörd təkər çəkişlidir (iki mühərrik), batareyası yenə 82 kWh (nominal). Dəstək səhifəsi: "avtomobilin çata biləcəyi maksimum şarj gücü 11 kW-dır" (AC). DC üçün yalnız stansiya gücünə görə müddətlər var və "DC çıxış gücü batareya növünə və bazara görə dəyişə bilər" deyilir; ona görə DC sahəsi boşdur.',
+      },
+    ],
+  },
+  {
+    marka: "mini",
+    model: "Countryman E",
+    slug: "mini-countryman-e",
+    bataryaKwh: 65.2,
+    bataryaTuru: "net",
+    acKw: [11, 22],
+    dcKw: 130,
+    kaynaklar: [
+      {
+        ad: "MINI Türkiye — Tamamen elektrikli MINI Countryman performans",
+        url: "https://www.mini.com.tr/tr_TR/home/range/tamamen-elektrikli-mini-countryman/performance.html",
+        erisim: "2026-12-10",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Batarya "net / brüt: 65,2 / 66,5 kWsa" (Countryman E; SE ALL4\'te 65,0 / 66,5). Sayfada "11 kW ile 6 sa 30 dk" ve "22 kW ile 3 sa 45 dk" AC şarj süreleri var; hangisinin standart, hangisinin opsiyon olduğu açık değil. DC: "29 dk, 130 kW". Çekiş, motor sayısı ve soket türü yazmıyor.',
+        en: 'Battery "net / gross: 65.2 / 66.5 kWh" (Countryman E; 65.0 / 66.5 on the SE ALL4). The page gives AC charging times "with 11 kW 6 h 30 min" and "with 22 kW 3 h 45 min"; it is not clear which is standard and which optional. DC: "29 min, 130 kW". Drive layout, motor count and connector type are not stated.',
+        az: 'Batareya "net / brüt: 65,2 / 66,5 kWs" (Countryman E; SE ALL4-də 65,0 / 66,5). Səhifədə "11 kW ilə 6 saat 30 dəq" və "22 kW ilə 3 saat 45 dəq" AC şarj müddətləri var; hansının standart, hansının opsiya olduğu aydın deyil. DC: "29 dəq, 130 kW". Çəkiş, mühərrik sayı və soket növü yazılmayıb.',
+      },
+    ],
+  },
+  // 11 Aralık 2026: odak planı adım 4 — yeniden denenen / yeni modeller. Yalnızca resmi Türkiye kaynakları.
+  {
+    marka: "peugeot",
+    model: "E-3008",
+    slug: "peugeot-e-3008",
+    bataryaKwh: 73,
+    acKw: [11],
+    dcKw: 160,
+    kaynaklar: [
+      {
+        ad: "Peugeot Türkiye — 3008 teknik broşür (\"Elektrik 210 hp\" sütunu)",
+        url: "https://www.peugeot.com.tr/content/dam/peugeot/turkey/b2c/brosurler/2025/Ekim_3008_Teknik_Brosur.pdf",
+        erisim: "2026-12-11",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Peugeot Türkiye basın bülteni — Yeni Peugeot 3008 Türkiye'de",
+        url: "https://basin.peugeot.com.tr/yeni-peugeot-3008-turkiyede",
+        tarih: "2024-09-06",
+        erisim: "2026-12-11",
+        alanlar: ["bataryaKwh", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Değerler teknik broşürün "Elektrik 210 hp" sütunundan: "Batarya Kapasitesi (kWsa) 73", "Maksimum AC Şarj Kapasitesi (kW) 11", "Maksimum DC Şarj Kapasitesi (kW) 160" ve "11kW Araca Entegre Şarj Cihazı (OBC)". Broşür Peugeot Türkiye\'nin broşür sayfasında 3008 için listelenen güncel dosya (adresinde "2025/Ekim"); belgenin üzerinde yalnızca doldurulmamış bir şablon tarihi var, bu yüzden belge tarihi boş. Dikkat: 6 Eylül 2024 tarihli Türkiye lansman bülteni "7.4 kW AC şarj" süresi veriyor; burada daha yeni olan broşürdeki 11 kW gösteriliyor. Çekiş, motor sayısı, brüt / net ayrımı ve soket türü iki kaynakta da yok.',
+        en: 'Values are from the brochure\'s "Electric 210 hp" column: "Battery capacity (kWh) 73", "Maximum AC charging capacity (kW) 11", "Maximum DC charging capacity (kW) 160" and "11kW on-board charger (OBC)". The brochure is the current 3008 file on Peugeot Türkiye\'s brochure page ("2025/Ekim" in its address); the document itself only carries an unfilled template date, so the document date is blank. Note: the 6 September 2024 Turkish launch release gives a charging time with "7.4 kW AC"; the 11 kW shown here is from the newer brochure. Drive layout, motor count, gross/net split and connector type are in neither source.',
+        az: 'Dəyərlər broşürün "Elektrik 210 hp" sütunundandır: "Batareya tutumu (kWs) 73", "Maksimum AC şarj tutumu (kW) 11", "Maksimum DC şarj tutumu (kW) 160" və "11kW daxili şarj cihazı (OBC)". Broşür Peugeot Türkiyənin broşür səhifəsində 3008 üçün göstərilən cari fayldır (ünvanında "2025/Ekim"); sənədin üzərində yalnız doldurulmamış şablon tarixi var, ona görə sənəd tarixi boşdur. Diqqət: 6 sentyabr 2024 tarixli Türkiyə təqdimat bülleteni "7.4 kW AC şarj" müddəti verir; burada daha yeni broşürdəki 11 kW göstərilir. Çəkiş, mühərrik sayı, brüt / net ayrımı və soket növü heç bir mənbədə yoxdur.',
+      },
+    ],
+  },
+  {
+    marka: "ford",
+    model: "Puma Gen-E",
+    slug: "ford-puma-gen-e",
+    cekis: "on",
+    bataryaKwh: 43,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 100,
+    kaynaklar: [
+      {
+        ad: "Ford Türkiye — Puma Gen-E teknik föy",
+        url: "https://cdnepws.azureedge.net/getmedia/95508e06-2b46-4cba-96ed-d5692d872220/Puma-Gen-E-teknikfoy-Haziran2025-(1).pdf.aspx",
+        tarih: "2025-06",
+        erisim: "2026-12-11",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Ford Türkiye — Puma Gen-E model sayfası",
+        url: "https://www.ford.com.tr/otomobiller/puma-gen-e",
+        erisim: "2026-12-11",
+        alanlar: [],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Teknik föy (Premium): "Kullanılabilir batarya kapasitesi (kWh) 43", "Maksimum DC şarj kapasitesi, kW 100", "Çekiş 4X2 (Önden Çekiş)". Ayrı bir "azami AC" satırı yok; 11 kW, "11kW\'lık AC şarj ile %0\'dan %100\'e dolum süresi" satırından. Föy, model sayfasındaki bağlantıdan açıldı. Motor sayısı ve soket türü yazmıyor.',
+        en: 'Technical sheet (Premium): "Usable battery capacity (kWh) 43", "Maximum DC charging capacity, kW 100", "Drive 4X2 (front-wheel drive)". There is no separate "maximum AC" row; 11 kW comes from the "0–100% charging time with 11kW AC" row. The sheet was opened from the link on the model page. Motor count and connector type are not stated.',
+        az: 'Texniki vərəq (Premium): "İstifadə olunan batareya tutumu (kWh) 43", "Maksimum DC şarj tutumu, kW 100", "Çəkiş 4X2 (ön çəkiş)". Ayrıca "maksimum AC" sətri yoxdur; 11 kW "11kW AC şarj ilə %0-dan %100-ə dolma müddəti" sətrindəndir. Vərəq model səhifəsindəki keçiddən açıldı. Mühərrik sayı və soket növü yazılmayıb.',
+      },
+    ],
+  },
+  {
+    marka: "volkswagen",
+    model: "ID. Buzz Pure",
+    slug: "volkswagen-id-buzz",
+    bataryaKwh: 63,
+    acKw: [11],
+    dcKw: 165,
+    kaynaklar: [
+      {
+        ad: "Volkswagen Ticari Araç Türkiye — ID. Buzz Pure",
+        url: "https://ticariarac.vw.com.tr/idbuzz-pure-detay",
+        erisim: "2026-12-11",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Sayfada: "Batarya Kapasitesi 63 kWh", "AC Şarj Gücü 11 kW" ve "DC Şarj Kapasitesi 165 kW\'a kadar". Brüt / net ayrımı, çekiş, motor sayısı ve araç üzerindeki soket türü yazmıyor (sayfa yalnızca birlikte gelen "Type 2" kabloları sayıyor). Sayfada tarih yok.',
+        en: 'The page states: "Battery capacity 63 kWh", "AC charging power 11 kW" and "DC charging capacity up to 165 kW". Gross/net split, drive layout, motor count and the car\'s inlet type are not stated (the page only lists the supplied "Type 2" cables). The page carries no date.',
+        az: 'Səhifədə: "Batareya tutumu 63 kWh", "AC şarj gücü 11 kW" və "DC şarj tutumu 165 kW-a qədər". Brüt / net ayrımı, çəkiş, mühərrik sayı və avtomobilin üzərindəki soket növü yazılmayıb (səhifə yalnız birlikdə gələn "Type 2" kabellərini sadalayır). Səhifədə tarix yoxdur.',
+      },
+    ],
+  },
+];
+
+export function aracBul(slug: string | undefined) {
+  return ARAC_DETAYLARI.find((a) => a.slug === slug);
+}
+
+export function markaAdi(slug: string) {
+  return MARKALAR.find((b) => b.slug === slug)?.ad ?? slug;
+}
+
+/** Sayfada ve teklif formunda gösterilen ad: "BYD Atto 3". */
+export function aracAdi(a: AracDetayi) {
+  return `${markaAdi(a.marka)} ${a.gorunenModel ?? a.model}`;
+}
