@@ -1,15 +1,15 @@
 import { useParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
-import { ArrowLeft, CarFront, ExternalLink, Info, PlugZap, Sun } from 'lucide-react';
+import { ArrowLeft, CarFront, Clock, ExternalLink, Info, PlugZap, Sun } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import UrunCizimi from '../components/magaza/UrunCizimi';
 import { fiyatIstemeYolu, teknikSatirlar } from '../components/magaza/ozellikler';
 import { useSeo } from '../lib/seo';
-import { useDil, useT } from '../i18n';
+import { bicim, useDil, useT } from '../i18n';
 import { MAGAZA_SATIS_ACIK, magazaUrunuBul } from '../data/magaza';
 import { ARAC_DETAYLARI, aracAdi } from '../data/aracDetaylari';
-import { uniteyeUygunAraclar } from '../lib/uyum';
+import { sureParcalari, uniteIleSure, uniteyeUygunAraclar } from '../lib/uyum';
 import NotFoundPage from './NotFound';
 
 /** /urunler/:slug — ürün detayı: teknik bilgiler (üretici kaynaklı), fiyat / kurulumlu teklif isteği. */
@@ -26,6 +26,21 @@ export default function ProductDetailPage() {
   if (!urun) return <NotFoundPage />;
   const satirlar = teknikSatirlar(urun, m, dil);
   const uygunAraclar = urun.kategori === 'wallbox' ? uniteyeUygunAraclar(ARAC_DETAYLARI, urun) : [];
+  const d = t.aracDetay;
+  const sayi = (n: number) => n.toLocaleString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
+  const sureMetni = (saat: number) => {
+    const { sa, dk } = sureParcalari(saat);
+    if (sa === 0) return bicim(d.sureDk, { d: dk });
+    if (dk === 0) return bicim(d.sureSaat, { s: sa });
+    return bicim(d.sureSaatDk, { s: sa, d: dk });
+  };
+  // Uygun araçların bu ünitedeki yaklaşık süreleri (odak planı adım 8): süresi hesaplananlar kısadan uzuna, sonra bataryası kaynakta olmayanlar
+  const sureliAraclar = uygunAraclar
+    .map((a, i) => ({ a, i, s: uniteIleSure(urun, a)! }))
+    .sort((x, y) => (x.s.saat ?? Infinity) - (y.s.saat ?? Infinity) || x.i - y.i);
+  const bataryasizVar = sureliAraclar.some((x) => x.s.saat === undefined);
+  const brutVar = sureliAraclar.some((x) => x.s.saat !== undefined && x.a.bataryaTuru === 'brut');
+  const paketVar = sureliAraclar.some((x) => (x.a.acKw?.length ?? 0) > 1);
   const tarih = new Date(urun.kaynak.erisim).toLocaleDateString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
 
   return (
@@ -129,18 +144,56 @@ export default function ProductDetailPage() {
                 <CarFront className="w-5 h-5 text-green-400" /> {m.uygunAraclar}
               </h2>
               <p className="mt-2 max-w-3xl text-sm text-gray-400">{m.uygunAraclarAciklama}</p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {uygunAraclar.map((a) => (
-                  <li key={a.slug}>
-                    <Link
-                      to={`/araclar/${a.slug}`}
-                      className="inline-block rounded-lg border border-gray-800 bg-gray-950 px-3 py-1.5 text-sm text-gray-200 hover:border-green-500/50 hover:text-green-400"
-                    >
-                      {aracAdi(a)}
-                    </Link>
-                  </li>
+              <div className="mt-4 overflow-x-auto rounded-2xl border border-gray-800">
+                <table className="w-full min-w-[520px] text-left text-sm">
+                  <thead className="bg-gray-950 text-gray-400">
+                    <tr>
+                      <th scope="col" className="sticky left-0 bg-gray-950 px-4 py-3 font-semibold">{m.sureArac}</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">{m.sureBatarya}</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">{d.sureAracGucu}</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Clock className="h-4 w-4 text-green-400" /> {d.sureSure}
+                        </span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-800">
+                    {sureliAraclar.map(({ a, s }) => (
+                      <tr key={a.slug} className="bg-black">
+                        <th scope="row" className="sticky left-0 bg-black px-4 py-3 font-semibold">
+                          <Link to={`/araclar/${a.slug}`} className="text-white hover:text-green-400">
+                            {aracAdi(a)}
+                          </Link>
+                        </th>
+                        <td className="px-4 py-3 text-gray-300">
+                          {a.bataryaKwh ? `${sayi(a.bataryaKwh)} kWh${a.bataryaTuru ? ` (${t.araclarSayfa[a.bataryaTuru]})` : ''}` : '—'}
+                        </td>
+                        <td className="px-4 py-3 text-gray-300">{sayi(s.aracKw)} kW</td>
+                        <td className="px-4 py-3">
+                          {s.saat !== undefined ? (
+                            <span className="font-semibold text-green-400">≈ {sureMetni(s.saat)}</span>
+                          ) : (
+                            <span className="text-gray-500">—</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <ul className="mt-3 max-w-3xl space-y-1 text-xs text-gray-500 list-disc pl-5">
+                <li>{m.sureNotu}</li>
+                {d.sureVarsayimlar.map((v) => (
+                  <li key={v}>{v}</li>
                 ))}
+                {brutVar && <li>{m.sureBrut}</li>}
+                {paketVar && <li>{m.surePaket}</li>}
+                {bataryasizVar && <li>{m.sureBataryaYok}</li>}
               </ul>
+              <Link to="/araclar/sarj-tablosu" className="mt-3 inline-block text-sm text-green-400 hover:underline">
+                {t.sarjTablosu.tabloyaGit}
+              </Link>
             </section>
           )}
         </div>

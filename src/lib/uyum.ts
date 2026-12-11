@@ -102,3 +102,15 @@ export function sureParcalari(saat: number): { sa: number; dk: number } {
   const toplamDk = Math.max(5, Math.round((saat * 60) / 5) * 5);
   return { sa: Math.floor(toplamDk / 60), dk: toplamDk % 60 };
 }
+
+/**
+ * Ürün (şarj ünitesi) sayfası için yaklaşık süre (odak planı adım 8, 11 Aralık 2026).
+ * Yalnızca bu üniteye uygun araçlar (uniteAracaUygun: ünite aracın en yüksek AC gücünü karşılıyor) için:
+ * aracın alacağı güç = aracın kaynaklı en yüksek AC gücü; süre = batarya ÷ bu güç (evSarjSureleri ile aynı hesap).
+ * Batarya kaynakta yoksa süre boş kalır.
+ */
+export function uniteIleSure(u: MagazaUrunu, a: AracDetayi): { aracKw: number; saat?: number } | undefined {
+  if (!uniteAracaUygun(u, a)) return undefined;
+  const aracKw = aracAcMaks(a)!;
+  return { aracKw, saat: a.bataryaKwh ? a.bataryaKwh / aracKw : undefined };
+}
