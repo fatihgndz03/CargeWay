@@ -27,6 +27,7 @@ const InstallationPage = lazy(() => import('./pages/Installation'));
 const PartnerPage = lazy(() => import('./pages/Partner'));
 const VehiclesPage = lazy(() => import('./pages/Vehicles'));
 const AracDetaySayfasi = lazy(() => import('./pages/AracDetaySayfasi'));
+const AracSarjTablosu = lazy(() => import('./pages/AracSarjTablosu'));
 const GunesEnerjisiSayfasi = lazy(() => import('./pages/GunesEnerjisi'));
 // Ana sayfa araç bölümü: araç verisi ana paketi büyütmesin diye ayrı dosya
 const Vehicles = lazy(() => import('./components/Vehicles'));
@@ -128,6 +129,7 @@ function DilSayfalari({ dil }: { dil: Dil }) {
             <Route path="sarj-haritasi" element={<MapRoute />} />
             <Route path="istasyon/:slug" element={<StationDetailPage />} />
             <Route path="araclar" element={<VehiclesPage />} />
+            <Route path="araclar/sarj-tablosu" element={<AracSarjTablosu />} />
             <Route path="araclar/:slug" element={<AracDetaySayfasi />} />
             <Route path="gunes-enerjisi" element={<GunesEnerjisiSayfasi />} />
             <Route path="sarj-unitesi-kurulumu" element={<InstallationPage />} />

@@ -23,10 +23,10 @@ const URUN_YOLLARI = [
 const ARAC_YOLLARI = [
   ...readFileSync(new URL('../src/data/aracDetaylari.ts', import.meta.url), 'utf8').matchAll(/^\s+slug: "([a-z0-9-]+)",$/gm),
 ].map((m) => `/araclar/${m[1]}`);
-const STATIC_PATHS = ['/', '/sarj-haritasi', '/araclar', ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/is-ortagi-ol', '/rehber', ...REHBER_YOLLARI, '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim', '/gizlilik', '/cerezler'];
+const STATIC_PATHS = ['/', '/sarj-haritasi', '/araclar', '/araclar/sarj-tablosu', ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/is-ortagi-ol', '/rehber', ...REHBER_YOLLARI, '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim', '/gizlilik', '/cerezler'];
 // İngilizce ve Azerbaycanca sürümü olan sayfalar
 for (const dil of ['en', 'az']) {
-  for (const p of ['/', '/araclar', ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim']) STATIC_PATHS.push(p === '/' ? `/${dil}` : `/${dil}${p}`);
+  for (const p of ['/', '/araclar', '/araclar/sarj-tablosu', ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim']) STATIC_PATHS.push(p === '/' ? `/${dil}` : `/${dil}${p}`);
 }
 
 function xmlEscape(s) {

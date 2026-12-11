@@ -10,7 +10,7 @@ import { bicim, useDil, useT } from '../i18n';
 import { ARAC_DETAYLARI, aracAdi, aracBul, markaAdi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI } from '../data/aracGorselleri';
 import { MAGAZA_URUNLERI } from '../data/magaza';
-import { aracAcMaks, aracaUygunUniteler, evSarjSureleri, TEK_FAZ_SINIRI_KW } from '../lib/uyum';
+import { aracAcMaks, aracaUygunUniteler, evSarjSureleri, sureParcalari, TEK_FAZ_SINIRI_KW } from '../lib/uyum';
 import NotFoundPage from './NotFound';
 
 /**
@@ -52,9 +52,7 @@ export default function AracDetaySayfasi() {
   const sureler = evSarjSureleri(arac);
   const sureMetni = (saat: number) => {
     // 5 dakikaya yuvarlanır (yaklaşık değer)
-    const toplamDk = Math.max(5, Math.round((saat * 60) / 5) * 5);
-    const sa = Math.floor(toplamDk / 60);
-    const dk = toplamDk % 60;
+    const { sa, dk } = sureParcalari(saat);
     if (sa === 0) return bicim(d.sureDk, { d: dk });
     if (dk === 0) return bicim(d.sureSaat, { s: sa });
     return bicim(d.sureSaatDk, { s: sa, d: dk });
@@ -190,6 +188,9 @@ export default function AracDetaySayfasi() {
                 {arac.bataryaTuru === 'brut' && <li>{d.sureBrut}</li>}
                 {(arac.acKw?.length ?? 0) > 1 && <li>{bicim(d.surePaket, { kw: `${arac.acKw!.map(sayi).join(' / ')} kW` })}</li>}
               </ul>
+              <Link to="/araclar/sarj-tablosu" className="mt-3 inline-block text-sm text-green-400 hover:underline">
+                {t.sarjTablosu.tabloyaGit} →
+              </Link>
             </section>
           )}
 

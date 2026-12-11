@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
-import { MapPin, Search, X } from 'lucide-react';
+import { Clock, MapPin, Search, X } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useSeo } from '../lib/seo';
@@ -94,6 +94,12 @@ export default function VehiclesPage() {
           <span className="text-green-500 text-sm font-semibold tracking-widest uppercase">{a.ust}</span>
           <h1 className="text-4xl sm:text-5xl font-black text-white mt-2">{a.baslik}</h1>
           <p className="mt-4 text-gray-400 max-w-2xl">{a.aciklama}</p>
+          <Link
+            to="/araclar/sarj-tablosu"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-green-500/40 bg-green-500/10 px-4 py-2 text-sm font-semibold text-green-400 hover:bg-green-500/20"
+          >
+            <Clock className="h-4 w-4" /> {t.sarjTablosu.tabloyaGit}
+          </Link>
 
           <div className="mt-8 relative max-w-md">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />

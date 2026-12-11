@@ -96,3 +96,9 @@ export function evSarjSureleri(a: AracDetayi): SureSatiri[] | undefined {
     return { uniteKw: kw, faz, aracKw, saat: a.bataryaKwh! / aracKw };
   });
 }
+
+/** Yaklaşık süreyi 5 dakikaya yuvarlayıp saat / dakikaya ayırır (araç sayfası ve şarj tablosu aynı biçimi kullanır). */
+export function sureParcalari(saat: number): { sa: number; dk: number } {
+  const toplamDk = Math.max(5, Math.round((saat * 60) / 5) * 5);
+  return { sa: Math.floor(toplamDk / 60), dk: toplamDk % 60 };
+}
