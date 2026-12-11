@@ -10,7 +10,7 @@ import { bicim, useDil, useT } from '../i18n';
 import { ARAC_DETAYLARI, aracAdi, aracBul, markaAdi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI } from '../data/aracGorselleri';
 import { MAGAZA_URUNLERI } from '../data/magaza';
-import { aracAcMaks, aracaUygunUniteler, evSarjSureleri, sureParcalari, TEK_FAZ_SINIRI_KW } from '../lib/uyum';
+import { AC_SINIFLARI, aracAcMaks, aracAcSinifindaMi, aracaUygunUniteler, evSarjSureleri, sureParcalari, TEK_FAZ_SINIRI_KW } from '../lib/uyum';
 import NotFoundPage from './NotFound';
 
 /**
@@ -57,6 +57,11 @@ export default function AracDetaySayfasi() {
     if (dk === 0) return bicim(d.sureSaat, { s: sa });
     return bicim(d.sureSaatDk, { s: sa, d: dk });
   };
+  // Aynı ev şarj gücü sınıfındaki diğer araçlar (odak planı adım 9) → /araclar?ac=… filtresi
+  const siniflar = AC_SINIFLARI.filter((sn) => aracAcSinifindaMi(arac, sn)).map((sn) => ({
+    sn,
+    n: ARAC_DETAYLARI.filter((x) => x !== arac && aracAcSinifindaMi(x, sn)).length,
+  })).filter(({ n }) => n > 0);
   const gorsel = ARAC_GORSELLERI[Math.max(0, ARAC_DETAYLARI.indexOf(arac)) % ARAC_GORSELLERI.length];
 
   return (
@@ -97,6 +102,21 @@ export default function AracDetaySayfasi() {
                 </dl>
               ) : (
                 <p className="mt-3 text-sm text-gray-500">{a.bilgiYok}</p>
+              )}
+
+              {siniflar.length > 0 && (
+                <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm text-gray-400">
+                  <span>{d.ayniSinif}</span>
+                  {siniflar.map(({ sn, n }) => (
+                    <Link
+                      key={sn}
+                      to={`/araclar?ac=${sn}`}
+                      className="rounded-md border border-green-500/30 bg-green-500/5 px-2 py-0.5 text-xs font-semibold text-green-400 hover:bg-green-500/10"
+                    >
+                      {bicim(d.ayniSinifBag, { sinif: a.acSecenekler[sn], n })}
+                    </Link>
+                  ))}
+                </p>
               )}
 
               {arac.notlar && arac.notlar.length > 0 && (

@@ -1,8 +1,9 @@
 import { Link } from './DilLink';
 import { ExternalLink, PlugZap } from 'lucide-react';
-import { useDil, useT } from '../i18n';
+import { bicim, useDil, useT } from '../i18n';
 import type { AracDetayi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI as GORSELLER } from '../data/aracGorselleri';
+import { AC_SINIFLARI, aracAcSinifindaMi } from '../lib/uyum';
 
 /**
  * /araclar kartı (kullanıcı kararı, 9 Aralık 2026): görsel = CargeWay'in markasız 3D modelinden alınmış
@@ -34,6 +35,8 @@ export default function AracKarti({
   if (detay?.motorSayisi) satirlar.push([a.motor, String(detay.motorSayisi)]);
   if (detay?.soket) satirlar.push([a.soket, detay.soket]);
   const kaynak = detay?.kaynaklar[0];
+  // AC sınıfı rozeti (odak planı adım 9): yalnızca kaynaklı acKw; paket farkı varsa her sınıf ayrı rozet
+  const siniflar = AC_SINIFLARI.filter((sn) => aracAcSinifindaMi(detay, sn));
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-gray-800 bg-gray-950">
@@ -48,6 +51,20 @@ export default function AracKarti({
         <span className="absolute left-3 top-3 rounded-md bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-green-400">
           {a.temsili}
         </span>
+        {siniflar.length > 0 && (
+          <div className="absolute right-3 top-3 flex flex-wrap justify-end gap-1">
+            {siniflar.map((sn) => (
+              <Link
+                key={sn}
+                to={`/araclar?ac=${sn}`}
+                title={a.acRozetIpucu}
+                className="rounded-md bg-black/75 px-2 py-0.5 text-[11px] font-semibold text-white ring-1 ring-green-500/40 hover:text-green-400"
+              >
+                {bicim(a.acRozet, { sinif: a.acSecenekler[sn] })}
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">{markaAd}</p>
