@@ -114,3 +114,14 @@ export function uniteIleSure(u: MagazaUrunu, a: AracDetayi): { aracKw: number; s
   const aracKw = aracAcMaks(a)!;
   return { aracKw, saat: a.bataryaKwh ? a.bataryaKwh / aracKw : undefined };
 }
+
+/**
+ * Şarj tablosu "yeterli ünite gücü" sütunu (odak planı adım 13, 12 Aralık 2026).
+ * Aracın kaynaklı en yüksek AC gücünü karşılayan en küçük ev ünitesi: ≤ 7,4 kW → 7,4 kW tek faz; ≤ 11 kW → 11 kW üç faz;
+ * üstü → 22 kW üç faz. Araç kendi AC sınırından fazlasını almadığı için daha güçlü ünite evde şarjı hızlandırmaz.
+ */
+export function yeterliUnite(a: AracDetayi): { kw: number; faz: '1' | '3' } | undefined {
+  const ac = aracAcMaks(a);
+  if (ac === undefined) return undefined;
+  return SURE_UNITELERI.find((u) => u.kw + 1e-9 >= ac && (u.faz === '3' || ac <= TEK_FAZ_SINIRI_KW + 1e-9)) ?? SURE_UNITELERI[SURE_UNITELERI.length - 1];
+}

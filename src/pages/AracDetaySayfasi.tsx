@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
 import { ArrowLeft, Clock, ExternalLink, Info, PlugZap, Sun } from 'lucide-react';
@@ -58,7 +59,12 @@ export default function AracDetaySayfasi() {
   const a = t.araclarSayfa;
   const ad = arac ? aracAdi(arac) : '';
   useSeo(arac ? bicim(d.seoBaslik, { arac: ad }) : t.bulunamadi.baslik, arac ? bicim(d.seoAciklama, { arac: ad }) : undefined);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  // Şarj tablosundaki "uygun ünite" bağlantısı (#uygun-uniteler) ilgili bölüme kaydırır
+  useEffect(() => {
+    if (!hash) return;
+    document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+  }, [hash, slug]);
   useJsonLd('arac-jsonld', arac ? aracJsonLd(arac, ad, `${SITE_URL}${pathname.replace(/\/+$/, '')}`) : null);
   if (!arac) return <NotFoundPage />;
 
@@ -248,7 +254,7 @@ export default function AracDetaySayfasi() {
           )}
 
           {/* Bu araca uygun şarj üniteleri */}
-          <section className="mt-16">
+          <section id="uygun-uniteler" className="mt-16 scroll-mt-28">
             <h2 className="text-2xl font-bold text-white">{d.uygunUniteler}</h2>
             <div className="mt-3 max-w-3xl space-y-2 text-sm text-gray-300">
               {ac !== undefined ? (

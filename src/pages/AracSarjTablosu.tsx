@@ -7,7 +7,7 @@ import { useSeo } from '../lib/seo';
 import { bicim, useDil, useT } from '../i18n';
 import { ARAC_DETAYLARI, aracAdi } from '../data/aracDetaylari';
 import { MAGAZA_URUNLERI } from '../data/magaza';
-import { aracAcMaks, aracaUygunUniteler, evSarjSureleri, sureParcalari, SURE_UNITELERI } from '../lib/uyum';
+import { aracAcMaks, aracaUygunUniteler, evSarjSureleri, sureParcalari, SURE_UNITELERI, yeterliUnite } from '../lib/uyum';
 
 type Sira = 'ad' | 'ac' | 'sure';
 
@@ -35,7 +35,7 @@ export default function AracSarjTablosu() {
     const liste = ARAC_DETAYLARI.flatMap((a) => {
       const sureler = evSarjSureleri(a);
       if (!sureler) return [];
-      return [{ a, ad: aracAdi(a), ac: aracAcMaks(a)!, sureler, uniteSayisi: aracaUygunUniteler(MAGAZA_URUNLERI, a).length }];
+      return [{ a, ad: aracAdi(a), ac: aracAcMaks(a)!, sureler, yeterli: yeterliUnite(a)!, uniteSayisi: aracaUygunUniteler(MAGAZA_URUNLERI, a).length }];
     });
     const sure11 = (x: (typeof liste)[number]) => x.sureler.find((r) => r.uniteKw === 11)?.saat ?? Infinity;
     return liste.sort((p, q) =>
@@ -96,7 +96,7 @@ export default function AracSarjTablosu() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-800">
-                {satirlar.map(({ a, ad, ac, sureler, uniteSayisi }) => (
+                {satirlar.map(({ a, ad, ac, sureler, yeterli, uniteSayisi }) => (
                   <tr key={a.slug}>
                     <th scope="row" className="sticky left-0 z-10 bg-gray-950 px-4 py-3 text-left font-semibold text-white min-w-[9rem]">
                       <Link to={`/araclar/${a.slug}`} className="hover:text-green-400">
@@ -124,8 +124,11 @@ export default function AracSarjTablosu() {
                       </td>
                     ))}
                     <td className="px-3 py-3 whitespace-nowrap">
-                      <Link to={`/araclar/${a.slug}`} className="text-green-400 hover:underline">
-                        {bicim(s.uniteSayisi, { n: uniteSayisi })}
+                      <span className="font-semibold text-white">
+                        {sayi(yeterli.kw)} kW <span className="font-normal text-gray-400">({d.fazEtiket[yeterli.faz]})</span>
+                      </span>
+                      <Link to={`/araclar/${a.slug}#uygun-uniteler`} className="block text-xs text-green-400 hover:underline">
+                        {bicim(s.uniteSayisi, { n: uniteSayisi })} →
                       </Link>
                     </td>
                   </tr>
@@ -143,6 +146,7 @@ export default function AracSarjTablosu() {
                 <li key={v}>{v}</li>
               ))}
               <li>{s.paketNotu}</li>
+              <li>{s.yeterliNotu}</li>
               {satirlar.some(({ a }) => a.bataryaTuru === 'brut') && <li>* {d.sureBrut}</li>}
             </ul>
             {disarida > 0 && <p className="mt-3">{bicim(s.dahilDegil, { n: disarida })}</p>}
