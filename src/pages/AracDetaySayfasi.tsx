@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
 import { ArrowLeft, Clock, ExternalLink, Info, PlugZap, Sun } from 'lucide-react';
@@ -7,6 +6,7 @@ import Footer from '../components/Footer';
 import UrunKarti from '../components/magaza/UrunKarti';
 import { KURULUM_YOLU } from '../components/InstallCta';
 import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
+import { useHashKaydir } from '../lib/useHashKaydir';
 import { bicim, useDil, useT } from '../i18n';
 import { ARAC_DETAYLARI, aracAdi, aracBul, markaAdi, type AracDetayi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI } from '../data/aracGorselleri';
@@ -59,12 +59,9 @@ export default function AracDetaySayfasi() {
   const a = t.araclarSayfa;
   const ad = arac ? aracAdi(arac) : '';
   useSeo(arac ? bicim(d.seoBaslik, { arac: ad }) : t.bulunamadi.baslik, arac ? bicim(d.seoAciklama, { arac: ad }) : undefined);
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
   // Şarj tablosundaki "uygun ünite" bağlantısı (#uygun-uniteler) ilgili bölüme kaydırır
-  useEffect(() => {
-    if (!hash) return;
-    document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
-  }, [hash, slug]);
+  useHashKaydir([slug]);
   useJsonLd('arac-jsonld', arac ? aracJsonLd(arac, ad, `${SITE_URL}${pathname.replace(/\/+$/, '')}`) : null);
   if (!arac) return <NotFoundPage />;
 
@@ -273,7 +270,7 @@ export default function AracDetaySayfasi() {
                   <Sun className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
                   <span>
                     {d.gunesNotu}{' '}
-                    <Link to="/gunes-enerjisi" className="text-green-400 hover:underline">
+                    <Link to="/gunes-enerjisi#gunes-uniteler" className="text-green-400 hover:underline">
                       {t.magaza.gesSayfasi}
                     </Link>
                   </span>

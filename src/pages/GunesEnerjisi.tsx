@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import UrunKarti from '../components/magaza/UrunKarti';
 import { KURULUM_YOLU } from '../components/InstallCta';
 import { useSeo } from '../lib/seo';
+import { useHashKaydir } from '../lib/useHashKaydir';
 import { useDil, useT } from '../i18n';
 import { gucMetni } from '../components/magaza/ozellikler';
 import { MAGAZA_URUNLERI } from '../data/magaza';
@@ -20,6 +21,8 @@ export default function GunesEnerjisiSayfasi() {
   const dil = useDil();
   const gt = g.gerekTablo;
   useSeo(g.seoBaslik, g.seoAciklama);
+  // Odak planı adım 17: başka sayfadan /gunes-enerjisi#gunes-uniteler ile gelindiğinde bölüme kaydır
+  useHashKaydir();
   const uniteler = MAGAZA_URUNLERI.filter((u) => u.kategori === 'wallbox' && u.gunes);
   const inverterler = MAGAZA_URUNLERI.filter((u) => u.kategori === 'inverter');
   const ikonlar = [Sun, Zap, BatteryCharging];
@@ -140,7 +143,7 @@ export default function GunesEnerjisiSayfasi() {
             </div>
           </section>
 
-          <section className="mt-16">
+          <section id="hibrit-inverterler" className="mt-16 scroll-mt-28">
             <h2 className="text-2xl font-bold text-white">{g.inverterBaslik}</h2>
             <p className="mt-2 max-w-3xl text-sm text-gray-400">
               {g.inverterAciklama} {t.magaza.inverterNotu}

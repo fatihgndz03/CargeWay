@@ -1,9 +1,9 @@
-import { useEffect, type ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
+import { type ReactNode } from 'react';
 import { Link } from '../components/DilLink';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useSeo } from '../lib/seo';
+import { useHashKaydir } from '../lib/useHashKaydir';
 import { KUNYE, KUNYE_TAMAM } from '../data/kunye';
 import { useDil, useT, type Dil } from '../i18n';
 import { YalnizTurkceNotu } from '../components/DilSecici';
@@ -38,12 +38,8 @@ const ETIKET: Record<Dil, { taslak: string; guncelleme: string; tarih: string; a
 function LegalLayout({ title, children, yalnizTurkce = false }: { title: string; children: ReactNode; yalnizTurkce?: boolean }) {
   const e = ETIKET[useDil()];
   useSeo(`${title} — CargeWay`, `CargeWay ${title}: ${e.aciklama}`);
-  const { hash } = useLocation();
   // Formlardaki "/kvkk#bolum" bağlantıları ilgili bölüme gitsin
-  useEffect(() => {
-    if (!hash) return;
-    document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
-  }, [hash]);
+  useHashKaydir();
 
   return (
     <div className="bg-black min-h-screen">

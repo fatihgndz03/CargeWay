@@ -147,7 +147,7 @@ export default function ProductDetailPage() {
                       {m.gunesKaynak} <ExternalLink className="w-3 h-3" />
                     </a>{' '}
                     ·{' '}
-                    <Link to="/gunes-enerjisi" className="text-green-400 hover:underline">
+                    <Link to="/gunes-enerjisi#gunes-uniteler" className="text-green-400 hover:underline">
                       {m.gesSayfasi}
                     </Link>
                   </p>
