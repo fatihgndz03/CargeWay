@@ -18,6 +18,8 @@ export type MagazaKategori = 'wallbox' | 'kablo' | 'inverter';
 /** Online satış (sepet + ödeme) açık mı? Ödeme sağlayıcısı, fiyatlar ve yasal metinler gelene kadar kapalı. */
 export const MAGAZA_SATIS_ACIK = false;
 
+export type GunesGereksinimi = 'sayac' | 'enerjiYoneticisi' | 'inverter' | 'batarya' | 'belirsiz';
+
 export interface MagazaUrunu {
   slug: string;
   kategori: MagazaKategori;
@@ -53,7 +55,17 @@ export interface MagazaUrunu {
    * Güneş enerjisiyle (GES fazlası) şarj — YALNIZCA üreticinin kaynağında açıkça yazıyorsa (10 Aralık 2026).
    * Not: özelliğin adı ve gereken ek donanım (sayaç, inverter, enerji yöneticisi) kaynaktaki gibi.
    */
-  gunes?: { not: Ceviri; kaynakUrl: string };
+  gunes?: {
+    not: Ceviri;
+    kaynakUrl: string;
+    /**
+     * Güneşle şarj için gereken ek donanım — yalnızca yukarıdaki notta (üretici kaynağında) adı geçen (odak planı adım 15,
+     * 12 Aralık 2026). tur: sayac / enerjiYoneticisi / inverter / batarya; kaynakta yazmıyorsa 'belirsiz'. ad: kaynaktaki ürün adı.
+     */
+    gerekli: { tur: GunesGereksinimi; ad?: string };
+    /** Otomatik 1 ↔ 3 faz geçişi — yalnızca kaynakta yazıyorsa true. */
+    fazGecisi?: true;
+  };
   /** İnverter: en yüksek verim (kaynaktaki biçimde, ör. "%98,6") */
   verim?: string;
   /** İnverter: MPPT sayısı */
@@ -169,6 +181,7 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
         az: 'Günəşlə şarj (köhnə adı Eco-Smart): "Eco" rejimi günəş artığını şəbəkə ilə qarışdırır, "Full green" yalnız günəşlə şarj edir. Wallbox-un satdığı enerji sayğacı lazımdır; inverter quraşdırıcı tərəfindən "Export" rejiminə qoyulmalıdır. Full green bir fazada təxminən 1,4 kW, üç fazada təxminən 4,1 kW artıq olduqda başlayır.',
       },
       kaynakUrl: 'https://support.wallbox.com/na/knowledge-base/how-to-activate-and-use-eco-smart',
+      gerekli: { tur: 'sayac', ad: 'Wallbox' },
     },
     kaynak: {
       url: 'https://support.wallbox.com/wp-content/uploads/ht_kb/2025/06/Wallbox_Datasheet_PulsarPlus_Tethered_EN_b.pdf',
@@ -201,6 +214,7 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
         az: 'Məlumat vərəqində opsional xüsusiyyət kimi "solar charging" var. Wallbox-a görə günəşlə şarj uyğun enerji sayğacı ilə işləyir.',
       },
       kaynakUrl: 'https://wallbox.com/media/landings/ecosmart-inbound/EN_INT_20221007_Eco-Smart_Pamphlet_A5_EN.pdf',
+      gerekli: { tur: 'sayac', ad: 'Wallbox' },
     },
     kaynak: {
       url: 'https://support.wallbox.com/wp-content/uploads/ht_kb/2025/06/Wallbox_Datasheet_PulsarPlusSocket_EN_b.pdf',
@@ -239,6 +253,7 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
         az: 'Wallbox-a görə "solar-ready"dir: Wallbox enerji sayğacı ilə birlikdə günəşlə şarja uyğundur (məlumat vərəqi: xarici sayğac lazımdır).',
       },
       kaynakUrl: 'https://support.wallbox.com/en/knowledge-base/pulsar-max-products-overview/',
+      gerekli: { tur: 'sayac', ad: 'Wallbox' },
     },
     kaynak: {
       url: 'https://support.wallbox.com/wp-content/uploads/ht_kb/2025/06/Wallbox_Datasheet_PulsarMax_Tethered_Socket_EN_b.pdf',
@@ -305,6 +320,7 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
         az: 'Tesla "Charge on Solar": artıq günəş enerjisi ilə şarj; Tesla Powerwall 2 və ya 3 şərtdir. Tesla-nın səhifələri avtomobil uyğunluğu barədə fərqli şeylər deyir və xüsusiyyətin Türkiyədə istifadəsi yazılmayıb — quraşdırmadan əvvəl yoxlanmalıdır.',
       },
       kaynakUrl: 'https://www.tesla.com/en_ca/support/charging/wall-connector/rate-plan-charging',
+      gerekli: { tur: 'batarya', ad: 'Tesla Powerwall 2 / 3' },
     },
     kaynak: {
       url: 'https://energylibrary.tesla.com/docs/Public/Charging/WallConnector/Gen3/Install/3PT2/MID/en-us/GUID-E64AD189-C626-4201-9E0B-8B430EF4F6DB.html',
@@ -377,6 +393,8 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
         az: 'Zaptec: günəş sistemləri ilə inteqrasiya və bir / üç faza keçidi dəstəklənir. Adlandırılmış günəş rejimi yoxdur; şarj cərəyanı günəş istehsalına görə dinamik yük balanslaşdırması və ya OCPP 1.6J ilə tənzimlənir (bunu edən enerji idarəedicisi ayrıca lazımdır).',
       },
       kaynakUrl: 'https://docs.zaptec.com/docs/solar-integration-and-zaptec',
+      gerekli: { tur: 'enerjiYoneticisi' },
+      fazGecisi: true,
     },
     kaynak: {
       url: 'https://help.zaptec.com/hc/article_attachments/36068564256401',
@@ -465,6 +483,8 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
         az: 'SMA Sunny Home Manager 2.0 ilə ağıllı şarj rejimləri; avtomatik faza keçidi ilə bir fazada da günəş artığı ilə şarj.',
       },
       kaynakUrl: 'https://files.sma.de/downloads/eCharger-DS-en-20.pdf',
+      gerekli: { tur: 'enerjiYoneticisi', ad: 'SMA Sunny Home Manager 2.0' },
+      fazGecisi: true,
     },
     kaynak: {
       url: 'https://files.sma.de/downloads/eCharger-DS-en-20.pdf',
@@ -504,6 +524,7 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
         az: '"PV Power Preferred" (günəş prioritetli) şarj rejimi. Huawei inverter / sayğac şərti mənbədə yazılmayıb; quraşdırmada yoxlanmalıdır.',
       },
       kaynakUrl: 'https://solar.huawei.com/en/products/SCharger-7KS-S0-22KT-S0/specs/',
+      gerekli: { tur: 'belirsiz' },
     },
     kaynak: {
       url: 'https://solar.huawei.com/en/products/SCharger-7KS-S0-22KT-S0/specs/',
@@ -545,6 +566,8 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
         az: '"PV Priority" və "PV + BAT" rejimləri; bir / üç faza keçidi inteqrasiya olunub. Ağıllı enerji funksiyaları üçün GoodWe EzManager3000 enerji idarəedicisi lazımdır.',
       },
       kaynakUrl: 'https://en.goodwe.com/hca-g3',
+      gerekli: { tur: 'enerjiYoneticisi', ad: 'GoodWe EzManager3000' },
+      fazGecisi: true,
     },
     kaynak: {
       url: 'https://en.goodwe.com/Skippower/downloadFileF?id=4832&mid=60',
@@ -581,6 +604,8 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
         az: 'Günəş artığı ilə 1,38 kW-dan 11 / 22 kW-a qədər şarj. İstehsalçı günəş artığı ilə şarj üçün əlavə komponentlər lazım olduğunu yazır (təfərrüat istifadə təlimatında); hansı inverter / sayğac olduğu məhsul səhifəsində yoxdur, quraşdırmada yoxlanmalıdır.',
       },
       kaynakUrl: 'https://www.fronius.com/en/solar-energy/solar-solutions/e-mobility/wattpilot-flex',
+      gerekli: { tur: 'belirsiz' },
+      fazGecisi: true,
     },
     kaynak: {
       url: 'https://www.fronius.com/en/solar-energy/solar-solutions/e-mobility/wattpilot-flex',
@@ -619,6 +644,7 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
         az: 'Artıq günəş enerjisi ilə avtomobil şarjı. SetApp ilə konfiqurasiya edilən uyğun SolarEdge yaşayış inverteri lazımdır (məlumat vərəqində: Home Hub, Home Wave, Short String, Three Phase SE16K / SE17K); bir obyektdə ən çox üç cihaz, inverter proqramı 4.21 və yuxarı.',
       },
       kaynakUrl: 'https://knowledge-center.solaredge.com/sites/kc/files/se-ev-charger-datasheet-eu.pdf',
+      gerekli: { tur: 'inverter', ad: 'SolarEdge (Home Hub, Home Wave, Short String, SE16K / SE17K)' },
     },
     kaynak: {
       url: 'https://knowledge-center.solaredge.com/sites/kc/files/se-ev-charger-datasheet-eu.pdf',

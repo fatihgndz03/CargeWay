@@ -5,7 +5,8 @@ import Footer from '../components/Footer';
 import UrunKarti from '../components/magaza/UrunKarti';
 import { KURULUM_YOLU } from '../components/InstallCta';
 import { useSeo } from '../lib/seo';
-import { useT } from '../i18n';
+import { useDil, useT } from '../i18n';
+import { gucMetni } from '../components/magaza/ozellikler';
 import { MAGAZA_URUNLERI } from '../data/magaza';
 
 /**
@@ -16,6 +17,8 @@ import { MAGAZA_URUNLERI } from '../data/magaza';
 export default function GunesEnerjisiSayfasi() {
   const t = useT();
   const g = t.gunes;
+  const dil = useDil();
+  const gt = g.gerekTablo;
   useSeo(g.seoBaslik, g.seoAciklama);
   const uniteler = MAGAZA_URUNLERI.filter((u) => u.kategori === 'wallbox' && u.gunes);
   const inverterler = MAGAZA_URUNLERI.filter((u) => u.kategori === 'inverter');
@@ -93,6 +96,43 @@ export default function GunesEnerjisiSayfasi() {
           <section id="gunes-uniteler" className="mt-16 scroll-mt-28">
             <h2 className="text-2xl font-bold text-white">{g.unitelerBaslik}</h2>
             <p className="mt-2 max-w-3xl text-sm text-gray-400">{g.unitelerAciklama}</p>
+
+            {/* Odak planı adım 15 (12 Aralık 2026): güneşle şarj için gereken ek donanım tek tabloda — yalnızca üretici kaynağındaki adlar */}
+            <h3 className="mt-6 text-lg font-semibold text-white">{gt.baslik}</h3>
+            <div className="mt-3 overflow-x-auto rounded-2xl border border-gray-800 bg-gray-950">
+              <table className="w-full min-w-[680px] text-sm">
+                <thead>
+                  <tr className="border-b border-gray-800 text-left text-xs uppercase tracking-wider text-gray-500">
+                    <th scope="col" className="sticky left-0 z-10 bg-gray-950 px-4 py-3 font-semibold">{gt.unite}</th>
+                    <th scope="col" className="px-3 py-3 font-semibold">{gt.guc}</th>
+                    <th scope="col" className="px-3 py-3 font-semibold">{gt.gereken}</th>
+                    <th scope="col" className="px-3 py-3 font-semibold">{gt.fazGecisi}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-800">
+                  {uniteler.map((u) => (
+                    <tr key={u.slug}>
+                      <th scope="row" className="sticky left-0 z-10 bg-gray-950 px-4 py-3 text-left font-semibold text-white min-w-[10rem]">
+                        <Link to={`/urunler/${u.slug}`} className="hover:text-green-400">
+                          <span className="block text-xs font-normal text-gray-500">{u.marka}</span>
+                          {u.model}
+                        </Link>
+                      </th>
+                      <td className="px-3 py-3 text-gray-300 whitespace-nowrap">{gucMetni(u, dil) ?? '—'}</td>
+                      <td className="px-3 py-3">
+                        <span className={u.gunes!.gerekli.tur === 'belirsiz' ? 'text-amber-300' : 'text-gray-200'}>{gt.turler[u.gunes!.gerekli.tur]}</span>
+                        {u.gunes!.gerekli.ad && <span className="block text-xs text-gray-400">{u.gunes!.gerekli.ad}</span>}
+                        {u.gunes!.gerekli.tur === 'belirsiz' && <span className="block text-xs text-gray-500">{gt.belirsizNot}</span>}
+                      </td>
+                      <td className="px-3 py-3 whitespace-nowrap">
+                        {u.gunes!.fazGecisi ? <span className="font-semibold text-green-400">{gt.var}</span> : <span className="text-gray-500">{gt.yok}</span>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 max-w-3xl text-xs text-gray-500">{gt.not}</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {uniteler.map((u) => (
                 <UrunKarti key={u.slug} urun={u} />
