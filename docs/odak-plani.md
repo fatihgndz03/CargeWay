@@ -85,6 +85,16 @@ Aynı gün verilen yanıtlar:
   `explorer-teknikfoy-agustos-2026.pdf`, 4 sayfa) ama bu ortamdan PDF sayfa görüntüsü alınamadı (sunucu ağ izni yok, tarayıcı PDF
   görüntüleyicisi tıklanamıyor). Açık kalır. Ayrıca Ford TR listesinde **Ford Capri (elektrikli)** var → adım 16.
 
+### 2026-12-12 (zamanlanmış çalışma, akşam) — adım 17, 18 (PR #4); adım 16 denendi
+- Adım 17 (`6f03834`): ortak `useHashKaydir` kancası (`src/lib/useHashKaydir.ts`); `/gunes-enerjisi#gunes-uniteler` ve yeni
+  `#hibrit-inverterler` adresle gelindiğinde bölüme kayar. Araç ve ürün sayfalarındaki "güneşle şarj" bağlantıları artık
+  doğrudan `#gunes-uniteler` tablosuna gider. Araç ve yasal sayfalardaki aynı kod bu kancaya taşındı.
+- Adım 18 (`b4057b9`): araç sayfasında uygun ünitelerin üstünde "Hepsi N / Güneşle şarj uyumlu M" düğmeleri (yalnızca iki
+  grup da doluysa; adres değişmez, araç değişince sıfırlanır).
+- Adım 16 (Ford Capri): ford.com.tr model sayfası yalnızca motor (140 kW / 250 kW) ve "DC'de 185 kW'a kadar" yazıyor; hangi
+  sürüme ait olduğu, batarya ve AC yok. Teknik föy `capri-teknikfoy-agustos-2026_1.pdf` (cdnepws.azureedge.net) bu ortamdan
+  açılamadı (ağ izni yok, otomatik çalışmada adres onayı verilemiyor) → eklenmedi; kullanıcıdan PDF istendi (SORULAR 49).
+
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
 2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
@@ -119,9 +129,12 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 
 - [x] 14. Ürün sayfalarına da yapılandırılmış veri (schema.org Product, yalnızca üretici kaynaklı güç / faz / IP; fiyat ve stok yok → `offers` eklenmez; Google'ın Product zengin sonucu `offers` / `review` istediği için yalnızca temel bilgi olur).
 - [x] 15. Güneş sayfasından "güneşle şarj uyumlu üniteler" kartları ile her ünitenin gerektirdiği ek donanım tek tabloda (sayaç / enerji yöneticisi / inverter markası şartı).
-- [ ] 16. Ford Capri (elektrikli): Ford TR otomobil listesinde var; resmi TR teknik föyünden (batarya, AC, DC) ekle.
-- [ ] 17. `/gunes-enerjisi` sayfasında adrese gelen `#gunes-uniteler` bağlantısı bölüme kaydırmıyor (yalnızca sayfa içi bağlantı çalışıyor) → araç sayfasındaki gibi hash kaydırma ekle.
-- [ ] 18. Araç sayfasında "uygun üniteler" listesinin başına güneşle şarj uyumlu olanları süzme düğmesi (Hepsi / Güneşle uyumlu).
+- [ ] 16. Ford Capri (elektrikli): Ford TR otomobil listesinde var; resmi TR teknik föyünden (batarya, AC, DC) ekle. (12 Aralık akşam: model sayfası yetersiz, föy açılamadı — kullanıcı `capri-teknikfoy-agustos-2026` PDF'ini `veriler/` klasörüne koyarsa okunur; SORULAR 49.)
+- [x] 17. `/gunes-enerjisi` sayfasında adrese gelen `#gunes-uniteler` bağlantısı bölüme kaydırmıyor (yalnızca sayfa içi bağlantı çalışıyor) → araç sayfasındaki gibi hash kaydırma ekle.
+- [x] 18. Araç sayfasında "uygun üniteler" listesinin başına güneşle şarj uyumlu olanları süzme düğmesi (Hepsi / Güneşle uyumlu).
+- [ ] 19. Ürünler (`/urunler`) sayfasında da "Güneşle şarj uyumlu" sekmesinden güneş sayfasındaki "Hangi ünite ne ister?" tablosuna bağlantı (`/gunes-enerjisi#gunes-uniteler`).
+- [ ] 20. Evde şarj tablosunda (`/araclar/sarj-tablosu`) ada göre arama kutusu ve marka süzgeci (34+ araçta mobilde uzun liste).
+- [ ] 21. Ana sayfadaki "Güneş enerjisi + şarj" bölümünden hibrit inverterlere (`/gunes-enerjisi#hibrit-inverterler`) kısa bağlantı.
 
 ## Bilgisayara aktarılacak
 (Boş — 10 Aralık notları ILERLEME.md ve SORULAR.md 42–44'e aktarıldı.)
