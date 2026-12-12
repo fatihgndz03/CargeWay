@@ -72,6 +72,19 @@ Aynı gün verilen yanıtlar:
   Araç sayfalarına JSON-LD `Car`: ad, marka, model, adres, çekiş (kaynakta varsa) ve batarya / en yüksek AC / DC gücü
   (`additionalProperty`, KWH / KWT); kaynakta olmayan alan eklenmez. Sayfadan çıkınca etiket kaldırılır.
 
+### 2026-12-12 (zamanlanmış çalışma) — adım 13, 14, 15 (PR #4); adım 11 denendi
+- Adım 13: şarj tablosunda "uygun ünite" sütunu her araçta aynıydı (13 ünite, 9'u güneşle uyumlu) → **"Yeterli ünite gücü"**:
+  aracın en yüksek AC gücünü karşılayan en küçük ünite (≤ 7,4 → 7,4 kW tek faz; ≤ 11 → 11 kW; üstü 22 kW üç faz; `yeterliUnite`).
+  Altında "N uygun ünite →" araç sayfasındaki `#uygun-uniteler` bölümüne kaydırır.
+- Adım 14: ürün sayfalarına JSON-LD `Product` (ad, marka, model, kategori, güç seçenekleri KWT, faz, IP, IK, kablo, verim, MPPT,
+  güneşle şarj). Fiyat / stok / yorum yok → `offers` eklenmedi.
+- Adım 15: `/gunes-enerjisi` "Hangi ünite ne ister?" tablosu: güneşle şarj için gereken ek donanım (sayaç / enerji yöneticisi /
+  inverter / ev bataryası; kaynakta adı yoksa "Kaynakta adı yok — kurulumda doğrulanmalı") ve otomatik 1 ↔ 3 faz geçişi
+  (yalnızca kaynakta yazıyorsa). Veri: `magaza.ts` → `gunes.gerekli`, `gunes.fazGecisi` (mevcut kaynaklı notlardan).
+- Adım 11 (Ford Explorer EV): resmi TR teknik föy bulundu (ford.com.tr/ford-store-araclar/elektrikli-explorer → "Teknik Föy",
+  `explorer-teknikfoy-agustos-2026.pdf`, 4 sayfa) ama bu ortamdan PDF sayfa görüntüsü alınamadı (sunucu ağ izni yok, tarayıcı PDF
+  görüntüleyicisi tıklanamıyor). Açık kalır. Ayrıca Ford TR listesinde **Ford Capri (elektrikli)** var → adım 16.
+
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
 2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
@@ -100,12 +113,15 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 9. `/araclar` kartlarında AC sınıfı rozeti ve araç sayfasından "aynı AC sınıfındaki araçlar" bağlantısı.
 - [x] 10. Sitemap / SEO: `/araclar?ac=…` filtre adresleri canonical'da `/araclar`'a dönüyor mu kontrol; araç sayfalarına yapılandırılmış veri (Product/Vehicle şeması yalnızca kaynaklı alanlarla).
 
-- [ ] 13. Şarj tablosunda "uygun ünite" sütunu çoğu araçta aynı sayı (mağazadaki ünitelerin çoğu 22 kW) → sütunu "güneşle şarj uyumlu ünite sayısı" ya da en uygun 2 ünite adıyla değiştirmeyi düşün.
-- [ ] 11. Ford Explorer EV: teknik föy PDF'ini sayfa görüntüsü olarak açıp sütun eşleşmesini doğrula, sonra ekle.
+- [x] 13. Şarj tablosunda "uygun ünite" sütunu çoğu araçta aynı sayı (mağazadaki ünitelerin çoğu 22 kW) → sütunu "güneşle şarj uyumlu ünite sayısı" ya da en uygun 2 ünite adıyla değiştirmeyi düşün.
+- [ ] 11. Ford Explorer EV: teknik föy PDF'ini sayfa görüntüsü olarak açıp sütun eşleşmesini doğrula, sonra ekle. (12 Aralık: PDF bağlantısı bulundu, görüntü alınamadı — kullanıcı PDF'i `veriler/` klasörüne koyarsa okunur; SORULAR 48.)
 - [ ] 12. Kia EV4 / EV5, Renault 4 E-Tech, Toyota bZ4X için Türkiye teknik föyü çıkınca yeniden dene.
 
-- [ ] 14. Ürün sayfalarına da yapılandırılmış veri (schema.org Product, yalnızca üretici kaynaklı güç / faz / IP; fiyat ve stok yok → `offers` eklenmez; Google'ın Product zengin sonucu `offers` / `review` istediği için yalnızca temel bilgi olur).
-- [ ] 15. Güneş sayfasından "güneşle şarj uyumlu üniteler" kartları ile her ünitenin gerektirdiği ek donanım tek tabloda (sayaç / enerji yöneticisi / inverter markası şartı).
+- [x] 14. Ürün sayfalarına da yapılandırılmış veri (schema.org Product, yalnızca üretici kaynaklı güç / faz / IP; fiyat ve stok yok → `offers` eklenmez; Google'ın Product zengin sonucu `offers` / `review` istediği için yalnızca temel bilgi olur).
+- [x] 15. Güneş sayfasından "güneşle şarj uyumlu üniteler" kartları ile her ünitenin gerektirdiği ek donanım tek tabloda (sayaç / enerji yöneticisi / inverter markası şartı).
+- [ ] 16. Ford Capri (elektrikli): Ford TR otomobil listesinde var; resmi TR teknik föyünden (batarya, AC, DC) ekle.
+- [ ] 17. `/gunes-enerjisi` sayfasında adrese gelen `#gunes-uniteler` bağlantısı bölüme kaydırmıyor (yalnızca sayfa içi bağlantı çalışıyor) → araç sayfasındaki gibi hash kaydırma ekle.
+- [ ] 18. Araç sayfasında "uygun üniteler" listesinin başına güneşle şarj uyumlu olanları süzme düğmesi (Hepsi / Güneşle uyumlu).
 
 ## Bilgisayara aktarılacak
 (Boş — 10 Aralık notları ILERLEME.md ve SORULAR.md 42–44'e aktarıldı.)
