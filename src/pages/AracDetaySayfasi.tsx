@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
 import { ArrowLeft, Clock, ExternalLink, Info, PlugZap, Sun } from 'lucide-react';
@@ -60,6 +61,10 @@ export default function AracDetaySayfasi() {
   const ad = arac ? aracAdi(arac) : '';
   useSeo(arac ? bicim(d.seoBaslik, { arac: ad }) : t.bulunamadi.baslik, arac ? bicim(d.seoAciklama, { arac: ad }) : undefined);
   const { pathname } = useLocation();
+  // Odak planı adım 18: uygun üniteleri güneşle şarj uyumlu olanlarla sınırlama (adres değişmez → #uygun-uniteler kaydırması bozulmaz)
+  // Başka araca geçince süzgeç sıfırlanır (seçim araç slug'ına bağlı)
+  const [gunesSlug, setGunesSlug] = useState<string | null>(null);
+  const yalnizGunes = gunesSlug !== null && gunesSlug === slug;
   // Şarj tablosundaki "uygun ünite" bağlantısı (#uygun-uniteler) ilgili bölüme kaydırır
   useHashKaydir([slug]);
   useJsonLd('arac-jsonld', arac ? aracJsonLd(arac, ad, `${SITE_URL}${pathname.replace(/\/+$/, '')}`) : null);
@@ -83,6 +88,9 @@ export default function AracDetaySayfasi() {
   const ac = aracAcMaks(arac);
   const uygun = ac !== undefined ? aracaUygunUniteler(MAGAZA_URUNLERI, arac) : MAGAZA_URUNLERI.filter((u) => u.kategori === 'wallbox');
   const gunesVar = uygun.some((u) => u.gunes);
+  const gunesSayisi = uygun.filter((u) => u.gunes).length;
+  const suzgecVar = gunesSayisi > 0 && gunesSayisi < uygun.length;
+  const gosterilen = suzgecVar && yalnizGunes ? uygun.filter((u) => u.gunes) : uygun;
   const kwMetni = ac !== undefined ? `${sayi(ac)} kW` : '';
   const teklifYolu = `${KURULUM_YOLU}?urun=${encodeURIComponent(bicim(d.teklifNotu, { arac: ad }))}`;
   const sureler = evSarjSureleri(arac);
@@ -277,8 +285,32 @@ export default function AracDetaySayfasi() {
                 </p>
               )}
             </div>
+            {suzgecVar && (
+              <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label={d.uniteSuzgec.etiket}>
+                {[
+                  { gunes: false, ad: d.uniteSuzgec.hepsi, n: uygun.length },
+                  { gunes: true, ad: d.uniteSuzgec.gunes, n: gunesSayisi },
+                ].map((s) => {
+                  const aktif = yalnizGunes === s.gunes;
+                  return (
+                    <button
+                      key={String(s.gunes)}
+                      type="button"
+                      onClick={() => setGunesSlug(s.gunes ? (slug ?? null) : null)}
+                      aria-pressed={aktif}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors ${
+                        aktif ? 'bg-green-500 text-black' : 'bg-gray-900 border border-gray-800 text-gray-300 hover:border-green-500/50'
+                      }`}
+                    >
+                      {s.gunes && <Sun className={`w-4 h-4 ${aktif ? 'text-black' : 'text-amber-400'}`} />}
+                      {s.ad} <span className={aktif ? 'text-black/60' : 'text-gray-500'}>{s.n}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {uygun.map((u) => (
+              {gosterilen.map((u) => (
                 <UrunKarti key={u.slug} urun={u} />
               ))}
             </div>
