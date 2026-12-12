@@ -1,16 +1,52 @@
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
 import { ArrowLeft, CarFront, Clock, ExternalLink, Info, PlugZap, Sun } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import UrunCizimi from '../components/magaza/UrunCizimi';
 import { fiyatIstemeYolu, teknikSatirlar } from '../components/magaza/ozellikler';
-import { useSeo } from '../lib/seo';
+import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
 import { bicim, useDil, useT } from '../i18n';
-import { MAGAZA_SATIS_ACIK, magazaUrunuBul } from '../data/magaza';
+import { MAGAZA_SATIS_ACIK, magazaUrunuBul, type MagazaUrunu } from '../data/magaza';
 import { ARAC_DETAYLARI, aracAdi } from '../data/aracDetaylari';
 import { sureParcalari, uniteIleSure, uniteyeUygunAraclar } from '../lib/uyum';
 import NotFoundPage from './NotFound';
+
+/**
+ * Yapılandırılmış veri (odak planı adım 14, 12 Aralık 2026): schema.org Product, yalnızca üretici kaynaklı alanlar
+ * (güç seçenekleri, faz, IP, IK, kablo, verim, MPPT). Fiyat / stok / yorum yok → offers, review, aggregateRating eklenmez
+ * (Google'ın ürün zengin sonucu için yeterli olmaz; amaç ürünün ne olduğunu arama motoruna doğru tanıtmak).
+ */
+const KATEGORI_SEMA: Record<MagazaUrunu['kategori'], string> = {
+  wallbox: 'Electric vehicle charger (AC wallbox)',
+  kablo: 'Electric vehicle charging cable',
+  inverter: 'Solar hybrid inverter',
+};
+
+function urunJsonLd(u: MagazaUrunu, url: string): Record<string, unknown> {
+  const ozellikler: Record<string, unknown>[] = [];
+  const ekle = (name: string, value: string | number, unitCode?: string) =>
+    ozellikler.push({ '@type': 'PropertyValue', name, value, ...(unitCode ? { unitCode } : {}) });
+  const gucAdi = u.kategori === 'wallbox' ? 'Charging power' : 'Power'; // sitedeki "Güç" satırıyla aynı (inverterde kaynaktaki tanımı ayrıca yazılmaz)
+  u.gucKw?.forEach((kw) => ekle(gucAdi, kw, 'KWT'));
+  if (u.faz) ekle('Phases', u.faz === '1/3' ? '1 or 3' : u.faz);
+  if (u.ip) ekle('Ingress protection', u.ip);
+  if (u.ik) ekle('Impact protection', u.ik);
+  if (u.kabloM) ekle('Cable length (m)', u.kabloM);
+  if (u.verim) ekle('Maximum efficiency', u.verim);
+  if (u.mppt) ekle('MPPT count', u.mppt);
+  if (u.gunes) ekle('Solar surplus charging', 'yes (manufacturer source; extra hardware may be required)');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: `${u.marka} ${u.model}`,
+    brand: { '@type': 'Brand', name: u.marka },
+    model: u.model,
+    category: KATEGORI_SEMA[u.kategori],
+    url,
+    ...(ozellikler.length ? { additionalProperty: ozellikler } : {}),
+  };
+}
 
 /** /urunler/:slug — ürün detayı: teknik bilgiler (üretici kaynaklı), fiyat / kurulumlu teklif isteği. */
 export default function ProductDetailPage() {
@@ -23,6 +59,8 @@ export default function ProductDetailPage() {
     urun ? `${urun.marka} ${urun.model} | CargeWay` : m.bulunamadi,
     urun ? `${urun.marka} ${urun.model} — ${m.teknik}. ${m.seoAciklama}` : m.seoAciklama,
   );
+  const { pathname } = useLocation();
+  useJsonLd('urun-jsonld', urun ? urunJsonLd(urun, `${SITE_URL}${pathname.replace(/\/+$/, '')}`) : null);
   if (!urun) return <NotFoundPage />;
   const satirlar = teknikSatirlar(urun, m, dil);
   const uygunAraclar = urun.kategori === 'wallbox' ? uniteyeUygunAraclar(ARAC_DETAYLARI, urun) : [];
