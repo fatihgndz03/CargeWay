@@ -1,15 +1,18 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, Clock, Info } from 'lucide-react';
+import { ArrowLeft, Clock, Info, Search, X } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Link } from '../components/DilLink';
 import { useSeo } from '../lib/seo';
 import { bicim, useDil, useT } from '../i18n';
-import { ARAC_DETAYLARI, aracAdi } from '../data/aracDetaylari';
+import { ARAC_DETAYLARI, aracAdi, markaAdi } from '../data/aracDetaylari';
 import { MAGAZA_URUNLERI } from '../data/magaza';
 import { aracAcMaks, aracaUygunUniteler, evSarjSureleri, sureParcalari, SURE_UNITELERI, yeterliUnite } from '../lib/uyum';
 
 type Sira = 'ad' | 'ac' | 'sure';
+
+// Araçlar sayfasıyla aynı: "ioniq" / "İONİQ" gibi yazımlar eşleşsin diye ı/i farkı yok sayılır.
+const normalize = (x: string) => x.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').replace(/\u0307/g, '');
 
 /**
  * /araclar/sarj-tablosu — araç ↔ şarj ünitesi tablosu (odak planı adım 7, 11 Aralık 2026).
@@ -22,6 +25,9 @@ export default function AracSarjTablosu() {
   const d = t.aracDetay;
   useSeo(s.seoBaslik, s.seoAciklama);
   const [sira, setSira] = useState<Sira>('ad');
+  // Odak planı adım 20: ada göre arama ve marka süzgeci (mobilde uzun listeyi kısaltır)
+  const [arama, setArama] = useState('');
+  const [marka, setMarka] = useState('tumu');
 
   const sayi = (n: number) => n.toLocaleString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
   const sureMetni = (saat: number) => {
@@ -42,6 +48,19 @@ export default function AracSarjTablosu() {
       sira === 'ac' ? q.ac - p.ac || p.ad.localeCompare(q.ad, 'tr') : sira === 'sure' ? sure11(p) - sure11(q) || p.ad.localeCompare(q.ad, 'tr') : p.ad.localeCompare(q.ad, 'tr'),
     );
   }, [sira]);
+
+  const markalar = useMemo(() => {
+    const sayac = new Map<string, number>();
+    for (const { a } of satirlar) sayac.set(a.marka, (sayac.get(a.marka) ?? 0) + 1);
+    return [...sayac.entries()]
+      .map(([slug, n]) => ({ slug, ad: markaAdi(slug), n }))
+      .sort((p, q) => p.ad.localeCompare(q.ad, 'tr'));
+  }, [satirlar]);
+  const gorunen = useMemo(() => {
+    const q = normalize(arama.trim());
+    return satirlar.filter(({ a, ad }) => (marka === 'tumu' || a.marka === marka) && (!q || normalize(ad).includes(q)));
+  }, [satirlar, arama, marka]);
+  const suzgecVar = marka !== 'tumu' || arama.trim() !== '';
 
   const disarida = ARAC_DETAYLARI.length - satirlar.length;
   const siralar: [Sira, string][] = [
@@ -64,7 +83,48 @@ export default function AracSarjTablosu() {
           </h1>
           <p className="mt-4 text-gray-400 max-w-3xl">{s.aciklama}</p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label={s.siralama}>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="relative w-full sm:max-w-xs">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" aria-hidden="true" />
+              <input
+                type="search"
+                value={arama}
+                onChange={(e) => setArama(e.target.value)}
+                placeholder={s.aramaYer}
+                aria-label={s.aramaYer}
+                className="w-full bg-gray-900 border border-gray-800 text-white placeholder-gray-500 rounded-xl pl-10 pr-9 py-2.5 text-sm focus:outline-none focus:border-green-500/60 [&::-webkit-search-cancel-button]:appearance-none"
+              />
+              {arama && (
+                <button
+                  type="button"
+                  onClick={() => setArama('')}
+                  aria-label={t.araclarSayfa.aramaTemizle}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+            <label className="flex items-center gap-2 text-sm text-gray-500">
+              <span className="shrink-0">{s.marka}:</span>
+              <select
+                value={marka}
+                onChange={(e) => setMarka(e.target.value)}
+                className="w-full sm:w-auto bg-gray-900 border border-gray-800 text-white rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-green-500/60"
+              >
+                <option value="tumu">
+                  {s.tumMarkalar} ({satirlar.length})
+                </option>
+                {markalar.map((b) => (
+                  <option key={b.slug} value={b.slug}>
+                    {b.ad} ({b.n})
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label={s.siralama}>
             <span className="text-sm text-gray-500 mr-1">{s.siralama}:</span>
             {siralar.map(([k, ad]) => (
               <button
@@ -80,6 +140,25 @@ export default function AracSarjTablosu() {
             ))}
           </div>
 
+          {suzgecVar && (
+            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-400" aria-live="polite">
+              {bicim(s.gosterilen, { n: gorunen.length, t: satirlar.length })}
+              <button
+                type="button"
+                onClick={() => {
+                  setArama('');
+                  setMarka('tumu');
+                }}
+                className="text-green-400 hover:underline"
+              >
+                {t.araclarSayfa.filtreTemizle}
+              </button>
+            </p>
+          )}
+
+          {gorunen.length === 0 ? (
+            <p className="mt-5 rounded-2xl border border-gray-800 bg-gray-950 px-5 py-8 text-center text-gray-400">{s.sonucYok}</p>
+          ) : (
           <div className="mt-5 overflow-x-auto rounded-2xl border border-gray-800 bg-gray-950">
             <table className="w-full min-w-[760px] text-sm">
               <thead>
@@ -96,7 +175,7 @@ export default function AracSarjTablosu() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-800">
-                {satirlar.map(({ a, ad, ac, sureler, yeterli, uniteSayisi }) => (
+                {gorunen.map(({ a, ad, ac, sureler, yeterli, uniteSayisi }) => (
                   <tr key={a.slug}>
                     <th scope="row" className="sticky left-0 z-10 bg-gray-950 px-4 py-3 text-left font-semibold text-white min-w-[9rem]">
                       <Link to={`/araclar/${a.slug}`} className="hover:text-green-400">
@@ -136,6 +215,7 @@ export default function AracSarjTablosu() {
               </tbody>
             </table>
           </div>
+          )}
 
           <div className="mt-5 rounded-2xl border border-gray-800 bg-gray-950 p-5 text-sm text-gray-400">
             <p className="flex items-start gap-2">

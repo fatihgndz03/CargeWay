@@ -109,7 +109,7 @@ export default function VehiclesPage() {
               onChange={(e) => setArama(e.target.value)}
               placeholder={a.aramaYer}
               aria-label={a.aramaYer}
-              className="w-full bg-gray-900 border border-gray-800 text-white placeholder-gray-500 rounded-xl pl-11 pr-10 py-3 text-sm focus:outline-none focus:border-green-500/60"
+              className="w-full bg-gray-900 border border-gray-800 text-white placeholder-gray-500 rounded-xl pl-11 pr-10 py-3 text-sm focus:outline-none focus:border-green-500/60 [&::-webkit-search-cancel-button]:appearance-none"
             />
             {arama && (
               <button
