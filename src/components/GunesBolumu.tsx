@@ -29,11 +29,22 @@ export default function GunesBolumu() {
               <h2 className="mt-3 text-3xl sm:text-4xl font-black text-white">{g.baslik}</h2>
               <p className="mt-4 text-gray-300">{g.anaMetin}</p>
               <ul className="mt-5 flex flex-wrap gap-2 text-sm">
-                <li className="rounded-lg border border-gray-800 bg-black/40 px-3 py-1.5 text-gray-200">
-                  {bicim(g.uyumluSayi, { n: uyumlu })}
+                {/* Odak planı adım 21: sayılar güneş sayfasındaki ilgili bölüme götürür */}
+                <li>
+                  <Link
+                    to="/gunes-enerjisi#gunes-uniteler"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-gray-800 bg-black/40 px-3 py-1.5 text-gray-200 hover:border-green-500/50 hover:text-green-300 transition-colors"
+                  >
+                    {bicim(g.uyumluSayi, { n: uyumlu })} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
                 </li>
-                <li className="rounded-lg border border-gray-800 bg-black/40 px-3 py-1.5 text-gray-200">
-                  {bicim(g.inverterSayi, { n: inverter })}
+                <li>
+                  <Link
+                    to="/gunes-enerjisi#hibrit-inverterler"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-gray-800 bg-black/40 px-3 py-1.5 text-gray-200 hover:border-green-500/50 hover:text-green-300 transition-colors"
+                  >
+                    {bicim(g.inverterSayi, { n: inverter })} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
                 </li>
               </ul>
               <div className="mt-7 flex flex-col sm:flex-row gap-3">
