@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from '../components/DilLink';
-import { BookOpen, CheckCircle2, Info, Sun } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Info, Sun } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import InstallCta from '../components/InstallCta';
@@ -74,6 +74,15 @@ export default function ProductsPage() {
                 {secili === 'inverter' ? m.inverterNotu : t.gunes.unitelerAciklama}{' '}
                 <Link to="/gunes-enerjisi" className="text-green-400 hover:underline">
                   {m.gesSayfasi}
+                </Link>
+                {/* Odak planı adım 19: güneş sayfasındaki ilgili bölüme doğrudan bağlantı */}
+                {' · '}
+                <Link
+                  to={secili === 'inverter' ? '/gunes-enerjisi#hibrit-inverterler' : '/gunes-enerjisi#gunes-uniteler'}
+                  className="inline-flex items-center gap-1 text-green-400 hover:underline"
+                >
+                  {secili === 'inverter' ? t.gunes.inverterBaslik : t.gunes.gerekTablo.baslik}
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </span>
             </p>
