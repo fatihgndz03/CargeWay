@@ -95,6 +95,15 @@ Aynı gün verilen yanıtlar:
   sürüme ait olduğu, batarya ve AC yok. Teknik föy `capri-teknikfoy-agustos-2026_1.pdf` (cdnepws.azureedge.net) bu ortamdan
   açılamadı (ağ izni yok, otomatik çalışmada adres onayı verilemiyor) → eklenmedi; kullanıcıdan PDF istendi (SORULAR 49).
 
+### 2026-12-13 (zamanlanmış çalışma) — adım 19, 20, 21 (PR #4)
+- Adım 19 (`91ff011`): `/urunler` "Güneşle şarj uyumlu" sekmesinde açıklamanın yanında "Hangi ünite ne ister? →"
+  (`/gunes-enerjisi#gunes-uniteler`); "Hibrit inverter" sekmesinde "Hibrit inverterler →" (`#hibrit-inverterler`).
+- Adım 20 (`fa81470`): `/araclar/sarj-tablosu` araç adına göre arama (ı/i farkı yok sayılır) + marka seçimi (yalnızca tablodaki
+  markalar, sayılarıyla); "N / 32 araç gösteriliyor · Filtreleri temizle"; sonuç yoksa bilgi kutusu. Arama kutularında
+  (bu sayfa ve `/araclar`) tarayıcının kendi temizle düğmesi gizlendi (mobilde iki "×" görünüyordu).
+- Adım 21 (`6430204`): ana sayfa güneş bölümündeki "N güneşle şarj uyumlu ünite" ve "N hibrit inverter" rozetleri güneş
+  sayfasındaki ilgili bölüme giden bağlantı oldu.
+
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
 2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
@@ -132,9 +141,12 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [ ] 16. Ford Capri (elektrikli): Ford TR otomobil listesinde var; resmi TR teknik föyünden (batarya, AC, DC) ekle. (12 Aralık akşam: model sayfası yetersiz, föy açılamadı — kullanıcı `capri-teknikfoy-agustos-2026` PDF'ini `veriler/` klasörüne koyarsa okunur; SORULAR 49.)
 - [x] 17. `/gunes-enerjisi` sayfasında adrese gelen `#gunes-uniteler` bağlantısı bölüme kaydırmıyor (yalnızca sayfa içi bağlantı çalışıyor) → araç sayfasındaki gibi hash kaydırma ekle.
 - [x] 18. Araç sayfasında "uygun üniteler" listesinin başına güneşle şarj uyumlu olanları süzme düğmesi (Hepsi / Güneşle uyumlu).
-- [ ] 19. Ürünler (`/urunler`) sayfasında da "Güneşle şarj uyumlu" sekmesinden güneş sayfasındaki "Hangi ünite ne ister?" tablosuna bağlantı (`/gunes-enerjisi#gunes-uniteler`).
-- [ ] 20. Evde şarj tablosunda (`/araclar/sarj-tablosu`) ada göre arama kutusu ve marka süzgeci (34+ araçta mobilde uzun liste).
-- [ ] 21. Ana sayfadaki "Güneş enerjisi + şarj" bölümünden hibrit inverterlere (`/gunes-enerjisi#hibrit-inverterler`) kısa bağlantı.
+- [x] 19. Ürünler (`/urunler`) sayfasında da "Güneşle şarj uyumlu" sekmesinden güneş sayfasındaki "Hangi ünite ne ister?" tablosuna bağlantı (`/gunes-enerjisi#gunes-uniteler`).
+- [x] 20. Evde şarj tablosunda (`/araclar/sarj-tablosu`) ada göre arama kutusu ve marka süzgeci (34+ araçta mobilde uzun liste).
+- [x] 21. Ana sayfadaki "Güneş enerjisi + şarj" bölümünden hibrit inverterlere (`/gunes-enerjisi#hibrit-inverterler`) kısa bağlantı.
+- [ ] 22. Evde şarj tablosunda marka süzgeci adreste tutulsun (`/araclar/sarj-tablosu?marka=byd`); araç sayfasındaki "Evde şarj tablosu" bağlantısı aracın markasıyla açılsın.
+- [ ] 23. Güneş sayfasında hibrit inverterler için karşılaştırma tablosu (yalnızca mağaza verisinde zaten kaynaklı olan alanlar: güç, faz, MPPT, verim; batarya bağlantısı kaynakta yazıyorsa).
+- [ ] 24. Ürün sayfasından güneş tablosuna giderken ilgili ünitenin satırı vurgulansın (`#gunes-uniteler` yerine `#unite-<slug>` satır kimliği).
 
 ## Bilgisayara aktarılacak
 (Boş — 10 Aralık notları ILERLEME.md ve SORULAR.md 42–44'e aktarıldı.)
