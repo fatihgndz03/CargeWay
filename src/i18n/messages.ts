@@ -375,6 +375,8 @@ const tr = {
     sureBataryaYok: '"—": aracın batarya kapasitesi üretici kaynağında yok; süre hesaplanmadı.',
     inverterNotu: 'İnverter, güneş panellerinin ürettiği doğru akımı evde kullanılan alternatif akıma çevirir; hibrit modellere batarya da bağlanabilir. Doğru inverter gücünü çatı alanınıza ve tüketiminize göre kurulum firması belirler.',
     gesSayfasi: 'Güneş enerjisiyle şarj nasıl çalışır?',
+    gunesTablodaGor: 'Güneş sayfasındaki tabloda gör',
+    inverterTablodaGor: 'Diğer hibrit inverterlerle karşılaştır',
   },
   aracDetay: {
     geri: 'Tüm araçlar',
@@ -897,6 +899,8 @@ const en: Mesajlar = {
     sureBataryaYok: '"—": the car\'s battery capacity is not in the manufacturer\'s source; time not calculated.',
     inverterNotu: 'An inverter converts the direct current produced by solar panels into the alternating current used at home; hybrid models can also take a battery. The installer sizes the inverter for your roof area and consumption.',
     gesSayfasi: 'How does solar charging work?',
+    gunesTablodaGor: 'See it in the solar page table',
+    inverterTablodaGor: 'Compare with other hybrid inverters',
   },
   aracDetay: {
     geri: 'All vehicles',
@@ -1417,6 +1421,8 @@ const az: Mesajlar = {
     sureBataryaYok: '"—": avtomobilin batareya tutumu istehsalçı mənbəyində yoxdur; müddət hesablanmayıb.',
     inverterNotu: 'İnverter günəş panellərinin istehsal etdiyi sabit cərəyanı evdə istifadə olunan dəyişən cərəyana çevirir; hibrid modellərə batareya da qoşula bilər. Düzgün inverter gücünü damınızın sahəsinə və istehlakınıza görə quraşdırma şirkəti müəyyən edir.',
     gesSayfasi: 'Günəş enerjisi ilə şarj necə işləyir?',
+    gunesTablodaGor: 'Günəş səhifəsindəki cədvəldə bax',
+    inverterTablodaGor: 'Digər hibrid inverterlərlə müqayisə et',
   },
   aracDetay: {
     geri: 'Bütün avtomobillər',

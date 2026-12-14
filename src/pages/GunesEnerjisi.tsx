@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import { Link } from '../components/DilLink';
 import { ArrowRight, BatteryCharging, CheckCircle2, Info, PlugZap, Sun, Zap } from 'lucide-react';
 import Header from '../components/Header';
@@ -24,6 +25,13 @@ export default function GunesEnerjisiSayfasi() {
   useSeo(g.seoBaslik, g.seoAciklama);
   // Odak planı adım 17: başka sayfadan /gunes-enerjisi#gunes-uniteler ile gelindiğinde bölüme kaydır
   useHashKaydir();
+  // Odak planı adım 24: ürün sayfasından #unite-<slug> / #inverter-<slug> ile gelindiğinde o satır vurgulanır
+  const { hash } = useLocation();
+  const secili = decodeURIComponent(hash.slice(1));
+  // scroll-mt: satır ekranın üçte birine gelir, tablo başlığı da görünür kalır
+  const satirSinifi = (id: string) => (id === secili ? 'scroll-mt-[35vh] bg-green-950' : 'scroll-mt-[35vh]');
+  const basSinifi = (id: string) =>
+    `sticky left-0 z-10 px-4 py-3 text-left font-semibold text-white min-w-[10rem] ${id === secili ? 'bg-green-950 shadow-[inset_3px_0_0_#22c55e]' : 'bg-gray-950'}`;
   const uniteler = MAGAZA_URUNLERI.filter((u) => u.kategori === 'wallbox' && u.gunes);
   const inverterler = MAGAZA_URUNLERI.filter((u) => u.kategori === 'inverter');
   const ikonlar = [Sun, Zap, BatteryCharging];
@@ -115,8 +123,8 @@ export default function GunesEnerjisiSayfasi() {
                 </thead>
                 <tbody className="divide-y divide-gray-800">
                   {uniteler.map((u) => (
-                    <tr key={u.slug}>
-                      <th scope="row" className="sticky left-0 z-10 bg-gray-950 px-4 py-3 text-left font-semibold text-white min-w-[10rem]">
+                    <tr key={u.slug} id={`unite-${u.slug}`} className={satirSinifi(`unite-${u.slug}`)} aria-current={secili === `unite-${u.slug}` ? 'true' : undefined}>
+                      <th scope="row" className={basSinifi(`unite-${u.slug}`)}>
                         <Link to={`/urunler/${u.slug}`} className="hover:text-green-400">
                           <span className="block text-xs font-normal text-gray-500">{u.marka}</span>
                           {u.model}
@@ -167,8 +175,8 @@ export default function GunesEnerjisiSayfasi() {
                 </thead>
                 <tbody className="divide-y divide-gray-800">
                   {inverterler.map((u) => (
-                    <tr key={u.slug}>
-                      <th scope="row" className="sticky left-0 z-10 bg-gray-950 px-4 py-3 text-left font-semibold text-white min-w-[10rem]">
+                    <tr key={u.slug} id={`inverter-${u.slug}`} className={satirSinifi(`inverter-${u.slug}`)} aria-current={secili === `inverter-${u.slug}` ? 'true' : undefined}>
+                      <th scope="row" className={basSinifi(`inverter-${u.slug}`)}>
                         <Link to={`/urunler/${u.slug}`} className="hover:text-green-400">
                           <span className="block text-xs font-normal text-gray-500">{u.marka}</span>
                           {u.model}

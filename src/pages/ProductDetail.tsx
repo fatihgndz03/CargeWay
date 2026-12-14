@@ -147,13 +147,20 @@ export default function ProductDetailPage() {
                       {m.gunesKaynak} <ExternalLink className="w-3 h-3" />
                     </a>{' '}
                     ·{' '}
-                    <Link to="/gunes-enerjisi#gunes-uniteler" className="text-green-400 hover:underline">
-                      {m.gesSayfasi}
+                    <Link to={`/gunes-enerjisi#unite-${urun.slug}`} className="text-green-400 hover:underline">
+                      {m.gunesTablodaGor}
                     </Link>
                   </p>
                 </div>
               )}
-              {urun.kategori === 'inverter' && <p className="mt-6 text-sm text-gray-400">{m.inverterNotu}</p>}
+              {urun.kategori === 'inverter' && (
+                <p className="mt-6 text-sm text-gray-400">
+                  {m.inverterNotu}{' '}
+                  <Link to={`/gunes-enerjisi#inverter-${urun.slug}`} className="text-green-400 hover:underline">
+                    {m.inverterTablodaGor} →
+                  </Link>
+                </p>
+              )}
 
               {urun.notlar && urun.notlar.length > 0 && (
                 <>
