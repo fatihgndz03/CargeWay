@@ -7,7 +7,7 @@ import { KURULUM_YOLU } from '../components/InstallCta';
 import { useSeo } from '../lib/seo';
 import { useHashKaydir } from '../lib/useHashKaydir';
 import { useDil, useT } from '../i18n';
-import { gucMetni } from '../components/magaza/ozellikler';
+import { bataryaMetni, fazMetni, gucMetni } from '../components/magaza/ozellikler';
 import { MAGAZA_URUNLERI } from '../data/magaza';
 
 /**
@@ -20,6 +20,7 @@ export default function GunesEnerjisiSayfasi() {
   const g = t.gunes;
   const dil = useDil();
   const gt = g.gerekTablo;
+  const m = t.magaza;
   useSeo(g.seoBaslik, g.seoAciklama);
   // Odak planı adım 17: başka sayfadan /gunes-enerjisi#gunes-uniteler ile gelindiğinde bölüme kaydır
   useHashKaydir();
@@ -148,6 +149,43 @@ export default function GunesEnerjisiSayfasi() {
             <p className="mt-2 max-w-3xl text-sm text-gray-400">
               {g.inverterAciklama} {t.magaza.inverterNotu}
             </p>
+
+            {/* Odak planı adım 23 (14 Aralık 2026): karşılaştırma tablosu — yalnızca mağaza verisinde zaten kaynaklı alanlar */}
+            <h3 className="mt-6 text-lg font-semibold text-white">{g.inverterTablo.baslik}</h3>
+            <div className="mt-3 overflow-x-auto rounded-2xl border border-gray-800 bg-gray-950">
+              <table className="w-full min-w-[820px] text-sm">
+                <thead>
+                  <tr className="border-b border-gray-800 text-left text-xs uppercase tracking-wider text-gray-500">
+                    <th scope="col" className="sticky left-0 z-10 bg-gray-950 px-4 py-3 font-semibold">{g.inverterTablo.inverter}</th>
+                    <th scope="col" className="px-3 py-3 font-semibold">{m.alanlar.gucInverter}</th>
+                    <th scope="col" className="px-3 py-3 font-semibold">{m.alanlar.faz}</th>
+                    <th scope="col" className="px-3 py-3 font-semibold">{m.alanlar.mppt}</th>
+                    <th scope="col" className="px-3 py-3 font-semibold">{m.alanlar.verim}</th>
+                    <th scope="col" className="px-3 py-3 font-semibold">{m.alanlar.koruma}</th>
+                    <th scope="col" className="px-3 py-3 font-semibold">{m.alanlar.batarya}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-800">
+                  {inverterler.map((u) => (
+                    <tr key={u.slug}>
+                      <th scope="row" className="sticky left-0 z-10 bg-gray-950 px-4 py-3 text-left font-semibold text-white min-w-[10rem]">
+                        <Link to={`/urunler/${u.slug}`} className="hover:text-green-400">
+                          <span className="block text-xs font-normal text-gray-500">{u.marka}</span>
+                          {u.model}
+                        </Link>
+                      </th>
+                      <td className="px-3 py-3 text-gray-300 min-w-[8rem]">{gucMetni(u, dil) ?? '—'}</td>
+                      <td className="px-3 py-3 text-gray-300 whitespace-nowrap">{fazMetni(u, m) ?? '—'}</td>
+                      <td className="px-3 py-3 text-gray-300">{u.mppt ?? '—'}</td>
+                      <td className="px-3 py-3 text-gray-300 whitespace-nowrap">{u.verim ?? '—'}</td>
+                      <td className="px-3 py-3 text-gray-300">{u.ip ?? '—'}</td>
+                      <td className="px-3 py-3 text-gray-300 min-w-[14rem]">{bataryaMetni(u, dil) ?? '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 max-w-3xl text-xs text-gray-500">{g.inverterTablo.not}</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {inverterler.map((u) => (
                 <UrunKarti key={u.slug} urun={u} />

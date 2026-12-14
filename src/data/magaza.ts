@@ -70,8 +70,8 @@ export interface MagazaUrunu {
   verim?: string;
   /** İnverter: MPPT sayısı */
   mppt?: number;
-  /** İnverter: bağlanabilen bataryalar (kaynaktaki adlarıyla) */
-  batarya?: string;
+  /** İnverter: bağlanabilen bataryalar (kaynaktaki adlarıyla; açıklama içerenler üç dilde) */
+  batarya?: string | Ceviri;
   /** Kullanıcının verdiği tarihli fiyat (TL, KDV dahil) — şimdilik hiçbiri yok */
   fiyat?: { tl: number; tarih: string };
   one?: boolean;
@@ -713,7 +713,11 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     faz: '3',
     verim: '%98,1 – %98,2',
     mppt: 2,
-    batarya: 'SMA onaylı yüksek voltaj Li-ion bataryalar (tek batarya)',
+    batarya: {
+      tr: 'SMA onaylı yüksek voltaj Li-ion bataryalar (tek batarya)',
+      en: 'SMA-approved high-voltage Li-ion batteries (one battery)',
+      az: 'SMA tərəfindən təsdiqlənmiş yüksək gərginlikli Li-ion batareyalar (bir batareya)',
+    },
     ip: 'IP65',
     olculer: '500 × 598 × 173 mm',
     agirlik: '30 kg',
@@ -744,7 +748,11 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     faz: '3',
     verim: '%98,0 – %98,2',
     mppt: 2,
-    batarya: 'Li-ion, 180–600 V (GoodWe batarya listesi)',
+    batarya: {
+      tr: 'Li-ion, 180–600 V (GoodWe batarya listesi)',
+      en: 'Li-ion, 180–600 V (GoodWe battery list)',
+      az: 'Li-ion, 180–600 V (GoodWe batareya siyahısı)',
+    },
     ip: 'IP66',
     olculer: '415 × 516 × 180 mm',
     agirlik: '24 kg',

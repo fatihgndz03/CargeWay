@@ -12,6 +12,12 @@ export function gucMetni(u: MagazaUrunu, dil: Dil): string | undefined {
   return `${u.gucKw.map((k) => sayi(k, dil)).join(' / ')} kW`;
 }
 
+/** İnverterin uyumlu batarya metni (kaynaktaki adlar; açıklamalı olanlar dile göre) */
+export function bataryaMetni(u: MagazaUrunu, dil: Dil): string | undefined {
+  if (!u.batarya) return undefined;
+  return typeof u.batarya === 'string' ? u.batarya : u.batarya[dil];
+}
+
 export function fazMetni(u: MagazaUrunu, m: M): string | undefined {
   if (!u.faz) return undefined;
   return u.faz === '1' ? m.degerler.tekFaz : u.faz === '3' ? m.degerler.ucFaz : m.degerler.tekUcFaz;
@@ -60,7 +66,7 @@ export function teknikSatirlar(u: MagazaUrunu, m: M, dil: Dil): [string, string]
     [u.kategori === 'inverter' ? a.gucInverter : a.guc, gucMetni(u, dil)],
     [a.verim, u.verim],
     [a.mppt, u.mppt ? String(u.mppt) : undefined],
-    [a.batarya, u.batarya],
+    [a.batarya, bataryaMetni(u, dil)],
     [a.akim, u.akim],
     [a.faz, fazMetni(u, m)],
     [a.baglanti, baglantiMetni(u, m)],
