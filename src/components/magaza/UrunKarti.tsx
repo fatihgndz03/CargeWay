@@ -1,6 +1,9 @@
 import { Link } from '../DilLink';
-import { ArrowRight, Sun } from 'lucide-react';
-import { useDil, useT } from '../../i18n';
+import { useState } from 'react';
+import { ArrowRight, Images, Sun } from 'lucide-react';
+import { bicim, useDil, useT } from '../../i18n';
+import { fotograflar } from '../../data/fotograflar';
+import FotoGoruntuleyici from '../galeri/FotoGoruntuleyici';
 import { MAGAZA_SATIS_ACIK, type MagazaUrunu } from '../../data/magaza';
 import UrunCizimi from './UrunCizimi';
 import { fiyatIstemeYolu, kisaEtiketler } from './ozellikler';
@@ -14,11 +17,38 @@ export default function UrunKarti({ urun, gunesBaglantisi = false }: { urun: Mag
   const dil = useDil();
   const m = t.magaza;
   const satilabilir = MAGAZA_SATIS_ACIK && urun.fiyat;
+  const [acik, setAcik] = useState(false);
+  const fotolar = fotograflar('urunler', urun.slug, `${urun.marka} ${urun.model}`);
   return (
     <article className="group flex flex-col rounded-2xl border border-gray-800 bg-gray-950 overflow-hidden hover:border-green-500/40 transition-colors">
-      <Link to={`/urunler/${urun.slug}`} className="block bg-gradient-to-b from-gray-900 to-gray-950 px-6 pt-6 pb-2">
-        <UrunCizimi urun={urun} className="mx-auto h-36 w-auto" />
-      </Link>
+      {fotolar.length > 0 ? (
+        // Gerçek fotoğraf (src/data/fotograflar.ts): tıklayınca büyür, diğer fotoğraflar gezilebilir
+        <button
+          type="button"
+          onClick={() => setAcik(true)}
+          title={t.galeri.buyut}
+          aria-label={`${fotolar[0].alt} — ${t.galeri.buyut}`}
+          className="relative block w-full cursor-zoom-in overflow-hidden bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-500"
+        >
+          <img
+            src={fotolar[0].kucuk ?? fotolar[0].src}
+            alt={fotolar[0].alt}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[4/3] w-full object-contain transition duration-300 group-hover:scale-[1.03]"
+          />
+          {fotolar.length > 1 && (
+            <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-white">
+              <Images className="h-3 w-3" aria-hidden="true" /> {bicim(t.galeri.fotoSayisi, { n: fotolar.length })}
+            </span>
+          )}
+        </button>
+      ) : (
+        <Link to={`/urunler/${urun.slug}`} className="block bg-gradient-to-b from-gray-900 to-gray-950 px-6 pt-6 pb-2">
+          <UrunCizimi urun={urun} className="mx-auto h-36 w-auto" />
+        </Link>
+      )}
+      {acik && <FotoGoruntuleyici fotolar={fotolar} baslangic={0} onKapat={() => setAcik(false)} />}
       <div className="flex flex-1 flex-col p-5 pt-3">
         <p lang="en" className="text-xs font-semibold uppercase tracking-wider text-green-400">{urun.marka}</p>
         <h3 className="mt-1 text-lg font-bold text-white leading-snug">

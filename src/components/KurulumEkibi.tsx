@@ -1,12 +1,6 @@
 import { ArrowUp, Gauge, PlugZap, Sun, Thermometer } from 'lucide-react';
 import { useT } from '../i18n';
-import araziSalihli from '../assets/kurulum-ekibi/arazi-ges-salihli.webp';
-import catiSalihli from '../assets/kurulum-ekibi/cati-ges-salihli.webp';
-import catiTurgutlu from '../assets/kurulum-ekibi/cati-ges-turgutlu.webp';
-import otelKutahya from '../assets/kurulum-ekibi/otel-ges-kutahya.webp';
-import akaryakit from '../assets/kurulum-ekibi/akaryakit-ges.webp';
-import termal from '../assets/kurulum-ekibi/termal-kontrol.webp';
-import pano from '../assets/kurulum-ekibi/pano-olcum.webp';
+import GesGalerisi from './galeri/GesGalerisi';
 
 /**
  * Kurulum sayfası: anlaşmalı mühendislik firmasının tanıtımı (kullanıcı kararı, 9 Aralık 2026).
@@ -14,17 +8,8 @@ import pano from '../assets/kurulum-ekibi/pano-olcum.webp';
  * Kaynak: firmanın kendi kataloğu (veriler dışında, kullanıcının yüklediği PDF). Kullanıcı isteğiyle
  * firma adı ve müşteri / proje adları YAZILMAZ; fotoğraflarda logo / telefon görünen kısım kırpıldı.
  * Rakamlar yalnızca katalogda yazanlardır (14 GES referansı, 16 trafo tesisi). Yeni rakam eklemeyin.
+ * Fotoğraflar: src/data/gesReferanslari.ts (14 Aralık 2026: katalogdaki tüm GES referansları; tıklayınca büyür).
  */
-const GORSELLER = [
-  { src: araziSalihli, anahtar: 'araziSalihli', genis: true },
-  { src: catiSalihli, anahtar: 'catiSalihli' },
-  { src: akaryakit, anahtar: 'akaryakit' },
-  { src: pano, anahtar: 'pano' },
-  { src: catiTurgutlu, anahtar: 'catiTurgutlu' },
-  { src: otelKutahya, anahtar: 'otelKutahya' },
-  { src: termal, anahtar: 'termal' },
-] as const;
-
 const SIMGELER = [PlugZap, Gauge, Thermometer, Sun];
 
 export default function KurulumEkibi({ formaDon }: { formaDon?: () => void }) {
@@ -65,25 +50,8 @@ export default function KurulumEkibi({ formaDon }: { formaDon?: () => void }) {
       </ul>
 
       <h3 className="mt-12 text-xl font-bold text-white">{k.galeriBaslik}</h3>
-      <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {GORSELLER.map((g) => {
-          const aciklama = k.gorseller[g.anahtar];
-          return (
-            <figure
-              key={g.anahtar}
-              className={`overflow-hidden rounded-2xl border border-gray-800 bg-gray-950 ${'genis' in g && g.genis ? 'col-span-2' : ''}`}
-            >
-              <img
-                src={g.src}
-                alt={aciklama}
-                loading="lazy"
-                decoding="async"
-                className={`w-full object-cover ${'genis' in g && g.genis ? 'aspect-[16/9] lg:aspect-[8/3]' : 'aspect-[4/3]'}`}
-              />
-              <figcaption className="px-3 py-2 text-xs text-gray-400">{aciklama}</figcaption>
-            </figure>
-          );
-        })}
+      <div className="mt-4">
+        <GesGalerisi />
       </div>
       <p className="mt-4 text-xs text-gray-500 max-w-3xl">{k.not}</p>
 

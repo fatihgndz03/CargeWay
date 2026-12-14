@@ -1,8 +1,11 @@
 import { Link } from './DilLink';
-import { ExternalLink, PlugZap } from 'lucide-react';
+import { useState } from 'react';
+import { ExternalLink, Images, PlugZap } from 'lucide-react';
 import { bicim, useDil, useT } from '../i18n';
 import type { AracDetayi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI as GORSELLER } from '../data/aracGorselleri';
+import { fotograflar } from '../data/fotograflar';
+import FotoGoruntuleyici from './galeri/FotoGoruntuleyici';
 import { AC_SINIFLARI, aracAcSinifindaMi } from '../lib/uyum';
 
 /**
@@ -37,20 +40,49 @@ export default function AracKarti({
   const kaynak = detay?.kaynaklar[0];
   // AC sınıfı rozeti (odak planı adım 9): yalnızca kaynaklı acKw; paket farkı varsa her sınıf ayrı rozet
   const siniflar = AC_SINIFLARI.filter((sn) => aracAcSinifindaMi(detay, sn));
+  const [acik, setAcik] = useState(false);
+  const fotolar = detay ? fotograflar('araclar', detay.slug, `${markaAd} ${detay.gorunenModel ?? model}`) : [];
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-gray-800 bg-gray-950">
       <div className="relative">
-        <img
-          src={GORSELLER[sira % GORSELLER.length]}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="aspect-[16/9] w-full object-cover"
-        />
-        <span className="absolute left-3 top-3 rounded-md bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-green-400">
-          {a.temsili}
-        </span>
+        {fotolar.length > 0 ? (
+          // Gerçek fotoğraf (src/data/fotograflar.ts): tıklayınca büyür, diğer fotoğraflar gezilebilir
+          <button
+            type="button"
+            onClick={() => setAcik(true)}
+            title={t.galeri.buyut}
+            aria-label={`${fotolar[0].alt} — ${t.galeri.buyut}`}
+            className="group block w-full cursor-zoom-in overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-500"
+          >
+            <img
+              src={fotolar[0].kucuk ?? fotolar[0].src}
+              alt={fotolar[0].alt}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/9] w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+            />
+            {fotolar.length > 1 && (
+              <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-md bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-white">
+                <Images className="h-3 w-3" aria-hidden="true" /> {bicim(t.galeri.fotoSayisi, { n: fotolar.length })}
+              </span>
+            )}
+          </button>
+        ) : (
+          <>
+            <img
+              src={GORSELLER[sira % GORSELLER.length]}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/9] w-full object-cover"
+            />
+            <span className="absolute left-3 top-3 rounded-md bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-green-400">
+              {a.temsili}
+            </span>
+          </>
+        )}
+        {acik && <FotoGoruntuleyici fotolar={fotolar} baslangic={0} onKapat={() => setAcik(false)} />}
         {siniflar.length > 0 && (
           <div className="absolute right-3 top-3 flex flex-wrap justify-end gap-1">
             {siniflar.map((sn) => (

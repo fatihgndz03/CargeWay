@@ -4,6 +4,8 @@ import { ArrowLeft, CarFront, Clock, ExternalLink, Info, PlugZap, Sun } from 'lu
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import UrunCizimi from '../components/magaza/UrunCizimi';
+import FotoVitrin from '../components/galeri/FotoVitrin';
+import { fotograflar } from '../data/fotograflar';
 import { fiyatIstemeYolu, teknikSatirlar, verimMetni } from '../components/magaza/ozellikler';
 import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
 import { bicim, useDil, useT } from '../i18n';
@@ -63,6 +65,7 @@ export default function ProductDetailPage() {
   const { pathname } = useLocation();
   useJsonLd('urun-jsonld', urun ? urunJsonLd(urun, `${SITE_URL}${pathname.replace(/\/+$/, '')}`) : null);
   if (!urun) return <NotFoundPage />;
+  const fotolar = fotograflar('urunler', urun.slug, `${urun.marka} ${urun.model}`);
   const satirlar = teknikSatirlar(urun, m, dil);
   const uygunAraclar = urun.kategori === 'wallbox' ? uniteyeUygunAraclar(ARAC_DETAYLARI, urun) : [];
   const d = t.aracDetay;
@@ -92,10 +95,17 @@ export default function ProductDetailPage() {
           </Link>
           <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-2 items-start">
             <div className="min-w-0">
-              <div className="rounded-3xl border border-gray-800 bg-gradient-to-b from-gray-900 to-gray-950 p-6 sm:p-10">
-                <UrunCizimi urun={urun} className="mx-auto h-auto w-full max-w-xs" />
-              </div>
-              <p className="mt-2 text-xs text-gray-500">{m.gorselNotu}</p>
+              {/* Gerçek fotoğraf varsa galeri (tıklayınca büyür); yoksa markasız çizim (src/data/fotograflar.ts) */}
+              {fotolar.length > 0 ? (
+                <FotoVitrin fotolar={fotolar} oran="aspect-square" />
+              ) : (
+                <>
+                  <div className="rounded-3xl border border-gray-800 bg-gradient-to-b from-gray-900 to-gray-950 p-6 sm:p-10">
+                    <UrunCizimi urun={urun} className="mx-auto h-auto w-full max-w-xs" />
+                  </div>
+                  <p className="mt-2 text-xs text-gray-500">{m.gorselNotu}</p>
+                </>
+              )}
             </div>
             <div>
               <p className="text-sm font-semibold uppercase tracking-wider text-green-400">

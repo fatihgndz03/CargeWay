@@ -2,6 +2,7 @@ import { useLocation } from 'react-router-dom';
 import { Link } from '../components/DilLink';
 import { ArrowRight, BatteryCharging, CheckCircle2, Info, PlugZap, Sun, Zap } from 'lucide-react';
 import Header from '../components/Header';
+import GesGalerisi from '../components/galeri/GesGalerisi';
 import Footer from '../components/Footer';
 import UrunKarti from '../components/magaza/UrunKarti';
 import { KURULUM_YOLU } from '../components/InstallCta';
@@ -80,6 +81,19 @@ export default function GunesEnerjisiSayfasi() {
                 );
               })}
             </ol>
+          </section>
+
+          {/* Site sahibinin isteği (14 Aralık 2026): kurulum ekibinin GES projelerinden gerçek fotoğraflar (firmanın kataloğu), tıklayınca büyür */}
+          <section id="ges-projeleri" aria-labelledby="ges-projeleri-baslik" className="mt-16 scroll-mt-28">
+            <span className="text-green-500 text-sm font-semibold tracking-widest uppercase">{g.referansUst}</span>
+            <h2 id="ges-projeleri-baslik" className="mt-1 text-2xl font-bold text-white">
+              {g.referansBaslik}
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm text-gray-400">{g.referansMetin}</p>
+            <div className="mt-6">
+              <GesGalerisi yalnizGes />
+            </div>
+            <p className="mt-3 max-w-3xl text-xs text-gray-500">{t.kurulumEkibi.not}</p>
           </section>
 
           <section className="mt-14 grid gap-6 lg:grid-cols-2">

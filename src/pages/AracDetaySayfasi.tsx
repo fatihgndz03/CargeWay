@@ -5,6 +5,8 @@ import { ArrowLeft, Clock, ExternalLink, Info, PlugZap, Sun } from 'lucide-react
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import UrunKarti from '../components/magaza/UrunKarti';
+import FotoVitrin from '../components/galeri/FotoVitrin';
+import { fotograflar } from '../data/fotograflar';
 import { KURULUM_YOLU } from '../components/InstallCta';
 import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
 import { useHashKaydir } from '../lib/useHashKaydir';
@@ -106,6 +108,7 @@ export default function AracDetaySayfasi() {
     sn,
     n: ARAC_DETAYLARI.filter((x) => x !== arac && aracAcSinifindaMi(x, sn)).length,
   })).filter(({ n }) => n > 0);
+  const fotolar = fotograflar('araclar', arac.slug, `${markaAdi(arac.marka)} ${arac.gorunenModel ?? arac.model}`);
   const gorsel = ARAC_GORSELLERI[Math.max(0, ARAC_DETAYLARI.indexOf(arac)) % ARAC_GORSELLERI.length];
 
   return (
@@ -119,13 +122,20 @@ export default function AracDetaySayfasi() {
 
           <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2 items-start">
             <div className="min-w-0">
-              <div className="relative overflow-hidden rounded-3xl border border-gray-800">
-                <img src={gorsel} alt="" className="aspect-[16/9] w-full object-cover" />
-                <span className="absolute left-3 top-3 rounded-md bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-green-400">
-                  {a.temsili}
-                </span>
-              </div>
-              <p className="mt-2 text-xs text-gray-500">{a.temsiliNot}</p>
+              {/* Gerçek fotoğraf varsa galeri (tıklayınca büyür); yoksa temsili görsel (src/data/fotograflar.ts) */}
+              {fotolar.length > 0 ? (
+                <FotoVitrin fotolar={fotolar} />
+              ) : (
+                <>
+                  <div className="relative overflow-hidden rounded-3xl border border-gray-800">
+                    <img src={gorsel} alt="" className="aspect-[16/9] w-full object-cover" />
+                    <span className="absolute left-3 top-3 rounded-md bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-green-400">
+                      {a.temsili}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs text-gray-500">{a.temsiliNot}</p>
+                </>
+              )}
             </div>
             <div className="min-w-0">
               <p className="text-sm font-semibold uppercase tracking-wider text-green-400">
