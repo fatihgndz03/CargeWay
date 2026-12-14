@@ -64,6 +64,16 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.peugeot.com.tr/content/dam/peugeot/turkey/b2c/brosurler/2025/ocak/0009_E_2008_Teknik_Brosur.pdf',
     erisim: '2026-12-14',
   },
+  'araclar/renault-5-e-tech': {
+    ad: 'Renault Türkiye — Renault 5 E-Tech teknik broşür, 14.07.2026 (PDF)',
+    url: 'https://cdn.group.renault.com/ren/tr/brochures/renault5-htb-ph1/RENAULT5-HTB-PH1-TEKNIK-BROSUR-14072026.pdf.asset.pdf/1f38f24c1f.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/kia-ev3': {
+    ad: 'Kia Türkiye — EV3 föyü, Eylül (PDF)',
+    url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/KIA_26006_EV3Foy_07_EYLUL_DIGITAL.pdf',
+    erisim: '2026-12-14',
+  },
   'araclar/renault-scenic-e-tech': {
     ad: 'Renault Türkiye — Scenic E-Tech teknik broşür (PDF)',
     url: 'https://cdn.group.renault.com/ren/tr/brochures/scenic-hcb-ph1/SCENIC-HCB-PH1-TEKNIK-BROSUR-22042026.pdf.asset.pdf/edfe067b52.pdf',
