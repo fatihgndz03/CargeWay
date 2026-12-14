@@ -252,9 +252,15 @@ export default function AracDetaySayfasi() {
                 {arac.bataryaTuru === 'brut' && <li>{d.sureBrut}</li>}
                 {(arac.acKw?.length ?? 0) > 1 && <li>{bicim(d.surePaket, { kw: `${arac.acKw!.map(sayi).join(' / ')} kW` })}</li>}
               </ul>
-              <Link to="/araclar/sarj-tablosu" className="mt-3 inline-block text-sm text-green-400 hover:underline">
-                {t.sarjTablosu.tabloyaGit} →
-              </Link>
+              {/* Odak planı adım 22: tablo aracın markasıyla süzülü açılır; tüm araçlar ayrı bağlantı */}
+              <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                <Link to={`/araclar/sarj-tablosu?marka=${arac.marka}`} className="text-green-400 hover:underline">
+                  {bicim(t.sarjTablosu.tabloyaGitMarka, { m: markaAdi(arac.marka) })} →
+                </Link>
+                <Link to="/araclar/sarj-tablosu" className="text-gray-400 hover:text-green-400 hover:underline">
+                  {t.sarjTablosu.tabloyaGitTumu}
+                </Link>
+              </p>
             </section>
           )}
 

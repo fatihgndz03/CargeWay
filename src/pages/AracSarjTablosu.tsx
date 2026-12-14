@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Clock, Info, Search, X } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -27,7 +28,9 @@ export default function AracSarjTablosu() {
   const [sira, setSira] = useState<Sira>('ad');
   // Odak planı adım 20: ada göre arama ve marka süzgeci (mobilde uzun listeyi kısaltır)
   const [arama, setArama] = useState('');
-  const [marka, setMarka] = useState('tumu');
+  // Odak planı adım 22: marka adreste tutulur (paylaşılabilir bağlantı, ör. /araclar/sarj-tablosu?marka=byd; araç sayfası bu adresle açar)
+  const [params, setParams] = useSearchParams();
+  const markaParam = params.get('marka');
 
   const sayi = (n: number) => n.toLocaleString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
   const sureMetni = (saat: number) => {
@@ -56,6 +59,13 @@ export default function AracSarjTablosu() {
       .map(([slug, n]) => ({ slug, ad: markaAdi(slug), n }))
       .sort((p, q) => p.ad.localeCompare(q.ad, 'tr'));
   }, [satirlar]);
+  const marka = markaParam && markalar.some((b) => b.slug === markaParam) ? markaParam : 'tumu';
+  const setMarka = (deger: string) => {
+    const yeni = new URLSearchParams(params);
+    if (deger === 'tumu') yeni.delete('marka');
+    else yeni.set('marka', deger);
+    setParams(yeni, { replace: true });
+  };
   const gorunen = useMemo(() => {
     const q = normalize(arama.trim());
     return satirlar.filter(({ a, ad }) => (marka === 'tumu' || a.marka === marka) && (!q || normalize(ad).includes(q)));
