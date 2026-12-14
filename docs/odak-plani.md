@@ -144,9 +144,12 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 19. Ürünler (`/urunler`) sayfasında da "Güneşle şarj uyumlu" sekmesinden güneş sayfasındaki "Hangi ünite ne ister?" tablosuna bağlantı (`/gunes-enerjisi#gunes-uniteler`).
 - [x] 20. Evde şarj tablosunda (`/araclar/sarj-tablosu`) ada göre arama kutusu ve marka süzgeci (34+ araçta mobilde uzun liste).
 - [x] 21. Ana sayfadaki "Güneş enerjisi + şarj" bölümünden hibrit inverterlere (`/gunes-enerjisi#hibrit-inverterler`) kısa bağlantı.
-- [ ] 22. Evde şarj tablosunda marka süzgeci adreste tutulsun (`/araclar/sarj-tablosu?marka=byd`); araç sayfasındaki "Evde şarj tablosu" bağlantısı aracın markasıyla açılsın.
-- [ ] 23. Güneş sayfasında hibrit inverterler için karşılaştırma tablosu (yalnızca mağaza verisinde zaten kaynaklı olan alanlar: güç, faz, MPPT, verim; batarya bağlantısı kaynakta yazıyorsa).
-- [ ] 24. Ürün sayfasından güneş tablosuna giderken ilgili ünitenin satırı vurgulansın (`#gunes-uniteler` yerine `#unite-<slug>` satır kimliği).
+- [x] 22. Evde şarj tablosunda marka süzgeci adreste tutulsun (`/araclar/sarj-tablosu?marka=byd`); araç sayfasındaki "Evde şarj tablosu" bağlantısı aracın markasıyla açılsın.
+- [x] 23. Güneş sayfasında hibrit inverterler için karşılaştırma tablosu (yalnızca mağaza verisinde zaten kaynaklı olan alanlar: güç, faz, MPPT, verim; batarya bağlantısı kaynakta yazıyorsa).
+- [x] 24. Ürün sayfasından güneş tablosuna giderken ilgili ünitenin satırı vurgulansın (`#gunes-uniteler` yerine `#unite-<slug>` satır kimliği).
+- [ ] 25. Araç sayfasındaki "Güneşle şarj uyumlu" ünite kartlarından güneş tablosunda o ünitenin satırına (`/gunes-enerjisi#unite-<slug>`) kısa bağlantı.
+- [ ] 26. İnverter verimi EN/AZ'de dile uygun sayı biçimiyle (ör. EN "98.1–98.2%"); veri alanını sayıya çevir (`verimMin` / `verimMaks`), değerler aynı kalsın.
+- [ ] 27. Evde şarj tablosu: araç sayfasından gelindiğinde o aracın satırı vurgulansın (`?marka=…#arac-<slug>`, adım 24'teki satır vurgusu gibi).
 
 ## Bilgisayara aktarılacak
 (Boş — 10 Aralık notları ILERLEME.md ve SORULAR.md 42–44'e aktarıldı.)
