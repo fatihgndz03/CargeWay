@@ -317,7 +317,7 @@ export default function AracDetaySayfasi() {
             )}
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {gosterilen.map((u) => (
-                <UrunKarti key={u.slug} urun={u} />
+                <UrunKarti key={u.slug} urun={u} gunesBaglantisi />
               ))}
             </div>
             <Link to="/urunler" className="mt-4 inline-flex items-center gap-1.5 text-sm text-green-400 hover:underline">

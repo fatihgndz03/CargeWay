@@ -5,7 +5,11 @@ import { MAGAZA_SATIS_ACIK, type MagazaUrunu } from '../../data/magaza';
 import UrunCizimi from './UrunCizimi';
 import { fiyatIstemeYolu, kisaEtiketler } from './ozellikler';
 
-export default function UrunKarti({ urun }: { urun: MagazaUrunu }) {
+/**
+ * gunesBaglantisi: güneşle şarj uyumlu ünitelerde güneş sayfasındaki tablo satırına
+ * (/gunes-enerjisi#unite-<slug>) kısa bağlantı gösterir (odak planı adım 25; araç sayfası).
+ */
+export default function UrunKarti({ urun, gunesBaglantisi = false }: { urun: MagazaUrunu; gunesBaglantisi?: boolean }) {
   const t = useT();
   const dil = useDil();
   const m = t.magaza;
@@ -34,6 +38,14 @@ export default function UrunKarti({ urun }: { urun: MagazaUrunu }) {
             </li>
           )}
         </ul>
+        {gunesBaglantisi && urun.gunes && urun.kategori === 'wallbox' && (
+          <Link
+            to={`/gunes-enerjisi#unite-${urun.slug}`}
+            className="mt-2 inline-flex items-center gap-1 self-start py-1 text-xs text-amber-200 hover:text-green-400 hover:underline"
+          >
+            <Sun className="h-3 w-3" aria-hidden="true" /> {m.gunesTablodaGor} →
+          </Link>
+        )}
         <p className="mt-4 text-sm font-semibold text-gray-400">
           {satilabilir ? `${urun.fiyat!.tl.toLocaleString('tr-TR')} TL` : m.fiyatYok}
         </p>
