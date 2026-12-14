@@ -8,7 +8,7 @@ import { KURULUM_YOLU } from '../components/InstallCta';
 import { useSeo } from '../lib/seo';
 import { useHashKaydir } from '../lib/useHashKaydir';
 import { useDil, useT } from '../i18n';
-import { bataryaMetni, fazMetni, gucMetni } from '../components/magaza/ozellikler';
+import { bataryaMetni, fazMetni, gucMetni, verimMetni } from '../components/magaza/ozellikler';
 import { MAGAZA_URUNLERI } from '../data/magaza';
 
 /**
@@ -185,7 +185,7 @@ export default function GunesEnerjisiSayfasi() {
                       <td className="px-3 py-3 text-gray-300 min-w-[8rem]">{gucMetni(u, dil) ?? '—'}</td>
                       <td className="px-3 py-3 text-gray-300 whitespace-nowrap">{fazMetni(u, m) ?? '—'}</td>
                       <td className="px-3 py-3 text-gray-300">{u.mppt ?? '—'}</td>
-                      <td className="px-3 py-3 text-gray-300 whitespace-nowrap">{u.verim ?? '—'}</td>
+                      <td className="px-3 py-3 text-gray-300 whitespace-nowrap">{verimMetni(u, dil) ?? '—'}</td>
                       <td className="px-3 py-3 text-gray-300">{u.ip ?? '—'}</td>
                       <td className="px-3 py-3 text-gray-300 min-w-[14rem]">{bataryaMetni(u, dil) ?? '—'}</td>
                     </tr>

@@ -4,7 +4,7 @@ import { ArrowLeft, CarFront, Clock, ExternalLink, Info, PlugZap, Sun } from 'lu
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import UrunCizimi from '../components/magaza/UrunCizimi';
-import { fiyatIstemeYolu, teknikSatirlar } from '../components/magaza/ozellikler';
+import { fiyatIstemeYolu, teknikSatirlar, verimMetni } from '../components/magaza/ozellikler';
 import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
 import { bicim, useDil, useT } from '../i18n';
 import { MAGAZA_SATIS_ACIK, magazaUrunuBul, type MagazaUrunu } from '../data/magaza';
@@ -33,7 +33,8 @@ function urunJsonLd(u: MagazaUrunu, url: string): Record<string, unknown> {
   if (u.ip) ekle('Ingress protection', u.ip);
   if (u.ik) ekle('Impact protection', u.ik);
   if (u.kabloM) ekle('Cable length (m)', u.kabloM);
-  if (u.verim) ekle('Maximum efficiency', u.verim);
+  const verim = verimMetni(u, 'en'); // yapılandırılmış veri İngilizce (diğer alan adları gibi)
+  if (verim) ekle('Maximum efficiency', verim);
   if (u.mppt) ekle('MPPT count', u.mppt);
   if (u.gunes) ekle('Solar surplus charging', 'yes (manufacturer source; extra hardware may be required)');
   return {

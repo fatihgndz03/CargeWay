@@ -66,8 +66,13 @@ export interface MagazaUrunu {
     /** Otomatik 1 ↔ 3 faz geçişi — yalnızca kaynakta yazıyorsa true. */
     fazGecisi?: true;
   };
-  /** İnverter: en yüksek verim (kaynaktaki biçimde, ör. "%98,6") */
-  verim?: string;
+  /**
+   * İnverter: en yüksek verim (%, kaynaktaki değer). Seride modele göre değişiyorsa
+   * verimMin en düşük modelin, verimMaks en yüksek modelin değeri; tek değerse ikisi aynı.
+   * Metin, dile göre ozellikler.ts → verimMetni ile biçimlenir.
+   */
+  verimMin?: number;
+  verimMaks?: number;
   /** İnverter: MPPT sayısı */
   mppt?: number;
   /** İnverter: bağlanabilen bataryalar (kaynaktaki adlarıyla; açıklama içerenler üç dilde) */
@@ -659,7 +664,8 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     model: 'SUN2000-3–10KTL-M1',
     gucKw: [3, 4, 5, 6, 8, 10],
     faz: '3',
-    verim: '%98,2 – %98,6',
+    verimMin: 98.2,
+    verimMaks: 98.6,
     mppt: 2,
     batarya: 'Huawei LUNA2000-5/10/15-S0, LUNA2000-7/14/21-S1',
     ip: 'IP65',
@@ -685,7 +691,8 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     model: 'Symo GEN24 10.0 Plus',
     gucKw: [10],
     faz: '3',
-    verim: '%98,2',
+    verimMin: 98.2,
+    verimMaks: 98.2,
     mppt: 2,
     batarya: 'Fronius Reserva / Reserva Pro, BYD Battery-Box HVS/HVM, HVS+/HVM+, LG FLEX',
     ip: 'IP66',
@@ -711,7 +718,8 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     model: 'Sunny Tripower Smart Energy',
     gucKw: [5, 6, 8, 10],
     faz: '3',
-    verim: '%98,1 – %98,2',
+    verimMin: 98.1,
+    verimMaks: 98.2,
     mppt: 2,
     batarya: {
       tr: 'SMA onaylı yüksek voltaj Li-ion bataryalar (tek batarya)',
@@ -746,7 +754,8 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     model: 'ET PLUS+ (16A)',
     gucKw: [5, 6.5, 8, 10],
     faz: '3',
-    verim: '%98,0 – %98,2',
+    verimMin: 98.0,
+    verimMaks: 98.2,
     mppt: 2,
     batarya: {
       tr: 'Li-ion, 180–600 V (GoodWe batarya listesi)',

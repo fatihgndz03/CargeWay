@@ -5,11 +5,29 @@ import type { MagazaUrunu } from '../../data/magaza';
 
 type M = Mesajlar['magaza'];
 
-const sayi = (n: number, dil: Dil) => n.toLocaleString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
+const sayi = (n: number, dil: Dil, ondalik?: number) =>
+  n.toLocaleString(
+    dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR',
+    ondalik === undefined ? undefined : { minimumFractionDigits: ondalik, maximumFractionDigits: ondalik },
+  );
 
 export function gucMetni(u: MagazaUrunu, dil: Dil): string | undefined {
   if (!u.gucKw?.length) return undefined;
   return `${u.gucKw.map((k) => sayi(k, dil)).join(' / ')} kW`;
+}
+
+/**
+ * İnverter verimi dile göre (odak planı adım 26): TR "%98,2 – %98,6", EN "98.2–98.6%", AZ "98,2–98,6%".
+ * Değerler kaynaktakiyle aynı; yalnızca sayı biçimi dile uyar.
+ */
+export function verimMetni(u: MagazaUrunu, dil: Dil): string | undefined {
+  if (u.verimMaks === undefined) return undefined;
+  const min = u.verimMin ?? u.verimMaks;
+  // Kaynaktaki gibi tek ondalık ("98,0" → "98" olmasın)
+  const s = (n: number) => sayi(n, dil, 1);
+  const yuzde = (n: number) => (dil === 'tr' ? `%${s(n)}` : `${s(n)}%`);
+  if (min === u.verimMaks) return yuzde(min);
+  return dil === 'tr' ? `${yuzde(min)} – ${yuzde(u.verimMaks)}` : `${s(min)}–${yuzde(u.verimMaks)}`;
 }
 
 /** İnverterin uyumlu batarya metni (kaynaktaki adlar; açıklamalı olanlar dile göre) */
@@ -64,7 +82,7 @@ export function teknikSatirlar(u: MagazaUrunu, m: M, dil: Dil): [string, string]
     .join(', ');
   const satirlar: [string, string | undefined][] = [
     [u.kategori === 'inverter' ? a.gucInverter : a.guc, gucMetni(u, dil)],
-    [a.verim, u.verim],
+    [a.verim, verimMetni(u, dil)],
     [a.mppt, u.mppt ? String(u.mppt) : undefined],
     [a.batarya, bataryaMetni(u, dil)],
     [a.akim, u.akim],
