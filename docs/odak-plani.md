@@ -126,7 +126,7 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 3. Ana sayfa: "Araçlar" ve "Güneş enerjisi + şarj" bölümleri (mevcut ürün odaklı hero korunur).
 - [x] 4. Kaynağı bulunamayan modelleri yeniden dene (Fiat 600e teknik sayfa, Dacia Spring, Cupra Tavascan, Peugeot E-3008, VW ID.4/ID.7); yeni Türkiye lansmanlarını tara.
 - [x] 5. Fronius Wattpilot (AB veri sayfası) ve SolarEdge Home EV Charger (3 faz AB) — resmi veri sayfası açılırsa mağazaya.
-- [ ] 6. (Bekliyor: firmanın yazılı izni, SORULAR 44) Güneş sayfasına kurulum ekibinin GES referans fotoğrafları (kurulum sayfasındakiyle aynı izin durumunda; yazılı izin gelince).
+- [x] 6. (14 Aralık 2026: site sahibi katalog fotoğraflarının kullanılmasını istedi → güneş sayfasında 'GES projeleri' galerisi; önceki not: firmanın yazılı izni, SORULAR 44) Güneş sayfasına kurulum ekibinin GES referans fotoğrafları (kurulum sayfasındakiyle aynı izin durumunda; yazılı izin gelince).
 - [x] 7. Araç ↔ ünite karşılaştırma tablosu (deneme sayfasız; `/araclar` altında).
 - [x] 8. Ürün (şarj ünitesi) sayfasında da yaklaşık şarj süresi: "bu üniteyle uygun araçların süreleri" (adım 2'deki aynı hesap).
 - [x] 9. `/araclar` kartlarında AC sınıfı rozeti ve araç sayfasından "aynı AC sınıfındaki araçlar" bağlantısı.
@@ -152,6 +152,7 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 27. Evde şarj tablosu: araç sayfasından gelindiğinde o aracın satırı vurgulansın (`?marka=…#arac-<slug>`, adım 24'teki satır vurgusu gibi).
 - [ ] 28. Ürün (şarj ünitesi) sayfasındaki "bu üniteyle uygun araçların süreleri" tablosunda araç adından evde şarj tablosundaki satırına değil araç sayfasına gidiliyor mu kontrol; tabloya "Tüm araçları evde şarj tablosunda gör" bağlantısı (`/araclar/sarj-tablosu`).
 - [ ] 29. Evde şarj tablosunda vurgulanan satır varken marka değiştirilirse adresteki `#arac-…` kalksın (şimdiki davranışı doğrula; satır süzgeçte yoksa vurgu sessizce kaybolur).
+- [ ] 31. **Araç ve ürün fotoğrafları (site sahibinin kararı, 14 Aralık 2026):** temsili görsel / çizim yerine üreticinin basın sitesinden gerçek fotoğraflar, her araç / ürün için 2–5 adet, kaynakla (`src/data/fotograflar.ts` → `FOTO_KAYNAKLARI`; altyapı hazır). Bekliyor: basın sitelerinin bu ortamda erişime açılması (SORULAR 53). Açılınca araçlardan başla, sonra şarj üniteleri ve inverterler.
 - [ ] 30. Ana sayfa "Araçlar" bölümüne "Evde şarj tablosu" kısa bağlantısı (SORULAR 46/1 yanıtı gelmediyse yalnızca bölüm içi küçük bağlantı; menü değişmez).
 
 ## Bilgisayara aktarılacak
