@@ -147,9 +147,12 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 22. Evde şarj tablosunda marka süzgeci adreste tutulsun (`/araclar/sarj-tablosu?marka=byd`); araç sayfasındaki "Evde şarj tablosu" bağlantısı aracın markasıyla açılsın.
 - [x] 23. Güneş sayfasında hibrit inverterler için karşılaştırma tablosu (yalnızca mağaza verisinde zaten kaynaklı olan alanlar: güç, faz, MPPT, verim; batarya bağlantısı kaynakta yazıyorsa).
 - [x] 24. Ürün sayfasından güneş tablosuna giderken ilgili ünitenin satırı vurgulansın (`#gunes-uniteler` yerine `#unite-<slug>` satır kimliği).
-- [ ] 25. Araç sayfasındaki "Güneşle şarj uyumlu" ünite kartlarından güneş tablosunda o ünitenin satırına (`/gunes-enerjisi#unite-<slug>`) kısa bağlantı.
-- [ ] 26. İnverter verimi EN/AZ'de dile uygun sayı biçimiyle (ör. EN "98.1–98.2%"); veri alanını sayıya çevir (`verimMin` / `verimMaks`), değerler aynı kalsın.
-- [ ] 27. Evde şarj tablosu: araç sayfasından gelindiğinde o aracın satırı vurgulansın (`?marka=…#arac-<slug>`, adım 24'teki satır vurgusu gibi).
+- [x] 25. Araç sayfasındaki "Güneşle şarj uyumlu" ünite kartlarından güneş tablosunda o ünitenin satırına (`/gunes-enerjisi#unite-<slug>`) kısa bağlantı.
+- [x] 26. İnverter verimi EN/AZ'de dile uygun sayı biçimiyle (ör. EN "98.1–98.2%"); veri alanını sayıya çevir (`verimMin` / `verimMaks`), değerler aynı kalsın.
+- [x] 27. Evde şarj tablosu: araç sayfasından gelindiğinde o aracın satırı vurgulansın (`?marka=…#arac-<slug>`, adım 24'teki satır vurgusu gibi).
+- [ ] 28. Ürün (şarj ünitesi) sayfasındaki "bu üniteyle uygun araçların süreleri" tablosunda araç adından evde şarj tablosundaki satırına değil araç sayfasına gidiliyor mu kontrol; tabloya "Tüm araçları evde şarj tablosunda gör" bağlantısı (`/araclar/sarj-tablosu`).
+- [ ] 29. Evde şarj tablosunda vurgulanan satır varken marka değiştirilirse adresteki `#arac-…` kalksın (şimdiki davranışı doğrula; satır süzgeçte yoksa vurgu sessizce kaybolur).
+- [ ] 30. Ana sayfa "Araçlar" bölümüne "Evde şarj tablosu" kısa bağlantısı (SORULAR 46/1 yanıtı gelmediyse yalnızca bölüm içi küçük bağlantı; menü değişmez).
 
 ## Bilgisayara aktarılacak
 (Boş — 10 Aralık notları ILERLEME.md ve SORULAR.md 42–44'e aktarıldı.)
