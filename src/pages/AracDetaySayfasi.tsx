@@ -252,12 +252,13 @@ export default function AracDetaySayfasi() {
                 {arac.bataryaTuru === 'brut' && <li>{d.sureBrut}</li>}
                 {(arac.acKw?.length ?? 0) > 1 && <li>{bicim(d.surePaket, { kw: `${arac.acKw!.map(sayi).join(' / ')} kW` })}</li>}
               </ul>
-              {/* Odak planı adım 22: tablo aracın markasıyla süzülü açılır; tüm araçlar ayrı bağlantı */}
+              {/* Odak planı adım 22: tablo aracın markasıyla süzülü açılır; tüm araçlar ayrı bağlantı.
+                  Adım 27: iki bağlantıda da tablo bu aracın satırına iner ve satırı vurgular (#arac-<slug>). */}
               <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                <Link to={`/araclar/sarj-tablosu?marka=${arac.marka}`} className="text-green-400 hover:underline">
+                <Link to={`/araclar/sarj-tablosu?marka=${arac.marka}#arac-${arac.slug}`} className="text-green-400 hover:underline">
                   {bicim(t.sarjTablosu.tabloyaGitMarka, { m: markaAdi(arac.marka) })} →
                 </Link>
-                <Link to="/araclar/sarj-tablosu" className="text-gray-400 hover:text-green-400 hover:underline">
+                <Link to={`/araclar/sarj-tablosu#arac-${arac.slug}`} className="text-gray-400 hover:text-green-400 hover:underline">
                   {t.sarjTablosu.tabloyaGitTumu}
                 </Link>
               </p>

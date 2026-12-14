@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Clock, Info, Search, X } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Link } from '../components/DilLink';
 import { useSeo } from '../lib/seo';
+import { useHashKaydir } from '../lib/useHashKaydir';
 import { bicim, useDil, useT } from '../i18n';
 import { ARAC_DETAYLARI, aracAdi, markaAdi } from '../data/aracDetaylari';
 import { MAGAZA_URUNLERI } from '../data/magaza';
@@ -26,6 +27,10 @@ export default function AracSarjTablosu() {
   const d = t.aracDetay;
   useSeo(s.seoBaslik, s.seoAciklama);
   const [sira, setSira] = useState<Sira>('ad');
+  // Odak planı adım 27: araç sayfasından #arac-<slug> ile gelindiğinde o aracın satırı vurgulanır ve ekranın üçte birine kayar
+  const { hash } = useLocation();
+  const secili = decodeURIComponent(hash.slice(1));
+  useHashKaydir();
   // Odak planı adım 20: ada göre arama ve marka süzgeci (mobilde uzun listeyi kısaltır)
   const [arama, setArama] = useState('');
   // Odak planı adım 22: marka adreste tutulur (paylaşılabilir bağlantı, ör. /araclar/sarj-tablosu?marka=byd; araç sayfası bu adresle açar)
@@ -186,8 +191,18 @@ export default function AracSarjTablosu() {
               </thead>
               <tbody className="divide-y divide-gray-800">
                 {gorunen.map(({ a, ad, ac, sureler, yeterli, uniteSayisi }) => (
-                  <tr key={a.slug}>
-                    <th scope="row" className="sticky left-0 z-10 bg-gray-950 px-4 py-3 text-left font-semibold text-white min-w-[9rem]">
+                  <tr
+                    key={a.slug}
+                    id={`arac-${a.slug}`}
+                    className={secili === `arac-${a.slug}` ? 'scroll-mt-[35vh] bg-green-950' : 'scroll-mt-[35vh]'}
+                    aria-current={secili === `arac-${a.slug}` ? 'true' : undefined}
+                  >
+                    <th
+                      scope="row"
+                      className={`sticky left-0 z-10 px-4 py-3 text-left font-semibold text-white min-w-[9rem] ${
+                        secili === `arac-${a.slug}` ? 'bg-green-950 shadow-[inset_3px_0_0_#22c55e]' : 'bg-gray-950'
+                      }`}
+                    >
                       <Link to={`/araclar/${a.slug}`} className="hover:text-green-400">
                         {ad}
                       </Link>
