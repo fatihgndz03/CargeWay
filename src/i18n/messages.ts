@@ -143,7 +143,7 @@ const tr = {
   araclarSayfa: {
     temsili: 'Temsili görsel',
     temsiliNot:
-      'Görseller CargeWay\'in markasız 3D modelinden alınmıştır; aracın gerçek görünümünü göstermez. Teknik değerler yalnızca üreticinin kendi kaynağındandır; kaynakta olmayan alan boş bırakılır.',
+      'Fotoğraflar üreticinin resmi Türkiye broşürlerinden alınmıştır; fotoğrafı olmayan araçlarda CargeWay\'in markasız 3D modelinden temsili görsel kullanılır. Teknik değerler yalnızca üreticinin kendi kaynağındandır; kaynakta olmayan alan boş bırakılır.',
     batarya: 'Batarya',
     brut: 'brüt',
     net: 'net',
@@ -693,7 +693,7 @@ const en: Mesajlar = {
   araclarSayfa: {
     temsili: 'Representative image',
     temsiliNot:
-      "Images come from CargeWay's unbranded 3D model and do not show the car's actual appearance. Specifications are taken only from the manufacturer's own source; fields the source does not cover are left blank.",
+      "Photos are taken from the manufacturer's official Turkish brochures; cars without photos show a representative image from CargeWay's unbranded 3D model. Specifications are taken only from the manufacturer's own source; fields the source does not cover are left blank.",
     batarya: 'Battery',
     brut: 'gross',
     net: 'net',
@@ -1239,7 +1239,7 @@ const az: Mesajlar = {
   araclarSayfa: {
     temsili: 'Şərti təsvir',
     temsiliNot:
-      'Təsvirlər CargeWay-in markasız 3D modelindən götürülüb; avtomobilin real görünüşünü göstərmir. Texniki dəyərlər yalnız istehsalçının öz mənbəyindəndir; mənbədə olmayan sahə boş saxlanılır.',
+      'Fotolar istehsalçının rəsmi Türkiyə broşürlərindən götürülüb; fotosu olmayan avtomobillərdə CargeWay-in markasız 3D modelindən təsviri şəkil istifadə olunur. Texniki dəyərlər yalnız istehsalçının öz mənbəyindəndir; mənbədə olmayan sahə boş saxlanılır.',
     batarya: 'Batareya',
     brut: 'brüt',
     net: 'net',

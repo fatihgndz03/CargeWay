@@ -21,7 +21,55 @@ export interface FotoKaynagi {
 }
 
 /** Anahtar: `araclar/<slug>` veya `urunler/<slug>` */
-export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {};
+export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
+  // 14 Aralık 2026: fotoğraflar, sitede kaynak olarak gösterilen üreticinin resmi Türkiye broşürlerinden / kataloglarından
+  // (PDF içindeki görseller) alındı; seçim ve küçültme dışında değişiklik yok.
+  'araclar/togg-t10f': {
+    ad: 'Togg T10F kataloğu (PDF)',
+    url: 'https://trumore-cdn.togg.cloud/ToggT10FKatalog.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/togg-t10x-v2': {
+    ad: 'Togg T10X kataloğu (PDF)',
+    url: 'https://trumore-cdn.togg.cloud/ToggT10XKatalog.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/togg-t10x-4more': {
+    ad: 'Togg T10X kataloğu (PDF)',
+    url: 'https://trumore-cdn.togg.cloud/ToggT10XKatalog.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/hyundai-inster': {
+    ad: 'Hyundai Türkiye — INSTER broşürü (PDF)',
+    url: 'https://www.hyundai.com/content/dam/hyundai/tr/tr/data/marketing/brochure/product/inster/inster-brosur.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/hyundai-ioniq-5': {
+    ad: 'Hyundai Türkiye — IONIQ 5 dijital broşür (PDF)',
+    url: 'https://dmassets.hyundai.com/is/content/hyundaiautoever/ioniq5-digital-brosur',
+    erisim: '2026-12-14',
+  },
+  'araclar/hyundai-ioniq-6': {
+    ad: 'Hyundai Türkiye — IONIQ 6 dijital broşür (PDF)',
+    url: 'https://dmassets.hyundai.com/is/content/hyundaiautoever/ioniq-6-digital-brosurpdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/peugeot-e-3008': {
+    ad: 'Peugeot Türkiye — 3008 teknik broşür, Ekim 2025 (PDF)',
+    url: 'https://www.peugeot.com.tr/content/dam/peugeot/turkey/b2c/brosurler/2025/Ekim_3008_Teknik_Brosur.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/peugeot-e-2008': {
+    ad: 'Peugeot Türkiye — E-2008 teknik broşür (PDF)',
+    url: 'https://www.peugeot.com.tr/content/dam/peugeot/turkey/b2c/brosurler/2025/ocak/0009_E_2008_Teknik_Brosur.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/renault-scenic-e-tech': {
+    ad: 'Renault Türkiye — Scenic E-Tech teknik broşür (PDF)',
+    url: 'https://cdn.group.renault.com/ren/tr/brochures/scenic-hcb-ph1/SCENIC-HCB-PH1-TEKNIK-BROSUR-22042026.pdf.asset.pdf/edfe067b52.pdf',
+    erisim: '2026-12-14',
+  },
+};
 
 const DOSYALAR = import.meta.glob('../assets/fotograflar/*/*/*.{webp,jpg,jpeg,png}', {
   eager: true,
