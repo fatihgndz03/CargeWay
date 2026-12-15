@@ -18,6 +18,11 @@ export interface FotoKaynagi {
   url: string;
   /** Erişim tarihi (YYYY-AA-GG) */
   erisim: string;
+  /**
+   * Fotoğraflar başka bir klasördeyse (aynı modelin sürümleri aynı fotoğrafları paylaşır), o klasörün anahtarı,
+   * ör. `araclar/ford-explorer`. Yoksa anahtarın kendi klasörü kullanılır.
+   */
+  klasor?: string;
 }
 
 /** Anahtar: `araclar/<slug>` veya `urunler/<slug>` */
@@ -79,7 +84,24 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://cdn.group.renault.com/ren/tr/brochures/scenic-hcb-ph1/SCENIC-HCB-PH1-TEKNIK-BROSUR-22042026.pdf.asset.pdf/edfe067b52.pdf',
     erisim: '2026-12-14',
   },
+  // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
+  // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
+  ...fordSurumleri('ford-explorer', ['125', '140', '250'], {
+    ad: 'Ford Türkiye — Explorer broşürü, Temmuz 2026 (PDF)',
+    url: 'https://cdnepws.azureedge.net/getmedia/288d0025-f08d-483e-8e06-0cec68813575/Explorer-Brs-Temmuz-2026.pdf.aspx',
+    erisim: '2026-12-15',
+  }),
+  ...fordSurumleri('ford-capri', ['125', '140', '250'], {
+    ad: 'Ford Türkiye — Capri broşürü, Ağustos 2026 (PDF)',
+    url: 'https://cdnepws.azureedge.net/getmedia/e065dbd7-f6ea-4c58-80ac-8e1434214545/Capri-Brs-Agustos-2026.pdf.aspx',
+    erisim: '2026-12-15',
+  }),
 };
+
+/** `araclar/<klasör>-<sürüm>` anahtarlarının hepsini aynı klasöre ve kaynağa bağlar. */
+function fordSurumleri(klasor: string, surumler: string[], kaynak: FotoKaynagi): Record<string, FotoKaynagi> {
+  return Object.fromEntries(surumler.map((s) => [`araclar/${klasor}-${s}`, { ...kaynak, klasor: `araclar/${klasor}` }]));
+}
 
 const DOSYALAR = import.meta.glob('../assets/fotograflar/*/*/*.{webp,jpg,jpeg,png}', {
   eager: true,
@@ -117,7 +139,7 @@ const KLASORLER = (() => {
 export function fotograflar(tur: Tur, slug: string, baslik: string): Foto[] {
   const anahtar = `${tur}/${slug}`;
   const kaynak = FOTO_KAYNAKLARI[anahtar];
-  const liste = KLASORLER.get(anahtar);
+  const liste = KLASORLER.get(kaynak?.klasor ?? anahtar);
   if (!kaynak || !liste) return [];
   return liste
     .filter((x) => x.buyuk || x.kucuk)

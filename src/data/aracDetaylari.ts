@@ -136,6 +136,60 @@ export const DETAY_METINLERI: Record<Dil, Record<'bilgiAciklama' | 'uc3dAciklama
   },
 };
 
+/**
+ * 15 Aralık 2026: Ford Explorer ve Capri (elektrikli). Kaynak: Ford Türkiye model sayfasındaki "Teknik Föy" / "Teknik
+ * Broşür" PDF'i (Ağustos 2026), "Teknik Özellikler" tablosu sayfa görüntüsü olarak okundu. Föyde motor gücüne göre
+ * sütunlar var (125 / 140 / 250 kW); batarya ve DC gücü sütuna göre değiştiği için her güç ayrı sayfa.
+ * Föyde AC gücü (yalnızca %0–100 süresi), çekiş, motor sayısı ve soket türü yok → boş.
+ */
+type FordModel = 'Explorer' | 'Capri';
+const FORD_FOY: Record<FordModel, { url: string; sayfa: string; sutunlar: Record<string, string> }> = {
+  Explorer: {
+    url: 'https://cdnepws.azureedge.net/getmedia/4ac5a6df-b3fe-4f9b-9a94-9a6f4664cada/explorer-teknikfoy-agustos-2026.pdf.aspx',
+    sayfa: 'https://www.ford.com.tr/ford-store-araclar/elektrikli-explorer',
+    sutunlar: { '125': '"EXPLORER PREMIUM 125 kW"', '140': '"EXPLORER SELECT 140 kW" ve "EXPLORER PREMIUM 140 kW"', '250': '"EXPLORER PREMIUM 250 kW"' },
+  },
+  Capri: {
+    url: 'https://cdnepws.azureedge.net/getmedia/ad3eef45-1546-4e27-876a-a8fcec18394a/capri-teknikfoy-agustos-2026_1.pdf.aspx',
+    sayfa: 'https://www.ford.com.tr/ford-store-araclar/elektrikli-capri',
+    sutunlar: { '125': '"CAPRI PREMIUM 125 kW"', '140': '"CAPRI PREMIUM 140 kW"', '250': '"CAPRI PREMIUM 250 kW"' },
+  },
+};
+
+function fordSurumu(model: FordModel, guc: '125' | '140' | '250', bataryaKwh: number, dcKw: number, acSure: string): AracDetayi {
+  const foy = FORD_FOY[model];
+  const sutun = foy.sutunlar[guc];
+  const sutunEn = sutun.replace(' ve ', ' and ');
+  const sutunAz = sutun.replace(' ve ', ' və ');
+  const acSureEn = acSure.replace('saat', 'h').replace('dakika', 'min');
+  const acSureAz = acSure.replace('dakika', 'dəqiqə');
+  return {
+    marka: 'ford',
+    model: `${model} ${guc} kW`,
+    slug: `ford-${model.toLowerCase()}-${guc}`,
+    bataryaKwh,
+    bataryaTuru: 'net',
+    dcKw,
+    kaynaklar: [
+      {
+        ad: `Ford Türkiye — ${model} teknik föy, Ağustos 2026 (PDF)`,
+        url: foy.url,
+        tarih: '2026-08',
+        erisim: '2026-12-15',
+        alanlar: ['bataryaKwh', 'dcKw'],
+      },
+      { ad: `Ford Türkiye — elektrikli ${model} model sayfası`, url: foy.sayfa, erisim: '2026-12-15', alanlar: [] },
+    ],
+    notlar: [
+      {
+        tr: `Değerler teknik föyün "Teknik Özellikler" tablosundaki ${sutun} sütunundan: "Net Batarya Kapasitesi, kWh ${bataryaKwh}", "Maksimum DC şarj kapasitesi, kW ${dcKw}". Föyde aracın AC şarj gücü yazmıyor (yalnızca "%0'dan %100'e dolum süresi ${acSure}"); bu yüzden AC gücü, ev şarj süresi ve AC'ye göre ünite önerisi boş. Çekiş, motor sayısı ve soket türü de föyde yok. Föy, model sayfasındaki bağlantıdan açıldı.`,
+        en: `Values are from the ${sutunEn} column of the sheet's "Technical specifications" table: "Net battery capacity, kWh ${bataryaKwh}", "Maximum DC charging capacity, kW ${dcKw}". The sheet does not state the car's AC charging power (only "0–100% charging time ${acSureEn}"), so AC power, home charging time and AC-based charger suggestions are blank. Drive layout, motor count and connector type are not in the sheet either. The sheet was opened from the link on the model page.`,
+        az: `Dəyərlər texniki vərəqin "Texniki xüsusiyyətlər" cədvəlindəki ${sutunAz} sütunundandır: "Xalis batareya tutumu, kWh ${bataryaKwh}", "Maksimum DC şarj tutumu, kW ${dcKw}". Vərəqdə avtomobilin AC şarj gücü yazılmayıb (yalnız "%0-dan %100-ə dolma müddəti ${acSureAz}"); buna görə AC gücü, evdə şarj müddəti və AC-yə görə cihaz təklifi boşdur. Çəkiş, mühərrik sayı və soket növü də vərəqdə yoxdur. Vərəq model səhifəsindəki keçiddən açıldı.`,
+      },
+    ],
+  };
+}
+
 export const ARAC_DETAYLARI: AracDetayi[] = [
   {
     marka: "togg",
@@ -1038,6 +1092,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
       },
     ],
   },
+  fordSurumu('Explorer', '125', 52, 145, '4 saat 43 dakika'),
+  fordSurumu('Explorer', '140', 58, 105, '5 saat 27 dakika'),
+  fordSurumu('Explorer', '250', 79, 185, '7 saat 11 dakika'),
+  fordSurumu('Capri', '125', 52, 145, '4 saat 43 dakika'),
+  fordSurumu('Capri', '140', 58, 105, '5 saat 27 dakika'),
+  fordSurumu('Capri', '250', 79, 185, '7 saat 11 dakika'),
 ];
 
 export function aracBul(slug: string | undefined) {

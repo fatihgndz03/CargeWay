@@ -1,10 +1,11 @@
 # tool-results klasöründeki RAW<i>_<p> parçalarını toplar, birleştirir, RGB webp'e çevirir
 import sys,re,base64,glob,os,io
 from PIL import Image, ImageCms
-TR='/root/.claude/projects/-home-claude-cargeway/2136dc84-d796-5d58-9ae5-8461aba9e755/tool-results/'
+# araç çıktılarının kaydedildiği klasörler (oturum kimliği her çalışmada değişir)
+TR_GLOB=os.environ.get('TR_GLOB','/root/.claude/projects/*/*/tool-results/*')
 idx=int(sys.argv[1]); n=int(sys.argv[2]); out=sys.argv[3]; since=float(sys.argv[4]) if len(sys.argv)>4 else 0
 parca={}
-for f in sorted(glob.glob(TR+'*'),key=os.path.getmtime):
+for f in sorted(glob.glob(TR_GLOB),key=os.path.getmtime):
   if os.path.getmtime(f)<since: continue
   t=open(f,errors='ignore').read()
   for p,b in re.findall(r'RAW%d_(\d+):([A-Za-z0-9+/=]+):END'%idx,t): parca[int(p)]=b

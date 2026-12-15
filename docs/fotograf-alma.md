@@ -18,3 +18,15 @@ içindeki görseller sayfadaki JavaScript ile (yalnızca tarayıcının kendi AP
 4. Seçilenleri `src/assets/fotograflar/araclar/<slug>/01.webp` (≤1600 px) + `01-k.webp` (720 px) olarak kaydet;
    `FOTO_KAYNAKLARI`'na kaynak (ad, PDF adresi, erişim tarihi) ekle. Kişi odaklı / logo yakın çekim fotoğraf seçme.
 5. PDF'i kullanıcının bilgisayarına indirmek her seferinde "Kaydet" penceresi açar; gerekmedikçe indirme.
+
+## Ek notlar (15 Aralık 2026)
+- **Teknik föy / tablo okuma:** Tarayıcının PDF görüntüleyicisine tıklanamıyor (gömülü çerçeve). Küçük PDF'ler (≲ 300 KB)
+  doğrudan buluta alınabilir: sayfada `window.__pdf = new Uint8Array(await (await fetch(location.href)).arrayBuffer())`,
+  ardından 90 KB'lık parçalar base64 olarak döndürülür (ör. `'PDF0:'+btoa(...)+':END'`), bulutta birleştirilip
+  `pdftoppm -r 110 -png` ile sayfa görüntüsüne çevrilir ve tablo görsel olarak okunur (Ford Explorer / Capri föyleri böyle okundu).
+- **Araç çıktısı sınırı:** bir `browser_batch` en fazla ~2 × 170 KB'lık `__ham` parçası taşıyabiliyor; fazlası köprüde kesiliyor
+  ("truncated: content too large for the device bridge"). Parçaları ikişer ikişer iste.
+- `ham-birlestir.py` artık tüm oturumların araç çıktısı klasörlerini tarar (`TR_GLOB` ile değiştirilebilir); 4. argüman olarak
+  çalışmanın başladığı zaman damgasını (saniye) vererek eski çıktıları dışarıda bırak.
+- Ford broşürlerindeki görseller JPEG 2000 (JPXDecode) ve ~680–900 px genişliğinde; `TERS=0` ile çevrilir.
+- Aynı modelin sürüm sayfaları aynı fotoğrafları paylaşabilir: `FOTO_KAYNAKLARI` girdisine `klasor: 'araclar/<klasör>'`.

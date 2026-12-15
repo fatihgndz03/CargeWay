@@ -20,9 +20,12 @@ const URUN_YOLLARI = [
   ...readFileSync(new URL('../src/data/magaza.ts', import.meta.url), 'utf8').matchAll(/^\s+slug: '([a-z0-9-]+)',$/gm),
 ].map((m) => `/urunler/${m[1]}`);
 // Araç sayfaları src/data/aracDetaylari.ts içindeki `slug: "..."` satırlarından okunur (üç dilde; 10 Aralık 2026).
+// Ford sürümleri yardımcı işlevle tanımlı: `fordSurumu('Explorer', '125', …)` → /araclar/ford-explorer-125 (15 Aralık 2026).
+const ARAC_KAYNAK = readFileSync(new URL('../src/data/aracDetaylari.ts', import.meta.url), 'utf8');
 const ARAC_YOLLARI = [
-  ...readFileSync(new URL('../src/data/aracDetaylari.ts', import.meta.url), 'utf8').matchAll(/^\s+slug: "([a-z0-9-]+)",$/gm),
-].map((m) => `/araclar/${m[1]}`);
+  ...[...ARAC_KAYNAK.matchAll(/^\s+slug: "([a-z0-9-]+)",$/gm)].map((m) => m[1]),
+  ...[...ARAC_KAYNAK.matchAll(/^\s+fordSurumu\('(\w+)', '(\d+)'/gm)].map((m) => `ford-${m[1].toLowerCase()}-${m[2]}`),
+].map((s) => `/araclar/${s}`);
 const STATIC_PATHS = ['/', '/sarj-haritasi', '/araclar', '/araclar/sarj-tablosu', ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/is-ortagi-ol', '/rehber', ...REHBER_YOLLARI, '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim', '/gizlilik', '/cerezler'];
 // İngilizce ve Azerbaycanca sürümü olan sayfalar
 for (const dil of ['en', 'az']) {

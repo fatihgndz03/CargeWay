@@ -95,6 +95,12 @@ Aynı gün verilen yanıtlar:
   sürüme ait olduğu, batarya ve AC yok. Teknik föy `capri-teknikfoy-agustos-2026_1.pdf` (cdnepws.azureedge.net) bu ortamdan
   açılamadı (ağ izni yok, otomatik çalışmada adres onayı verilemiyor) → eklenmedi; kullanıcıdan PDF istendi (SORULAR 49).
 
+### 2026-12-15 (zamanlanmış çalışma) — sabit iş: Ford Explorer + Capri; adım 28, 29 (PR #4)
+- Ford Türkiye teknik föyleri (Explorer ve Capri, Ağustos 2026) yerleşik tarayıcıdan indirilip sayfa görüntüsü olarak okundu.
+  Föyde sütunlar motor gücüne göre: 125 kW (52 kWh net, DC 145), 140 kW (58 kWh net, DC 105; Explorer'da Select ve Premium),
+  250 kW (79 kWh net, DC 185). Her güç ayrı sayfa (`ford-explorer-125` … `ford-capri-250`; `fordSurumu` yardımcısı).
+  AC gücü föyde yok (yalnızca %0–100 süresi) → boş; çekiş, motor sayısı, soket de yok. Fotoğraflar broşür PDF'lerinden (4'er).
+
 ### 2026-12-13 (zamanlanmış çalışma) — adım 19, 20, 21 (PR #4)
 - Adım 19 (`91ff011`): `/urunler` "Güneşle şarj uyumlu" sekmesinde açıklamanın yanında "Hangi ünite ne ister? →"
   (`/gunes-enerjisi#gunes-uniteler`); "Hibrit inverter" sekmesinde "Hibrit inverterler →" (`#hibrit-inverterler`).
@@ -115,7 +121,7 @@ Aynı gün verilen yanıtlar:
    iX1 ayrıca doğrudan doğrulandı). Yayından önce kaynak bağlantılarına bir kez göz atılmalı.
 
 ## Kaynağı bulunamayanlar (resmi Türkiye kaynağı yok ya da açılamadı)
-Fiat 600e, Dacia Spring, Cupra Tavascan, VW ID.4 / ID.7, Ford Explorer EV (sütun eşleşmesi), Kia EV4 (11 Aralık'ta yeniden denendi),
+Fiat 600e, Dacia Spring, Cupra Tavascan, VW ID.4 / ID.7, Kia EV4 (11 Aralık'ta yeniden denendi),
 MG4 / MG ZS EV (broşürler tarihsiz, modeller MG Türkiye listesinde yok), MG S5, Smart #1 / #3, Zeekr, Leapmotor, Omoda E5 /
 Jaecoo EV, Xpeng G6, Fiat 600e (teknik sayfa açılamadı), Dacia Spring (tablo JS ile yükleniyor), Cupra Born (katalog 2024,
 model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj gücü yok), Mercedes EQA, VW, Audi, Toyota, Honda.
@@ -124,8 +130,8 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 "Her geliştirmede 1–2 model ekle; ilerleyen zamanda tüm modeller sitemizde olsun."
 - Her çalışmada **1–2 yeni elektrikli model** ekle (Türkiye'de satılan, sitede olmayan; veri yalnızca resmi TR kaynaktan, veri kuralları aynen) ve fotoğraflarını resmi TR PDF'ten al (`docs/fotograf-alma.md`).
 - Yeni model yoksa ya da kaynak bulunamazsa, **fotoğrafı olmayan 1–2 mevcut araca** resmi TR broşür PDF'inden fotoğraf ekle.
-- Fotoğrafı olan araçlar: Togg T10F, T10X ×2, Hyundai INSTER / IONIQ 5 / IONIQ 6, Peugeot E-3008 / E-2008, Renault Scenic / Renault 5, Kia EV3.
-- Eklenecek model adayları: Kia EV4 / EV5, Renault 4 E-Tech, Toyota bZ4X, Ford Explorer EV, Ford Capri, Fiat 600e, Dacia Spring, Cupra Tavascan, VW ID.4 / ID.7 (+ yeni TR lansmanları).
+- Fotoğrafı olan araçlar: Togg T10F, T10X ×2, Hyundai INSTER / IONIQ 5 / IONIQ 6, Peugeot E-3008 / E-2008, Renault Scenic / Renault 5, Kia EV3, Ford Explorer ×3, Ford Capri ×3 (15 Aralık).
+- Eklenecek model adayları: Kia EV4 / EV5, Renault 4 E-Tech, Toyota bZ4X, Fiat 600e, Dacia Spring, Cupra Tavascan, VW ID.4 / ID.7 (+ yeni TR lansmanları).
 
 ## Sıradaki adımlar (zamanlanmış görev bu listeden sırayla 2–3 adım yapar)
 - [x] 1. `/araclar` listesinde filtre: AC gücüne göre (7,4 / 11 / 22 kW) ve "yalnızca kaynaklı modeller"; kartta DC'ye göre sıralama.
@@ -140,12 +146,12 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 10. Sitemap / SEO: `/araclar?ac=…` filtre adresleri canonical'da `/araclar`'a dönüyor mu kontrol; araç sayfalarına yapılandırılmış veri (Product/Vehicle şeması yalnızca kaynaklı alanlarla).
 
 - [x] 13. Şarj tablosunda "uygun ünite" sütunu çoğu araçta aynı sayı (mağazadaki ünitelerin çoğu 22 kW) → sütunu "güneşle şarj uyumlu ünite sayısı" ya da en uygun 2 ünite adıyla değiştirmeyi düşün.
-- [ ] 11. Ford Explorer EV: teknik föy PDF'ini sayfa görüntüsü olarak açıp sütun eşleşmesini doğrula, sonra ekle. (12 Aralık: PDF bağlantısı bulundu, görüntü alınamadı — kullanıcı PDF'i `veriler/` klasörüne koyarsa okunur; SORULAR 48.)
+- [x] 11. (15 Aralık: föy PDF'i yerleşik tarayıcıdan alınıp sayfa görüntüsüyle okundu → 125 / 140 / 250 kW sayfaları + broşür fotoğrafları.) Ford Explorer EV: teknik föy PDF'ini sayfa görüntüsü olarak açıp sütun eşleşmesini doğrula, sonra ekle. (12 Aralık: PDF bağlantısı bulundu, görüntü alınamadı — kullanıcı PDF'i `veriler/` klasörüne koyarsa okunur; SORULAR 48.)
 - [ ] 12. Kia EV4 / EV5, Renault 4 E-Tech, Toyota bZ4X için Türkiye teknik föyü çıkınca yeniden dene.
 
 - [x] 14. Ürün sayfalarına da yapılandırılmış veri (schema.org Product, yalnızca üretici kaynaklı güç / faz / IP; fiyat ve stok yok → `offers` eklenmez; Google'ın Product zengin sonucu `offers` / `review` istediği için yalnızca temel bilgi olur).
 - [x] 15. Güneş sayfasından "güneşle şarj uyumlu üniteler" kartları ile her ünitenin gerektirdiği ek donanım tek tabloda (sayaç / enerji yöneticisi / inverter markası şartı).
-- [ ] 16. Ford Capri (elektrikli): Ford TR otomobil listesinde var; resmi TR teknik föyünden (batarya, AC, DC) ekle. (12 Aralık akşam: model sayfası yetersiz, föy açılamadı — kullanıcı `capri-teknikfoy-agustos-2026` PDF'ini `veriler/` klasörüne koyarsa okunur; SORULAR 49.)
+- [x] 16. (15 Aralık: föy okundu → 125 / 140 / 250 kW sayfaları + broşür fotoğrafları.) Ford Capri (elektrikli): Ford TR otomobil listesinde var; resmi TR teknik föyünden (batarya, AC, DC) ekle. (12 Aralık akşam: model sayfası yetersiz, föy açılamadı — kullanıcı `capri-teknikfoy-agustos-2026` PDF'ini `veriler/` klasörüne koyarsa okunur; SORULAR 49.)
 - [x] 17. `/gunes-enerjisi` sayfasında adrese gelen `#gunes-uniteler` bağlantısı bölüme kaydırmıyor (yalnızca sayfa içi bağlantı çalışıyor) → araç sayfasındaki gibi hash kaydırma ekle.
 - [x] 18. Araç sayfasında "uygun üniteler" listesinin başına güneşle şarj uyumlu olanları süzme düğmesi (Hepsi / Güneşle uyumlu).
 - [x] 19. Ürünler (`/urunler`) sayfasında da "Güneşle şarj uyumlu" sekmesinden güneş sayfasındaki "Hangi ünite ne ister?" tablosuna bağlantı (`/gunes-enerjisi#gunes-uniteler`).
