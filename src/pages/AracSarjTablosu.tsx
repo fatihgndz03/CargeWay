@@ -65,6 +65,8 @@ export default function AracSarjTablosu() {
       .sort((p, q) => p.ad.localeCompare(q.ad, 'tr'));
   }, [satirlar]);
   const marka = markaParam && markalar.some((b) => b.slug === markaParam) ? markaParam : 'tumu';
+  // Odak planı adım 29 (15 Aralık 2026, doğrulandı): setParams adresi yalnızca ?marka ile değiştirir, #arac-… parçası düşer →
+  // marka değişince vurgu kalkar (seçili araç yeni süzgeçte olsa da olmasa da). Aramada adres değişmez; satır süzülürse vurgu görünmez.
   const setMarka = (deger: string) => {
     const yeni = new URLSearchParams(params);
     if (deger === 'tumu') yeni.delete('marka');

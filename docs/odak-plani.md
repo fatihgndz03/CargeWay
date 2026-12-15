@@ -163,10 +163,13 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 25. Araç sayfasındaki "Güneşle şarj uyumlu" ünite kartlarından güneş tablosunda o ünitenin satırına (`/gunes-enerjisi#unite-<slug>`) kısa bağlantı.
 - [x] 26. İnverter verimi EN/AZ'de dile uygun sayı biçimiyle (ör. EN "98.1–98.2%"); veri alanını sayıya çevir (`verimMin` / `verimMaks`), değerler aynı kalsın.
 - [x] 27. Evde şarj tablosu: araç sayfasından gelindiğinde o aracın satırı vurgulansın (`?marka=…#arac-<slug>`, adım 24'teki satır vurgusu gibi).
-- [ ] 28. Ürün (şarj ünitesi) sayfasındaki "bu üniteyle uygun araçların süreleri" tablosunda araç adından evde şarj tablosundaki satırına değil araç sayfasına gidiliyor mu kontrol; tabloya "Tüm araçları evde şarj tablosunda gör" bağlantısı (`/araclar/sarj-tablosu`).
-- [ ] 29. Evde şarj tablosunda vurgulanan satır varken marka değiştirilirse adresteki `#arac-…` kalksın (şimdiki davranışı doğrula; satır süzgeçte yoksa vurgu sessizce kaybolur).
+- [x] 28. (15 Aralık: araç adı araç sayfasına gidiyordu, tablonun altında tüm araçlar bağlantısı vardı; her satıra "Tabloda" bağlantısı eklendi → `/araclar/sarj-tablosu?marka=…#arac-…`, satır vurgulu.) Ürün (şarj ünitesi) sayfasındaki "bu üniteyle uygun araçların süreleri" tablosunda araç adından evde şarj tablosundaki satırına değil araç sayfasına gidiliyor mu kontrol; tabloya "Tüm araçları evde şarj tablosunda gör" bağlantısı (`/araclar/sarj-tablosu`).
+- [x] 29. (15 Aralık: doğrulandı — marka değişince `#arac-…` düşüyor ve vurgu kalkıyor; Tüm markalar'a dönünce de vurgu yok. Kod değişmedi, açıklama eklendi.) Evde şarj tablosunda vurgulanan satır varken marka değiştirilirse adresteki `#arac-…` kalksın (şimdiki davranışı doğrula; satır süzgeçte yoksa vurgu sessizce kaybolur).
 - [ ] 31. (14 Aralık gece: 9 araç sayfasına resmi TR broşür / katalog PDF'lerinden fotoğraf eklendi — Togg T10F, T10X ×2, Hyundai INSTER / IONIQ 5 / IONIQ 6, Peugeot E-3008 / E-2008, Renault Scenic E-Tech. Kalan: PDF kaynağı olmayan araçlar ve ürünler; Renault Megane broşür bağlantısı HTTP 410 — yeni broşür adresi bulunmalı, SORULAR 54.) **Araç ve ürün fotoğrafları (site sahibinin kararı, 14 Aralık 2026):** temsili görsel / çizim yerine üreticinin basın sitesinden gerçek fotoğraflar, her araç / ürün için 2–5 adet, kaynakla (`src/data/fotograflar.ts` → `FOTO_KAYNAKLARI`; altyapı hazır). Bekliyor: basın sitelerinin bu ortamda erişime açılması (SORULAR 53). Açılınca araçlardan başla, sonra şarj üniteleri ve inverterler.
 - [ ] 30. Ana sayfa "Araçlar" bölümüne "Evde şarj tablosu" kısa bağlantısı (SORULAR 46/1 yanıtı gelmediyse yalnızca bölüm içi küçük bağlantı; menü değişmez).
+
+- [ ] 32. Ford Explorer / Capri: AC şarj gücü föyde yok → evde şarj tablosunda ve ünite önerisinde yoklar. Ford TR broşürü ya da kullanım kılavuzunda "11 kW" gibi açık AC değeri aranacak (broşür metni PDF'ten okunamadı; sayfa görüntüsüyle bakılmalı).
+- [ ] 33. Aynı modelin sürüm sayfaları (Ford Explorer 125 / 140 / 250 kW) arasında araç sayfasında "Diğer sürümler" bağlantıları.
 
 ## Bilgisayara aktarılacak
 (Boş — 10 Aralık notları ILERLEME.md ve SORULAR.md 42–44'e aktarıldı.)
