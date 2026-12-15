@@ -1,6 +1,6 @@
 import { useLocation, useParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
-import { ArrowLeft, CarFront, Clock, ExternalLink, Info, PlugZap, Sun } from 'lucide-react';
+import { ArrowLeft, CarFront, Clock, ExternalLink, Info, PlugZap, Sun, Table2 } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import UrunCizimi from '../components/magaza/UrunCizimi';
@@ -221,6 +221,16 @@ export default function ProductDetailPage() {
                           <Link to={`/araclar/${a.slug}`} className="text-white hover:text-green-400">
                             {aracAdi(a)}
                           </Link>
+                          {/* Odak planı adım 28: aracın evde şarj tablosundaki satırına (yalnızca tabloda olan araçlar: batarya + AC kaynaklı) */}
+                          {a.bataryaKwh !== undefined && (
+                            <Link
+                              to={`/araclar/sarj-tablosu?marka=${a.marka}#arac-${a.slug}`}
+                              aria-label={bicim(t.sarjTablosu.satiraGitEtiket, { a: aracAdi(a) })}
+                              className="ml-2 inline-flex items-center gap-1 whitespace-nowrap text-xs font-normal text-gray-500 hover:text-green-400"
+                            >
+                              <Table2 className="h-3.5 w-3.5" aria-hidden="true" /> {t.sarjTablosu.satiraGit}
+                            </Link>
+                          )}
                         </th>
                         <td className="px-4 py-3 text-gray-300">
                           {a.bataryaKwh ? `${sayi(a.bataryaKwh)} kWh${a.bataryaTuru ? ` (${t.araclarSayfa[a.bataryaTuru]})` : ''}` : '—'}
