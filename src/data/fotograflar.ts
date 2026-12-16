@@ -84,6 +84,18 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://cdn.group.renault.com/ren/tr/brochures/scenic-hcb-ph1/SCENIC-HCB-PH1-TEKNIK-BROSUR-22042026.pdf.asset.pdf/edfe067b52.pdf',
     erisim: '2026-12-14',
   },
+  // 16 Aralık 2026: Kia Türkiye model sayfalarındaki "E-Broşür" föy PDF'lerinden. Görseller PDF'te CMYK JPEG; tarayıcıda
+  // RGB'ye çevrildi, yalnızca otomatik kontrast uygulandı. Kişi olan fotoğraf seçilmedi.
+  'araclar/kia-ev2': {
+    ad: 'Kia Türkiye — EV2 föyü (PDF)',
+    url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/KIA_26273_EV2_Foy_07.pdf',
+    erisim: '2026-12-16',
+  },
+  'araclar/kia-niro-ev': {
+    ad: 'Kia Türkiye — Niro EV föyü, Mayıs (PDF)',
+    url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/02-2026/KIA_26182_NiroEVFoy_MAYIS_06.pdf',
+    erisim: '2026-12-16',
+  },
   // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
   // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
   ...fordSurumleri('ford-explorer', ['125', '140', '250'], {

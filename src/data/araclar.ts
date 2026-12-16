@@ -58,6 +58,8 @@ export const MODELLER: Model[] = [
   { marka: "kia", ad: "EV6 GT-Line" },
   { marka: "kia", ad: "EV9 Earth" },
   { marka: "kia", ad: "EV3" },
+  { marka: "kia", ad: "EV2" },
+  { marka: "kia", ad: "Niro EV" },
   { marka: "byd", ad: "Atto 3" },
   { marka: "byd", ad: "Seal" },
   { marka: "byd", ad: "Dolphin" },

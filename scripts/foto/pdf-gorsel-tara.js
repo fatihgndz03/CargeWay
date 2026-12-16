@@ -17,6 +17,12 @@ window.__disa = async (i, W = 1600) => { const bm = await window.__bitmap(i); co
   const c = new OffscreenCanvas(Math.round(bm.width * r), Math.round(bm.height * r)); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
   let q = 0.82, bl; do { bl = await c.convertToBlob({ type: 'image/webp', quality: q }); q -= 0.08; } while (bl.size > 175000 && q > 0.3);
   return 'IMG:' + await window.__b64(bl) + ':END'; };
+// CMYK JPEG'ler tarayıcıda negatif çıkar: __disaT renkleri ters çevirip webp döndürür (16 Aralık 2026).
+window.__disaT = async (i, W = 1600) => { const bm = await window.__bitmap(i); const r = Math.min(1, W / bm.width);
+  const c = new OffscreenCanvas(Math.round(bm.width * r), Math.round(bm.height * r)); const g = c.getContext('2d'); g.drawImage(bm, 0, 0, c.width, c.height);
+  if (window.__imgs[i].cs === 'DeviceCMYK') { const d = g.getImageData(0, 0, c.width, c.height); const a = d.data; for (let k = 0; k < a.length; k += 4) { a[k] = 255 - a[k]; a[k + 1] = 255 - a[k + 1]; a[k + 2] = 255 - a[k + 2]; } g.putImageData(d, 0, 0); }
+  let q = 0.82, bl; do { bl = await c.convertToBlob({ type: 'image/webp', quality: q }); q -= 0.08; } while (bl.size > 175000 && q > 0.3);
+  return 'IMG:' + await window.__b64(bl) + ':END'; };
 window.__ham = (i, p = 0, P = 170000) => { const x = window.__imgs[i]; const u = window.__pdf.subarray(x.start + p * P, Math.min(x.end, x.start + (p + 1) * P)); let s = ''; for (let k = 0; k < u.length; k += 32768) s += String.fromCharCode.apply(null, u.subarray(k, k + 32768)); const r = 'RAW' + i + '_' + p + ':' + btoa(s) + ':END'; return r + ' '.repeat(Math.max(0, 110000 - r.length)); };
 window.__parca = (i) => Math.ceil((window.__imgs[i].end - window.__imgs[i].start) / 170000);
 window.__aday = window.__imgs.map((x, i) => [x, i]).filter(([x]) => x.f === 'DCTDecode' && x.w >= 900 && x.cs !== 'DeviceGray').map(([, i]) => i);

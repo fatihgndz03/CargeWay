@@ -30,3 +30,10 @@ içindeki görseller sayfadaki JavaScript ile (yalnızca tarayıcının kendi AP
   çalışmanın başladığı zaman damgasını (saniye) vererek eski çıktıları dışarıda bırak.
 - Ford broşürlerindeki görseller JPEG 2000 (JPXDecode) ve ~680–900 px genişliğinde; `TERS=0` ile çevrilir.
 - Aynı modelin sürüm sayfaları aynı fotoğrafları paylaşabilir: `FOTO_KAYNAKLARI` girdisine `klasor: 'araclar/<klasör>'`.
+
+## Ek not (16 Aralık 2026) — CMYK görseli tarayıcıda çevirme
+Kia föylerindeki CMYK JPEG'ler `createImageBitmap` ile negatif çıkıyor. `__ham` ile parça parça almak yerine tarayıcıda
+renkleri ters çevirip doğrudan webp almak daha hızlı ve yeterli kalitede (`scripts/foto/pdf-gorsel-tara.js` → `window.__disaT`):
+çizimden sonra `getImageData` ile R/G/B = 255 − değer, sonra `convertToBlob`. Bulutta `ImageOps.autocontrast(cutoff=0.3,
+preserve_tone=True)` ile hafif kontrast verilip `01.webp` / `01-k.webp` kaydedildi. Bir `browser_batch` içinde en fazla
+2 tam boy görsel istenmeli.

@@ -101,6 +101,12 @@ Aynı gün verilen yanıtlar:
   250 kW (79 kWh net, DC 185). Her güç ayrı sayfa (`ford-explorer-125` … `ford-capri-250`; `fordSurumu` yardımcısı).
   AC gücü föyde yok (yalnızca %0–100 süresi) → boş; çekiş, motor sayısı, soket de yok. Fotoğraflar broşür PDF'lerinden (4'er).
 
+### 2026-12-16 (zamanlanmış çalışma) — sabit iş: Kia EV2 + Niro EV
+- Kia Türkiye teknik özellikler sayfalarından: **EV2** (Cool & Elegance 42,2 kWh; Long Range 61,0 kWh notta; AC 11 kW süre
+  satırının başlığından; DC yalnızca istasyon gücüyle → boş) ve **Niro EV** (64,8 kWh, AC 11, "Maksimum şarj gücü (kW) 73" → DC 73).
+  Fotoğraflar model sayfalarındaki föy PDF'lerinden (CMYK; tarayıcıda ters çevrilip RGB'ye alındı, otomatik kontrast).
+- CMYK görselleri doğrudan tarayıcıda çevirme yöntemi `docs/fotograf-alma.md`'ye eklendi (`__disaT`).
+
 ### 2026-12-13 (zamanlanmış çalışma) — adım 19, 20, 21 (PR #4)
 - Adım 19 (`91ff011`): `/urunler` "Güneşle şarj uyumlu" sekmesinde açıklamanın yanında "Hangi ünite ne ister? →"
   (`/gunes-enerjisi#gunes-uniteler`); "Hibrit inverter" sekmesinde "Hibrit inverterler →" (`#hibrit-inverterler`).
@@ -130,8 +136,8 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 "Her geliştirmede 1–2 model ekle; ilerleyen zamanda tüm modeller sitemizde olsun."
 - Her çalışmada **1–2 yeni elektrikli model** ekle (Türkiye'de satılan, sitede olmayan; veri yalnızca resmi TR kaynaktan, veri kuralları aynen) ve fotoğraflarını resmi TR PDF'ten al (`docs/fotograf-alma.md`).
 - Yeni model yoksa ya da kaynak bulunamazsa, **fotoğrafı olmayan 1–2 mevcut araca** resmi TR broşür PDF'inden fotoğraf ekle.
-- Fotoğrafı olan araçlar: Togg T10F, T10X ×2, Hyundai INSTER / IONIQ 5 / IONIQ 6, Peugeot E-3008 / E-2008, Renault Scenic / Renault 5, Kia EV3, Ford Explorer ×3, Ford Capri ×3 (15 Aralık).
-- Eklenecek model adayları: Kia EV4 / EV5, Renault 4 E-Tech, Toyota bZ4X, Fiat 600e, Dacia Spring, Cupra Tavascan, VW ID.4 / ID.7 (+ yeni TR lansmanları).
+- Fotoğrafı olan araçlar: Togg T10F, T10X ×2, Hyundai INSTER / IONIQ 5 / IONIQ 6, Peugeot E-3008 / E-2008, Renault Scenic / Renault 5, Kia EV3, Ford Explorer ×3, Ford Capri ×3 (15 Aralık), Kia EV2, Kia Niro EV (16 Aralık).
+- Eklenecek model adayları: Kia EV4 / EV5 (16 Aralık: Kia TR listesinde yok), Renault 4 E-Tech (16 Aralık: Renault TR elektrikli listesinde yok), Toyota bZ4X, Fiat 600e, Dacia Spring, Cupra Tavascan, VW ID.4 / ID.7 (+ yeni TR lansmanları).
 
 ## Sıradaki adımlar (zamanlanmış görev bu listeden sırayla 2–3 adım yapar)
 - [x] 1. `/araclar` listesinde filtre: AC gücüne göre (7,4 / 11 / 22 kW) ve "yalnızca kaynaklı modeller"; kartta DC'ye göre sıralama.

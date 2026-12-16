@@ -1092,6 +1092,52 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
       },
     ],
   },
+  // 16 Aralık 2026: Kia EV2 ve Niro EV — Kia Türkiye teknik özellikler sayfaları (sayfa metni doğrudan okundu).
+  {
+    marka: "kia",
+    model: "EV2",
+    slug: "kia-ev2",
+    bataryaKwh: 42.2,
+    acKw: [11],
+    kaynaklar: [
+      {
+        ad: "Kia Türkiye — EV2 teknik özellikler",
+        url: "https://www.kia.com/tr/modeller/ev2/teknik-ozellikler.html",
+        erisim: "2026-12-16",
+        alanlar: ["bataryaKwh", "acKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Değerler "Cool & Elegance" sürümlerine (42,2 kWh) ait; "Elegance Long Range" sürümünde batarya 61,0 kWh. Sayfada ayrı bir "azami AC" satırı yok; 11 kW, "AC 11 kW (3 faz) %10-%100 şarj süresi" satırından (4 saat 5 dakika; Long Range 5 saat 35 dakika). Sayfadaki "DC 50kW" ve "DC 150kW hızlı şarj" satırları istasyon gücüyle verilen sürelerdir; aracın en yüksek DC şarj gücü yazmadığı için DC boş. Çekiş, motor sayısı ve soket türü yazmıyor.',
+        en: 'Values are for the "Cool & Elegance" versions (42.2 kWh); the "Elegance Long Range" has a 61.0 kWh battery. The page has no separate "maximum AC" row; 11 kW comes from the "AC 11 kW (3 phase) 10–100% charging time" row (4 h 5 min; Long Range 5 h 35 min). The "DC 50kW" and "DC 150kW fast charging" rows are times quoted for the station power; the car\'s maximum DC charging power is not stated, so DC is blank. Drive layout, motor count and connector type are not stated.',
+        az: 'Dəyərlər "Cool & Elegance" versiyalarına (42,2 kWh) aiddir; "Elegance Long Range" versiyasında batareya 61,0 kWh-dır. Səhifədə ayrıca "maksimum AC" sətri yoxdur; 11 kW "AC 11 kW (3 faza) %10-%100 şarj müddəti" sətrindəndir (4 saat 5 dəqiqə; Long Range 5 saat 35 dəqiqə). "DC 50kW" və "DC 150kW sürətli şarj" sətirləri stansiya gücü ilə verilən müddətlərdir; avtomobilin ən yüksək DC şarj gücü yazılmadığı üçün DC boşdur. Çəkiş, mühərrik sayı və soket növü yazılmayıb.',
+      },
+    ],
+  },
+  {
+    marka: "kia",
+    model: "Niro EV",
+    slug: "kia-niro-ev",
+    bataryaKwh: 64.8,
+    acKw: [11],
+    dcKw: 73,
+    kaynaklar: [
+      {
+        ad: "Kia Türkiye — Niro EV teknik özellikler",
+        url: "https://www.kia.com/tr/modeller/niro-ev/teknik-ozellikler.html",
+        erisim: "2026-12-16",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Değerler "Batarya / Şarj" tablosundan: "Batarya kapasitesi (kWh) 64,8", "Maksimum şarj gücü (kW) 73" (aynı tablodaki "DC 73 kW hızlı şarj %10-%80 şarj süresi 45 dakika" satırıyla aynı değer). Ayrı bir "azami AC" satırı yok; 11 kW, "AC 11 kW (3 faz) %10-%100 şarj süresi" satırından (6 saat 20 dk). Çekiş, motor sayısı ve soket türü yazmıyor.',
+        en: 'Values are from the "Battery / Charging" table: "Battery capacity (kWh) 64.8", "Maximum charging power (kW) 73" (the same value as the table\'s "DC 73 kW fast charging 10–80% time 45 minutes" row). There is no separate "maximum AC" row; 11 kW comes from the "AC 11 kW (3 phase) 10–100% charging time" row (6 h 20 min). Drive layout, motor count and connector type are not stated.',
+        az: 'Dəyərlər "Batareya / Şarj" cədvəlindəndir: "Batareya tutumu (kWh) 64,8", "Maksimum şarj gücü (kW) 73" (eyni cədvəldəki "DC 73 kW sürətli şarj %10-%80 müddəti 45 dəqiqə" sətri ilə eyni dəyər). Ayrıca "maksimum AC" sətri yoxdur; 11 kW "AC 11 kW (3 faza) %10-%100 şarj müddəti" sətrindəndir (6 saat 20 dəqiqə). Çəkiş, mühərrik sayı və soket növü yazılmayıb.',
+      },
+    ],
+  },
   fordSurumu('Explorer', '125', 52, 145, '4 saat 43 dakika'),
   fordSurumu('Explorer', '140', 58, 105, '5 saat 27 dakika'),
   fordSurumu('Explorer', '250', 79, 185, '7 saat 11 dakika'),
