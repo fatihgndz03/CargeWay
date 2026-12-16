@@ -1,5 +1,5 @@
 import { Link } from './DilLink';
-import { ArrowRight, PlugZap } from 'lucide-react';
+import { ArrowRight, PlugZap, Table2 } from 'lucide-react';
 import { MARKALAR, MODELLER } from '../data/araclar';
 import { ARAC_DETAYLARI, markaAdi } from '../data/aracDetaylari';
 import { AC_SINIFLARI, aracAcSinifindaMi } from '../lib/uyum';
@@ -9,6 +9,7 @@ import IlgiliRehberler from './IlgiliRehberler';
 /**
  * Ana sayfa "Araçlar" bölümü (odak planı adım 3, 10 Aralık 2026). Ana sayfada tembel yüklenir (araç verisi ana paketi büyütmesin).
  * - AC gücüne göre /araclar?ac=… kısayolları (sayılar yalnızca kaynaklı acKw değerlerinden).
+ * - AC kısayollarının altında evde şarj tablosuna küçük bağlantı (odak planı adım 30, 16 Aralık 2026; menü değişmez).
  * - Örnek araç sayfaları: batarya, AC ve DC'si kaynakta olan modellerden her markadan ilki (veri sırasıyla; "popüler" iddiası yok).
  */
 const ORNEKLER = (() => {
@@ -71,6 +72,14 @@ export default function Vehicles() {
             );
           })}
         </div>
+        <Link
+          to="/araclar/sarj-tablosu"
+          className="mt-4 inline-flex items-start gap-2 text-sm font-semibold text-green-400 hover:text-green-300 group"
+        >
+          <Table2 className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{v0.tablo}</span>
+          <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+        </Link>
 
         <h3 className="mt-10 text-sm font-semibold uppercase tracking-wider text-gray-400">{v0.ornekler}</h3>
         <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

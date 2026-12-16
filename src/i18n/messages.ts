@@ -139,6 +139,7 @@ const tr = {
     modelSayisi: '{n} model',
     ornekler: 'Örnek araç sayfaları',
     detay: 'Şarj bilgileri ve uygun ünite',
+    tablo: 'Evde şarj tablosu: tüm araçlarda 7,4 / 11 / 22 kW ünitede yaklaşık süre',
   },
   araclarSayfa: {
     temsili: 'Temsili görsel',
@@ -691,6 +692,7 @@ const en: Mesajlar = {
     modelSayisi: '{n} models',
     ornekler: 'Sample car pages',
     detay: 'Charging specs and matching charger',
+    tablo: 'Home charging table: approximate times on a 7.4 / 11 / 22 kW charger for every car',
   },
   araclarSayfa: {
     temsili: 'Representative image',
@@ -1239,6 +1241,7 @@ const az: Mesajlar = {
     modelSayisi: '{n} model',
     ornekler: 'Nümunə avtomobil səhifələri',
     detay: 'Şarj məlumatları və uyğun qurğu',
+    tablo: 'Evdə şarj cədvəli: bütün avtomobillər üçün 7,4 / 11 / 22 kW qurğuda təxmini müddət',
   },
   araclarSayfa: {
     temsili: 'Şərti təsvir',
