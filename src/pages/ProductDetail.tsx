@@ -9,6 +9,7 @@ import { fotograflar } from '../data/fotograflar';
 import { fiyatIstemeYolu, teknikSatirlar, verimMetni } from '../components/magaza/ozellikler';
 import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
 import { bicim, useDil, useT } from '../i18n';
+import { sayiBicimle, tarihBicimle } from '../i18n/bicim';
 import { MAGAZA_SATIS_ACIK, magazaUrunuBul, type MagazaUrunu } from '../data/magaza';
 import { ARAC_DETAYLARI, aracAdi } from '../data/aracDetaylari';
 import { sureParcalari, uniteIleSure, uniteyeUygunAraclar } from '../lib/uyum';
@@ -69,7 +70,7 @@ export default function ProductDetailPage() {
   const satirlar = teknikSatirlar(urun, m, dil);
   const uygunAraclar = urun.kategori === 'wallbox' ? uniteyeUygunAraclar(ARAC_DETAYLARI, urun) : [];
   const d = t.aracDetay;
-  const sayi = (n: number) => n.toLocaleString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
+  const sayi = (n: number) => sayiBicimle(n, dil);
   const sureMetni = (saat: number) => {
     const { sa, dk } = sureParcalari(saat);
     if (sa === 0) return bicim(d.sureDk, { d: dk });
@@ -83,7 +84,7 @@ export default function ProductDetailPage() {
   const bataryasizVar = sureliAraclar.some((x) => x.s.saat === undefined);
   const brutVar = sureliAraclar.some((x) => x.s.saat !== undefined && x.a.bataryaTuru === 'brut');
   const paketVar = sureliAraclar.some((x) => (x.a.acKw?.length ?? 0) > 1);
-  const tarih = new Date(urun.kaynak.erisim).toLocaleDateString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
+  const tarih = tarihBicimle(new Date(urun.kaynak.erisim), dil);
 
   return (
     <div className="bg-black min-h-screen flex flex-col">

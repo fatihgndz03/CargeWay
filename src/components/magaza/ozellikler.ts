@@ -1,4 +1,5 @@
 import { bicim, type Dil } from '../../i18n';
+import { sayiBicimle } from '../../i18n/bicim';
 import { KURULUM_YOLU } from '../InstallCta';
 import type { Mesajlar } from '../../i18n/messages';
 import type { MagazaUrunu } from '../../data/magaza';
@@ -6,8 +7,9 @@ import type { MagazaUrunu } from '../../data/magaza';
 type M = Mesajlar['magaza'];
 
 const sayi = (n: number, dil: Dil, ondalik?: number) =>
-  n.toLocaleString(
-    dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR',
+  sayiBicimle(
+    n,
+    dil,
     ondalik === undefined ? undefined : { minimumFractionDigits: ondalik, maximumFractionDigits: ondalik },
   );
 

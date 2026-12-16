@@ -7,6 +7,7 @@ import { Link } from '../components/DilLink';
 import { useSeo } from '../lib/seo';
 import { useHashKaydir } from '../lib/useHashKaydir';
 import { bicim, useDil, useT } from '../i18n';
+import { sayiBicimle } from '../i18n/bicim';
 import { ARAC_DETAYLARI, aracAdi, markaAdi } from '../data/aracDetaylari';
 import { MAGAZA_URUNLERI } from '../data/magaza';
 import { aracAcMaks, aracaUygunUniteler, evSarjSureleri, sureParcalari, SURE_UNITELERI, yeterliUnite } from '../lib/uyum';
@@ -37,7 +38,7 @@ export default function AracSarjTablosu() {
   const [params, setParams] = useSearchParams();
   const markaParam = params.get('marka');
 
-  const sayi = (n: number) => n.toLocaleString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
+  const sayi = (n: number) => sayiBicimle(n, dil);
   const sureMetni = (saat: number) => {
     const { sa, dk } = sureParcalari(saat);
     if (sa === 0) return bicim(d.sureDk, { d: dk });

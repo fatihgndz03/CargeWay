@@ -2,6 +2,7 @@ import { Link } from './DilLink';
 import { useState } from 'react';
 import { ExternalLink, Images, PlugZap } from 'lucide-react';
 import { bicim, useDil, useT } from '../i18n';
+import { sayiBicimle } from '../i18n/bicim';
 import type { AracDetayi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI as GORSELLER } from '../data/aracGorselleri';
 import { fotograflar } from '../data/fotograflar';
@@ -28,7 +29,7 @@ export default function AracKarti({
   const t = useT();
   const dil = useDil();
   const a = t.araclarSayfa;
-  const sayi = (n: number) => n.toLocaleString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
+  const sayi = (n: number) => sayiBicimle(n, dil);
   const satirlar: [string, string][] = [];
   if (detay?.bataryaKwh)
     satirlar.push([a.batarya, `${sayi(detay.bataryaKwh)} kWh${detay.bataryaTuru ? ` (${a[detay.bataryaTuru]})` : ''}`]);

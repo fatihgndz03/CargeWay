@@ -4,6 +4,7 @@ import { MARKALAR, MODELLER } from '../data/araclar';
 import { ARAC_DETAYLARI, markaAdi } from '../data/aracDetaylari';
 import { AC_SINIFLARI, aracAcSinifindaMi } from '../lib/uyum';
 import { bicim, useDil, useT } from '../i18n';
+import { sayiBicimle } from '../i18n/bicim';
 import IlgiliRehberler from './IlgiliRehberler';
 
 /**
@@ -26,7 +27,7 @@ export default function Vehicles() {
   const dil = useDil();
   const v0 = t.aracBolum;
   const a = t.araclarSayfa;
-  const sayi = (n: number) => n.toLocaleString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
+  const sayi = (n: number) => sayiBicimle(n, dil);
 
   return (
     <section id="araclar" className="bg-black py-24 border-t border-gray-800 scroll-mt-16">

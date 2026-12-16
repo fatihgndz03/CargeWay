@@ -11,6 +11,7 @@ import { KURULUM_YOLU } from '../components/InstallCta';
 import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
 import { useHashKaydir } from '../lib/useHashKaydir';
 import { bicim, useDil, useT } from '../i18n';
+import { sayiBicimle, tarihBicimle } from '../i18n/bicim';
 import { ARAC_DETAYLARI, aracAdi, aracBul, digerSurumler, markaAdi, type AracDetayi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI } from '../data/aracGorselleri';
 import { MAGAZA_URUNLERI } from '../data/magaza';
@@ -72,11 +73,11 @@ export default function AracDetaySayfasi() {
   useJsonLd('arac-jsonld', arac ? aracJsonLd(arac, ad, `${SITE_URL}${pathname.replace(/\/+$/, '')}`) : null);
   if (!arac) return <NotFoundPage />;
 
-  const sayi = (n: number) => n.toLocaleString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
+  const sayi = (n: number) => sayiBicimle(n, dil);
   const tarih = (s: string) =>
     s.length === 7
-      ? new Date(`${s}-01`).toLocaleDateString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR', { year: 'numeric', month: 'long' })
-      : new Date(s).toLocaleDateString(dil === 'en' ? 'en-GB' : dil === 'az' ? 'az-Latn-AZ' : 'tr-TR');
+      ? tarihBicimle(new Date(`${s}-01`), dil, 'ay')
+      : tarihBicimle(new Date(s), dil);
 
   const satirlar: [string, string][] = [];
   if (arac.bataryaKwh)

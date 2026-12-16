@@ -1,0 +1,46 @@
+import type { Dil } from './index';
+
+/**
+ * Dile uygun sayı ve tarih biçimi (odak planı adım 34, 16 Aralık 2026).
+ *
+ * Chromium tabanlı tarayıcıların ICU verisinde Azerbaycanca (`az`) sayı ve tarih kalıpları eksik:
+ * `(89.6).toLocaleString('az-Latn-AZ')` → "89.6", ay adı → "2026 M12". Azerbaycanca yazımda ondalık ayırıcı
+ * virgül, binlik ayırıcı noktadır (Türkçe ile aynı), bu yüzden AZ sayılarında `tr-TR` biçimi kullanılır;
+ * ay adları elle yazılır.
+ */
+const SAYI_YERELI: Record<Dil, string> = { tr: 'tr-TR', en: 'en-GB', az: 'tr-TR' };
+
+export function sayiBicimle(n: number, dil: Dil, secenek?: Intl.NumberFormatOptions): string {
+  return n.toLocaleString(SAYI_YERELI[dil], secenek);
+}
+
+const AZ_AYLAR = [
+  'yanvar',
+  'fevral',
+  'mart',
+  'aprel',
+  'may',
+  'iyun',
+  'iyul',
+  'avqust',
+  'sentyabr',
+  'oktyabr',
+  'noyabr',
+  'dekabr',
+];
+
+/**
+ * Tarih: `tur = 'gun'` → TR "16.12.2026", EN "16/12/2026", AZ "16.12.2026";
+ * `tur = 'ay'` → TR "Aralık 2026", EN "December 2026", AZ "dekabr 2026".
+ */
+export function tarihBicimle(tarih: Date, dil: Dil, tur: 'gun' | 'ay' = 'gun'): string {
+  if (dil === 'az') {
+    if (tur === 'ay') return `${AZ_AYLAR[tarih.getMonth()]} ${tarih.getFullYear()}`;
+    const iki = (n: number) => String(n).padStart(2, '0');
+    return `${iki(tarih.getDate())}.${iki(tarih.getMonth() + 1)}.${tarih.getFullYear()}`;
+  }
+  const yerel = dil === 'en' ? 'en-GB' : 'tr-TR';
+  return tur === 'ay'
+    ? tarih.toLocaleDateString(yerel, { year: 'numeric', month: 'long' })
+    : tarih.toLocaleDateString(yerel);
+}
