@@ -96,6 +96,19 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/02-2026/KIA_26182_NiroEVFoy_MAYIS_06.pdf',
     erisim: '2026-12-16',
   },
+  // 16 Aralık 2026 (2. çalışma): model sayfasındaki "broşürü indirin" PDF'i (Kasım 2025); görseller RGB JPEG.
+  'araclar/renault-megane-e-tech': {
+    ad: 'Renault Türkiye — Megane E-Tech elektrikli broşürü, Kasım 2025 (PDF)',
+    url: 'https://cdn.group.renault.com/ren/tr/brochures/megane-bcb-ph1/MEGANE-E-TECH-BCB-PH1-BROSUR-14112025.pdf.asset.pdf/1763120644878.pdf',
+    erisim: '2026-12-16',
+  },
+  // 16 Aralık 2026 (2. çalışma): model sayfasındaki "İndirilebilir dosyalar" → KONA Elektrik broşürü; görseller CMYK JPEG
+  // (tarayıcıda renkleri ters çevrilerek alındı).
+  'araclar/hyundai-kona-electric': {
+    ad: 'Hyundai Türkiye — KONA Elektrik dijital broşür (PDF)',
+    url: 'https://dmassets.hyundai.com/is/content/hyundaiautoever/kona-ev-digital-brosur',
+    erisim: '2026-12-16',
+  },
   // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
   // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
   ...fordSurumleri('ford-explorer', ['125', '140', '250'], {

@@ -427,26 +427,35 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "renault",
     model: "Megane E-Tech",
     slug: "renault-megane-e-tech",
+    cekis: "on",
     bataryaKwh: 60,
     bataryaTuru: "net",
-    acKw: [7.4, 22],
+    acKw: [11],
     dcKw: 130,
     kaynaklar: [
       {
-        ad: "Renault Türkiye — Megane E-Tech teknik broşür (EV60 220 hp)",
-        url: "https://cdn.group.renault.com/ren/tr/brochures/megane-bcb-ph1/MEGANE-E-TECH-BCB-PH1-TEKNIK-BROSUR-06012025.pdf.asset.pdf/c506b7961b.pdf",
-        erisim: "2026-11-30",
+        ad: "Renault Türkiye — Megane E-Tech elektrikli broşürü (PDF, Kasım 2025)",
+        url: "https://cdn.group.renault.com/ren/tr/brochures/megane-bcb-ph1/MEGANE-E-TECH-BCB-PH1-BROSUR-14112025.pdf.asset.pdf/1763120644878.pdf",
+        tarih: "2025-11-14",
+        erisim: "2026-12-16",
         alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Renault Türkiye — Megane E-Tech elektrikli teknik özellikler",
+        url: "https://www.renault.com.tr/elektrikli-araclar/megane-e-tech-elektrikli/teknik-bilgiler.html",
+        erisim: "2026-12-16",
+        alanlar: ["cekis"],
       },
     ],
     notlar: [
       {
-        tr: "AC şarj gücü donanıma göre değişiyor: techno 7,4 kW, iconic 22 kW. Broşürde çekiş türü, motor sayısı ve soket türü yazmıyor; belgenin içinde tarih yok (dosya adında 06012025 geçiyor).",
-        en: "AC charging power depends on the trim: techno 7.4 kW, iconic 22 kW. The brochure does not give the drive layout, motor count or connector type; the document itself is undated (its file name contains 06012025).",
-        az: "AC şarj gücü komplektasiyaya görə dəyişir: techno 7,4 kW, iconic 22 kW. Broşürdə çəkiş növü, mühərrik sayı və soket növü yazılmayıb; sənədin içində tarix yoxdur (fayl adında 06012025 var).",
+        tr: 'Broşür (dosya adı 14112025, künyede "Kasım 2025"): "net batarya kapasitesi (kWh) 60", "130 kW DC şarj gücü (hızlı şarj) ve 11 kW AC şarj gücü". Çekiş, teknik özellikler sayfasındaki "Çekiş Tipi: önden çekiş" satırından. Önceki teknik broşürde (adresi artık kaldırılmış) AC donanıma göre 7,4 / 22 kW yazıyordu; güncel broşürde yalnızca 11 kW var. Motor sayısı ve soket türü yazmıyor.',
+        en: 'Brochure (file name 14112025, imprint "November 2025"): "net battery capacity (kWh) 60", "130 kW DC charging power (fast charging) and 11 kW AC charging power". Drive layout from the "Drive type: front-wheel drive" row of the specifications page. The earlier technical brochure (its address has since been removed) gave 7.4 / 22 kW AC depending on the trim; the current brochure only gives 11 kW. Motor count and connector type are not stated.',
+        az: 'Broşür (fayl adı 14112025, künyədə "Noyabr 2025"): "xalis batareya tutumu (kWh) 60", "130 kW DC şarj gücü (sürətli şarj) və 11 kW AC şarj gücü". Çəkiş texniki xüsusiyyətlər səhifəsindəki "Çəkiş tipi: ön çəkiş" sətrindəndir. Əvvəlki texniki broşürdə (ünvanı artıq silinib) AC komplektasiyaya görə 7,4 / 22 kW yazılırdı; aktual broşürdə yalnız 11 kW var. Mühərrik sayı və soket növü yazılmayıb.',
       },
     ],
   },
+
   {
     marka: "byd",
     model: "Seal",
