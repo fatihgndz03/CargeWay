@@ -176,7 +176,9 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 
 - [x] 32. (16 Aralık: aranıp bulunamadı. Explorer broşürü Temmuz 2026 ve Capri broşürü Ağustos 2026'nın metin katmanı tarayıcıda açıldı: yalnızca DC ifadeleri var ("DC'de 185 kW'a kadar", "%10'dan %80'e 26 dakika"), AC gücü / duvar tipi şarj gücü yok; ford.com.tr model sayfaları ve `/elektrikli-araclar/sarj` sayfasında da AC değeri yok. Explorer broşürünün son 2 sayfasındaki kısa metin gömülü yazı tipiyle kodlu, çözülemedi. AC boş kalır; SORULAR 55/2 açık. Kullanım kılavuzu çıkarsa yeniden bakılır.) Ford Explorer / Capri: AC şarj gücü föyde yok → evde şarj tablosunda ve ünite önerisinde yoklar. Ford TR broşürü ya da kullanım kılavuzunda "11 kW" gibi açık AC değeri aranacak (broşür metni PDF'ten okunamadı; sayfa görüntüsüyle bakılmalı).
 - [ ] 34. Ana sayfa "Örnek araç sayfaları" kartlarında AZ dilinde sayı biçimi noktalı çıkıyor ("89.6 kWh"; TR "89,6"): `az-Latn-AZ` biçimi tarayıcıda virgül vermiyor olabilir — adım 26'daki gibi dile uygun biçim yardımcısına geçir ve diğer AZ sayılarını kontrol et.
-- [ ] 33. Aynı modelin sürüm sayfaları (Ford Explorer 125 / 140 / 250 kW) arasında araç sayfasında "Diğer sürümler" bağlantıları.
+- [x] 33. (16 Aralık: `surumGrubu` alanı; Ford Explorer ×3, Capri ×3 ve Togg T10X V2 RWD / 4More sayfalarında "Diğer sürümler" bağlantıları.) Aynı modelin sürüm sayfaları (Ford Explorer 125 / 140 / 250 kW) arasında araç sayfasında "Diğer sürümler" bağlantıları.
+
+- [ ] 35. Kia EV2 Long Range (61,0 kWh) ayrı sürüm sayfası olarak eklensin mi? (Kaynakta AC süresi var; DC gücü yok.) Ford sürümleri gibi `surumGrubu` ile bağlanabilir.
 
 ## Bilgisayara aktarılacak
 (Boş — 10 Aralık notları ILERLEME.md ve SORULAR.md 42–44'e aktarıldı.)

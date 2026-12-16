@@ -67,6 +67,11 @@ export interface AracDetayi {
    * Sayfada tıklanınca youtube-nocookie.com'dan yüklenir. Kanalın resmî olduğu doğrulanmadan eklenmez.
    */
   video?: { id: string; baslik: string; kanal: string };
+  /**
+   * Aynı modelin farklı sürüm sayfaları (ör. Ford Explorer 125 / 140 / 250 kW) aynı anahtarı taşır; araç sayfasında
+   * "Diğer sürümler" bağlantıları buradan çıkar (odak planı adım 33, 16 Aralık 2026).
+   */
+  surumGrubu?: string;
 }
 
 /**
@@ -167,6 +172,7 @@ function fordSurumu(model: FordModel, guc: '125' | '140' | '250', bataryaKwh: nu
     marka: 'ford',
     model: `${model} ${guc} kW`,
     slug: `ford-${model.toLowerCase()}-${guc}`,
+    surumGrubu: `ford-${model.toLowerCase()}`,
     bataryaKwh,
     bataryaTuru: 'net',
     dcKw,
@@ -195,6 +201,7 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "togg",
     model: "T10X V2 RWD",
     slug: "togg-t10x-v2",
+    surumGrubu: "togg-t10x",
     cekis: "arka",
     bataryaKwh: 89.6,
     bataryaTuru: "brut",
@@ -234,6 +241,7 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     model: "T10X AWD",
     gorunenModel: "T10X V2 4More",
     slug: "togg-t10x-4more",
+    surumGrubu: "togg-t10x",
     cekis: "dortCeker",
     bataryaKwh: 89.6,
     bataryaTuru: "brut",
@@ -1145,6 +1153,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   fordSurumu('Capri', '140', 58, 105, '5 saat 27 dakika'),
   fordSurumu('Capri', '250', 79, 185, '7 saat 11 dakika'),
 ];
+
+/** Aynı sürüm grubundaki diğer araçlar (veri sırasıyla); grup yoksa boş. */
+export function digerSurumler(arac: AracDetayi): AracDetayi[] {
+  if (!arac.surumGrubu) return [];
+  return ARAC_DETAYLARI.filter((x) => x.surumGrubu === arac.surumGrubu && x.slug !== arac.slug);
+}
 
 export function aracBul(slug: string | undefined) {
   return ARAC_DETAYLARI.find((a) => a.slug === slug);

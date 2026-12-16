@@ -11,7 +11,7 @@ import { KURULUM_YOLU } from '../components/InstallCta';
 import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
 import { useHashKaydir } from '../lib/useHashKaydir';
 import { bicim, useDil, useT } from '../i18n';
-import { ARAC_DETAYLARI, aracAdi, aracBul, markaAdi, type AracDetayi } from '../data/aracDetaylari';
+import { ARAC_DETAYLARI, aracAdi, aracBul, digerSurumler, markaAdi, type AracDetayi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI } from '../data/aracGorselleri';
 import { MAGAZA_URUNLERI } from '../data/magaza';
 import { AC_SINIFLARI, aracAcMaks, aracAcSinifindaMi, aracaUygunUniteler, evSarjSureleri, sureParcalari, TEK_FAZ_SINIRI_KW } from '../lib/uyum';
@@ -168,6 +168,21 @@ export default function AracDetaySayfasi() {
                       className="rounded-md border border-green-500/30 bg-green-500/5 px-2 py-0.5 text-xs font-semibold text-green-400 hover:bg-green-500/10"
                     >
                       {bicim(d.ayniSinifBag, { sinif: a.acSecenekler[sn], n })}
+                    </Link>
+                  ))}
+                </p>
+              )}
+
+              {digerSurumler(arac).length > 0 && (
+                <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm text-gray-400">
+                  <span>{d.digerSurumler}</span>
+                  {digerSurumler(arac).map((x) => (
+                    <Link
+                      key={x.slug}
+                      to={`/araclar/${x.slug}`}
+                      className="rounded-md border border-gray-700 bg-gray-900 px-2 py-0.5 text-xs font-semibold text-gray-200 hover:border-green-500/40 hover:text-green-400"
+                    >
+                      {x.gorunenModel ?? x.model}
                     </Link>
                   ))}
                 </p>
