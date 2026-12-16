@@ -37,3 +37,11 @@ renkleri ters çevirip doğrudan webp almak daha hızlı ve yeterli kalitede (`s
 çizimden sonra `getImageData` ile R/G/B = 255 − değer, sonra `convertToBlob`. Bulutta `ImageOps.autocontrast(cutoff=0.3,
 preserve_tone=True)` ile hafif kontrast verilip `01.webp` / `01-k.webp` kaydedildi. Bir `browser_batch` içinde en fazla
 2 tam boy görsel istenmeli.
+
+## Ek not (16 Aralık 2026, 2. çalışma) — büyük broşürün metnini okuma
+8 MB'lık Renault broşürünün metni (teknik tablo) için: tarayıcıda görsel akışlarının baytları çıkarılıp (`__imgs` aralıkları
+atlanarak) ~1 MB'lık "görselsiz" PDF kuruldu, `CompressionStream('gzip')` ile ~340 KB'a sıkıştırılıp 100 KB'lık base64
+parçalar halinde (`browser_batch` başına 2 parça) alındı; bulutta birleştirilip `pdftotext -layout` ile okundu (xref uyarıları
+önemsiz). Font kodlaması düzgün olan PDF'lerde sayfa görüntüsüne gerek kalmıyor.
+- Hyundai KONA Elektrik broşüründe bazı görseller ColorSpace'i yazmayan (ICC'li) CMYK JPEG: `__disaT` ters çevirmez, çıktı
+  negatif gelir → bulutta `ImageOps.invert` ile düzeltildi.

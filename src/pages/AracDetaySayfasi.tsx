@@ -33,7 +33,11 @@ const CEKIS_SEMA = {
   dortCeker: 'https://schema.org/AllWheelDriveConfiguration',
 } as const;
 
-function aracJsonLd(arac: AracDetayi, ad: string, url: string): Record<string, unknown> {
+/**
+ * Adım 36 (16 Aralık 2026): araçta resmi TR broşüründen fotoğraf varsa `image` (tam adres, en fazla 4) eklenir;
+ * fotoğraf yoksa alan yazılmaz (temsili görsel yapılandırılmış veriye girmez).
+ */
+function aracJsonLd(arac: AracDetayi, ad: string, url: string, resimler: string[]): Record<string, unknown> {
   const ozellik = (name: string, value: number, unitCode: string) => ({ '@type': 'PropertyValue', name, value, unitCode });
   const ozellikler: Record<string, unknown>[] = [];
   if (arac.bataryaKwh)
@@ -49,6 +53,7 @@ function aracJsonLd(arac: AracDetayi, ad: string, url: string): Record<string, u
     brand: { '@type': 'Brand', name: markaAdi(arac.marka) },
     model: arac.gorunenModel ?? arac.model,
     url,
+    ...(resimler.length ? { image: resimler } : {}),
     ...(arac.cekis ? { driveWheelConfiguration: CEKIS_SEMA[arac.cekis] } : {}),
     ...(ozellikler.length ? { additionalProperty: ozellikler } : {}),
   };
@@ -70,7 +75,12 @@ export default function AracDetaySayfasi() {
   const yalnizGunes = gunesSlug !== null && gunesSlug === slug;
   // Şarj tablosundaki "uygun ünite" bağlantısı (#uygun-uniteler) ilgili bölüme kaydırır
   useHashKaydir([slug]);
-  useJsonLd('arac-jsonld', arac ? aracJsonLd(arac, ad, `${SITE_URL}${pathname.replace(/\/+$/, '')}`) : null);
+  const jsonLdResimleri = arac
+    ? fotograflar('araclar', arac.slug, ad)
+        .slice(0, 4)
+        .map((f) => new URL(f.src, SITE_URL).href)
+    : [];
+  useJsonLd('arac-jsonld', arac ? aracJsonLd(arac, ad, `${SITE_URL}${pathname.replace(/\/+$/, '')}`, jsonLdResimleri) : null);
   if (!arac) return <NotFoundPage />;
 
   const sayi = (n: number) => sayiBicimle(n, dil);
