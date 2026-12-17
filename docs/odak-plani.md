@@ -122,6 +122,11 @@ Aynı gün verilen yanıtlar:
 - Adım 21 (`6430204`): ana sayfa güneş bölümündeki "N güneşle şarj uyumlu ünite" ve "N hibrit inverter" rozetleri güneş
   sayfasındaki ilgili bölüme giden bağlantı oldu.
 
+### 2026-12-17 (zamanlanmış çalışma) — sabit iş: Kia EV6 + EV9 fotoğrafları; adım 37, 38
+- Yeni model eklenmedi (aday listesindeki modellerin TR kaynağı yine yok; bu çalışmada yeniden aranmadı). Fotoğrafsız
+  araçlardan Kia EV6 ve EV9'a "Özellikler" sayfalarındaki föy PDF'lerinden 2'şer fotoğraf (Flate + CMYK JPEG; yöntem
+  `docs/fotograf-alma.md` 17 Aralık notu, `__disaK`).
+
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
 2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
@@ -142,8 +147,8 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 "Her geliştirmede 1–2 model ekle; ilerleyen zamanda tüm modeller sitemizde olsun."
 - Her çalışmada **1–2 yeni elektrikli model** ekle (Türkiye'de satılan, sitede olmayan; veri yalnızca resmi TR kaynaktan, veri kuralları aynen) ve fotoğraflarını resmi TR PDF'ten al (`docs/fotograf-alma.md`).
 - Yeni model yoksa ya da kaynak bulunamazsa, **fotoğrafı olmayan 1–2 mevcut araca** resmi TR broşür PDF'inden fotoğraf ekle.
-- Fotoğrafı olan araçlar: Togg T10F, T10X ×2, Hyundai INSTER / IONIQ 5 / IONIQ 6, Peugeot E-3008 / E-2008, Renault Scenic / Renault 5, Kia EV3, Ford Explorer ×3, Ford Capri ×3 (15 Aralık), Kia EV2, Kia Niro EV (16 Aralık), Renault Megane E-Tech, Hyundai KONA Elektrik (16 Aralık, 2. çalışma).
-- Sıradaki fotoğraf adayları (TR broşür PDF'i bulunursa): Kia EV6 / EV9, BYD modelleri, Škoda Elroq / Enyaq, Peugeot e-208, Citroën ë-C3, Opel Frontera, Ford Puma Gen-E.
+- Fotoğrafı olan araçlar: Togg T10F, T10X ×2, Hyundai INSTER / IONIQ 5 / IONIQ 6, Peugeot E-3008 / E-2008, Renault Scenic / Renault 5, Kia EV3, Ford Explorer ×3, Ford Capri ×3 (15 Aralık), Kia EV2, Kia Niro EV (16 Aralık), Renault Megane E-Tech, Hyundai KONA Elektrik (16 Aralık, 2. çalışma), Kia EV6, Kia EV9 (17 Aralık; föyde yalnızca 2'şer büyük görsel var, iç mekân görselleri 207 px).
+- Sıradaki fotoğraf adayları (TR broşür PDF'i bulunursa): BYD modelleri, Škoda Elroq / Enyaq, Peugeot e-208, Citroën ë-C3, Opel Frontera, Ford Puma Gen-E.
 - Eklenecek model adayları: Kia EV4 / EV5 (16 Aralık: Kia TR listesinde yok), Renault 4 E-Tech (16 Aralık: Renault TR elektrikli listesinde yok), Toyota bZ4X, Fiat 600e, Dacia Spring, Cupra Tavascan, VW ID.4 / ID.7 (+ yeni TR lansmanları).
 
 ## Sıradaki adımlar (zamanlanmış görev bu listeden sırayla 2–3 adım yapar)
@@ -185,10 +190,12 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 34. (16 Aralık, 2. çalışma: Chromium'un ICU verisinde `az` kalıpları eksik — sayı "89.6", ay "2026 M12". Ortak `src/i18n/bicim.ts` → `sayiBicimle` (AZ'de ondalık virgül / binlik nokta, `tr-TR` biçimi) ve `tarihBicimle` (AZ ay adları elle: "dekabr 2026", gün "16.12.2026"); 6 dosyadaki `az-Latn-AZ` çağrıları buna geçti. AZ ana sayfa, araç, ürün, güneş sayfalarında doğrulandı.) Ana sayfa "Örnek araç sayfaları" kartlarında AZ dilinde sayı biçimi noktalı çıkıyor ("89.6 kWh"; TR "89,6"): `az-Latn-AZ` biçimi tarayıcıda virgül vermiyor olabilir — adım 26'daki gibi dile uygun biçim yardımcısına geçir ve diğer AZ sayılarını kontrol et.
 - [x] 33. (16 Aralık: `surumGrubu` alanı; Ford Explorer ×3, Capri ×3 ve Togg T10X V2 RWD / 4More sayfalarında "Diğer sürümler" bağlantıları.) Aynı modelin sürüm sayfaları (Ford Explorer 125 / 140 / 250 kW) arasında araç sayfasında "Diğer sürümler" bağlantıları.
 
+- [ ] 40. Kia EV6 / EV9 föylerinde iç mekân fotoğrafları küçük (207 px); Kia TR model sayfasındaki daha büyük "E-Broşür" varsa (föy dışı) oradan iç mekân fotoğrafı ekle.
+- [ ] 41. `/araclar` marka düğmelerinde süzgeç sonrası 0 olan markalar soluk görünüyor; mobilde uzun yatay satır — süzgeç açıkken 0'lı markaları gizlemeyi değerlendir.
 - [ ] 35. (16 Aralık, 2. çalışma: SORULAR 56/1 yanıtı bekleniyor; yanıt yoksa notta kalır — atlandı.) Kia EV2 Long Range (61,0 kWh) ayrı sürüm sayfası olarak eklensin mi? (Kaynakta AC süresi var; DC gücü yok.) Ford sürümleri gibi `surumGrubu` ile bağlanabilir.
 - [x] 36. (16 Aralık, 2. çalışma.) Araç sayfasının yapılandırılmış verisine (schema.org Car) fotoğraflar: resmi TR broşüründen fotoğrafı olan araçlarda `image` (tam adres, en fazla 4); fotoğrafsız araçta alan yok.
-- [ ] 37. `/araclar` listesinde "Fotoğraflı" süzgeci ya da fotoğraflı araçların sayısı (16 araç oldu); fotoğrafsız araç kartında temsili görsel etiketi kalır.
-- [ ] 38. Ürün kaynak tarihleri ve haber tarihleri de `tarihBicimle` ile (haberler yalnızca TR; ürün sayfası üç dilde — adım 34'te geçti, kontrol).
+- [x] 37. (17 Aralık: "Yalnızca fotoğraflı modeller" kutusu, adreste `?foto=1`; sayım satırına "N modelin fotoğrafı var".) `/araclar` listesinde "Fotoğraflı" süzgeci ya da fotoğraflı araçların sayısı (16 araç oldu); fotoğrafsız araç kartında temsili görsel etiketi kalır.
+- [x] 38. (17 Aralık: `isoTarihBicimle` — ISO tarihi yerel öğlenle kurar; araç kartındaki ham "2026-08" belge tarihi dile uygun ay adına döndü; haberler `uzun` biçimle; ürün erişim tarihi aynı yardımcıyla. İstanbul ve New York saat diliminde aynı gün doğrulandı.) Ürün kaynak tarihleri ve haber tarihleri de `tarihBicimle` ile (haberler yalnızca TR; ürün sayfası üç dilde — adım 34'te geçti, kontrol).
 - [x] 39. (16 Aralık: kodda başka "iconic" / Megane 22 kW kaydı yok; tablo ve ürün sayfaları veriden hesaplanıyor.) Megane E-Tech donanımları (techno / esprit Alpine) broşürde aynı AC 11 kW; eski "iconic 22 kW" bilgisini başka sayfa (ör. evde şarj tablosu notları) kullanıyorsa temizle.
 
 ## Bilgisayara aktarılacak
