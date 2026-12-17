@@ -126,6 +126,10 @@ Aynı gün verilen yanıtlar:
 - Yeni model eklenmedi (aday listesindeki modellerin TR kaynağı yine yok; bu çalışmada yeniden aranmadı). Fotoğrafsız
   araçlardan Kia EV6 ve EV9'a "Özellikler" sayfalarındaki föy PDF'lerinden 2'şer fotoğraf (Flate + CMYK JPEG; yöntem
   `docs/fotograf-alma.md` 17 Aralık notu, `__disaK`).
+### 2026-12-17 (2. zamanlanmış çalışma) — sabit iş: Škoda Elroq / Enyaq, Peugeot E-208, Citroën ë-C3 fotoğrafları; adım 40, 41
+- E-208: Peugeot TR "Model Broşürleri" sayfasındaki teknik broşür PDF'i (Haziran 2025). Škoda (PDF yok) ve Citroën
+  (dijital katalog PDF'inde tek küçük görsel) için resmi TR model sayfaları — site sahibinin 17 Aralık kararı. Yöntem
+  `docs/fotograf-alma.md` (CDN adresine gidip aynı kökenden alma). Fotoğraflı araç sayfası 27.
 
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
@@ -146,12 +150,12 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 ## Her çalışmada sabit iş (site sahibinin kararı, 14 Aralık 2026)
 
 **GÜNCELLEME — site sahibinin kararı, 17 Aralık 2026 (canlı oturum):** "Çoğu araçta temsili görseller duruyor" → iki karar:
-1. **Öncelik fotoğrafta:** fotoğrafsız araçlar bitene kadar yeni model eklemeyi beklet; her çalışmada **3–4 mevcut araca** gerçek fotoğraf ekle. Sıra: Škoda Elroq / Enyaq, Peugeot E-208, Citroën ë-C3, Opel Frontera Elektrik, Volvo EX30 / EX40, BMW iX1, MINI Countryman E, Mercedes CLA, VW ID. Buzz, BYD modelleri, en son Tesla Model Y. Hepsi bitince 1–2 yeni model kuralına dön.
+1. **Öncelik fotoğrafta:** fotoğrafsız araçlar bitene kadar yeni model eklemeyi beklet; her çalışmada **3–4 mevcut araca** gerçek fotoğraf ekle. Sıra: ~~Škoda Elroq / Enyaq, Peugeot E-208, Citroën ë-C3~~ (17 Aralık, 2. çalışma: yapıldı), Opel Frontera Elektrik, Volvo EX30 / EX40, BMW iX1, MINI Countryman E, Mercedes CLA, VW ID. Buzz, BYD modelleri, en son Tesla Model Y. Hepsi bitince 1–2 yeni model kuralına dön.
 2. **Kaynak genişletildi:** resmi TR broşür / katalog PDF'i bulunamazsa fotoğraf **üreticinin resmi Türkiye model sayfasından** (ör. marka.com.tr model sayfasındaki görseller) alınabilir. Kaynak her zaman `FOTO_KAYNAKLARI`'na sayfa adresi + erişim tarihiyle yazılır. Basın siteleri, bayi siteleri, haber siteleri ve yabancı ülke siteleri kaynak olmaz. Kişi odaklı / logo yakın çekim yok; dış (ön/arka) + iç tercih.
 "Her geliştirmede 1–2 model ekle; ilerleyen zamanda tüm modeller sitemizde olsun."
 - Her çalışmada **1–2 yeni elektrikli model** ekle (Türkiye'de satılan, sitede olmayan; veri yalnızca resmi TR kaynaktan, veri kuralları aynen) ve fotoğraflarını resmi TR PDF'ten al (`docs/fotograf-alma.md`).
 - Yeni model yoksa ya da kaynak bulunamazsa, **fotoğrafı olmayan 1–2 mevcut araca** resmi TR broşür PDF'inden fotoğraf ekle.
-- Fotoğrafı olan araçlar: Togg T10F, T10X ×2, Hyundai INSTER / IONIQ 5 / IONIQ 6, Peugeot E-3008 / E-2008, Renault Scenic / Renault 5, Kia EV3, Ford Explorer ×3, Ford Capri ×3 (15 Aralık), Kia EV2, Kia Niro EV (16 Aralık), Renault Megane E-Tech, Hyundai KONA Elektrik (16 Aralık, 2. çalışma), Kia EV6, Kia EV9 (17 Aralık; föyde yalnızca 2'şer büyük görsel var, iç mekân görselleri 207 px).
+- Fotoğrafı olan araçlar (17 Aralık, 2. çalışma: + Škoda Elroq, Škoda Enyaq, Peugeot E-208, Citroën ë-C3; EV6 / EV9'a iç mekân): Togg T10F, T10X ×2, Hyundai INSTER / IONIQ 5 / IONIQ 6, Peugeot E-3008 / E-2008, Renault Scenic / Renault 5, Kia EV3, Ford Explorer ×3, Ford Capri ×3 (15 Aralık), Kia EV2, Kia Niro EV (16 Aralık), Renault Megane E-Tech, Hyundai KONA Elektrik (16 Aralık, 2. çalışma), Kia EV6, Kia EV9 (17 Aralık; föyde yalnızca 2'şer büyük görsel var, iç mekân görselleri 207 px).
 - Sıradaki fotoğraf adayları (TR broşür PDF'i bulunursa): BYD modelleri, Škoda Elroq / Enyaq, Peugeot e-208, Citroën ë-C3, Opel Frontera, Ford Puma Gen-E.
 - Eklenecek model adayları: Kia EV4 / EV5 (16 Aralık: Kia TR listesinde yok), Renault 4 E-Tech (16 Aralık: Renault TR elektrikli listesinde yok), Toyota bZ4X, Fiat 600e, Dacia Spring, Cupra Tavascan, VW ID.4 / ID.7 (+ yeni TR lansmanları).
 
