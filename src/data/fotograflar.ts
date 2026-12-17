@@ -122,6 +122,32 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://dmassets.hyundai.com/is/content/hyundaiautoever/kona-ev-digital-brosur',
     erisim: '2026-12-16',
   },
+  // 17 Aralık 2026 (2. çalışma): Peugeot Türkiye "Model Broşürleri" sayfasındaki E-208 teknik broşürü (Haziran 2025);
+  // görseller RGB JPEG, yalnızca otomatik kontrast uygulandı.
+  'araclar/peugeot-e-208': {
+    ad: 'Peugeot Türkiye — E-208 teknik broşür, Haziran 2025 (PDF)',
+    url: 'https://www.peugeot.com.tr/content/dam/peugeot/turkey/b2c/brosurler/2025/haziran/0009_E-208_teknik_brosur.pdf',
+    erisim: '2026-12-17',
+  },
+  // 17 Aralık 2026 (2. çalışma), site sahibinin 17 Aralık kararıyla resmi Türkiye MODEL SAYFASINDAN: Škoda Türkiye'de bu
+  // modeller için broşür PDF'i bulunamadı. Görseller sayfadaki galeriden (cdn.skoda.com.tr), değiştirilmeden.
+  'araclar/skoda-elroq': {
+    ad: 'Škoda Türkiye — Elroq model sayfası',
+    url: 'https://www.skoda.com.tr/modeller/elroq',
+    erisim: '2026-12-17',
+  },
+  'araclar/skoda-enyaq': {
+    ad: 'Škoda Türkiye — Enyaq model sayfası',
+    url: 'https://www.skoda.com.tr/modeller/enyaq',
+    erisim: '2026-12-17',
+  },
+  // 17 Aralık 2026 (2. çalışma): Citroën Türkiye dijital kataloğundaki ë-C3 PDF'inde yalnızca bir küçük (828 px) araç
+  // görseli var; fotoğraflar resmi Türkiye model sayfasından (ilk görsel saydam zeminli, beyaz zemine konuldu).
+  'araclar/citroen-e-c3': {
+    ad: 'Citroën Türkiye — ë-C3 model sayfası',
+    url: 'https://www.citroen.com.tr/araclar/c3.html',
+    erisim: '2026-12-17',
+  },
   // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
   // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
   ...fordSurumleri('ford-explorer', ['125', '140', '250'], {

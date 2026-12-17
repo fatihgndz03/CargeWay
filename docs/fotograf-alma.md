@@ -57,3 +57,13 @@ Bu föylerde görsellerin filtresi `[/FlateDecode /DCTDecode]`: tarama betiğind
 boş kalır ve önizleme sayfası "OffscreenCanvas boyutu sıfır" hatası verir. `window.__imgs` listesine bakıp büyük görselleri
 `await window.__disaK(<no>)` ile alın (önce `deflate` açılır, sonra JPEG çizilir, CMYK ters çevrilir; akış uzunluğu `/Length`
 değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir çağrıda en fazla 2 tam boy görsel.
+
+## Ek not (17 Aralık 2026, 2. çalışma) — resmi model sayfasından alma (Škoda, Citroën)
+- Görseller başka bir alan adındaki CDN'de (ör. `cdn.skoda.com.tr`) ise model sayfasından `fetch` CORS hatası verir.
+  Çözüm: sekmeyi görsellerden birinin adresine götürün (`navigate`); artık aynı kökendesiniz, aynı CDN'deki diğer
+  görselleri `fetch` → `createImageBitmap` → `OffscreenCanvas` → webp ile alabilirsiniz. Önce küçük bir kontak sayfası
+  (numaralı küçük resimler) alıp seçin, sonra tam boy görselleri **ikişer ikişer** isteyin.
+- Saydam PNG'ler (Citroën yapılandırıcı görselleri) tuvalde beyaz zemine çizilir.
+- Web görselleri zaten düzeltilmiş olduğundan `KONTRAST=0 python3 scripts/foto/kaydet.py …` ile kaydedin.
+- Bazı markaların "dijital katalog" PDF'i (Citroën `talep.citroen.com.tr/api/model-pdf?model=…`) yalnızca teknik tablo ve
+  tek küçük görsel içerir; bu durumda model sayfası kullanılır ve neden `FOTO_KAYNAKLARI` yorumuna yazılır.
