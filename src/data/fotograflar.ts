@@ -96,6 +96,19 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/02-2026/KIA_26182_NiroEVFoy_MAYIS_06.pdf',
     erisim: '2026-12-16',
   },
+  // 17 Aralık 2026: Kia Türkiye "Özellikler" sayfalarındaki föy PDF'lerinden. Görseller PDF'te Flate + CMYK JPEG; tarayıcıda
+  // açılıp RGB'ye çevrildi, yalnızca otomatik kontrast uygulandı. Föydeki diğer görseller (iç mekân) 207 px'lik küçük
+  // kareler olduğu için alınmadı; kişi olan fotoğraf seçilmedi.
+  'araclar/kia-ev6': {
+    ad: 'Kia Türkiye — EV6 föyü (PDF)',
+    url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/KIA_26007_EV6Foy_DIGITAL.pdf',
+    erisim: '2026-12-17',
+  },
+  'araclar/kia-ev9': {
+    ad: 'Kia Türkiye — EV9 föyü, Aralık (PDF)',
+    url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/KIA_26008_EV9Foy_05_ARALIK.pdf',
+    erisim: '2026-12-17',
+  },
   // 16 Aralık 2026 (2. çalışma): model sayfasındaki "broşürü indirin" PDF'i (Kasım 2025); görseller RGB JPEG.
   'araclar/renault-megane-e-tech': {
     ad: 'Renault Türkiye — Megane E-Tech elektrikli broşürü, Kasım 2025 (PDF)',

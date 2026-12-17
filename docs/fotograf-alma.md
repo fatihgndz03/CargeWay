@@ -45,3 +45,9 @@ parçalar halinde (`browser_batch` başına 2 parça) alındı; bulutta birleşt
 önemsiz). Font kodlaması düzgün olan PDF'lerde sayfa görüntüsüne gerek kalmıyor.
 - Hyundai KONA Elektrik broşüründe bazı görseller ColorSpace'i yazmayan (ICC'li) CMYK JPEG: `__disaT` ters çevirmez, çıktı
   negatif gelir → bulutta `ImageOps.invert` ile düzeltildi.
+
+## Ek not (17 Aralık 2026) — Flate + DCT görseller (Kia EV6 / EV9 föyleri)
+Bu föylerde görsellerin filtresi `[/FlateDecode /DCTDecode]`: tarama betiğindeki `__aday` listesi (yalnızca `DCTDecode`)
+boş kalır ve önizleme sayfası "OffscreenCanvas boyutu sıfır" hatası verir. `window.__imgs` listesine bakıp büyük görselleri
+`await window.__disaK(<no>)` ile alın (önce `deflate` açılır, sonra JPEG çizilir, CMYK ters çevrilir; akış uzunluğu `/Length`
+değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir çağrıda en fazla 2 tam boy görsel.

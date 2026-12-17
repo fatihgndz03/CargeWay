@@ -25,6 +25,17 @@ window.__disaT = async (i, W = 1600) => { const bm = await window.__bitmap(i); c
   return 'IMG:' + await window.__b64(bl) + ':END'; };
 window.__ham = (i, p = 0, P = 170000) => { const x = window.__imgs[i]; const u = window.__pdf.subarray(x.start + p * P, Math.min(x.end, x.start + (p + 1) * P)); let s = ''; for (let k = 0; k < u.length; k += 32768) s += String.fromCharCode.apply(null, u.subarray(k, k + 32768)); const r = 'RAW' + i + '_' + p + ':' + btoa(s) + ':END'; return r + ' '.repeat(Math.max(0, 110000 - r.length)); };
 window.__parca = (i) => Math.ceil((window.__imgs[i].end - window.__imgs[i].start) / 170000);
+// Filtresi [/FlateDecode /DCTDecode] olan görseller (Kia EV6 / EV9 föyleri, 17 Aralık 2026): önce tarayıcının
+// DecompressionStream('deflate') ile açılıp sonra JPEG olarak çizilir; CMYK ise renkler ters çevrilir. /Length kullanılır.
+window.__disaK = async (i, W = 1600) => { const x = window.__imgs[i];
+  let s = ''; for (let k = Math.max(0, x.start - 900); k < x.start; k++) s += String.fromCharCode(window.__pdf[k]);
+  const L = [...s.matchAll(/\/Length\s+(\d+)/g)].pop(); const u = window.__pdf.subarray(x.start, L ? x.start + +L[1] : x.end);
+  const j = new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+  const bm = await createImageBitmap(new Blob([j], { type: 'image/jpeg' })); const r = Math.min(1, W / bm.width);
+  const c = new OffscreenCanvas(Math.round(bm.width * r), Math.round(bm.height * r)); const g = c.getContext('2d'); g.drawImage(bm, 0, 0, c.width, c.height);
+  if (x.cs === 'DeviceCMYK') { const d = g.getImageData(0, 0, c.width, c.height); const a = d.data; for (let k = 0; k < a.length; k += 4) { a[k] = 255 - a[k]; a[k + 1] = 255 - a[k + 1]; a[k + 2] = 255 - a[k + 2]; } g.putImageData(d, 0, 0); }
+  let q = 0.82, bl; do { bl = await c.convertToBlob({ type: 'image/webp', quality: q }); q -= 0.08; } while (bl.size > 175000 && q > 0.3);
+  return 'IMG:' + await window.__b64(bl) + ':END'; };
 window.__aday = window.__imgs.map((x, i) => [x, i]).filter(([x]) => x.f === 'DCTDecode' && x.w >= 900 && x.cs !== 'DeviceGray').map(([, i]) => i);
 const n = window.__aday.length;
 const __r = 'CMYK:' + window.__aday.filter(i => window.__imgs[i].cs === 'DeviceCMYK').join(',') + ' MB ' + (window.__pdf.length / 1e6).toFixed(1) + ' resim ' + window.__imgs.length + ' aday ' + n + ' IMG:' + await window.__sayfa(window.__aday.slice(0, 48)) + ':END';
