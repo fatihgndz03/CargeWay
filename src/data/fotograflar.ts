@@ -170,6 +170,12 @@ const KLASORLER = (() => {
   return harita;
 })();
 
+/** Bu aracın / ürünün kaynağı yazılı en az bir fotoğrafı var mı? (`/araclar` "Yalnızca fotoğraflı" süzgeci) */
+export function fotografiVar(tur: Tur, slug: string): boolean {
+  const kaynak = FOTO_KAYNAKLARI[`${tur}/${slug}`];
+  return !!kaynak && (KLASORLER.get(kaynak.klasor ?? `${tur}/${slug}`)?.length ?? 0) > 0;
+}
+
 /**
  * Bir aracın / ürünün fotoğrafları; kaynağı yazılmamışsa boş liste.
  * `baslik`: alt metin ve alt yazı (ör. "Renault Megane E-Tech"); birden fazla fotoğrafta sırası eklenir.

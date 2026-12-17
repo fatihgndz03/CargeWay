@@ -11,9 +11,11 @@ import IlgiliRehberler from '../components/IlgiliRehberler';
 import { MARKALAR, MODELLER } from '../data/araclar';
 import { ARAC_DETAYLARI } from '../data/aracDetaylari';
 import AracKarti from '../components/AracKarti';
+import { fotografiVar } from '../data/fotograflar';
 import { AC_SINIFLARI, aracAcSinifindaMi, type AcSinifi } from '../lib/uyum';
 
 const detayBul = (marka: string, model: string) => ARAC_DETAYLARI.find((d) => d.marka === marka && d.model === model);
+const FOTOGRAFLI_SAYI = ARAC_DETAYLARI.filter((d) => fotografiVar('araclar', d.slug)).length;
 
 // "Ioniq"/"ioniq" ve "İstanbul"/"istanbul" gibi yazımlar eşleşsin diye ı/i farkı yok sayılır.
 const normalize = (s: string) => s.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').replace(/̇/g, '');
@@ -33,6 +35,7 @@ export default function VehiclesPage() {
   const acParam = params.get('ac');
   const ac: AcSinifi | null = AC_SINIFLARI.includes(acParam as AcSinifi) ? (acParam as AcSinifi) : null;
   const yalnizKaynakli = params.get('kaynakli') === '1';
+  const yalnizFotografli = params.get('foto') === '1';
   const dcSirala = params.get('sira') === 'dc';
   const paramAyarla = (ad: string, deger: string | null) => {
     const yeni = new URLSearchParams(params);
@@ -40,7 +43,7 @@ export default function VehiclesPage() {
     else yeni.delete(ad);
     setParams(yeni, { replace: true });
   };
-  const filtreVar = !!ac || yalnizKaynakli || dcSirala || marka !== 'tumu' || !!arama;
+  const filtreVar = !!ac || yalnizKaynakli || yalnizFotografli || dcSirala || marka !== 'tumu' || !!arama;
   const temizle = () => {
     setMarka('tumu');
     setArama('');
@@ -54,10 +57,11 @@ export default function VehiclesPage() {
       .filter(({ v, detay, markaAd }) => {
         if (q && !normalize(`${markaAd} ${v.ad}`).includes(q)) return false;
         if (yalnizKaynakli && !detay) return false;
+        if (yalnizFotografli && !(detay && fotografiVar('araclar', detay.slug))) return false;
         if (ac && !aracAcSinifindaMi(detay, ac)) return false;
         return true;
       });
-  }, [arama, yalnizKaynakli, ac]);
+  }, [arama, yalnizKaynakli, yalnizFotografli, ac]);
 
   const sayilar = useMemo(() => {
     const m: Record<string, number> = {};
@@ -183,6 +187,15 @@ export default function VehiclesPage() {
                 />
                 {a.yalnizKaynakli}
               </label>
+              <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-300">
+                <input
+                  type="checkbox"
+                  checked={yalnizFotografli}
+                  onChange={(e) => paramAyarla('foto', e.target.checked ? '1' : null)}
+                  className="h-4 w-4 accent-green-500"
+                />
+                {a.yalnizFotografli}
+              </label>
               <label className="inline-flex items-center gap-2 text-sm text-gray-300">
                 {a.sirala}
                 <select
@@ -203,7 +216,8 @@ export default function VehiclesPage() {
           </div>
 
           <p className="mt-6 text-sm text-gray-500">
-            {bicim(a.modelSayisi, { n: toplam })} · {bicim(a.kaynakliSayi, { n: ARAC_DETAYLARI.length })}
+            {bicim(a.modelSayisi, { n: toplam })} · {bicim(a.kaynakliSayi, { n: ARAC_DETAYLARI.length })} ·{' '}
+            {bicim(a.fotografliSayi, { n: FOTOGRAFLI_SAYI })}
           </p>
           <p className="mt-2 text-xs text-gray-500 max-w-3xl">{a.temsiliNot}</p>
 
