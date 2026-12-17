@@ -31,16 +31,29 @@ const AZ_AYLAR = [
 
 /**
  * Tarih: `tur = 'gun'` → TR "16.12.2026", EN "16/12/2026", AZ "16.12.2026";
- * `tur = 'ay'` → TR "Aralık 2026", EN "December 2026", AZ "dekabr 2026".
+ * `tur = 'ay'` → TR "Aralık 2026", EN "December 2026", AZ "dekabr 2026";
+ * `tur = 'uzun'` → TR "16 Aralık 2026", EN "16 December 2026", AZ "16 dekabr 2026".
  */
-export function tarihBicimle(tarih: Date, dil: Dil, tur: 'gun' | 'ay' = 'gun'): string {
+export function tarihBicimle(tarih: Date, dil: Dil, tur: 'gun' | 'ay' | 'uzun' = 'gun'): string {
   if (dil === 'az') {
     if (tur === 'ay') return `${AZ_AYLAR[tarih.getMonth()]} ${tarih.getFullYear()}`;
+    if (tur === 'uzun') return `${tarih.getDate()} ${AZ_AYLAR[tarih.getMonth()]} ${tarih.getFullYear()}`;
     const iki = (n: number) => String(n).padStart(2, '0');
     return `${iki(tarih.getDate())}.${iki(tarih.getMonth() + 1)}.${tarih.getFullYear()}`;
   }
   const yerel = dil === 'en' ? 'en-GB' : 'tr-TR';
-  return tur === 'ay'
-    ? tarih.toLocaleDateString(yerel, { year: 'numeric', month: 'long' })
-    : tarih.toLocaleDateString(yerel);
+  if (tur === 'ay') return tarih.toLocaleDateString(yerel, { year: 'numeric', month: 'long' });
+  if (tur === 'uzun') return tarih.toLocaleDateString(yerel, { day: 'numeric', month: 'long', year: 'numeric' });
+  return tarih.toLocaleDateString(yerel);
+}
+
+/**
+ * Veri dosyalarındaki ISO tarih ("2026-12-16" ya da yalnızca ay "2026-08") → dile uygun yazım.
+ * Gün öğlen yerel saatle kurulur: `new Date('2026-12-16')` UTC gece yarısı olduğu için Türkiye'nin batısındaki
+ * saat dilimlerinde bir önceki gün görünürdü.
+ */
+export function isoTarihBicimle(iso: string, dil: Dil, tur: 'gun' | 'uzun' = 'gun'): string {
+  const [y, a, g] = iso.split('-').map(Number);
+  if (!g) return tarihBicimle(new Date(y, a - 1, 1, 12), dil, 'ay');
+  return tarihBicimle(new Date(y, a - 1, g, 12), dil, tur);
 }

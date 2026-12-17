@@ -2,7 +2,7 @@ import { Link } from './DilLink';
 import { useState } from 'react';
 import { ExternalLink, Images, PlugZap } from 'lucide-react';
 import { bicim, useDil, useT } from '../i18n';
-import { sayiBicimle } from '../i18n/bicim';
+import { isoTarihBicimle, sayiBicimle } from '../i18n/bicim';
 import type { AracDetayi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI as GORSELLER } from '../data/aracGorselleri';
 import { fotograflar } from '../data/fotograflar';
@@ -138,7 +138,7 @@ export default function AracKarti({
             <ExternalLink className="mt-0.5 h-3 w-3 shrink-0" />
             <span>
               {a.kaynak}: {kaynak.ad}
-              {kaynak.tarih ? ` (${kaynak.tarih})` : ''}
+              {kaynak.tarih ? ` (${isoTarihBicimle(kaynak.tarih, dil)})` : ''}
             </span>
           </a>
         )}

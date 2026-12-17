@@ -11,7 +11,7 @@ import { KURULUM_YOLU } from '../components/InstallCta';
 import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
 import { useHashKaydir } from '../lib/useHashKaydir';
 import { bicim, useDil, useT } from '../i18n';
-import { sayiBicimle, tarihBicimle } from '../i18n/bicim';
+import { isoTarihBicimle, sayiBicimle } from '../i18n/bicim';
 import { ARAC_DETAYLARI, aracAdi, aracBul, digerSurumler, markaAdi, type AracDetayi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI } from '../data/aracGorselleri';
 import { MAGAZA_URUNLERI } from '../data/magaza';
@@ -84,10 +84,7 @@ export default function AracDetaySayfasi() {
   if (!arac) return <NotFoundPage />;
 
   const sayi = (n: number) => sayiBicimle(n, dil);
-  const tarih = (s: string) =>
-    s.length === 7
-      ? tarihBicimle(new Date(`${s}-01`), dil, 'ay')
-      : tarihBicimle(new Date(s), dil);
+  const tarih = (s: string) => isoTarihBicimle(s, dil);
 
   const satirlar: [string, string][] = [];
   if (arac.bataryaKwh)
