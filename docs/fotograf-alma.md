@@ -3,6 +3,12 @@
 Site sahibinin kararı (14 Aralık 2026): araç ve ürün kartlarında temsili görsel yerine üreticinin **resmi Türkiye**
 broşür / katalog / föy PDF'indeki fotoğraflar; kaynak her fotoğrafta yazılı (`src/data/fotograflar.ts` → `FOTO_KAYNAKLARI`).
 
+**Ek karar (17 Aralık 2026):** PDF bulunamayan araçlarda fotoğraf, üreticinin **resmi Türkiye model sayfasından** da
+alınabilir. Yöntem: yerleşik tarayıcıda model sayfası açılır, sayfadaki `<img>` / `srcset` / CSS arka plan görsellerinin
+en büyük sürümü sayfa JS'iyle (`fetch` → blob → canvas) okunur, aynı `kaydet` akışıyla `01.webp` / `01-k.webp` yazılır.
+`FOTO_KAYNAKLARI`'nda `ad` "<Marka> Türkiye — <model> model sayfası", `url` model sayfasının adresi olur. Basın, bayi,
+haber ve yabancı ülke siteleri kaynak olmaz.
+
 Bulut ortamından üretici sitelerine erişim kapalı; PDF, kullanıcının bilgisayarındaki **yerleşik tarayıcıda** açılır ve
 içindeki görseller sayfadaki JavaScript ile (yalnızca tarayıcının kendi API'leri; dışarıdan betik YÜKLENMEZ) okunur.
 

@@ -144,6 +144,10 @@ Jaecoo EV, Xpeng G6, Fiat 600e (teknik sayfa açılamadı), Dacia Spring (tablo 
 model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj gücü yok), Mercedes EQA, VW, Audi, Toyota, Honda.
 
 ## Her çalışmada sabit iş (site sahibinin kararı, 14 Aralık 2026)
+
+**GÜNCELLEME — site sahibinin kararı, 17 Aralık 2026 (canlı oturum):** "Çoğu araçta temsili görseller duruyor" → iki karar:
+1. **Öncelik fotoğrafta:** fotoğrafsız araçlar bitene kadar yeni model eklemeyi beklet; her çalışmada **3–4 mevcut araca** gerçek fotoğraf ekle. Sıra: Škoda Elroq / Enyaq, Peugeot E-208, Citroën ë-C3, Opel Frontera Elektrik, Volvo EX30 / EX40, BMW iX1, MINI Countryman E, Mercedes CLA, VW ID. Buzz, BYD modelleri, en son Tesla Model Y. Hepsi bitince 1–2 yeni model kuralına dön.
+2. **Kaynak genişletildi:** resmi TR broşür / katalog PDF'i bulunamazsa fotoğraf **üreticinin resmi Türkiye model sayfasından** (ör. marka.com.tr model sayfasındaki görseller) alınabilir. Kaynak her zaman `FOTO_KAYNAKLARI`'na sayfa adresi + erişim tarihiyle yazılır. Basın siteleri, bayi siteleri, haber siteleri ve yabancı ülke siteleri kaynak olmaz. Kişi odaklı / logo yakın çekim yok; dış (ön/arka) + iç tercih.
 "Her geliştirmede 1–2 model ekle; ilerleyen zamanda tüm modeller sitemizde olsun."
 - Her çalışmada **1–2 yeni elektrikli model** ekle (Türkiye'de satılan, sitede olmayan; veri yalnızca resmi TR kaynaktan, veri kuralları aynen) ve fotoğraflarını resmi TR PDF'ten al (`docs/fotograf-alma.md`).
 - Yeni model yoksa ya da kaynak bulunamazsa, **fotoğrafı olmayan 1–2 mevcut araca** resmi TR broşür PDF'inden fotoğraf ekle.
