@@ -69,6 +69,10 @@ export default function VehiclesPage() {
     return m;
   }, [filtreli]);
 
+  // Marka dışında bir süzgeç ya da arama varsa sonuçsuz marka düğmeleri gösterilmez (odak planı adım 41).
+  const markaSuzuluyor = filtreli.length < MODELLER.length;
+  const gizliMarkaSayisi = MARKALAR.filter((b) => b.slug !== marka && !sayilar[b.slug]).length;
+
   const secili = useMemo(() => filtreli.filter(({ v }) => marka === 'tumu' || v.marka === marka), [filtreli, marka]);
 
   const gruplar = useMemo(
@@ -131,6 +135,8 @@ export default function VehiclesPage() {
               const aktif = marka === b.slug;
               const sayi = b.slug === 'tumu' ? filtreli.length : (sayilar[b.slug] ?? 0);
               const bos = !aktif && b.slug !== 'tumu' && sayi === 0;
+              // Süzgeç / arama açıkken sonuçsuz markalar gizlenir (mobilde uzun yatay satırı kısaltır); sayısı aşağıda yazar.
+              if (bos && markaSuzuluyor) return null;
               return (
                 <button
                   key={b.slug}
@@ -149,6 +155,11 @@ export default function VehiclesPage() {
                 </button>
               );
             })}
+            {markaSuzuluyor && gizliMarkaSayisi > 0 && (
+              <span className="shrink-0 self-center px-1 text-xs text-gray-500">
+                {bicim(a.gizliMarka, { n: gizliMarkaSayisi })}
+              </span>
+            )}
           </div>
 
           <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">

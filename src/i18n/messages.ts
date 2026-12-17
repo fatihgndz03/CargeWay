@@ -144,7 +144,7 @@ const tr = {
   araclarSayfa: {
     temsili: 'Temsili görsel',
     temsiliNot:
-      'Fotoğraflar üreticinin resmi Türkiye broşürlerinden alınmıştır; fotoğrafı olmayan araçlarda CargeWay\'in markasız 3D modelinden temsili görsel kullanılır. Teknik değerler yalnızca üreticinin kendi kaynağındandır; kaynakta olmayan alan boş bırakılır.',
+      'Fotoğraflar üreticinin resmi Türkiye broşürlerinden ya da resmi Türkiye model sayfalarından alınmıştır (kaynağı her fotoğrafın altında); fotoğrafı olmayan araçlarda CargeWay\'in markasız 3D modelinden temsili görsel kullanılır. Teknik değerler yalnızca üreticinin kendi kaynağındandır; kaynakta olmayan alan boş bırakılır.',
     batarya: 'Batarya',
     brut: 'brüt',
     net: 'net',
@@ -168,6 +168,7 @@ const tr = {
       "Türkiye'de satılan tam elektrikli modeller. Batarya, AC ve DC şarj gücü gibi değerler yalnızca üreticinin kendi kaynağından, kaynak bağlantısıyla.",
     aramaYer: 'Marka veya model ara',
     aramaTemizle: 'Aramayı temizle',
+    gizliMarka: '{n} markada sonuç yok',
     tumu: 'Tümü',
     modelSayisi: '{n} model',
     bos: 'Aramanızla eşleşen model bulunamadı.',
@@ -700,7 +701,7 @@ const en: Mesajlar = {
   araclarSayfa: {
     temsili: 'Representative image',
     temsiliNot:
-      "Photos are taken from the manufacturer's official Turkish brochures; cars without photos show a representative image from CargeWay's unbranded 3D model. Specifications are taken only from the manufacturer's own source; fields the source does not cover are left blank.",
+      "Photos are taken from the manufacturer's official Turkish brochures or official Turkish model pages (source shown under each photo); cars without photos show a representative image from CargeWay's unbranded 3D model. Specifications are taken only from the manufacturer's own source; fields the source does not cover are left blank.",
     batarya: 'Battery',
     brut: 'gross',
     net: 'net',
@@ -724,6 +725,7 @@ const en: Mesajlar = {
       "Fully electric models sold in Türkiye. Values such as battery capacity and AC / DC charging power come only from the manufacturer's own source, with a link to it.",
     aramaYer: 'Search brand or model',
     aramaTemizle: 'Clear search',
+    gizliMarka: 'No results in {n} brands',
     tumu: 'All',
     modelSayisi: '{n} models',
     bos: 'No models match your search.',
@@ -1252,7 +1254,7 @@ const az: Mesajlar = {
   araclarSayfa: {
     temsili: 'Şərti təsvir',
     temsiliNot:
-      'Fotolar istehsalçının rəsmi Türkiyə broşürlərindən götürülüb; fotosu olmayan avtomobillərdə CargeWay-in markasız 3D modelindən təsviri şəkil istifadə olunur. Texniki dəyərlər yalnız istehsalçının öz mənbəyindəndir; mənbədə olmayan sahə boş saxlanılır.',
+      'Fotolar istehsalçının rəsmi Türkiyə broşürlərindən və ya rəsmi Türkiyə model səhifələrindən götürülüb (mənbə hər fotonun altında); fotosu olmayan avtomobillərdə CargeWay-in markasız 3D modelindən təsviri şəkil istifadə olunur. Texniki dəyərlər yalnız istehsalçının öz mənbəyindəndir; mənbədə olmayan sahə boş saxlanılır.',
     batarya: 'Batareya',
     brut: 'brüt',
     net: 'net',
@@ -1276,6 +1278,7 @@ const az: Mesajlar = {
       'Türkiyədə satılan tam elektrik modellər. Batareya, AC və DC şarj gücü kimi dəyərlər yalnız istehsalçının öz mənbəyindən, mənbə keçidi ilə.',
     aramaYer: 'Marka və ya model axtar',
     aramaTemizle: 'Axtarışı təmizlə',
+    gizliMarka: '{n} markada nəticə yoxdur',
     tumu: 'Hamısı',
     modelSayisi: '{n} model',
     bos: 'Axtarışınıza uyğun model tapılmadı.',
