@@ -23,6 +23,12 @@ export interface FotoKaynagi {
    * ör. `araclar/ford-explorer`. Yoksa anahtarın kendi klasörü kullanılır.
    */
   klasor?: string;
+  /**
+   * Aynı klasörde ikinci kaynaktan gelen fotoğraflar (ör. föyde iç mekân görseli küçükse resmi model sayfasından):
+   * adı `onek` ile başlayan dosyalar (`i01.webp`) bu kaynakla gösterilir. Önek taşımayan dosyalar ana kaynağa aittir;
+   * tanımsız önekli dosyalar gösterilmez.
+   */
+  ek?: { onek: string; ad: string; url: string; erisim: string };
 }
 
 /** Anahtar: `araclar/<slug>` veya `urunler/<slug>` */
@@ -103,11 +109,25 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     ad: 'Kia Türkiye — EV6 föyü (PDF)',
     url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/KIA_26007_EV6Foy_DIGITAL.pdf',
     erisim: '2026-12-17',
+    // 17 Aralık 2026 (2. çalışma): iç mekân (i01, i02) resmi Türkiye model sayfasından (Kia'nın E-Broşür listesindeki EV6
+    // dosyası aynı föy; daha büyük broşür yok). Site sahibinin 17 Aralık kararı: PDF yoksa model sayfası.
+    ek: {
+      onek: 'i',
+      ad: 'Kia Türkiye — EV6 özellikler sayfası',
+      url: 'https://www.kia.com/tr/modeller/ev6/ozellikler.html',
+      erisim: '2026-12-17',
+    },
   },
   'araclar/kia-ev9': {
     ad: 'Kia Türkiye — EV9 föyü, Aralık (PDF)',
     url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/KIA_26008_EV9Foy_05_ARALIK.pdf',
     erisim: '2026-12-17',
+    ek: {
+      onek: 'i',
+      ad: 'Kia Türkiye — EV9 özellikler sayfası',
+      url: 'https://www.kia.com/tr/modeller/ev9/ozellikler.html',
+      erisim: '2026-12-17',
+    },
   },
   // 16 Aralık 2026 (2. çalışma): model sayfasındaki "broşürü indirin" PDF'i (Kasım 2025); görseller RGB JPEG.
   'araclar/renault-megane-e-tech': {
@@ -211,13 +231,18 @@ export function fotograflar(tur: Tur, slug: string, baslik: string): Foto[] {
   const kaynak = FOTO_KAYNAKLARI[anahtar];
   const liste = KLASORLER.get(kaynak?.klasor ?? anahtar);
   if (!kaynak || !liste) return [];
+  const kaynagi = (ad: string) =>
+    /^\d/.test(ad) ? kaynak : kaynak.ek && ad.startsWith(kaynak.ek.onek) ? kaynak.ek : undefined;
   return liste
-    .filter((x) => x.buyuk || x.kucuk)
-    .map((x, i, tum) => ({
-      src: (x.buyuk ?? x.kucuk)!,
-      kucuk: x.kucuk ?? x.buyuk,
-      alt: tum.length > 1 ? `${baslik} (${i + 1}/${tum.length})` : baslik,
-      aciklama: baslik,
-      kaynak: { ad: kaynak.ad, url: kaynak.url },
-    }));
+    .filter((x) => (x.buyuk || x.kucuk) && kaynagi(x.ad))
+    .map((x, i, tum) => {
+      const k = kaynagi(x.ad)!;
+      return {
+        src: (x.buyuk ?? x.kucuk)!,
+        kucuk: x.kucuk ?? x.buyuk,
+        alt: tum.length > 1 ? `${baslik} (${i + 1}/${tum.length})` : baslik,
+        aciklama: baslik,
+        kaynak: { ad: k.ad, url: k.url },
+      };
+    });
 }
