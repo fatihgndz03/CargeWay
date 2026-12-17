@@ -57,3 +57,12 @@ Bu föylerde görsellerin filtresi `[/FlateDecode /DCTDecode]`: tarama betiğind
 boş kalır ve önizleme sayfası "OffscreenCanvas boyutu sıfır" hatası verir. `window.__imgs` listesine bakıp büyük görselleri
 `await window.__disaK(<no>)` ile alın (önce `deflate` açılır, sonra JPEG çizilir, CMYK ters çevrilir; akış uzunluğu `/Length`
 değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir çağrıda en fazla 2 tam boy görsel.
+
+## Ek not (17 Aralık 2026, 2. çalışma) — bulut tarayıcısıyla model sayfasından alma
+Kullanıcının bilgisayarı olmadan (bulut oturumu) üretici sitelerine kabuktan erişim kapalı, ama bulut tarayıcısı açabiliyor:
+1. Sayfadaki görsel adresleri sayfa getirme aracıyla (HTML'den `img src`) okunabiliyorsa (Škoda), tarayıcıda görselin
+   kendi adresine gidilip görsel öğesinin ekran görüntüsü **PNG** olarak alınır (görsel pencereye sığıyorsa 1:1 piksel,
+   ör. 1256×680; üstteki 1 px'lik satır kırpılır).
+2. Adresler JS ile yükleniyorsa (Peugeot, Citroën), pencere 1920 px genişliğe getirilip sayfadaki `img` öğesinin ekran
+   görüntüsü alınır (sayfada gösterilen boyutta; kenardaki 1 px ve üstüne binen düğme / sohbet kutusu kırpılır).
+3. Çerez penceresinde "Hepsini reddet". Sonra `kaydet.py` ile `01.webp` / `01-k.webp`.
