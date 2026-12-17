@@ -122,6 +122,29 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://dmassets.hyundai.com/is/content/hyundaiautoever/kona-ev-digital-brosur',
     erisim: '2026-12-16',
   },
+  // 17 Aralık 2026 (2. çalışma): site sahibinin 17 Aralık kararıyla üreticinin resmi Türkiye model sayfalarındaki
+  // görsellerden (bu ortamda PDF içindeki görseller çıkarılamadı). Görseller sayfada gösterildiği haliyle alındı;
+  // yalnızca kenar kırpma ve otomatik kontrast uygulandı. Kişi olan fotoğraf seçilmedi.
+  'araclar/skoda-elroq': {
+    ad: 'Škoda Türkiye — Elroq model sayfası',
+    url: 'https://www.skoda.com.tr/modeller/elroq',
+    erisim: '2026-12-17',
+  },
+  'araclar/skoda-enyaq': {
+    ad: 'Škoda Türkiye — Enyaq model sayfası',
+    url: 'https://www.skoda.com.tr/modeller/enyaq',
+    erisim: '2026-12-17',
+  },
+  'araclar/peugeot-e-208': {
+    ad: 'Peugeot Türkiye — 208 model sayfası',
+    url: 'https://www.peugeot.com.tr/peugeot-modelleri/208.html',
+    erisim: '2026-12-17',
+  },
+  'araclar/citroen-e-c3': {
+    ad: 'Citroën Türkiye — ë-C3 model sayfası',
+    url: 'https://www.citroen.com.tr/araclar/c3.html',
+    erisim: '2026-12-17',
+  },
   // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
   // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
   ...fordSurumleri('ford-explorer', ['125', '140', '250'], {
