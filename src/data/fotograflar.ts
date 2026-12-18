@@ -168,6 +168,30 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.citroen.com.tr/araclar/c3.html',
     erisim: '2026-12-17',
   },
+  // 18 Aralık 2026: resmi TR broşür PDF'i bulunamadı (Opel TR sitesinde Frontera broşürü yok; Volvo TR'de broşür
+  // indirme yok; BMW TR "Broşürler" sayfasında iX1 yok) → resmi Türkiye model sayfalarındaki fotoğraflar.
+  // Opel model sayfasında elektrikli sürüme ait yalnızca iki dış fotoğraf var (Edition / GS); iç mekân yok.
+  // BMW iX1: kişi odaklı şarj fotoğrafları seçilmedi.
+  'araclar/opel-frontera-elektrik': {
+    ad: 'Opel Türkiye — Frontera model sayfası',
+    url: 'https://www.opel.com.tr/araclar/frontera/genel-bakis.html',
+    erisim: '2026-12-18',
+  },
+  'araclar/volvo-ex30': {
+    ad: 'Volvo Cars Türkiye — EX30 model sayfası',
+    url: 'https://www.volvocars.com/tr/cars/ex30-electric/',
+    erisim: '2026-12-18',
+  },
+  'araclar/volvo-ex40': {
+    ad: 'Volvo Cars Türkiye — EX40 model sayfası',
+    url: 'https://www.volvocars.com/tr/cars/ex40-electric/',
+    erisim: '2026-12-18',
+  },
+  'araclar/bmw-ix1': {
+    ad: 'BMW Türkiye — iX1 model sayfası',
+    url: 'https://www.bmw.com.tr/tr/all-models/i-series/ix1/bmw-ix1.html',
+    erisim: '2026-12-18',
+  },
   // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
   // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
   ...fordSurumleri('ford-explorer', ['125', '140', '250'], {
