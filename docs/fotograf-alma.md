@@ -67,3 +67,12 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
 - Web görselleri zaten düzeltilmiş olduğundan `KONTRAST=0 python3 scripts/foto/kaydet.py …` ile kaydedin.
 - Bazı markaların "dijital katalog" PDF'i (Citroën `talep.citroen.com.tr/api/model-pdf?model=…`) yalnızca teknik tablo ve
   tek küçük görsel içerir; bu durumda model sayfası kullanılır ve neden `FOTO_KAYNAKLARI` yorumuna yazılır.
+
+## Ek not (18 Aralık 2026) — Volvo / BMW model sayfaları ve araç çıktısı
+- Volvo TR (`www.volvocars.com/tr/...`): görseller aynı alan adında; çıplak `.jpg` adresi 404 verir, sayfadaki `srcset`
+  parametreleri gerekir: `?branch=prod_alias&quality=90&format=jpg&iar=0&w=1600`.
+- BMW TR: görseller `bmw.scene7.com`'da → sekmeyi bir scene7 görseline götürüp aynı kökenden `fetch`
+  (`/is/image/BMW/<ad>:16to9?fmt=jpg&wid=1600&qlt=90`; `:16to9` kırpımı çoğu görselde var).
+- Opel TR'de Frontera sayfası `araclar/frontera/genel-bakis.html` (eski `frontera-elektrik.html` 404).
+- Araç çıktısı ~100 KB'tan küçükse sohbete gelir ve dosyaya kaydedilmez; dönüş metninin sonuna `'.'.repeat(60000)`
+  eklemek çıktıyı dosyaya düşürür (base64 bloğu `IMG0:…:END` arasında bozulmaz). Bir çağrıda 2 tam boy görsel yeterli.
