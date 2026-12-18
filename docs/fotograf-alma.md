@@ -76,3 +76,13 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
 - Opel TR'de Frontera sayfası `araclar/frontera/genel-bakis.html` (eski `frontera-elektrik.html` 404).
 - Araç çıktısı ~100 KB'tan küçükse sohbete gelir ve dosyaya kaydedilmez; dönüş metninin sonuna `'.'.repeat(60000)`
   eklemek çıktıyı dosyaya düşürür (base64 bloğu `IMG0:…:END` arasında bozulmaz). Bir çağrıda 2 tam boy görsel yeterli.
+
+## Ek not (18 Aralık 2026, 2. çalışma) — MINI / Mercedes model sayfası, Ford Puma ve VW ID. Buzz broşürü
+- MINI TR ve Mercedes-Benz TR görselleri aynı alan adında (`/content/dam/...`): doğrudan `fetch` → `createImageBitmap` → webp.
+  Mercedes `?im=Resize,width=1600` parametresini kabul ediyor; görseller kare (2400×2400) → bulutta yatay kırpıldı.
+- Bir dönüşte ~500 KB'tan büyük webp köprüde kesiliyor ("truncated"): tam boy görselleri **tek tek** isteyin.
+- Küçük PDF'ler (≲ 2 MB, ör. Puma Gen-E broşürü 1,6 MB) 560 KB'lık base64 parçalarla tümüyle buluta alınıp `pdfimages -j`
+  ile çıkarılabilir; bu en temiz yol.
+- VW ID. Buzz broşürü 73 MB, görseller Adobe CMYK JPEG: tarayıcı ve PIL'in düz dönüşümü negatif verir, basit RGB tersi
+  soluk çıkar. Doğru yol: ham JPEG baytları (`__rp(no, parça)`, 560 KB'lık parçalar) buluta alınır, PIL'de CMYK kanalları
+  tek tek ters çevrilip (`ImageOps.invert`) sonra RGB'ye dönüştürülür, hafif `autocontrast`.

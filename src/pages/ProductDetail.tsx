@@ -5,6 +5,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import UrunCizimi from '../components/magaza/UrunCizimi';
 import FotoVitrin from '../components/galeri/FotoVitrin';
+import AracKucukFoto from '../components/galeri/AracKucukFoto';
 import { fotograflar } from '../data/fotograflar';
 import { fiyatIstemeYolu, teknikSatirlar, verimMetni } from '../components/magaza/ozellikler';
 import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
@@ -202,7 +203,7 @@ export default function ProductDetailPage() {
               </h2>
               <p className="mt-2 max-w-3xl text-sm text-gray-400">{m.uygunAraclarAciklama}</p>
               <div className="mt-4 overflow-x-auto rounded-2xl border border-gray-800">
-                <table className="w-full min-w-[520px] text-left text-sm">
+                <table className="w-full min-w-[520px] sm:min-w-[600px] text-left text-sm">
                   <thead className="bg-gray-950 text-gray-400">
                     <tr>
                       <th scope="col" className="sticky left-0 bg-gray-950 px-4 py-3 font-semibold">{m.sureArac}</th>
@@ -219,8 +220,10 @@ export default function ProductDetailPage() {
                     {sureliAraclar.map(({ a, s }) => (
                       <tr key={a.slug} className="bg-black">
                         <th scope="row" className="sticky left-0 bg-black px-4 py-3 font-semibold">
-                          <Link to={`/araclar/${a.slug}`} className="text-white hover:text-green-400">
-                            {aracAdi(a)}
+                          <Link to={`/araclar/${a.slug}`} className="inline-flex items-center gap-3 align-middle text-white hover:text-green-400">
+                            {/* Odak planı adım 46: küçük fotoğraf (mobilde gizli) */}
+                            <AracKucukFoto slug={a.slug} ad={aracAdi(a)} />
+                            <span>{aracAdi(a)}</span>
                           </Link>
                           {/* Odak planı adım 28: aracın evde şarj tablosundaki satırına (yalnızca tabloda olan araçlar: batarya + AC kaynaklı) */}
                           {a.bataryaKwh !== undefined && (

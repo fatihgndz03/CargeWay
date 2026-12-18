@@ -10,7 +10,7 @@ import { bicim, useDil, useT } from '../i18n';
 import { sayiBicimle } from '../i18n/bicim';
 import { ARAC_DETAYLARI, aracAdi, markaAdi } from '../data/aracDetaylari';
 import { MAGAZA_URUNLERI } from '../data/magaza';
-import { fotograflar } from '../data/fotograflar';
+import AracKucukFoto from '../components/galeri/AracKucukFoto';
 import { aracAcMaks, aracaUygunUniteler, evSarjSureleri, sureParcalari, SURE_UNITELERI, yeterliUnite } from '../lib/uyum';
 
 type Sira = 'ad' | 'ac' | 'sure';
@@ -208,23 +208,8 @@ export default function AracSarjTablosu() {
                       }`}
                     >
                       <Link to={`/araclar/${a.slug}`} className="flex items-center gap-3 hover:text-green-400">
-                        {/* Fotoğraflı araçlarda küçük fotoğraf (odak planı adım 44); mobilde tablo dar olduğundan gizli. */}
-                        {(() => {
-                          const foto = fotograflar('araclar', a.slug, ad)[0];
-                          return foto ? (
-                            <img
-                              src={foto.kucuk}
-                              alt=""
-                              loading="lazy"
-                              decoding="async"
-                              width={56}
-                              height={36}
-                              className="hidden sm:block h-9 w-14 shrink-0 rounded object-cover bg-gray-900"
-                            />
-                          ) : (
-                            <span aria-hidden="true" className="hidden sm:block h-9 w-14 shrink-0 rounded bg-gray-900/60" />
-                          );
-                        })()}
+                        {/* Odak planı adım 44: küçük fotoğraf (mobilde gizli) */}
+                        <AracKucukFoto slug={a.slug} ad={ad} />
                         <span>{ad}</span>
                       </Link>
                     </th>
