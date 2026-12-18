@@ -192,6 +192,30 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.bmw.com.tr/tr/all-models/i-series/ix1/bmw-ix1.html',
     erisim: '2026-12-18',
   },
+  // 18 Aralık 2026 (2. çalışma). MINI TR ve Mercedes-Benz TR'de bu modellerin broşür PDF'i bulunamadı → resmi TR model
+  // sayfası. Mercedes CLA'nın kare görselleri yatay kırpıldı; ızgara / logo yakın çekimi seçilmedi.
+  'araclar/mini-countryman-e': {
+    ad: 'MINI Türkiye — Tamamen Elektrikli MINI Countryman model sayfası',
+    url: 'https://www.mini.com.tr/tr_TR/home/range/tamamen-elektrikli-mini-countryman.html',
+    erisim: '2026-12-18',
+  },
+  'araclar/mercedes-cla-elektrikli': {
+    ad: 'Mercedes-Benz Türkiye — Elektrikli CLA model sayfası',
+    url: 'https://www.mercedes-benz.com.tr/passengercars/models/saloon/cla-electric/overview.html',
+    erisim: '2026-12-18',
+  },
+  // Ford Puma Gen-E: Ford TR model sayfasındaki "Broşür" PDF'i (Mayıs 2025). VW ID. Buzz: Volkswagen Ticari Araç
+  // Türkiye'nin ID. Buzz broşürü (PDF, Haziran 2025; CMYK görseller RGB'ye çevrildi, ilk fotoğraf kırpıldı).
+  'araclar/ford-puma-gen-e': {
+    ad: 'Ford Türkiye — Puma Gen-E broşürü (PDF)',
+    url: 'https://cdnepws.azureedge.net/getmedia/bd8e08d2-b2fe-40c6-b459-cad9c8bc3e59/PumaGen-E_Brosur-2.pdf.aspx?ext=.pdf',
+    erisim: '2026-12-18',
+  },
+  'araclar/volkswagen-id-buzz': {
+    ad: 'Volkswagen Ticari Araç Türkiye — ID. Buzz broşürü (PDF)',
+    url: 'https://fs-ticariarac.vw.com.tr/vwticari_files/brosur/IDBuzzBrosur.pdf',
+    erisim: '2026-12-18',
+  },
   // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
   // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
   ...fordSurumleri('ford-explorer', ['125', '140', '250'], {
