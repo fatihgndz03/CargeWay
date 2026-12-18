@@ -132,7 +132,7 @@ export default function AracDetaySayfasi() {
             <div className="min-w-0">
               {/* Gerçek fotoğraf varsa galeri (tıklayınca büyür); yoksa temsili görsel (src/data/fotograflar.ts) */}
               {fotolar.length > 0 ? (
-                <FotoVitrin fotolar={fotolar} />
+                <FotoVitrin fotolar={fotolar} not={t.galeri.aracNotu} />
               ) : (
                 <>
                   <div className="relative overflow-hidden rounded-3xl border border-gray-800">

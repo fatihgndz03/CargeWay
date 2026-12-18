@@ -270,6 +270,7 @@ const tr = {
     kaynak: 'Fotoğraf: {k}',
     pencere: 'Fotoğraf görüntüleyici',
     kucukResim: '{n}. fotoğrafı göster',
+    aracNotu: 'Fotoğraflarda opsiyonel donanım ya da farklı bir donanım seviyesi görülebilir.',
   },
   kurulumEkibi: {
     ust: 'Kurulum ekibi',
@@ -826,6 +827,7 @@ const en: Mesajlar = {
     kaynak: 'Photo: {k}',
     pencere: 'Photo viewer',
     kucukResim: 'Show photo {n}',
+    aracNotu: 'Photos may show optional equipment or a different trim level.',
   },
   kurulumEkibi: {
     ust: 'Installation team',
@@ -1379,6 +1381,7 @@ const az: Mesajlar = {
     kaynak: 'Foto: {k}',
     pencere: 'Foto baxış pəncərəsi',
     kucukResim: '{n}. fotonu göstər',
+    aracNotu: 'Fotolarda əlavə avadanlıq və ya fərqli komplektasiya görünə bilər.',
   },
   kurulumEkibi: {
     ust: 'Quraşdırma komandası',

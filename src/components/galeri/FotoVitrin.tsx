@@ -6,8 +6,9 @@ import FotoGoruntuleyici, { type Foto } from './FotoGoruntuleyici';
 /**
  * Ürün / araç sayfası vitrini: büyük fotoğraf + altında küçük resimler. Küçük resim büyük fotoğrafı değiştirir;
  * büyük fotoğrafa tıklanınca tam ekran görüntüleyici o fotoğraftan açılır.
+ * `not`: kaynak satırının altında kısa açıklama (araç sayfasında "opsiyonel donanım görülebilir"; odak planı adım 43).
  */
-export default function FotoVitrin({ fotolar, oran = 'aspect-[16/10]' }: { fotolar: Foto[]; oran?: string }) {
+export default function FotoVitrin({ fotolar, oran = 'aspect-[16/10]', not }: { fotolar: Foto[]; oran?: string; not?: string }) {
   const t = useT();
   const g = t.galeri;
   const [secili, setSecili] = useState(0);
@@ -58,6 +59,7 @@ export default function FotoVitrin({ fotolar, oran = 'aspect-[16/10]' }: { fotol
           )}
         </p>
       )}
+      {not && <p className="mt-1 text-xs text-gray-500">{not}</p>}
       {acik && <FotoGoruntuleyici fotolar={fotolar} baslangic={secili} onKapat={() => setAcik(false)} />}
     </div>
   );
