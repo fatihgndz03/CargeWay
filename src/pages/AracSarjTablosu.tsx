@@ -10,6 +10,7 @@ import { bicim, useDil, useT } from '../i18n';
 import { sayiBicimle } from '../i18n/bicim';
 import { ARAC_DETAYLARI, aracAdi, markaAdi } from '../data/aracDetaylari';
 import { MAGAZA_URUNLERI } from '../data/magaza';
+import { fotograflar } from '../data/fotograflar';
 import { aracAcMaks, aracaUygunUniteler, evSarjSureleri, sureParcalari, SURE_UNITELERI, yeterliUnite } from '../lib/uyum';
 
 type Sira = 'ad' | 'ac' | 'sure';
@@ -202,12 +203,29 @@ export default function AracSarjTablosu() {
                   >
                     <th
                       scope="row"
-                      className={`sticky left-0 z-10 px-4 py-3 text-left font-semibold text-white min-w-[9rem] ${
+                      className={`sticky left-0 z-10 px-4 py-3 text-left font-semibold text-white min-w-[9rem] sm:min-w-[14rem] ${
                         secili === `arac-${a.slug}` ? 'bg-green-950 shadow-[inset_3px_0_0_#22c55e]' : 'bg-gray-950'
                       }`}
                     >
-                      <Link to={`/araclar/${a.slug}`} className="hover:text-green-400">
-                        {ad}
+                      <Link to={`/araclar/${a.slug}`} className="flex items-center gap-3 hover:text-green-400">
+                        {/* Fotoğraflı araçlarda küçük fotoğraf (odak planı adım 44); mobilde tablo dar olduğundan gizli. */}
+                        {(() => {
+                          const foto = fotograflar('araclar', a.slug, ad)[0];
+                          return foto ? (
+                            <img
+                              src={foto.kucuk}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              width={56}
+                              height={36}
+                              className="hidden sm:block h-9 w-14 shrink-0 rounded object-cover bg-gray-900"
+                            />
+                          ) : (
+                            <span aria-hidden="true" className="hidden sm:block h-9 w-14 shrink-0 rounded bg-gray-900/60" />
+                          );
+                        })()}
+                        <span>{ad}</span>
                       </Link>
                     </th>
                     <td className="px-3 py-3 text-gray-300 whitespace-nowrap">
