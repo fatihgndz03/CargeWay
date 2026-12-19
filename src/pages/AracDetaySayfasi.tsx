@@ -6,6 +6,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import UrunKarti from '../components/magaza/UrunKarti';
 import FotoVitrin from '../components/galeri/FotoVitrin';
+import MarkaninDigerModelleri from '../components/MarkaninDigerModelleri';
 import { fotograflar } from '../data/fotograflar';
 import { KURULUM_YOLU } from '../components/InstallCta';
 import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
@@ -358,6 +359,9 @@ export default function AracDetaySayfasi() {
               {d.tumUniteler}
             </Link>
           </section>
+
+          {/* Odak planı adım 49: aynı markanın diğer modelleri (iç bağlantı; fotoğraflı olanlar önce) */}
+          <MarkaninDigerModelleri arac={arac} />
         </div>
       </main>
       <Footer />
