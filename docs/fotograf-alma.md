@@ -86,3 +86,10 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
 - VW ID. Buzz broşürü 73 MB, görseller Adobe CMYK JPEG: tarayıcı ve PIL'in düz dönüşümü negatif verir, basit RGB tersi
   soluk çıkar. Doğru yol: ham JPEG baytları (`__rp(no, parça)`, 560 KB'lık parçalar) buluta alınır, PIL'de CMYK kanalları
   tek tek ters çevrilip (`ImageOps.invert`) sonra RGB'ye dönüştürülür, hafif `autocontrast`.
+
+## Ek not (19 Aralık 2026) — BYD Türkiye model sayfaları
+- BYD TR "Teknik Broşürler" (`bydauto.com.tr/teknik-brosurler`) PDF'leri yalnızca teknik / donanım tablosu; fotoğraf yok.
+- Model sayfaları `bydauto.com.tr/<model>` (atto2, dolphin, atto3, sealu-ev, seal, sealion7); görseller `bydauto.mncdn.com/storage/vehicles/...`.
+  Görsel adresleri sayfa HTML'inden (`fetch('/<model>')` + düzenli ifade) toplanabilir; `*-mobil*` / `1080x2160` dikey kırpımları atlayın.
+- Sekmeyi bir mncdn görseline götürüp aynı kökenden `fetch` → `createImageBitmap` → 1600 px webp (q 0.88); bir çağrıda 4–6 görsel sorunsuz.
+- Seal'in ön görsellerinde Euro NCAP / iF ödül rozeti var → seçilmedi.
