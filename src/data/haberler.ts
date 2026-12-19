@@ -1,3 +1,4 @@
+import { isoTarihBicimle } from '../i18n/bicim';
 /**
  * Ana sayfadaki haberler.
  *
@@ -72,10 +73,7 @@ export const HABERLER: Haber[] = [
   },
 ];
 
+/** Haber tarihi (haberler yalnızca Türkçe): "16 Aralık 2026". */
 export function formatTarih(iso: string): string {
-  return new Date(`${iso}T12:00:00`).toLocaleDateString('tr-TR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
+  return isoTarihBicimle(iso, 'tr', 'uzun');
 }

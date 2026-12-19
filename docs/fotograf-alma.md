@@ -1,0 +1,95 @@
+# Araç / ürün fotoğraflarını resmi PDF'ten alma
+
+Site sahibinin kararı (14 Aralık 2026): araç ve ürün kartlarında temsili görsel yerine üreticinin **resmi Türkiye**
+broşür / katalog / föy PDF'indeki fotoğraflar; kaynak her fotoğrafta yazılı (`src/data/fotograflar.ts` → `FOTO_KAYNAKLARI`).
+
+**Ek karar (17 Aralık 2026):** PDF bulunamayan araçlarda fotoğraf, üreticinin **resmi Türkiye model sayfasından** da
+alınabilir. Yöntem: yerleşik tarayıcıda model sayfası açılır, sayfadaki `<img>` / `srcset` / CSS arka plan görsellerinin
+en büyük sürümü sayfa JS'iyle (`fetch` → blob → canvas) okunur, aynı `kaydet` akışıyla `01.webp` / `01-k.webp` yazılır.
+`FOTO_KAYNAKLARI`'nda `ad` "<Marka> Türkiye — <model> model sayfası", `url` model sayfasının adresi olur. Basın, bayi,
+haber ve yabancı ülke siteleri kaynak olmaz.
+
+Bulut ortamından üretici sitelerine erişim kapalı; PDF, kullanıcının bilgisayarındaki **yerleşik tarayıcıda** açılır ve
+içindeki görseller sayfadaki JavaScript ile (yalnızca tarayıcının kendi API'leri; dışarıdan betik YÜKLENMEZ) okunur.
+
+1. Tarayıcıda PDF adresine git; `scripts/foto/pdf-gorsel-tara.js` içeriğini `javascript_exec` ile çalıştır.
+   Çıktı: görsel listesi + `IMG:` önizleme sayfası (araç çağrı sonucu dosyaya kaydedilir; `scripts/foto/img-coz.py` ile çöz).
+   Önizlemede `#numara` yazar. CMYK görseller önizlemede negatif görünür (normal).
+2. RGB (DeviceRGB / ICC) görsel: `await window.__disa(<no>)` → küçültülmüş webp (`img-coz.py` ile çıkar).
+   Birden fazlası `browser_batch` ile tek seferde alınabilir.
+3. CMYK veya JPEG2000 (JPXDecode) görsel: ham bayt `window.__ham(<no>, <parça>, 400000)`; parçaları
+   `scripts/foto/ham-birlestir.py <no> <parça sayısı> <çıktı.webp> [başlangıç-zaman-damgası]` birleştirip RGB'ye çevirir.
+   CMYK renkler ters çıkarsa `TERS=1` (varsayılan), JPX / RGB için `TERS=0`.
+   Not: 110 KB'tan küçük araç çıktıları dosyaya kaydedilmez, sohbete gelir; `__ham` boşlukla doldurur.
+4. Seçilenleri `src/assets/fotograflar/araclar/<slug>/01.webp` (≤1600 px) + `01-k.webp` (720 px) olarak kaydet;
+   `FOTO_KAYNAKLARI`'na kaynak (ad, PDF adresi, erişim tarihi) ekle. Kişi odaklı / logo yakın çekim fotoğraf seçme.
+5. PDF'i kullanıcının bilgisayarına indirmek her seferinde "Kaydet" penceresi açar; gerekmedikçe indirme.
+
+## Ek notlar (15 Aralık 2026)
+- **Teknik föy / tablo okuma:** Tarayıcının PDF görüntüleyicisine tıklanamıyor (gömülü çerçeve). Küçük PDF'ler (≲ 300 KB)
+  doğrudan buluta alınabilir: sayfada `window.__pdf = new Uint8Array(await (await fetch(location.href)).arrayBuffer())`,
+  ardından 90 KB'lık parçalar base64 olarak döndürülür (ör. `'PDF0:'+btoa(...)+':END'`), bulutta birleştirilip
+  `pdftoppm -r 110 -png` ile sayfa görüntüsüne çevrilir ve tablo görsel olarak okunur (Ford Explorer / Capri föyleri böyle okundu).
+- **Araç çıktısı sınırı:** bir `browser_batch` en fazla ~2 × 170 KB'lık `__ham` parçası taşıyabiliyor; fazlası köprüde kesiliyor
+  ("truncated: content too large for the device bridge"). Parçaları ikişer ikişer iste.
+- `ham-birlestir.py` artık tüm oturumların araç çıktısı klasörlerini tarar (`TR_GLOB` ile değiştirilebilir); 4. argüman olarak
+  çalışmanın başladığı zaman damgasını (saniye) vererek eski çıktıları dışarıda bırak.
+- Ford broşürlerindeki görseller JPEG 2000 (JPXDecode) ve ~680–900 px genişliğinde; `TERS=0` ile çevrilir.
+- Aynı modelin sürüm sayfaları aynı fotoğrafları paylaşabilir: `FOTO_KAYNAKLARI` girdisine `klasor: 'araclar/<klasör>'`.
+
+## Ek not (16 Aralık 2026) — CMYK görseli tarayıcıda çevirme
+Kia föylerindeki CMYK JPEG'ler `createImageBitmap` ile negatif çıkıyor. `__ham` ile parça parça almak yerine tarayıcıda
+renkleri ters çevirip doğrudan webp almak daha hızlı ve yeterli kalitede (`scripts/foto/pdf-gorsel-tara.js` → `window.__disaT`):
+çizimden sonra `getImageData` ile R/G/B = 255 − değer, sonra `convertToBlob`. Bulutta `ImageOps.autocontrast(cutoff=0.3,
+preserve_tone=True)` ile hafif kontrast verilip `01.webp` / `01-k.webp` kaydedildi. Bir `browser_batch` içinde en fazla
+2 tam boy görsel istenmeli.
+
+## Ek not (16 Aralık 2026, 2. çalışma) — büyük broşürün metnini okuma
+8 MB'lık Renault broşürünün metni (teknik tablo) için: tarayıcıda görsel akışlarının baytları çıkarılıp (`__imgs` aralıkları
+atlanarak) ~1 MB'lık "görselsiz" PDF kuruldu, `CompressionStream('gzip')` ile ~340 KB'a sıkıştırılıp 100 KB'lık base64
+parçalar halinde (`browser_batch` başına 2 parça) alındı; bulutta birleştirilip `pdftotext -layout` ile okundu (xref uyarıları
+önemsiz). Font kodlaması düzgün olan PDF'lerde sayfa görüntüsüne gerek kalmıyor.
+- Hyundai KONA Elektrik broşüründe bazı görseller ColorSpace'i yazmayan (ICC'li) CMYK JPEG: `__disaT` ters çevirmez, çıktı
+  negatif gelir → bulutta `ImageOps.invert` ile düzeltildi.
+
+## Ek not (17 Aralık 2026) — Flate + DCT görseller (Kia EV6 / EV9 föyleri)
+Bu föylerde görsellerin filtresi `[/FlateDecode /DCTDecode]`: tarama betiğindeki `__aday` listesi (yalnızca `DCTDecode`)
+boş kalır ve önizleme sayfası "OffscreenCanvas boyutu sıfır" hatası verir. `window.__imgs` listesine bakıp büyük görselleri
+`await window.__disaK(<no>)` ile alın (önce `deflate` açılır, sonra JPEG çizilir, CMYK ters çevrilir; akış uzunluğu `/Length`
+değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir çağrıda en fazla 2 tam boy görsel.
+
+## Ek not (17 Aralık 2026, 2. çalışma) — resmi model sayfasından alma (Škoda, Citroën)
+- Görseller başka bir alan adındaki CDN'de (ör. `cdn.skoda.com.tr`) ise model sayfasından `fetch` CORS hatası verir.
+  Çözüm: sekmeyi görsellerden birinin adresine götürün (`navigate`); artık aynı kökendesiniz, aynı CDN'deki diğer
+  görselleri `fetch` → `createImageBitmap` → `OffscreenCanvas` → webp ile alabilirsiniz. Önce küçük bir kontak sayfası
+  (numaralı küçük resimler) alıp seçin, sonra tam boy görselleri **ikişer ikişer** isteyin.
+- Saydam PNG'ler (Citroën yapılandırıcı görselleri) tuvalde beyaz zemine çizilir.
+- Web görselleri zaten düzeltilmiş olduğundan `KONTRAST=0 python3 scripts/foto/kaydet.py …` ile kaydedin.
+- Bazı markaların "dijital katalog" PDF'i (Citroën `talep.citroen.com.tr/api/model-pdf?model=…`) yalnızca teknik tablo ve
+  tek küçük görsel içerir; bu durumda model sayfası kullanılır ve neden `FOTO_KAYNAKLARI` yorumuna yazılır.
+
+## Ek not (18 Aralık 2026) — Volvo / BMW model sayfaları ve araç çıktısı
+- Volvo TR (`www.volvocars.com/tr/...`): görseller aynı alan adında; çıplak `.jpg` adresi 404 verir, sayfadaki `srcset`
+  parametreleri gerekir: `?branch=prod_alias&quality=90&format=jpg&iar=0&w=1600`.
+- BMW TR: görseller `bmw.scene7.com`'da → sekmeyi bir scene7 görseline götürüp aynı kökenden `fetch`
+  (`/is/image/BMW/<ad>:16to9?fmt=jpg&wid=1600&qlt=90`; `:16to9` kırpımı çoğu görselde var).
+- Opel TR'de Frontera sayfası `araclar/frontera/genel-bakis.html` (eski `frontera-elektrik.html` 404).
+- Araç çıktısı ~100 KB'tan küçükse sohbete gelir ve dosyaya kaydedilmez; dönüş metninin sonuna `'.'.repeat(60000)`
+  eklemek çıktıyı dosyaya düşürür (base64 bloğu `IMG0:…:END` arasında bozulmaz). Bir çağrıda 2 tam boy görsel yeterli.
+
+## Ek not (18 Aralık 2026, 2. çalışma) — MINI / Mercedes model sayfası, Ford Puma ve VW ID. Buzz broşürü
+- MINI TR ve Mercedes-Benz TR görselleri aynı alan adında (`/content/dam/...`): doğrudan `fetch` → `createImageBitmap` → webp.
+  Mercedes `?im=Resize,width=1600` parametresini kabul ediyor; görseller kare (2400×2400) → bulutta yatay kırpıldı.
+- Bir dönüşte ~500 KB'tan büyük webp köprüde kesiliyor ("truncated"): tam boy görselleri **tek tek** isteyin.
+- Küçük PDF'ler (≲ 2 MB, ör. Puma Gen-E broşürü 1,6 MB) 560 KB'lık base64 parçalarla tümüyle buluta alınıp `pdfimages -j`
+  ile çıkarılabilir; bu en temiz yol.
+- VW ID. Buzz broşürü 73 MB, görseller Adobe CMYK JPEG: tarayıcı ve PIL'in düz dönüşümü negatif verir, basit RGB tersi
+  soluk çıkar. Doğru yol: ham JPEG baytları (`__rp(no, parça)`, 560 KB'lık parçalar) buluta alınır, PIL'de CMYK kanalları
+  tek tek ters çevrilip (`ImageOps.invert`) sonra RGB'ye dönüştürülür, hafif `autocontrast`.
+
+## Ek not (19 Aralık 2026) — BYD Türkiye model sayfaları
+- BYD TR "Teknik Broşürler" (`bydauto.com.tr/teknik-brosurler`) PDF'leri yalnızca teknik / donanım tablosu; fotoğraf yok.
+- Model sayfaları `bydauto.com.tr/<model>` (atto2, dolphin, atto3, sealu-ev, seal, sealion7); görseller `bydauto.mncdn.com/storage/vehicles/...`.
+  Görsel adresleri sayfa HTML'inden (`fetch('/<model>')` + düzenli ifade) toplanabilir; `*-mobil*` / `1080x2160` dikey kırpımları atlayın.
+- Sekmeyi bir mncdn görseline götürüp aynı kökenden `fetch` → `createImageBitmap` → 1600 px webp (q 0.88); bir çağrıda 4–6 görsel sorunsuz.
+- Seal'in ön görsellerinde Euro NCAP / iF ödül rozeti var → seçilmedi.

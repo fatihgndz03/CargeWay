@@ -1,0 +1,325 @@
+/**
+ * Araç ve ürün fotoğrafları (site sahibinin kararı, 14 Aralık 2026: temsili görsel / çizim yerine gerçek fotoğraf,
+ * birden fazla, tıklayınca büyüyen galeri). Kullanım sorumluluğu site sahibindedir.
+ *
+ * Fotoğraf ekleme:
+ * 1. Dosyaları `src/assets/fotograflar/araclar/<araç-slug>/` (ürün için `urunler/<ürün-slug>/`) klasörüne koyun:
+ *    `01.webp`, `02.webp` … (büyük görünüm, en fazla 1600 px) ve aynı adla `01-k.webp` … (küçük, ~720 px).
+ *    Sıra dosya adına göredir; ilk fotoğraf kartta görünür.
+ * 2. Aşağıdaki FOTO_KAYNAKLARI'na klasörün kaynağını yazın (ad, sayfa adresi, erişim tarihi).
+ *    Kaynağı yazılmamış klasör sitede GÖSTERİLMEZ (fotoğrafın nereden geldiği her zaman belli olmalı).
+ * Fotoğrafı olmayan araçta temsili görsel, üründe markasız çizim kalır.
+ */
+import type { Foto } from '../components/galeri/FotoGoruntuleyici';
+
+export interface FotoKaynagi {
+  /** Görünen ad, ör. "Peugeot Türkiye basın sitesi" */
+  ad: string;
+  url: string;
+  /** Erişim tarihi (YYYY-AA-GG) */
+  erisim: string;
+  /**
+   * Fotoğraflar başka bir klasördeyse (aynı modelin sürümleri aynı fotoğrafları paylaşır), o klasörün anahtarı,
+   * ör. `araclar/ford-explorer`. Yoksa anahtarın kendi klasörü kullanılır.
+   */
+  klasor?: string;
+  /**
+   * Aynı klasörde ikinci kaynaktan gelen fotoğraflar (ör. föyde iç mekân görseli küçükse resmi model sayfasından):
+   * adı `onek` ile başlayan dosyalar (`i01.webp`) bu kaynakla gösterilir. Önek taşımayan dosyalar ana kaynağa aittir;
+   * tanımsız önekli dosyalar gösterilmez.
+   */
+  ek?: { onek: string; ad: string; url: string; erisim: string };
+}
+
+/** Anahtar: `araclar/<slug>` veya `urunler/<slug>` */
+export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
+  // 14 Aralık 2026: fotoğraflar, sitede kaynak olarak gösterilen üreticinin resmi Türkiye broşürlerinden / kataloglarından
+  // (PDF içindeki görseller) alındı; seçim ve küçültme dışında değişiklik yok.
+  'araclar/togg-t10f': {
+    ad: 'Togg T10F kataloğu (PDF)',
+    url: 'https://trumore-cdn.togg.cloud/ToggT10FKatalog.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/togg-t10x-v2': {
+    ad: 'Togg T10X kataloğu (PDF)',
+    url: 'https://trumore-cdn.togg.cloud/ToggT10XKatalog.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/togg-t10x-4more': {
+    ad: 'Togg T10X kataloğu (PDF)',
+    url: 'https://trumore-cdn.togg.cloud/ToggT10XKatalog.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/hyundai-inster': {
+    ad: 'Hyundai Türkiye — INSTER broşürü (PDF)',
+    url: 'https://www.hyundai.com/content/dam/hyundai/tr/tr/data/marketing/brochure/product/inster/inster-brosur.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/hyundai-ioniq-5': {
+    ad: 'Hyundai Türkiye — IONIQ 5 dijital broşür (PDF)',
+    url: 'https://dmassets.hyundai.com/is/content/hyundaiautoever/ioniq5-digital-brosur',
+    erisim: '2026-12-14',
+  },
+  'araclar/hyundai-ioniq-6': {
+    ad: 'Hyundai Türkiye — IONIQ 6 dijital broşür (PDF)',
+    url: 'https://dmassets.hyundai.com/is/content/hyundaiautoever/ioniq-6-digital-brosurpdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/peugeot-e-3008': {
+    ad: 'Peugeot Türkiye — 3008 teknik broşür, Ekim 2025 (PDF)',
+    url: 'https://www.peugeot.com.tr/content/dam/peugeot/turkey/b2c/brosurler/2025/Ekim_3008_Teknik_Brosur.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/peugeot-e-2008': {
+    ad: 'Peugeot Türkiye — E-2008 teknik broşür (PDF)',
+    url: 'https://www.peugeot.com.tr/content/dam/peugeot/turkey/b2c/brosurler/2025/ocak/0009_E_2008_Teknik_Brosur.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/renault-5-e-tech': {
+    ad: 'Renault Türkiye — Renault 5 E-Tech teknik broşür, 14.07.2026 (PDF)',
+    url: 'https://cdn.group.renault.com/ren/tr/brochures/renault5-htb-ph1/RENAULT5-HTB-PH1-TEKNIK-BROSUR-14072026.pdf.asset.pdf/1f38f24c1f.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/kia-ev3': {
+    ad: 'Kia Türkiye — EV3 föyü, Eylül (PDF)',
+    url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/KIA_26006_EV3Foy_07_EYLUL_DIGITAL.pdf',
+    erisim: '2026-12-14',
+  },
+  'araclar/renault-scenic-e-tech': {
+    ad: 'Renault Türkiye — Scenic E-Tech teknik broşür (PDF)',
+    url: 'https://cdn.group.renault.com/ren/tr/brochures/scenic-hcb-ph1/SCENIC-HCB-PH1-TEKNIK-BROSUR-22042026.pdf.asset.pdf/edfe067b52.pdf',
+    erisim: '2026-12-14',
+  },
+  // 16 Aralık 2026: Kia Türkiye model sayfalarındaki "E-Broşür" föy PDF'lerinden. Görseller PDF'te CMYK JPEG; tarayıcıda
+  // RGB'ye çevrildi, yalnızca otomatik kontrast uygulandı. Kişi olan fotoğraf seçilmedi.
+  'araclar/kia-ev2': {
+    ad: 'Kia Türkiye — EV2 föyü (PDF)',
+    url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/KIA_26273_EV2_Foy_07.pdf',
+    erisim: '2026-12-16',
+  },
+  'araclar/kia-niro-ev': {
+    ad: 'Kia Türkiye — Niro EV föyü, Mayıs (PDF)',
+    url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/02-2026/KIA_26182_NiroEVFoy_MAYIS_06.pdf',
+    erisim: '2026-12-16',
+  },
+  // 17 Aralık 2026: Kia Türkiye "Özellikler" sayfalarındaki föy PDF'lerinden. Görseller PDF'te Flate + CMYK JPEG; tarayıcıda
+  // açılıp RGB'ye çevrildi, yalnızca otomatik kontrast uygulandı. Föydeki diğer görseller (iç mekân) 207 px'lik küçük
+  // kareler olduğu için alınmadı; kişi olan fotoğraf seçilmedi.
+  'araclar/kia-ev6': {
+    ad: 'Kia Türkiye — EV6 föyü (PDF)',
+    url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/KIA_26007_EV6Foy_DIGITAL.pdf',
+    erisim: '2026-12-17',
+    // 17 Aralık 2026 (2. çalışma): iç mekân (i01, i02) resmi Türkiye model sayfasından (Kia'nın E-Broşür listesindeki EV6
+    // dosyası aynı föy; daha büyük broşür yok). Site sahibinin 17 Aralık kararı: PDF yoksa model sayfası.
+    ek: {
+      onek: 'i',
+      ad: 'Kia Türkiye — EV6 özellikler sayfası',
+      url: 'https://www.kia.com/tr/modeller/ev6/ozellikler.html',
+      erisim: '2026-12-17',
+    },
+  },
+  'araclar/kia-ev9': {
+    ad: 'Kia Türkiye — EV9 föyü, Aralık (PDF)',
+    url: 'https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2026/KIA_26008_EV9Foy_05_ARALIK.pdf',
+    erisim: '2026-12-17',
+    ek: {
+      onek: 'i',
+      ad: 'Kia Türkiye — EV9 özellikler sayfası',
+      url: 'https://www.kia.com/tr/modeller/ev9/ozellikler.html',
+      erisim: '2026-12-17',
+    },
+  },
+  // 16 Aralık 2026 (2. çalışma): model sayfasındaki "broşürü indirin" PDF'i (Kasım 2025); görseller RGB JPEG.
+  'araclar/renault-megane-e-tech': {
+    ad: 'Renault Türkiye — Megane E-Tech elektrikli broşürü, Kasım 2025 (PDF)',
+    url: 'https://cdn.group.renault.com/ren/tr/brochures/megane-bcb-ph1/MEGANE-E-TECH-BCB-PH1-BROSUR-14112025.pdf.asset.pdf/1763120644878.pdf',
+    erisim: '2026-12-16',
+  },
+  // 16 Aralık 2026 (2. çalışma): model sayfasındaki "İndirilebilir dosyalar" → KONA Elektrik broşürü; görseller CMYK JPEG
+  // (tarayıcıda renkleri ters çevrilerek alındı).
+  'araclar/hyundai-kona-electric': {
+    ad: 'Hyundai Türkiye — KONA Elektrik dijital broşür (PDF)',
+    url: 'https://dmassets.hyundai.com/is/content/hyundaiautoever/kona-ev-digital-brosur',
+    erisim: '2026-12-16',
+  },
+  // 17 Aralık 2026 (2. çalışma): Peugeot Türkiye "Model Broşürleri" sayfasındaki E-208 teknik broşürü (Haziran 2025);
+  // görseller RGB JPEG, yalnızca otomatik kontrast uygulandı.
+  'araclar/peugeot-e-208': {
+    ad: 'Peugeot Türkiye — E-208 teknik broşür, Haziran 2025 (PDF)',
+    url: 'https://www.peugeot.com.tr/content/dam/peugeot/turkey/b2c/brosurler/2025/haziran/0009_E-208_teknik_brosur.pdf',
+    erisim: '2026-12-17',
+  },
+  // 17 Aralık 2026 (2. çalışma), site sahibinin 17 Aralık kararıyla resmi Türkiye MODEL SAYFASINDAN: Škoda Türkiye'de bu
+  // modeller için broşür PDF'i bulunamadı. Görseller sayfadaki galeriden (cdn.skoda.com.tr), değiştirilmeden.
+  'araclar/skoda-elroq': {
+    ad: 'Škoda Türkiye — Elroq model sayfası',
+    url: 'https://www.skoda.com.tr/modeller/elroq',
+    erisim: '2026-12-17',
+  },
+  'araclar/skoda-enyaq': {
+    ad: 'Škoda Türkiye — Enyaq model sayfası',
+    url: 'https://www.skoda.com.tr/modeller/enyaq',
+    erisim: '2026-12-17',
+  },
+  // 17 Aralık 2026 (2. çalışma): Citroën Türkiye dijital kataloğundaki ë-C3 PDF'inde yalnızca bir küçük (828 px) araç
+  // görseli var; fotoğraflar resmi Türkiye model sayfasından (ilk görsel saydam zeminli, beyaz zemine konuldu).
+  'araclar/citroen-e-c3': {
+    ad: 'Citroën Türkiye — ë-C3 model sayfası',
+    url: 'https://www.citroen.com.tr/araclar/c3.html',
+    erisim: '2026-12-17',
+  },
+  // 18 Aralık 2026: resmi TR broşür PDF'i bulunamadı (Opel TR sitesinde Frontera broşürü yok; Volvo TR'de broşür
+  // indirme yok; BMW TR "Broşürler" sayfasında iX1 yok) → resmi Türkiye model sayfalarındaki fotoğraflar.
+  // Opel model sayfasında elektrikli sürüme ait yalnızca iki dış fotoğraf var (Edition / GS); iç mekân yok.
+  // BMW iX1: kişi odaklı şarj fotoğrafları seçilmedi.
+  'araclar/opel-frontera-elektrik': {
+    ad: 'Opel Türkiye — Frontera model sayfası',
+    url: 'https://www.opel.com.tr/araclar/frontera/genel-bakis.html',
+    erisim: '2026-12-18',
+  },
+  'araclar/volvo-ex30': {
+    ad: 'Volvo Cars Türkiye — EX30 model sayfası',
+    url: 'https://www.volvocars.com/tr/cars/ex30-electric/',
+    erisim: '2026-12-18',
+  },
+  'araclar/volvo-ex40': {
+    ad: 'Volvo Cars Türkiye — EX40 model sayfası',
+    url: 'https://www.volvocars.com/tr/cars/ex40-electric/',
+    erisim: '2026-12-18',
+  },
+  'araclar/bmw-ix1': {
+    ad: 'BMW Türkiye — iX1 model sayfası',
+    url: 'https://www.bmw.com.tr/tr/all-models/i-series/ix1/bmw-ix1.html',
+    erisim: '2026-12-18',
+  },
+  // 18 Aralık 2026 (2. çalışma). MINI TR ve Mercedes-Benz TR'de bu modellerin broşür PDF'i bulunamadı → resmi TR model
+  // sayfası. Mercedes CLA'nın kare görselleri yatay kırpıldı; ızgara / logo yakın çekimi seçilmedi.
+  'araclar/mini-countryman-e': {
+    ad: 'MINI Türkiye — Tamamen Elektrikli MINI Countryman model sayfası',
+    url: 'https://www.mini.com.tr/tr_TR/home/range/tamamen-elektrikli-mini-countryman.html',
+    erisim: '2026-12-18',
+  },
+  'araclar/mercedes-cla-elektrikli': {
+    ad: 'Mercedes-Benz Türkiye — Elektrikli CLA model sayfası',
+    url: 'https://www.mercedes-benz.com.tr/passengercars/models/saloon/cla-electric/overview.html',
+    erisim: '2026-12-18',
+  },
+  // Ford Puma Gen-E: Ford TR model sayfasındaki "Broşür" PDF'i (Mayıs 2025). VW ID. Buzz: Volkswagen Ticari Araç
+  // Türkiye'nin ID. Buzz broşürü (PDF, Haziran 2025; CMYK görseller RGB'ye çevrildi, ilk fotoğraf kırpıldı).
+  'araclar/ford-puma-gen-e': {
+    ad: 'Ford Türkiye — Puma Gen-E broşürü (PDF)',
+    url: 'https://cdnepws.azureedge.net/getmedia/bd8e08d2-b2fe-40c6-b459-cad9c8bc3e59/PumaGen-E_Brosur-2.pdf.aspx?ext=.pdf',
+    erisim: '2026-12-18',
+  },
+  'araclar/volkswagen-id-buzz': {
+    ad: 'Volkswagen Ticari Araç Türkiye — ID. Buzz broşürü (PDF)',
+    url: 'https://fs-ticariarac.vw.com.tr/vwticari_files/brosur/IDBuzzBrosur.pdf',
+    erisim: '2026-12-18',
+  },
+  // 19 Aralık 2026: BYD Türkiye'nin "Teknik Broşürler" sayfasındaki PDF'ler yalnızca teknik / donanım tablosu (fotoğraf
+  // yok) → resmi Türkiye model sayfalarındaki görseller (bydauto.mncdn.com, sitenin kendi CDN'i). Kişi olan, ödül /
+  // Euro NCAP rozeti taşıyan görseller seçilmedi; yalnızca küçültüldü.
+  'araclar/byd-atto-2': {
+    ad: 'BYD Türkiye — ATTO 2 model sayfası',
+    url: 'https://www.bydauto.com.tr/atto2',
+    erisim: '2026-12-19',
+  },
+  'araclar/byd-dolphin': {
+    ad: 'BYD Türkiye — DOLPHIN model sayfası',
+    url: 'https://www.bydauto.com.tr/dolphin',
+    erisim: '2026-12-19',
+  },
+  'araclar/byd-seal': {
+    ad: 'BYD Türkiye — SEAL model sayfası',
+    url: 'https://www.bydauto.com.tr/seal',
+    erisim: '2026-12-19',
+  },
+  'araclar/byd-sealion-7': {
+    ad: 'BYD Türkiye — SEALION 7 model sayfası',
+    url: 'https://www.bydauto.com.tr/sealion7',
+    erisim: '2026-12-19',
+  },
+  // SEAL U EV: aynı yöntem (görseller `seal-u-ev/` klasöründe, elektrikli sürüme ait); ilk fotoğraf araca göre kırpıldı.
+  'araclar/byd-seal-u': {
+    ad: 'BYD Türkiye — SEAL U EV model sayfası',
+    url: 'https://www.bydauto.com.tr/sealu-ev',
+    erisim: '2026-12-19',
+  },
+  // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
+  // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
+  ...fordSurumleri('ford-explorer', ['125', '140', '250'], {
+    ad: 'Ford Türkiye — Explorer broşürü, Temmuz 2026 (PDF)',
+    url: 'https://cdnepws.azureedge.net/getmedia/288d0025-f08d-483e-8e06-0cec68813575/Explorer-Brs-Temmuz-2026.pdf.aspx',
+    erisim: '2026-12-15',
+  }),
+  ...fordSurumleri('ford-capri', ['125', '140', '250'], {
+    ad: 'Ford Türkiye — Capri broşürü, Ağustos 2026 (PDF)',
+    url: 'https://cdnepws.azureedge.net/getmedia/e065dbd7-f6ea-4c58-80ac-8e1434214545/Capri-Brs-Agustos-2026.pdf.aspx',
+    erisim: '2026-12-15',
+  }),
+};
+
+/** `araclar/<klasör>-<sürüm>` anahtarlarının hepsini aynı klasöre ve kaynağa bağlar. */
+function fordSurumleri(klasor: string, surumler: string[], kaynak: FotoKaynagi): Record<string, FotoKaynagi> {
+  return Object.fromEntries(surumler.map((s) => [`araclar/${klasor}-${s}`, { ...kaynak, klasor: `araclar/${klasor}` }]));
+}
+
+const DOSYALAR = import.meta.glob('../assets/fotograflar/*/*/*.{webp,jpg,jpeg,png}', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>;
+
+type Tur = 'araclar' | 'urunler';
+
+/** Klasör → sıralı fotoğraflar (büyük + küçük eşleşmiş) */
+const KLASORLER = (() => {
+  const harita = new Map<string, { ad: string; buyuk?: string; kucuk?: string }[]>();
+  for (const [yol, url] of Object.entries(DOSYALAR)) {
+    const m = yol.match(/fotograflar\/(araclar|urunler)\/([^/]+)\/([^/]+?)(-k)?\.\w+$/);
+    if (!m) continue;
+    const [, tur, slug, ad, kucuk] = m;
+    const anahtar = `${tur}/${slug}`;
+    const liste = harita.get(anahtar) ?? [];
+    let kayit = liste.find((x) => x.ad === ad);
+    if (!kayit) {
+      kayit = { ad };
+      liste.push(kayit);
+    }
+    if (kucuk) kayit.kucuk = url;
+    else kayit.buyuk = url;
+    harita.set(anahtar, liste);
+  }
+  for (const liste of harita.values()) liste.sort((a, b) => a.ad.localeCompare(b.ad, 'en', { numeric: true }));
+  return harita;
+})();
+
+/** Bu aracın / ürünün kaynağı yazılı en az bir fotoğrafı var mı? (`/araclar` "Yalnızca fotoğraflı" süzgeci) */
+export function fotografiVar(tur: Tur, slug: string): boolean {
+  const kaynak = FOTO_KAYNAKLARI[`${tur}/${slug}`];
+  return !!kaynak && (KLASORLER.get(kaynak.klasor ?? `${tur}/${slug}`)?.length ?? 0) > 0;
+}
+
+/**
+ * Bir aracın / ürünün fotoğrafları; kaynağı yazılmamışsa boş liste.
+ * `baslik`: alt metin ve alt yazı (ör. "Renault Megane E-Tech"); birden fazla fotoğrafta sırası eklenir.
+ */
+export function fotograflar(tur: Tur, slug: string, baslik: string): Foto[] {
+  const anahtar = `${tur}/${slug}`;
+  const kaynak = FOTO_KAYNAKLARI[anahtar];
+  const liste = KLASORLER.get(kaynak?.klasor ?? anahtar);
+  if (!kaynak || !liste) return [];
+  const kaynagi = (ad: string) =>
+    /^\d/.test(ad) ? kaynak : kaynak.ek && ad.startsWith(kaynak.ek.onek) ? kaynak.ek : undefined;
+  return liste
+    .filter((x) => (x.buyuk || x.kucuk) && kaynagi(x.ad))
+    .map((x, i, tum) => {
+      const k = kaynagi(x.ad)!;
+      return {
+        src: (x.buyuk ?? x.kucuk)!,
+        kucuk: x.kucuk ?? x.buyuk,
+        alt: tum.length > 1 ? `${baslik} (${i + 1}/${tum.length})` : baslik,
+        aciklama: baslik,
+        kaynak: { ad: k.ad, url: k.url },
+      };
+    });
+}

@@ -53,3 +53,34 @@ export function applyCanonical(pathname: string) {
   link.href = url;
   setMetaTag('property', 'og:url', url);
 }
+
+/** Dil sürümleri için <link rel="alternate" hreflang> etiketlerini yazar (x-default = Türkçe). */
+export function applyAlternates(alternates: { hreflang: string; path: string }[], varsayilan: string) {
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+  const ekle = (hreflang: string, path: string) => {
+    const link = document.createElement('link');
+    link.rel = 'alternate';
+    link.hreflang = hreflang;
+    link.href = `${SITE_URL}${path === '/' ? '/' : path.replace(/\/+$/, '')}`;
+    document.head.appendChild(link);
+  };
+  alternates.forEach((a) => ekle(a.hreflang, a.path));
+  ekle('x-default', varsayilan);
+}
+
+/**
+ * Sayfaya JSON-LD yapılandırılmış veri ekler; bileşen ekrandan çıkınca kaldırır.
+ * Yalnızca kaynaklı alanlar verilmelidir (uydurma / çıkarım değer yazılmaz).
+ */
+export function useJsonLd(id: string, veri: Record<string, unknown> | null) {
+  const json = veri ? JSON.stringify(veri) : null;
+  useEffect(() => {
+    if (!json) return;
+    const el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.id = id;
+    el.textContent = json;
+    document.head.appendChild(el);
+    return () => el.remove();
+  }, [id, json]);
+}
