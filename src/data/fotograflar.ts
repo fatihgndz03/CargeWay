@@ -216,6 +216,29 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://fs-ticariarac.vw.com.tr/vwticari_files/brosur/IDBuzzBrosur.pdf',
     erisim: '2026-12-18',
   },
+  // 19 Aralık 2026: BYD Türkiye'nin "Teknik Broşürler" sayfasındaki PDF'ler yalnızca teknik / donanım tablosu (fotoğraf
+  // yok) → resmi Türkiye model sayfalarındaki görseller (bydauto.mncdn.com, sitenin kendi CDN'i). Kişi olan, ödül /
+  // Euro NCAP rozeti taşıyan görseller seçilmedi; yalnızca küçültüldü.
+  'araclar/byd-atto-2': {
+    ad: 'BYD Türkiye — ATTO 2 model sayfası',
+    url: 'https://www.bydauto.com.tr/atto2',
+    erisim: '2026-12-19',
+  },
+  'araclar/byd-dolphin': {
+    ad: 'BYD Türkiye — DOLPHIN model sayfası',
+    url: 'https://www.bydauto.com.tr/dolphin',
+    erisim: '2026-12-19',
+  },
+  'araclar/byd-seal': {
+    ad: 'BYD Türkiye — SEAL model sayfası',
+    url: 'https://www.bydauto.com.tr/seal',
+    erisim: '2026-12-19',
+  },
+  'araclar/byd-sealion-7': {
+    ad: 'BYD Türkiye — SEALION 7 model sayfası',
+    url: 'https://www.bydauto.com.tr/sealion7',
+    erisim: '2026-12-19',
+  },
   // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
   // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
   ...fordSurumleri('ford-explorer', ['125', '140', '250'], {
