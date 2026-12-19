@@ -239,6 +239,12 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.bydauto.com.tr/sealion7',
     erisim: '2026-12-19',
   },
+  // SEAL U EV: aynı yöntem (görseller `seal-u-ev/` klasöründe, elektrikli sürüme ait); ilk fotoğraf araca göre kırpıldı.
+  'araclar/byd-seal-u': {
+    ad: 'BYD Türkiye — SEAL U EV model sayfası',
+    url: 'https://www.bydauto.com.tr/sealu-ev',
+    erisim: '2026-12-19',
+  },
   // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
   // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
   ...fordSurumleri('ford-explorer', ['125', '140', '250'], {
