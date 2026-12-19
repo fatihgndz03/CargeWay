@@ -35,9 +35,18 @@ for (const dil of ['en', 'az']) {
 
 // Araç fotoğrafları (19 Aralık 2026): kaynağı `src/data/fotograflar.ts` → FOTO_KAYNAKLARI'na yazılmış klasörlerin
 // `01.webp` … dosyaları. Vite dosya adlarına içerik özeti eklediği için dist/assets içinde aynı baytlı dosya aranır.
-// Yalnızca ana kaynağın önek taşımayan büyük görselleri (`01.webp`; `-k` küçükleri ve `i01` gibi ek kaynaklar değil).
+// Büyük görseller (`-k` küçükleri değil): ana kaynağın önek taşımayan dosyaları (`01.webp`) ve girdide `ek` tanımlıysa o
+// önekli dosyalar (`i01.webp`; adım 50). Sıra ve ilk 4 seçimi sayfadaki galeri / JSON-LD `image` ile aynı (`fotograflar()`).
 const FOTO_KAYNAK = readFileSync(new URL('../src/data/fotograflar.ts', import.meta.url), 'utf8');
 const FOTO_KOK = new URL('../src/assets/fotograflar/araclar/', import.meta.url);
+/** FOTO_KAYNAKLARI girdisindeki `ek: { onek: '…' }` öneki (yoksa null). */
+function ekOnek(slug) {
+  const bas = FOTO_KAYNAK.indexOf(`'araclar/${slug}': {`);
+  if (bas < 0) return null;
+  const son = FOTO_KAYNAK.indexOf('\n  },', bas);
+  const m = FOTO_KAYNAK.slice(bas, son < 0 ? undefined : son).match(/onek: '([a-z]+)'/);
+  return m ? m[1] : null;
+}
 function aracFotoKlasoru(slug) {
   if (FOTO_KAYNAK.includes(`'araclar/${slug}': {`)) return slug;
   for (const m of FOTO_KAYNAK.matchAll(/fordSurumleri\('([a-z0-9-]+)', \[([^\]]*)\]/g)) {
@@ -67,9 +76,10 @@ function aracFotolari(path) {
   if (!klasor) return [];
   const dizin = new URL(`${klasor}/`, FOTO_KOK);
   if (!existsSync(dizin)) return [];
+  const onek = ekOnek(m[1]);
   return readdirSync(dizin)
-    .filter((f) => /^\d\d\.(webp|jpe?g|png)$/.test(f))
-    .sort()
+    .filter((f) => /^\d\d\.(webp|jpe?g|png)$/.test(f) || (onek && new RegExp(`^${onek}\\d\\d\\.(webp|jpe?g|png)$`).test(f)))
+    .sort((a, b) => a.replace(/\.\w+$/, '').localeCompare(b.replace(/\.\w+$/, ''), 'en', { numeric: true }))
     .slice(0, 4)
     .map((f) => distAdresi(new URL(f, dizin)))
     .filter(Boolean);
