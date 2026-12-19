@@ -6,9 +6,10 @@
  * - VITE_SUPABASE_URL ve VITE_SUPABASE_ANON_KEY tanımlıysa (Netlify ortamı),
  *   Supabase'deki gerçek (is_sample = false) istasyonların /istasyon/:slug sayfaları da eklenir.
  * - Supabase'e ulaşılamazsa derleme BOZULMAZ; yalnızca sabit sayfalarla devam edilir.
+ * - Fotoğraflı araç sayfalarına ilk 1–4 fotoğrafın tam adresi `<image:image>` olarak eklenir (19 Aralık 2026).
  * - "Çok Yakında" modunda (VITE_SHOW_COMING_SOON=true) yalnızca ana sayfa eklenir.
  */
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 
 const SITE = (process.env.SITE_URL || 'https://cargeway.com').replace(/\/+$/, '');
 // Rehber adresleri src/data/rehberler.ts içindeki `slug: '...'` satırlarından otomatik okunur.
@@ -30,6 +31,48 @@ const STATIC_PATHS = ['/', '/sarj-haritasi', '/araclar', '/araclar/sarj-tablosu'
 // İngilizce ve Azerbaycanca sürümü olan sayfalar
 for (const dil of ['en', 'az']) {
   for (const p of ['/', '/araclar', '/araclar/sarj-tablosu', ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim']) STATIC_PATHS.push(p === '/' ? `/${dil}` : `/${dil}${p}`);
+}
+
+// Araç fotoğrafları (19 Aralık 2026): kaynağı `src/data/fotograflar.ts` → FOTO_KAYNAKLARI'na yazılmış klasörlerin
+// `01.webp` … dosyaları. Vite dosya adlarına içerik özeti eklediği için dist/assets içinde aynı baytlı dosya aranır.
+// Yalnızca ana kaynağın önek taşımayan büyük görselleri (`01.webp`; `-k` küçükleri ve `i01` gibi ek kaynaklar değil).
+const FOTO_KAYNAK = readFileSync(new URL('../src/data/fotograflar.ts', import.meta.url), 'utf8');
+const FOTO_KOK = new URL('../src/assets/fotograflar/araclar/', import.meta.url);
+function aracFotoKlasoru(slug) {
+  if (FOTO_KAYNAK.includes(`'araclar/${slug}': {`)) return slug;
+  for (const m of FOTO_KAYNAK.matchAll(/fordSurumleri\('([a-z0-9-]+)', \[([^\]]*)\]/g)) {
+    const surumler = [...m[2].matchAll(/'(\d+)'/g)].map((x) => x[1]);
+    if (surumler.some((s) => `${m[1]}-${s}` === slug)) return m[1];
+  }
+  return null;
+}
+let distVarliklari = null;
+function distAdresi(kaynakDosya) {
+  if (!distVarliklari) {
+    distVarliklari = existsSync('dist/assets')
+      ? readdirSync('dist/assets').filter((f) => /\.(webp|jpe?g|png)$/.test(f)).map((f) => ({ f, boy: statSync(`dist/assets/${f}`).size }))
+      : [];
+  }
+  const bayt = readFileSync(kaynakDosya);
+  const ad = kaynakDosya.pathname.split('/').pop().replace(/\.[a-z]+$/, '');
+  const eslesen = distVarliklari.find(
+    (d) => d.boy === bayt.length && d.f.startsWith(`${ad}-`) && readFileSync(`dist/assets/${d.f}`).equals(bayt)
+  );
+  return eslesen ? `${SITE}/assets/${eslesen.f}` : null;
+}
+function aracFotolari(path) {
+  const m = path.match(/^(?:\/(?:en|az))?\/araclar\/([a-z0-9-]+)$/);
+  if (!m) return [];
+  const klasor = aracFotoKlasoru(m[1]);
+  if (!klasor) return [];
+  const dizin = new URL(`${klasor}/`, FOTO_KOK);
+  if (!existsSync(dizin)) return [];
+  return readdirSync(dizin)
+    .filter((f) => /^\d\d\.(webp|jpe?g|png)$/.test(f))
+    .sort()
+    .slice(0, 4)
+    .map((f) => distAdresi(new URL(f, dizin)))
+    .filter(Boolean);
 }
 
 function xmlEscape(s) {
@@ -64,19 +107,24 @@ async function stationEntries() {
 
 async function main() {
   const comingSoon = process.env.VITE_SHOW_COMING_SOON === 'true';
-  const entries = comingSoon ? [{ path: '/' }] : [...STATIC_PATHS.map((path) => ({ path })), ...(await stationEntries())];
+  const entries = comingSoon
+    ? [{ path: '/' }]
+    : [...STATIC_PATHS.map((path) => ({ path, images: aracFotolari(path) })), ...(await stationEntries())];
 
   const body = entries
     .map(
       (e) =>
-        `  <url><loc>${xmlEscape(SITE + e.path)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}</url>`
+        `  <url><loc>${xmlEscape(SITE + e.path)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}${(e.images ?? [])
+          .map((u) => `<image:image><image:loc>${xmlEscape(u)}</image:loc></image:image>`)
+          .join('')}</url>`
     )
     .join('\n');
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${body}\n</urlset>\n`;
 
   if (!existsSync('dist')) mkdirSync('dist');
   writeFileSync('dist/sitemap.xml', xml);
-  console.log(`sitemap: ${entries.length} adres yazıldı → dist/sitemap.xml`);
+  const gorsel = entries.reduce((n, e) => n + (e.images?.length ?? 0), 0);
+  console.log(`sitemap: ${entries.length} adres, ${gorsel} fotoğraf yazıldı → dist/sitemap.xml`);
 }
 
 main();
