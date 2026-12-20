@@ -93,3 +93,14 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
   Görsel adresleri sayfa HTML'inden (`fetch('/<model>')` + düzenli ifade) toplanabilir; `*-mobil*` / `1080x2160` dikey kırpımları atlayın.
 - Sekmeyi bir mncdn görseline götürüp aynı kökenden `fetch` → `createImageBitmap` → 1600 px webp (q 0.88); bir çağrıda 4–6 görsel sorunsuz.
 - Seal'in ön görsellerinde Euro NCAP / iF ödül rozeti var → seçilmedi.
+
+## Ek not (20 Aralık 2026) — BYD ATTO 3, Tesla Model Y ve ilk ürün fotoğrafı (Vestel EVC04)
+- BYD model sayfalarında galeri görselleri `storage/vehicles/<model>/` altında değil, genel adlarla `storage/` kökünde de olabilir
+  (`f01-2.jpg`, `f02-1-1.jpg`, `rhd-market-blue-15.jpg` …): sayfa HTML'indeki **tüm** mncdn adreslerinden kontak sayfası yapın.
+- Tesla Türkiye (`tesla.com/tr_TR/<model>`): görseller `digitalassets.tesla.com/tesla-contents/image/upload/<dönüşüm>/<ad>`;
+  sekmeyi bir görsele götürüp aynı kökenden `f_jpg,q_90,w_1600` dönüşümüyle `fetch`. Kontak için `w_640`.
+- Vestel EVC04 PDF'indeki ürün görselleri `FlateDecode` + `DeviceCMYK` + ayrı `SMask` (gri maske): tarayıcıda
+  `DecompressionStream('deflate')` ile açılıp basit CMYK→RGB (R = 255·(1−C)·(1−K) …) yapılır, maske ile beyaz zemine
+  karıştırılır. Aynı belgedeki DCT CMYK görselleri renk ters çevirmeyle bile kararsız çıktı → Flate olanlar seçildi.
+  Ürün kartı `object-contain` + beyaz zemin kullandığı için görsele kare kenar boşluğu eklendi.
+- Bir dönüşte iki 1600 px webp (~300 KB base64) sorunsuz; çıktı `'.'.repeat(60000)` ile dosyaya düşürülür.
