@@ -245,6 +245,20 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.bydauto.com.tr/sealu-ev',
     erisim: '2026-12-19',
   },
+  // ATTO 3: 20 Aralık 2026 — model sayfasının HTML'indeki tüm mncdn görselleri tarandı (ilk bakışta yalnızca 1–2 görsel
+  // sanılmıştı; galeri görselleri genel adlarla `storage/` kökünde). Ödül rozetli hero ve şasi / parça çizimleri seçilmedi.
+  'araclar/byd-atto-3': {
+    ad: 'BYD Türkiye — ATTO 3 model sayfası',
+    url: 'https://www.bydauto.com.tr/atto3',
+    erisim: '2026-12-20',
+  },
+  // Model Y: Tesla Türkiye model sayfasında gösterilen görseller (`digitalassets.tesla.com`); Türkiye'ye ayrı broşür PDF'i
+  // yok. Geniş (2,36:1) iki görsel 16:9'a kırpıldı.
+  'araclar/tesla-model-y': {
+    ad: 'Tesla Türkiye — Model Y sayfası',
+    url: 'https://www.tesla.com/tr_TR/modely',
+    erisim: '2026-12-20',
+  },
   // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
   // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
   ...fordSurumleri('ford-explorer', ['125', '140', '250'], {
