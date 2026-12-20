@@ -27,7 +27,7 @@ const KATEGORI_SEMA: Record<MagazaUrunu['kategori'], string> = {
   inverter: 'Solar hybrid inverter',
 };
 
-function urunJsonLd(u: MagazaUrunu, url: string): Record<string, unknown> {
+function urunJsonLd(u: MagazaUrunu, url: string, resimler: string[]): Record<string, unknown> {
   const ozellikler: Record<string, unknown>[] = [];
   const ekle = (name: string, value: string | number, unitCode?: string) =>
     ozellikler.push({ '@type': 'PropertyValue', name, value, ...(unitCode ? { unitCode } : {}) });
@@ -49,6 +49,8 @@ function urunJsonLd(u: MagazaUrunu, url: string): Record<string, unknown> {
     model: u.model,
     category: KATEGORI_SEMA[u.kategori],
     url,
+    // Adım 53 (20 Aralık 2026): ürün fotoğrafı varsa (üreticinin TR dokümanından) ilk 4'ün tam adresi; sitemap ile aynı
+    ...(resimler.length ? { image: resimler } : {}),
     ...(ozellikler.length ? { additionalProperty: ozellikler } : {}),
   };
 }
@@ -65,9 +67,10 @@ export default function ProductDetailPage() {
     urun ? `${urun.marka} ${urun.model} — ${m.teknik}. ${m.seoAciklama}` : m.seoAciklama,
   );
   const { pathname } = useLocation();
-  useJsonLd('urun-jsonld', urun ? urunJsonLd(urun, `${SITE_URL}${pathname.replace(/\/+$/, '')}`) : null);
+  const fotolar = urun ? fotograflar('urunler', urun.slug, `${urun.marka} ${urun.model}`) : [];
+  const jsonLdResimleri = fotolar.slice(0, 4).map((f) => new URL(f.src, SITE_URL).href);
+  useJsonLd('urun-jsonld', urun ? urunJsonLd(urun, `${SITE_URL}${pathname.replace(/\/+$/, '')}`, jsonLdResimleri) : null);
   if (!urun) return <NotFoundPage />;
-  const fotolar = fotograflar('urunler', urun.slug, `${urun.marka} ${urun.model}`);
   const satirlar = teknikSatirlar(urun, m, dil);
   const uygunAraclar = urun.kategori === 'wallbox' ? uniteyeUygunAraclar(ARAC_DETAYLARI, urun) : [];
   const d = t.aracDetay;

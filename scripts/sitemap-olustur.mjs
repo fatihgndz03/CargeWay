@@ -38,20 +38,22 @@ for (const dil of ['en', 'az']) {
 // Büyük görseller (`-k` küçükleri değil): ana kaynağın önek taşımayan dosyaları (`01.webp`) ve girdide `ek` tanımlıysa o
 // önekli dosyalar (`i01.webp`; adım 50). Sıra ve ilk 4 seçimi sayfadaki galeri / JSON-LD `image` ile aynı (`fotograflar()`).
 const FOTO_KAYNAK = readFileSync(new URL('../src/data/fotograflar.ts', import.meta.url), 'utf8');
-const FOTO_KOK = new URL('../src/assets/fotograflar/araclar/', import.meta.url);
+// Ürün sayfaları da (odak planı adım 53, 20 Aralık 2026): `urunler/<slug>` klasörleri aynı kuralla.
+const FOTO_KOK = new URL('../src/assets/fotograflar/', import.meta.url);
 /** FOTO_KAYNAKLARI girdisindeki `ek: { onek: '…' }` öneki (yoksa null). */
-function ekOnek(slug) {
-  const bas = FOTO_KAYNAK.indexOf(`'araclar/${slug}': {`);
+function ekOnek(tur, slug) {
+  const bas = FOTO_KAYNAK.indexOf(`'${tur}/${slug}': {`);
   if (bas < 0) return null;
   const son = FOTO_KAYNAK.indexOf('\n  },', bas);
   const m = FOTO_KAYNAK.slice(bas, son < 0 ? undefined : son).match(/onek: '([a-z]+)'/);
   return m ? m[1] : null;
 }
-function aracFotoKlasoru(slug) {
-  if (FOTO_KAYNAK.includes(`'araclar/${slug}': {`)) return slug;
+function fotoKlasoru(tur, slug) {
+  if (FOTO_KAYNAK.includes(`'${tur}/${slug}': {`)) return `${tur}/${slug}`;
+  if (tur !== 'araclar') return null;
   for (const m of FOTO_KAYNAK.matchAll(/fordSurumleri\('([a-z0-9-]+)', \[([^\]]*)\]/g)) {
     const surumler = [...m[2].matchAll(/'(\d+)'/g)].map((x) => x[1]);
-    if (surumler.some((s) => `${m[1]}-${s}` === slug)) return m[1];
+    if (surumler.some((s) => `${m[1]}-${s}` === slug)) return `araclar/${m[1]}`;
   }
   return null;
 }
@@ -69,14 +71,15 @@ function distAdresi(kaynakDosya) {
   );
   return eslesen ? `${SITE}/assets/${eslesen.f}` : null;
 }
-function aracFotolari(path) {
-  const m = path.match(/^(?:\/(?:en|az))?\/araclar\/([a-z0-9-]+)$/);
+function sayfaFotolari(path) {
+  const m = path.match(/^(?:\/(?:en|az))?\/(araclar|urunler)\/([a-z0-9-]+)$/);
   if (!m) return [];
-  const klasor = aracFotoKlasoru(m[1]);
+  const [, tur, slug] = m;
+  const klasor = fotoKlasoru(tur, slug);
   if (!klasor) return [];
   const dizin = new URL(`${klasor}/`, FOTO_KOK);
   if (!existsSync(dizin)) return [];
-  const onek = ekOnek(m[1]);
+  const onek = ekOnek(tur, slug);
   return readdirSync(dizin)
     .filter((f) => /^\d\d\.(webp|jpe?g|png)$/.test(f) || (onek && new RegExp(`^${onek}\\d\\d\\.(webp|jpe?g|png)$`).test(f)))
     .sort((a, b) => a.replace(/\.\w+$/, '').localeCompare(b.replace(/\.\w+$/, ''), 'en', { numeric: true }))
@@ -119,7 +122,7 @@ async function main() {
   const comingSoon = process.env.VITE_SHOW_COMING_SOON === 'true';
   const entries = comingSoon
     ? [{ path: '/' }]
-    : [...STATIC_PATHS.map((path) => ({ path, images: aracFotolari(path) })), ...(await stationEntries())];
+    : [...STATIC_PATHS.map((path) => ({ path, images: sayfaFotolari(path) })), ...(await stationEntries())];
 
   const body = entries
     .map(
