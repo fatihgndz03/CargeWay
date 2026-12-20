@@ -82,8 +82,12 @@ export default function MarkaninDigerModelleri({ arac }: { arac: AracDetayi }) {
           );
         })}
       </ul>
-      <Link to="/araclar" className="mt-4 inline-flex items-center gap-1.5 text-sm text-green-400 hover:underline">
-        {d.tumAraclar}
+      {/* Odak planı adım 51: liste o markayla açılır (/araclar?marka=…) */}
+      <Link
+        to={`/araclar?marka=${arac.marka}`}
+        className="mt-4 inline-flex items-center gap-1.5 text-sm text-green-400 hover:underline"
+      >
+        {bicim(d.tumAraclar, { m: marka })}
       </Link>
     </section>
   );

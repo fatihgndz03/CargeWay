@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
 import { Clock, MapPin, Search, X } from 'lucide-react';
@@ -28,7 +28,6 @@ export default function VehiclesPage() {
     a.seoAciklama,
   );
 
-  const [marka, setMarka] = useState<string>('tumu');
   const [arama, setArama] = useState('');
   // AC filtresi, "yalnızca kaynaklı" ve sıralama adreste tutulur (ör. ana sayfadan /araclar?ac=k22 bağlantısı)
   const [params, setParams] = useSearchParams();
@@ -37,6 +36,18 @@ export default function VehiclesPage() {
   const yalnizKaynakli = params.get('kaynakli') === '1';
   const yalnizFotografli = params.get('foto') === '1';
   const dcSirala = params.get('sira') === 'dc';
+  // Odak planı adım 51: marka da adreste (/araclar?marka=byd; araç sayfasındaki "Tüm … modellerini gör" bu adresle açar)
+  const markaParam = params.get('marka');
+  const marka = markaParam && MARKALAR.some((b) => b.slug === markaParam) ? markaParam : 'tumu';
+  // Mobilde marka düğmeleri yatay kaydırılır: adresten gelen seçili marka görünür alana getirilir (sayfa dikeyde kaymaz)
+  const markaSatiri = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const satir = markaSatiri.current;
+    const dugme = satir?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!satir || !dugme || satir.scrollWidth <= satir.clientWidth) return;
+    const fark = dugme.getBoundingClientRect().left - satir.getBoundingClientRect().left;
+    satir.scrollLeft += fark - satir.clientWidth / 2 + dugme.offsetWidth / 2;
+  }, [marka]);
   const paramAyarla = (ad: string, deger: string | null) => {
     const yeni = new URLSearchParams(params);
     if (deger) yeni.set(ad, deger);
@@ -45,7 +56,6 @@ export default function VehiclesPage() {
   };
   const filtreVar = !!ac || yalnizKaynakli || yalnizFotografli || dcSirala || marka !== 'tumu' || !!arama;
   const temizle = () => {
-    setMarka('tumu');
     setArama('');
     setParams(new URLSearchParams(), { replace: true });
   };
@@ -130,7 +140,7 @@ export default function VehiclesPage() {
             )}
           </div>
 
-          <div className="mt-5 flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
+          <div ref={markaSatiri} className="mt-5 flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
             {[{ slug: 'tumu', ad: a.tumu }, ...MARKALAR].map((b) => {
               const aktif = marka === b.slug;
               const sayi = b.slug === 'tumu' ? filtreli.length : (sayilar[b.slug] ?? 0);
@@ -140,7 +150,7 @@ export default function VehiclesPage() {
               return (
                 <button
                   key={b.slug}
-                  onClick={() => setMarka(b.slug)}
+                  onClick={() => paramAyarla('marka', b.slug === 'tumu' ? null : b.slug)}
                   disabled={bos}
                   aria-pressed={aktif}
                   className={`shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
