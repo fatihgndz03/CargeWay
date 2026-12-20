@@ -259,6 +259,13 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.tesla.com/tr_TR/modely',
     erisim: '2026-12-20',
   },
+  // Ürünler (odak planı adım 45, 20 Aralık 2026): mağazada teknik kaynak olarak gösterilen Vestel'in Türkiye sitesindeki
+  // EVC04 PDF'inden iki ürün görseli (PDF'te CMYK + saydamlık maskesi; beyaz zemine çizildi, kare kenar boşluğu eklendi).
+  'urunler/vestel-evc04': {
+    ad: 'Vestel — EVC04 ürün dokümanı (PDF, statik.vestel.com.tr)',
+    url: 'https://statik.vestel.com.tr/webfiles/20292743_k.pdf',
+    erisim: '2026-12-20',
+  },
   // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
   // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
   ...fordSurumleri('ford-explorer', ['125', '140', '250'], {
