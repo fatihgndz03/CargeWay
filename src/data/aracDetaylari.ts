@@ -319,6 +319,30 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "tesla",
+    model: "Model 3 Highland",
+    // "Highland" kaynakta geçmiyor; Tesla Türkiye sayfası temel sürümü "Model 3" (Arkadan Çekiş) diye adlandırıyor
+    gorunenModel: "Model 3",
+    slug: "tesla-model-3",
+    cekis: "arka",
+    dcKw: 175,
+    kaynaklar: [
+      {
+        ad: "Tesla Türkiye — Model 3 sayfası, “Model 3 Özellikleri” (Arkadan Çekiş)",
+        url: "https://www.tesla.com/tr_TR/model3",
+        erisim: "2026-12-21",
+        alanlar: ["cekis", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Değerler Tesla Türkiye\'nin Model 3 sayfasındaki temel sürüm ("Model 3", Arkadan Çekiş) için: sürüş "Arkadan Çekiş", "Maksimum Supercharging: 175 kW". Aynı sayfada Model 3 Premium (Arkadan Çekiş ya da "Çift Motorlu Dört Çeker") ve Model 3 Performance ("Çift Motorlu Dört Çeker") için en fazla 250 kW yazıyor. Batarya kapasitesi, AC şarj gücü ve soket sayfada yok; Model 3\'ün Türkçe kullanıcı kılavuzu bulunamadı (tr_tr adresi yok). Bu alanlar boş.',
+        en: 'Values are for the base version on Tesla Turkey\'s Model 3 page ("Model 3", Rear-Wheel Drive): drive "Rear-Wheel Drive", "Maximum Supercharging: 175 kW". The same page lists up to 250 kW for Model 3 Premium (Rear-Wheel Drive or "Dual Motor All-Wheel Drive") and Model 3 Performance ("Dual Motor All-Wheel Drive"). Battery capacity, AC charging power and connector are not on the page, and no Turkish owner\'s manual for Model 3 was found (no tr_tr address). These fields are blank.',
+        az: 'Dəyərlər Tesla Türkiyənin Model 3 səhifəsindəki əsas versiya ("Model 3", arxa çəkiş) üçündür: çəkiş "Arxa çəkiş", "Maksimum Supercharging: 175 kW". Eyni səhifədə Model 3 Premium (arxa çəkiş və ya "iki mühərrikli dörd təkər çəkişi") və Model 3 Performance ("iki mühərrikli dörd təkər çəkişi") üçün maksimum 250 kW yazılıb. Batareya tutumu, AC şarj gücü və soket səhifədə yoxdur; Model 3-ün türkcə istifadəçi təlimatı tapılmadı (tr_tr ünvanı yoxdur). Bu sahələr boşdur.',
+      },
+    ],
+  },
+  {
     marka: "hyundai",
     model: "Kona Electric",
     slug: "hyundai-kona-electric",

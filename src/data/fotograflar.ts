@@ -259,6 +259,13 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.tesla.com/tr_TR/modely',
     erisim: '2026-12-20',
   },
+  // Model 3: 21 Aralık 2026 — Tesla Türkiye Model 3 sayfasındaki temel (Arkadan Çekiş, "Standard") sürüm görselleri
+  // (`digitalassets.tesla.com`, 1600 px); Türkiye'ye ayrı broşür PDF'i yok. Kişi odaklı kamp görseli seçilmedi.
+  'araclar/tesla-model-3': {
+    ad: 'Tesla Türkiye — Model 3 sayfası',
+    url: 'https://www.tesla.com/tr_TR/model3',
+    erisim: '2026-12-21',
+  },
   // Ürünler (odak planı adım 45, 20 Aralık 2026): mağazada teknik kaynak olarak gösterilen Vestel'in Türkiye sitesindeki
   // EVC04 PDF'inden iki ürün görseli (PDF'te CMYK + saydamlık maskesi; beyaz zemine çizildi, kare kenar boşluğu eklendi).
   'urunler/vestel-evc04': {
