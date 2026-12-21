@@ -266,6 +266,13 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.tesla.com/tr_TR/model3',
     erisim: '2026-12-21',
   },
+  // BMW iX: 21 Aralık 2026 (2. çalışma) — BMW Türkiye yeni iX model sayfasındaki görseller (`bmw.scene7.com`, 1600 px);
+  // ilk görsel araca göre 16:9'a yakın kırpıldı. Kişili ve yakın çekim (far, jant, ızgara) görseller seçilmedi.
+  'araclar/bmw-ix': {
+    ad: 'BMW Türkiye — yeni iX model sayfası',
+    url: 'https://www.bmw.com.tr/tr/all-models/i-series/ix/bmw-ix.html',
+    erisim: '2026-12-21',
+  },
   // Ürünler (odak planı adım 45, 20 Aralık 2026): mağazada teknik kaynak olarak gösterilen Vestel'in Türkiye sitesindeki
   // EVC04 PDF'inden iki ürün görseli (PDF'te CMYK + saydamlık maskesi; beyaz zemine çizildi, kare kenar boşluğu eklendi).
   'urunler/vestel-evc04': {

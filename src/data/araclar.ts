@@ -44,7 +44,7 @@ export const MODELLER: Model[] = [
   { marka: "tesla", ad: "Model Y Long Range" },
   { marka: "tesla", ad: "Model 3 Highland" },
   { marka: "tesla", ad: "Model S Plaid" },
-  { marka: "bmw", ad: "iX xDrive50" },
+  { marka: "bmw", ad: "iX xDrive60" },
   { marka: "bmw", ad: "i4 eDrive40" },
   { marka: "bmw", ad: "i5 eDrive40" },
   { marka: "bmw", ad: "iX1 eDrive20" },

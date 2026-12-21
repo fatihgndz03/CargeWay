@@ -1000,6 +1000,31 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "bmw",
+    // Katalogdaki "iX xDrive50" yerine: BMW Türkiye'nin yeni iX (I20) teknik veri sayfasında seçilebilen tek sürüm xDrive60
+    model: "iX xDrive60",
+    slug: "bmw-ix",
+    cekis: "dortCeker",
+    bataryaKwh: 109.1,
+    acKw: [11, 22],
+    dcKw: 195,
+    kaynaklar: [
+      {
+        ad: "BMW Türkiye — yeni iX teknik veriler (Model seçin: BMW iX xDrive60)",
+        url: "https://www.bmw.com.tr/tr/all-models/i-series/ix/bmw-ix-technical-data.html",
+        erisim: "2026-12-21",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Değerler BMW Türkiye teknik veri sayfasında "BMW iX xDrive60" seçiliyken: güç aktarım tipi "Dört çeker sistem", batarya kapasitesi 109,1 kWh, en yüksek DC 195 kW, en yüksek AC "11 / 22" kW (22 kW\'ın hangi donanım ya da opsiyonla geldiği yazmıyor). Sayfa ilk açıldığında, model seçimi yüklenmeden önce aynı tabloda 108 kWh ve farklı bir WLTP menzili görünüyordu; seçili sürümün değeri yazıldı. Motor sayısı, brüt / net ve soket türü yazmıyor. Önceki iX xDrive50 sürümü sayfada seçilemiyor.',
+        en: 'Values with "BMW iX xDrive60" selected on BMW Turkey\'s technical data page: drivetrain "all-wheel drive", battery capacity 109.1 kWh, maximum DC 195 kW, maximum AC "11 / 22" kW (the page does not say which trim or option gives 22 kW). When the page first loaded, before the model selector appeared, the same table showed 108 kWh and a different WLTP range; the value for the selected version is used. Motor count, gross/net and connector type are not stated. The earlier iX xDrive50 cannot be selected on the page.',
+        az: 'Dəyərlər BMW Türkiyənin texniki məlumat səhifəsində "BMW iX xDrive60" seçilmiş halda: ötürmə növü "dörd təkər çəkişi", batareya tutumu 109,1 kWh, maksimum DC 195 kW, maksimum AC "11 / 22" kW (22 kW-ın hansı komplektasiya və ya opsiya ilə gəldiyi yazılmayıb). Səhifə ilk açılanda, model seçimi yüklənməzdən əvvəl eyni cədvəldə 108 kWh və fərqli WLTP məsafəsi görünürdü; seçilmiş versiyanın dəyəri yazıldı. Mühərrik sayı, brüt / net və soket növü yazılmayıb. Əvvəlki iX xDrive50 versiyası səhifədə seçilə bilmir.',
+      },
+    ],
+  },
+  {
     marka: "volvo",
     model: "EX40",
     slug: "volvo-ex40",
