@@ -295,6 +295,13 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://solar.huawei.com/tr/products/SCharger-7KS-S0-22KT-S0/',
     erisim: '2026-12-21',
   },
+  // 21 Aralık 2026 (2. çalışma, adım 45): Schneider Electric Türkiye ürün sayfasındaki ürün görseli (download.se.com,
+  // PB113589, 1500 px, beyaz zemin). 7 m kablonun (EVP1CNL32322) Türkiye sayfası yok ("Tüm Ürünler"e yönleniyor) → çizim kalır.
+  'urunler/schneider-evlink-kablo-5m': {
+    ad: 'Schneider Electric Türkiye — EVP1CNS32322 EVlink şarj kablosu 5 m ürün sayfası',
+    url: 'https://www.se.com/tr/tr/product/EVP1CNS32322/',
+    erisim: '2026-12-21',
+  },
   // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
   // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
   ...fordSurumleri('ford-explorer', ['125', '140', '250'], {
