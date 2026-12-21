@@ -104,3 +104,13 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
   karıştırılır. Aynı belgedeki DCT CMYK görselleri renk ters çevirmeyle bile kararsız çıktı → Flate olanlar seçildi.
   Ürün kartı `object-contain` + beyaz zemin kullandığı için görsele kare kenar boşluğu eklendi.
 - Bir dönüşte iki 1600 px webp (~300 KB base64) sorunsuz; çıktı `'.'.repeat(60000)` ile dosyaya düşürülür.
+
+## Ek not (21 Aralık 2026) — Tesla Model 3, ABB ve Huawei Türkiye
+- Tesla Model 3 sayfasında görseller sürüme göre adlı (`Model-3-Standard-*`, `-Premium-*`, `-Performance-*`): sitedeki sürümün
+  (temel = "Standard") görsellerini seçin. Adresler `srcset` virgülleri yüzünden bölünemiyor; sayfa HTML'inde düzenli ifadeyle toplayın.
+  Tesla `tr_tr` kılavuzu Model 3 için yok (S3 404).
+- ABB Türkiye Terra AC sayfası (`new.abb.com/ev-charging/tr/terra-ac-duvar-tipi-sarj-unitesi`): sayfa görselleri küçük / tembel
+  yüklü (`data-src`, `www07.abb.com`); "Broşür" bağlantısı TR PDF (`new.abb.com/docs/librariesprovider107/turkey/…`, 1,9 MB) →
+  400 KB'lık base64 parçalarla buluta alınıp `pdfimages -j`. Görseller küçük (303 / 789 px).
+- Huawei: `solar.huawei.com/tr/products/<ürün>/` Türkiye sayfası var (FusionSolar Türkiye); görseller `solar.huawei.com/dam/asset/view/<id>`
+  aynı kökende, doğrudan `fetch`. Ekranında kişi görünen ana ürün görseli seçilmedi.
