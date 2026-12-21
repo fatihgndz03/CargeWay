@@ -114,3 +114,11 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
   400 KB'lık base64 parçalarla buluta alınıp `pdfimages -j`. Görseller küçük (303 / 789 px).
 - Huawei: `solar.huawei.com/tr/products/<ürün>/` Türkiye sayfası var (FusionSolar Türkiye); görseller `solar.huawei.com/dam/asset/view/<id>`
   aynı kökende, doğrudan `fetch`. Ekranında kişi görünen ana ürün görseli seçilmedi.
+
+## Ek not (21 Aralık 2026, 2. çalışma) — BMW iX ve Schneider Türkiye
+- BMW TR teknik veri sayfası ilk yüklemede bir "varsayılan" tablo gösterip birkaç saniye sonra "Model seçin" seçicisini ve seçili
+  sürümün tablosunu yüklüyor (adres `…technical-data.html/bmw-ix-xdrive60/otomatik.bmw` olur). Değeri seçici göründükten sonra okuyun.
+- BMW model sayfası görselleri sayfa HTML'inde `bmw.scene7.com/is/image/BMW/<ad>` olarak geçiyor (`_fb` = video kapak görseli,
+  çoğu kişisiz); kontak sayfası için `?fmt=jpg&wid=640`.
+- Schneider Electric TR ürün sayfası `se.com/tr/tr/product/<kod>/` (yoksa "Tüm Ürünler"e yönlenir). Görsel `download.se.com/files?
+  p_Doc_Ref=<ref>&p_File_Type=rendition_1500_jpg` (1000 / 800 yok); sekmeyi download.se.com'a götürüp aynı kökenden `fetch`.
