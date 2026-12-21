@@ -273,6 +273,21 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://statik.vestel.com.tr/webfiles/20292743_k.pdf',
     erisim: '2026-12-20',
   },
+  // 21 Aralık 2026 (adım 45): ABB Türkiye'nin Terra AC sayfasındaki Türkçe broşür PDF'inden (Kasım 2020) iki görsel:
+  // ürün (kablolu sürüm; beyaz zemine kare kenar boşluğu eklendi) ve kapak görseli. PDF'teki görseller küçük (303 / 789 px).
+  // Kişi odaklı görsel seçilmedi.
+  'urunler/abb-terra-ac': {
+    ad: 'ABB Türkiye — Terra AC duvar tipi şarj ünitesi broşürü, Kasım 2020 (PDF)',
+    url: 'https://new.abb.com/docs/librariesprovider107/turkey/2020_11_elsp_terra_ac_wallbox_fy20_brosur_tr.pdf',
+    erisim: '2026-12-21',
+  },
+  // 21 Aralık 2026 (adım 45): Huawei'nin Türkiye (FusionSolar Türkiye) SCharger ürün sayfasındaki görseller; ekranında kişi
+  // görünen ana ürün görseli seçilmedi.
+  'urunler/huawei-scharger': {
+    ad: 'Huawei FusionSolar Türkiye — Akıllı Şarj Cihazı (SCharger-7KS-S0 / 22KT-S0) ürün sayfası',
+    url: 'https://solar.huawei.com/tr/products/SCharger-7KS-S0-22KT-S0/',
+    erisim: '2026-12-21',
+  },
   // 15 Aralık 2026: Ford Türkiye model sayfalarındaki "Broşür" PDF'lerinden (görseller PDF'te JPEG 2000; yalnızca biçim
   // dönüştürüldü). Sürüm sayfaları (125 / 140 / 250 kW) aynı model fotoğraflarını paylaşır.
   ...fordSurumleri('ford-explorer', ['125', '140', '250'], {
