@@ -301,8 +301,16 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     // Kaynak (kılavuz) tüm Model Y'ler için; katalogdaki "Long Range" kaynakta geçmiyor (adım 16 kuralı)
     gorunenModel: "Model Y",
     slug: "tesla-model-y",
+    cekis: "arka",
+    dcKw: 175,
     soketYeri: "arkaSol",
     kaynaklar: [
+      {
+        ad: "Tesla Türkiye — Model Y sayfası, “Model Y Özellikleri” (Arkadan Çekiş)",
+        url: "https://www.tesla.com/tr_TR/modely",
+        erisim: "2026-12-21",
+        alanlar: ["cekis", "dcKw"],
+      },
       {
         ad: "Tesla — Model Y kullanıcı kılavuzu (Türkçe), Şarj Talimatları",
         url: "https://www.tesla.com/ownersmanual/modely/tr_tr/GUID-BEE08D47-0CE0-4BDD-83F2-9854FB3D578F.html",
@@ -312,9 +320,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
     notlar: [
       {
-        tr: "Kılavuz, şarj kapağının aracın solunda, arka far grubunda olduğunu yazıyor. Tesla Türkiye'nin Model Y sayfasındaki teknik tablo sayfa açıldıktan sonra yüklendiği için okunamadı; diğer alanlar bu nedenle boş.",
-        en: "The manual says the charge port is on the left side of the car, in the rear light cluster. The spec table on Tesla Turkey's Model Y page loads after the page opens and could not be read, so the other fields are blank.",
-        az: "Təlimat şarj qapağının avtomobilin solunda, arxa fənər blokunda olduğunu yazır. Tesla Türkiyənin Model Y səhifəsindəki texniki cədvəl səhifə açıldıqdan sonra yükləndiyi üçün oxuna bilmədi; digər sahələr buna görə boşdur.",
+        tr: 'Değerler Tesla Türkiye\'nin Model Y sayfasındaki temel sürüm ("Model Y", Arkadan Çekiş) için: sürüş "Arkadan Çekiş", "Maksimum Supercharging: Maksimum 175 kW". Aynı sayfada Model Y Premium (Arkadan Çekiş ya da "Çift Motorlu Dört Çeker") ve Model Y Performance ("Çift Motorlu Dört Çeker") için en fazla 250 kW yazıyor. Batarya kapasitesi ve AC şarj gücü sayfada yok; bu yüzden boş. Kılavuz, şarj kapağının aracın solunda, arka far grubunda olduğunu yazıyor.',
+        en: 'Values are for the base version on Tesla Turkey\'s Model Y page ("Model Y", Rear-Wheel Drive): drive "Rear-Wheel Drive", "Maximum Supercharging: up to 175 kW". The same page lists up to 250 kW for Model Y Premium (Rear-Wheel Drive or "Dual Motor All-Wheel Drive") and Model Y Performance ("Dual Motor All-Wheel Drive"). Battery capacity and AC charging power are not on the page, so they are blank. The manual says the charge port is on the left side of the car, in the rear light cluster.',
+        az: 'Dəyərlər Tesla Türkiyənin Model Y səhifəsindəki əsas versiya ("Model Y", arxa çəkiş) üçündür: çəkiş "Arxa çəkiş", "Maksimum Supercharging: maksimum 175 kW". Eyni səhifədə Model Y Premium (arxa çəkiş və ya "iki mühərrikli dörd təkər çəkişi") və Model Y Performance ("iki mühərrikli dörd təkər çəkişi") üçün maksimum 250 kW yazılıb. Batareya tutumu və AC şarj gücü səhifədə yoxdur, ona görə boşdur. Təlimat şarj qapağının avtomobilin solunda, arxa fənər blokunda olduğunu yazır.',
       },
     ],
   },
