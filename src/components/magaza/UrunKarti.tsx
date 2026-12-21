@@ -2,7 +2,7 @@ import { Link } from '../DilLink';
 import { useState } from 'react';
 import { ArrowRight, Images, Sun } from 'lucide-react';
 import { bicim, useDil, useT } from '../../i18n';
-import { fotograflar } from '../../data/fotograflar';
+import { fotograflar, kartKapla } from '../../data/fotograflar';
 import FotoGoruntuleyici from '../galeri/FotoGoruntuleyici';
 import { MAGAZA_SATIS_ACIK, type MagazaUrunu } from '../../data/magaza';
 import UrunCizimi from './UrunCizimi';
@@ -19,6 +19,7 @@ export default function UrunKarti({ urun, gunesBaglantisi = false }: { urun: Mag
   const satilabilir = MAGAZA_SATIS_ACIK && urun.fiyat;
   const [acik, setAcik] = useState(false);
   const fotolar = fotograflar('urunler', urun.slug, `${urun.marka} ${urun.model}`);
+  const kapla = kartKapla('urunler', urun.slug);
   return (
     <article className="group flex flex-col rounded-2xl border border-gray-800 bg-gray-950 overflow-hidden hover:border-green-500/40 transition-colors">
       {fotolar.length > 0 ? (
@@ -35,7 +36,7 @@ export default function UrunKarti({ urun, gunesBaglantisi = false }: { urun: Mag
             alt={fotolar[0].alt}
             loading="lazy"
             decoding="async"
-            className="aspect-[4/3] w-full object-contain transition duration-300 group-hover:scale-[1.03]"
+            className={`aspect-[4/3] w-full ${kapla ? 'object-cover' : 'object-contain'} transition duration-300 group-hover:scale-[1.03]`}
           />
           {fotolar.length > 1 && (
             <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-white">

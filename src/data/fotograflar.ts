@@ -29,6 +29,12 @@ export interface FotoKaynagi {
    * tanımsız önekli dosyalar gösterilmez.
    */
   ek?: { onek: string; ad: string; url: string; erisim: string };
+  /**
+   * Ürün kartında ilk fotoğraf kutuyu doldursun (`object-cover`). Beyaz zeminli kare ürün görsellerinde gerekmez
+   * (`object-contain`); ortam içinde çekilmiş geniş (16:9) fotoğraflarda üstte / altta beyaz bant kalmasın diye
+   * (odak planı adım 57, 21 Aralık 2026).
+   */
+  kartKapla?: boolean;
 }
 
 /** Anahtar: `araclar/<slug>` veya `urunler/<slug>` */
@@ -291,6 +297,7 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
   // 21 Aralık 2026 (adım 45): Huawei'nin Türkiye (FusionSolar Türkiye) SCharger ürün sayfasındaki görseller; ekranında kişi
   // görünen ana ürün görseli seçilmedi.
   'urunler/huawei-scharger': {
+    kartKapla: true,
     ad: 'Huawei FusionSolar Türkiye — Akıllı Şarj Cihazı (SCharger-7KS-S0 / 22KT-S0) ürün sayfası',
     url: 'https://solar.huawei.com/tr/products/SCharger-7KS-S0-22KT-S0/',
     erisim: '2026-12-21',
@@ -360,6 +367,11 @@ export function fotografiVar(tur: Tur, slug: string): boolean {
  * Bir aracın / ürünün fotoğrafları; kaynağı yazılmamışsa boş liste.
  * `baslik`: alt metin ve alt yazı (ör. "Renault Megane E-Tech"); birden fazla fotoğrafta sırası eklenir.
  */
+/** Ürün kartında ilk fotoğraf kutuyu doldurmalı mı (bkz. `FotoKaynagi.kartKapla`). */
+export function kartKapla(tur: Tur, slug: string): boolean {
+  return FOTO_KAYNAKLARI[`${tur}/${slug}`]?.kartKapla === true;
+}
+
 export function fotograflar(tur: Tur, slug: string, baslik: string): Foto[] {
   const anahtar = `${tur}/${slug}`;
   const kaynak = FOTO_KAYNAKLARI[anahtar];
