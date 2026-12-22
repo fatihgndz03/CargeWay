@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
 import { ArrowLeft, Clock, MapPin, Search, X } from 'lucide-react';
@@ -145,27 +145,40 @@ export default function VehiclesPage() {
           </div>
 
           <div ref={markaSatiri} className="mt-5 flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
-            {[{ slug: 'tumu', ad: a.tumu }, ...MARKALAR].map((b) => {
+            {[{ slug: 'tumu', ad: a.tumu, renk: '#22c55e' }, ...MARKALAR].map((b) => {
               const aktif = marka === b.slug;
               const sayi = b.slug === 'tumu' ? filtreli.length : (sayilar[b.slug] ?? 0);
               const bos = !aktif && b.slug !== 'tumu' && sayi === 0;
               // Süzgeç / arama açıkken sonuçsuz markalar gizlenir (mobilde uzun yatay satırı kısaltır); sayısı aşağıda yazar.
               if (bos && markaSuzuluyor) return null;
+              // Marka rengi yalnızca vurgu: sol şerit, nokta, seçiliyken çerçeve ve hafif zemin (logo kullanılmaz)
               return (
                 <button
                   key={b.slug}
                   onClick={() => paramAyarla('marka', b.slug === 'tumu' ? null : b.slug)}
                   disabled={bos}
                   aria-pressed={aktif}
-                  className={`shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                  style={{ '--m': b.renk } as CSSProperties}
+                  className={`group relative shrink-0 inline-flex items-center gap-2 overflow-hidden rounded-xl border py-2 pl-4 pr-3 text-sm font-bold tracking-wide transition-all ${
                     aktif
-                      ? 'bg-green-500 text-black'
+                      ? 'border-[var(--m)] bg-[color-mix(in_srgb,var(--m)_18%,#030712)] text-white shadow-[0_0_0_1px_var(--m)]'
                       : bos
-                        ? 'bg-gray-950 border border-gray-900 text-gray-600 cursor-not-allowed'
-                        : 'bg-gray-900 border border-gray-800 text-gray-300 hover:border-green-500/50'
+                        ? 'border-gray-900 bg-gray-950 text-gray-600 cursor-not-allowed'
+                        : 'border-gray-800 bg-gradient-to-b from-gray-900 to-gray-950 text-gray-200 hover:border-[color-mix(in_srgb,var(--m)_60%,transparent)] hover:text-white'
                   }`}
                 >
-                  {b.ad} <span className={aktif ? 'text-black/60' : 'text-gray-500'}>{sayi}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-y-0 left-0 w-1 ${bos ? 'bg-gray-800' : 'bg-[var(--m)]'}`}
+                  />
+                  <span>{b.ad}</span>
+                  <span
+                    className={`rounded-md px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${
+                      aktif ? 'bg-[var(--m)] text-black' : 'bg-gray-800/80 text-gray-400'
+                    }`}
+                  >
+                    {sayi}
+                  </span>
                 </button>
               );
             })}

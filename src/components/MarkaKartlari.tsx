@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Link } from './DilLink';
 import { MARKALAR, MODELLER } from '../data/araclar';
 import { ARAC_DETAYLARI } from '../data/aracDetaylari';
@@ -23,7 +24,13 @@ export default function MarkaKartlari() {
       {MARKA_LISTESI.map(({ marka, modeller }, i) => {
         const foto = modeller.map((m) => (m.detay ? fotograflar('araclar', m.detay.slug, '')[0] : undefined)).find(Boolean);
         return (
-          <li key={marka.slug} className="flex flex-col overflow-hidden rounded-2xl border border-gray-800 bg-gray-950 transition-colors hover:border-green-500/40">
+          <li
+            key={marka.slug}
+            style={{ '--m': marka.renk } as CSSProperties}
+            className="relative flex flex-col overflow-hidden rounded-2xl border border-gray-800 bg-gray-950 transition-colors hover:border-[color-mix(in_srgb,var(--m)_55%,transparent)]"
+          >
+            {/* Marka rengi yalnızca vurgu (üst şerit + ad yanındaki şerit); logo kullanılmaz */}
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-1 bg-[var(--m)]" />
             <Link
               to={`/araclar/marka/${marka.slug}`}
               aria-label={bicim(a.markaGoster, { marka: marka.ad })}
@@ -41,8 +48,11 @@ export default function MarkaKartlari() {
                 </span>
               )}
               <span className="flex flex-wrap items-baseline justify-between gap-x-2 px-3 py-3 sm:px-4">
-                <span className="font-bold text-white group-hover:text-green-400">{marka.ad}</span>
-                <span className="text-xs text-gray-400">{bicim(a.modelSayisi, { n: modeller.length })}</span>
+                <span className="inline-flex items-center gap-2 font-bold tracking-wide text-white">
+                  <span aria-hidden="true" className="h-4 w-1 rounded-full bg-[var(--m)]" />
+                  {marka.ad}
+                </span>
+                <span className="rounded-md bg-gray-800/80 px-1.5 py-0.5 text-[11px] font-semibold text-gray-300">{bicim(a.modelSayisi, { n: modeller.length })}</span>
               </span>
             </Link>
             <ul className="hidden flex-wrap gap-1.5 px-4 pb-4 sm:flex">

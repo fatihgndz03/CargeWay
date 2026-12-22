@@ -13,35 +13,37 @@ export interface Model {
 export interface Marka {
   slug: string;
   ad: string;
+  /** Markanın tanınan kurumsal rengi (koyu zeminde okunacak tonda); yalnızca vurgu olarak kullanılır, logo yerine geçmez. */
+  renk: string;
 }
 
 export const MARKALAR: Marka[] = [
-  { slug: "togg", ad: "Togg" },
-  { slug: "tesla", ad: "Tesla" },
-  { slug: "bmw", ad: "BMW" },
-  { slug: "mercedes", ad: "Mercedes" },
-  { slug: "hyundai", ad: "Hyundai" },
-  { slug: "kia", ad: "Kia" },
-  { slug: "byd", ad: "BYD" },
-  { slug: "mg", ad: "MG" },
-  { slug: "xpeng", ad: "XPENG" },
-  { slug: "zeekr", ad: "Zeekr" },
-  { slug: "leapmotor", ad: "Leapmotor" },
-  { slug: "geely", ad: "Geely" },
-  { slug: "nio", ad: "NIO" },
-  { slug: "xiaomi", ad: "Xiaomi" },
-  { slug: "volkswagen", ad: "Volkswagen" },
-  { slug: "audi", ad: "Audi" },
-  { slug: "volvo", ad: "Volvo" },
-  { slug: "peugeot", ad: "Peugeot" },
-  { slug: "renault", ad: "Renault" },
-  { slug: "ford", ad: "Ford" },
-  { slug: "toyota", ad: "Toyota" },
-  { slug: "honda", ad: "Honda" },
-  { slug: "skoda", ad: "Škoda" },
-  { slug: "opel", ad: "Opel" },
-  { slug: "citroen", ad: "Citroën" },
-  { slug: "mini", ad: "MINI" },
+  { slug: "togg", ad: "Togg", renk: "#2BB5C8" },
+  { slug: "tesla", ad: "Tesla", renk: "#E82127" },
+  { slug: "bmw", ad: "BMW", renk: "#1C69D4" },
+  { slug: "mercedes", ad: "Mercedes", renk: "#B5BABE" },
+  { slug: "hyundai", ad: "Hyundai", renk: "#4A8BD6" },
+  { slug: "kia", ad: "Kia", renk: "#E5173F" },
+  { slug: "byd", ad: "BYD", renk: "#E2231A" },
+  { slug: "mg", ad: "MG", renk: "#D52B1E" },
+  { slug: "xpeng", ad: "XPENG", renk: "#2FC8A0" },
+  { slug: "zeekr", ad: "Zeekr", renk: "#C9CDD2" },
+  { slug: "leapmotor", ad: "Leapmotor", renk: "#3E7BFA" },
+  { slug: "geely", ad: "Geely", renk: "#3A86D1" },
+  { slug: "nio", ad: "NIO", renk: "#30C3D6" },
+  { slug: "xiaomi", ad: "Xiaomi", renk: "#FF6900" },
+  { slug: "volkswagen", ad: "Volkswagen", renk: "#3E8BD9" },
+  { slug: "audi", ad: "Audi", renk: "#E0E0E0" },
+  { slug: "volvo", ad: "Volvo", renk: "#5B8FC9" },
+  { slug: "peugeot", ad: "Peugeot", renk: "#8E9BAA" },
+  { slug: "renault", ad: "Renault", renk: "#FFCC33" },
+  { slug: "ford", ad: "Ford", renk: "#3D7AE0" },
+  { slug: "toyota", ad: "Toyota", renk: "#EB0A1E" },
+  { slug: "honda", ad: "Honda", renk: "#E40521" },
+  { slug: "skoda", ad: "Škoda", renk: "#78FAAE" },
+  { slug: "opel", ad: "Opel", renk: "#F7FF14" },
+  { slug: "citroen", ad: "Citroën", renk: "#DA291C" },
+  { slug: "mini", ad: "MINI", renk: "#D6D6D6" },
 ];
 
 export const MODELLER: Model[] = [
