@@ -424,9 +424,12 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       },
     ],
     kaynak: {
-      url: 'https://www.se.com/nz/en/product/EVP1CNS32322/evlink-charging-cable-5m-32a-3phase-t2t2-iec-ev-accessory/',
+      // 22 Aralık 2026 (odak planı adım 59): kaynak Schneider Electric Türkiye ürün sayfasına çevrildi. TR sayfasının ürün adı
+      // "Şarj Kablosu, EVlink, 5m, 32A, 3-Faz, T2 konektörlü kablonun iki ucunda" faz, uzunluk, akım ve iki uçta T2 değerlerini
+      // birebir doğruluyor; sayfada ayrı teknik tablo yok (kW ve IP yine yazmıyor). Eski kaynak: se.com/nz ürün sayfası.
+      url: 'https://www.se.com/tr/tr/product/EVP1CNS32322/',
       tur: 'urunSayfasi',
-      erisim: ERISIM,
+      erisim: '2026-12-22',
     },
     one: true,
   },
