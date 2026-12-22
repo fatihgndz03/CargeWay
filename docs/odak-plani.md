@@ -194,6 +194,12 @@ Aynı gün verilen yanıtlar:
 - Değeri boş: Xiaomi SU7 / YU7 (sürüm bazında okunamadı), Peugeot E-308 (55 / 58 kWh çelişkisi).
 - Sıradaki Çinli adaylar: XPENG P7+ / X9, NIO EL6 / ET7, MG ZS / S5 EV, BYD Seagull / Sealion 5 EV, Omoda E5, Jaecoo J5 EV, GWM ORA 03, Hongqi, Lynk & Co 02, Denza Z9 GT, Zeekr 7GT.
 
+### 2026-12-22 (canlı oturum, 3) — site yapısı: hazır HTML, marka görünümü
+- Site sahibinin onayıyla: 324 sayfa derlemede hazır HTML (başlık, açıklama, hreflang, JSON-LD, araç / ürün fotoğraflı paylaşım görseli).
+  Bilinmeyen adresler ve istasyonlar `app.html` kabuğuna düşer. Bakım modunda canlı derlemede içerik üretilmez.
+- `/araclar` ilk görünümü marka kartları (`MarkaKartlari`); süzgeç / arama / sıralama açılınca model kartları.
+- Yavaş mobil ölçümünde (yerel) içeriğin görünmesi: ana sayfa 1,4 → 0,6 sn, `/araclar` 2,0 → 0,8 sn, araç sayfası 2,5 → 1,4 sn.
+
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
 2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
@@ -297,6 +303,8 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 55. (22 Aralık: tamamlandı; global kaynak kararıyla kalan 7 model de fotoğraflandı.) Katalogda adı olan ama araç sayfası olmayan 16 model (`src/data/araclar.ts` → `MODELLER`; araç kartı temsili görselle duruyor): yeni model kuralının ilk adayları. Her çalışmada 1–2 tanesi için resmi TR kaynaktan veri + fotoğraf; Türkiye'de satılmıyorsa SORULAR'a “katalogdan çıkarılsın mı?” sorusu.
 
 - [x] 60. (22 Aralık: Volvo Birleşik Krallık kaynağıyla sayfası açıldı, katalogda kalıyor.) Volvo EX90: Volvo Türkiye listesinde yok (22 Aralık). SORULAR 67/2 yanıtına göre katalogdan çıkar ya da kalsın; yanıt yoksa kalır.
+- [ ] 64. Marka sayfaları: `/araclar/marka/<slug>` (üç dil, sitemap, kendi başlığı); marka kartları oraya gitsin.
+- [ ] 65. Ana sayfayı kısalt (telefonda ~18 ekran): harita, araçlar, ürünler ve kurulum teklifi önce görünsün. Bölüm sırası site sahibine sorulmalı.
 - [ ] 63. Xiaomi SU7 / YU7 ve Peugeot E-308 değerleri: resmi teknik tablo bulununca doldur. Çinli yeni modeller: yukarıdaki aday listesi, her çalışmada 2–3.
 - [ ] 61. Volvo EC40 (Volvo TR listesinde var, sitede yok): EX40 ile aynı yöntem (teknik özellikler + destek "Yaklaşık şarj süreleri") ile ekle.
 - [ ] 62. BMW i5 xDrive40 Sedan / M60 ve i5 Touring: SORULAR 67/3 "evet" derse `surumGrubu: 'bmw-i5'` ile ayrı sürüm sayfaları (teknik veri

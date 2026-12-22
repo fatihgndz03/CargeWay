@@ -5,5 +5,5 @@
   "redirects": [
     { "source": "/sarcj-haritasi", "destination": "/sarj-haritasi", "permanent": true }
   ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/(.*)", "destination": "/app.html" }]
 }

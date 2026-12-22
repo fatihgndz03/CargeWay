@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
-import { Clock, MapPin, Search, X } from 'lucide-react';
+import { ArrowLeft, Clock, MapPin, Search, X } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useSeo } from '../lib/seo';
@@ -11,6 +11,7 @@ import IlgiliRehberler from '../components/IlgiliRehberler';
 import { MARKALAR, MODELLER } from '../data/araclar';
 import { ARAC_DETAYLARI, teknikBilgiVar } from '../data/aracDetaylari';
 import AracKarti from '../components/AracKarti';
+import MarkaKartlari from '../components/MarkaKartlari';
 import { fotografiVar } from '../data/fotograflar';
 import { AC_SINIFLARI, aracAcSinifindaMi, type AcSinifi } from '../lib/uyum';
 
@@ -60,6 +61,17 @@ export default function VehiclesPage() {
     setArama('');
     setParams(new URLSearchParams(), { replace: true });
   };
+
+  // Süzgeç, arama ya da sıralama yokken 77 kart yerine marka kartları (site sahibinin onayı, 22 Aralık 2026)
+  const markaGorunumu = !filtreVar;
+  // Marka kartına basılınca sonuçların başına in (liste kısaldığı için ekran sayfanın altında kalmasın)
+  const sonuclar = useRef<HTMLDivElement>(null);
+  const karttan = useRef(false);
+  useEffect(() => {
+    if (!karttan.current) return;
+    karttan.current = false;
+    sonuclar.current?.scrollIntoView();
+  }, [marka]);
 
   // Marka dışındaki filtrelerden geçen modeller (marka düğmelerindeki sayılar bunlardan)
   const filtreli = useMemo(() => {
@@ -237,6 +249,12 @@ export default function VehiclesPage() {
             </div>
           </div>
 
+          <div ref={sonuclar} className="scroll-mt-24" />
+          {marka !== 'tumu' && (
+            <Link to="/araclar" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-green-400 hover:text-green-300">
+              <ArrowLeft className="h-4 w-4" /> {a.tumMarkalar}
+            </Link>
+          )}
           <p className="mt-6 text-sm text-gray-500">
             {bicim(a.modelSayisi, { n: toplam })} · {bicim(a.kaynakliSayi, { n: KAYNAKLI_SAYI })} ·{' '}
             {bicim(a.fotografliSayi, { n: FOTOGRAFLI_SAYI })}
@@ -245,6 +263,12 @@ export default function VehiclesPage() {
 
           {toplam === 0 ? (
             <div className="mt-10 text-center text-gray-400">{a.bos}</div>
+          ) : markaGorunumu ? (
+            <MarkaKartlari
+              onSec={() => {
+                karttan.current = true;
+              }}
+            />
           ) : dcSirala ? (
             <>
               <p className="mt-2 text-xs text-gray-500">{a.dcSonNot}</p>

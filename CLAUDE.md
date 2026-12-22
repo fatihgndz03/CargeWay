@@ -25,4 +25,5 @@
 
 ## Genel
 - Canlı site bakım modunda (`src/lib/config.ts` → `CANLI_BAKIM_MODU`); kapatma kararı site sahibinindir.
+- Hazır HTML (`scripts/on-uretim.mjs`, 22 Aralık 2026): derleme her sitemap sayfasını HTML'e yazar. Bileşen gövdesinde `window` / `document` / rastgele değer kullanılmaz (yalnızca `useEffect` içinde), yoksa derleme durur. Başlık ve yapılandırılmış veri `useSeo` / `useJsonLd` ile verilir. Bakım modunda canlı derlemeye içerik yazılmaz; bu koruma kaldırılmaz.
 - Her değişiklikten sonra `npm run typecheck`, `npm run lint`, `npm run build`; uydurma veri/istatistik yok.

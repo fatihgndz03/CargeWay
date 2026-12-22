@@ -5,6 +5,15 @@ export const DEFAULT_TITLE = 'CargeWay — Türkiye EV Şarj Haritası';
 export const DEFAULT_DESCRIPTION =
   "CargeWay, Türkiye'deki elektrikli araç şarj istasyonlarını tek haritada bir araya getiren bilgi platformudur.";
 
+/**
+ * Hazır HTML üretilirken (src/entry-server.tsx) `useEffect` çalışmaz; sayfanın başlığı, açıklaması ve yapılandırılmış
+ * verisi burada toplanır ve scripts/on-uretim.mjs tarafından <head> içine yazılır. Tarayıcı paketinde kullanılmaz.
+ */
+export const sunucuSeo = { baslik: '', aciklama: '', noindex: false, jsonLd: {} as Record<string, string> };
+export function sunucuSeoSifirla() {
+  Object.assign(sunucuSeo, { baslik: '', aciklama: '', noindex: false, jsonLd: {} });
+}
+
 function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
   let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
   if (!el) {
@@ -32,6 +41,7 @@ export function applySeo(title: string, description: string) {
 /** Bileşen ekrandayken başlık/açıklamayı ayarlar. `noindex` arama motorlarına sayfayı dizine eklememesini söyler. */
 export function useSeo(title: string, description: string = DEFAULT_DESCRIPTION, opts?: { noindex?: boolean }) {
   const noindex = opts?.noindex ?? false;
+  if (import.meta.env.SSR) Object.assign(sunucuSeo, { baslik: title, aciklama: description, noindex });
   useEffect(() => {
     applySeo(title, description);
     if (noindex) setMetaTag('name', 'robots', 'noindex');
@@ -74,8 +84,10 @@ export function applyAlternates(alternates: { hreflang: string; path: string }[]
  */
 export function useJsonLd(id: string, veri: Record<string, unknown> | null) {
   const json = veri ? JSON.stringify(veri) : null;
+  if (import.meta.env.SSR && json) sunucuSeo.jsonLd[id] = json;
   useEffect(() => {
     if (!json) return;
+    document.getElementById(id)?.remove(); // hazır HTML'deki aynı veri
     const el = document.createElement('script');
     el.type = 'application/ld+json';
     el.id = id;
