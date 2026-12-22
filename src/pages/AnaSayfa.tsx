@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import EvdeSure from '../components/anasayfa/EvdeSure';
+import TanitimVideosu from '../components/anasayfa/TanitimVideosu';
 import HaritaBolumu from '../components/anasayfa/HaritaBolumu';
 import AracSeridi from '../components/anasayfa/AracSeridi';
 import UrunSeridi from '../components/anasayfa/UrunSeridi';
@@ -12,7 +13,7 @@ import { useDil, useT } from '../i18n';
 import { useSeo } from '../lib/seo';
 
 /**
- * Ana sayfa. Bölüm sırası site sahibinin onayıyla (22 Aralık 2026): araç seçimi, harita, araçlar, ürünler,
+ * Ana sayfa. Bölüm sırası site sahibinin onayıyla (22 Aralık 2026): araç seçimi, tanıtım videosu (aynı gün eklendi), harita, araçlar, ürünler,
  * güneş enerjisi, kurulum teklifi; Türkçede haberler.
  */
 export default function AnaSayfa() {
@@ -29,6 +30,7 @@ export default function AnaSayfa() {
       <Header />
       <main>
         <EvdeSure />
+        <TanitimVideosu />
         <HaritaBolumu />
         <AracSeridi />
         <UrunSeridi />
