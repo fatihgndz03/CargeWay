@@ -21,7 +21,7 @@
 - Marka sayfaları `/araclar/marka/<slug>` (üç dilde) `MARKALAR` listesinden kendiliğinden oluşur; marka bağlantıları oraya gider.
 
 ## Ana sayfa
-- Site sahibinin kararı (22 Aralık 2026): kısa ve ilgi çekici. Sıra: araç seçip evde şarj süresini görme · tanıtım videosu (yazısız, markasız; kaynağı `scripts/video/`) · harita · araçlar · ürünler · güneş · kurulum teklifi (+ TR'de haberler). Parçalar `src/components/anasayfa/`.
+- Site sahibinin kararı (22 Aralık 2026): kısa ve ilgi çekici. Sıra: araç seçip evde şarj süresini görme · harita · araçlar · ürünler · güneş · kurulum teklifi (+ TR'de haberler). Parçalar `src/components/anasayfa/`.
 - Girişteki süre `src/lib/uyum.ts` hesabıdır; batarya ya da AC gücü kaynakta olmayan araç listeye girmez. Haritadaki noktalar ülke şeklidir, istasyon gibi sunulmaz.
 - Başlık yazı tipi `font-baslik` (Archivo, yalnızca TR/EN/AZ harfleri içerir; yeni harf gerekirse dosya yeniden üretilir).
 
