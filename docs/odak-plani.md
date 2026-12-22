@@ -311,4 +311,6 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
   sayfasındaki seçiciden). BMW iX3 (NA5) TR'de satışa çıkınca teknik tabloyu oku.
 
 ## Bilgisayara aktarılacak
-(Boş — 10 Aralık notları ILERLEME.md ve SORULAR.md 42–44'e aktarıldı.)
+- ILERLEME.md'ye eklenecek (22 Aralık, canlı oturum 3; bilgisayar bağlı değildi): site yapısı değişikliği `bc03a96` — ayrıntı yukarıdaki
+  "2026-12-22 (canlı oturum, 3)" kaydında. Zamanlanmış görevin metni de yeni global araç / fotoğraf kararına göre güncellendi.
+- Yapılacak kontrol: gerçek Vercel önizlemesinde `/`, `/araclar`, `/en/araclar/xpeng-g6`, `/az/urunler`, `/olmayan` (hazır HTML, başlık, bulunamadı sayfası).
