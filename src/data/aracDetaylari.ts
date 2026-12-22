@@ -1025,6 +1025,30 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "bmw",
+    model: "i5 eDrive40",
+    slug: "bmw-i5",
+    cekis: "arka",
+    bataryaKwh: 81.2,
+    acKw: [11],
+    dcKw: 205,
+    kaynaklar: [
+      {
+        ad: "BMW Türkiye — BMW i5 Sedan teknik veriler (Model seçin: BMW i5 eDrive40)",
+        url: "https://www.bmw.com.tr/tr/all-models/bmw-i/i5/bmw-i5-teknik-veriler.html",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Değerler BMW Türkiye teknik veri sayfasında "BMW i5 eDrive40" seçiliyken: güç aktarım tipi "Arkadan itiş", batarya kapasitesi 81,2 kWsa, en yüksek DC şarj gücü 205 kW, en yüksek AC şarj gücü 11 kW. Aynı sayfada xDrive40 Sedan ve M60 de seçilebiliyor. Not: 21 Aralık\'ta BMW\'nin i5 genel bakış sayfasının sık sorulan sorular bölümünde eDrive40 için "200 kW" DC yazıyordu; teknik tablodaki 205 kW yazıldı. Motor sayısı, brüt / net ve soket türü yazmıyor.',
+        en: 'Values with "BMW i5 eDrive40" selected on BMW Turkey\'s technical data page: drivetrain "rear-wheel drive", battery capacity 81.2 kWh, maximum DC charging power 205 kW, maximum AC charging power 11 kW. The xDrive40 Sedan and M60 can also be selected on the same page. Note: on 21 December, the FAQ section of BMW\'s i5 overview page said "200 kW" DC for the eDrive40; the 205 kW in the technical table is used. Motor count, gross/net and connector type are not stated.',
+        az: 'Dəyərlər BMW Türkiyənin texniki məlumat səhifəsində "BMW i5 eDrive40" seçilmiş halda: ötürmə növü "arxa çəkiş", batareya tutumu 81,2 kWh, maksimum DC şarj gücü 205 kW, maksimum AC şarj gücü 11 kW. Eyni səhifədə xDrive40 Sedan və M60 da seçilə bilir. Qeyd: 21 dekabrda BMW-nin i5 ümumi baxış səhifəsinin tez-tez verilən suallar bölməsində eDrive40 üçün DC "200 kW" yazılmışdı; texniki cədvəldəki 205 kW yazıldı. Mühərrik sayı, brüt / net və soket növü yazılmayıb.',
+      },
+    ],
+  },
+  {
     marka: "volvo",
     model: "EX40",
     slug: "volvo-ex40",

@@ -279,6 +279,13 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.bmw.com.tr/tr/all-models/i-series/ix/bmw-ix.html',
     erisim: '2026-12-21',
   },
+  // BMW i5: 22 Aralık 2026 — BMW Türkiye i5 "Bir bakışta" sayfasındaki görseller (`bmw.scene7.com`, 1600 px); ilk görsel
+  // (2,3:1) araca göre 16:9 kırpıldı. Izgara yakın çekimi ve başka araç gösteren bağlantı görselleri seçilmedi.
+  'araclar/bmw-i5': {
+    ad: 'BMW Türkiye — BMW i5 Sedan "Bir bakışta" sayfası',
+    url: 'https://www.bmw.com.tr/tr/all-models/bmw-i/i5/bir-bakista.html',
+    erisim: '2026-12-22',
+  },
   // Volvo EX60 / ES90: 22 Aralık 2026 — Volvo Türkiye model sayfalarındaki görseller (`?w=1600&format=jpg`, 16:9);
   // ön çapraz, yan, arka çapraz ve iç mekân / gösterge paneli. Kişili yaşam tarzı görselleri seçilmedi.
   'araclar/volvo-ex60': {
