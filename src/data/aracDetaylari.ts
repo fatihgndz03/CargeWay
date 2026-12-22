@@ -1057,6 +1057,67 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "volvo",
+    model: "EX60",
+    slug: "volvo-ex60",
+    cekis: "dortCeker",
+    bataryaKwh: 95,
+    acKw: [22],
+    kaynaklar: [
+      {
+        ad: "Volvo Türkiye — EX60 teknik özellikler (P10 AWD Elektrikli)",
+        url: "https://www.volvocars.com/tr/cars/ex60-electric/specifications/",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh", "acKw"],
+      },
+      {
+        ad: "Volvo Türkiye destek — EX60 yaklaşık şarj süreleri (model yılı 2027)",
+        url: "https://www.volvocars.com/tr/support/car/ex60/article/0ed816eed33d98cac0a8cc377bc12bc7-83c0c849d91ad5fac0a8cc3751bbe62b-8664b2fa77a7e089c0a8296870d1a409/",
+        erisim: "2026-12-22",
+        alanlar: ["acKw"],
+        tarih: "2026-11-02",
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Teknik özellikler sayfasında tek sürüm var: "P10 AWD Elektrikli" — güç aktarma "AWD", akü enerjisi (nominal) 95 kWsa. AC 22 kW: aynı sayfanın şarj donanımları listesinde "22 kW Yerleşik Şarj Cihazı (OBC)" (Ultra donanım etiketiyle) ve destek sayfasındaki tabloda şarj noktasından 32 A → 22 kW satırı. Sayfadaki "%10–80 (DC 400 kW)" süresi istasyon gücüne göre verildiği için DC alanı boş. Motor sayısı ve soket türü yazmıyor. Volvo Türkiye EX60 sayfası EX60 Cross Country\'yi de anıyor; teknik sayfada yalnızca P10 AWD var.',
+        en: 'The specifications page lists one version: "P10 AWD Electric" — drivetrain "AWD", battery energy (nominal) 95 kWh. AC 22 kW: the same page\'s charging equipment list shows a "22 kW on-board charger (OBC)" (with the Ultra trim label), and the support page table has a 32 A → 22 kW row for a charge point. The "10–80% (DC 400 kW)" time on the page is given by station power, so the DC field is blank. Motor count and connector type are not stated. Volvo Turkey\'s EX60 page also mentions the EX60 Cross Country; the technical page only shows P10 AWD.',
+        az: 'Texniki xüsusiyyətlər səhifəsində bir versiya var: "P10 AWD Elektrikli" — ötürmə "AWD", akkumulyator enerjisi (nominal) 95 kWh. AC 22 kW: eyni səhifənin şarj avadanlığı siyahısında "22 kW daxili şarj cihazı (OBC)" (Ultra komplektasiya etiketi ilə) və dəstək səhifəsinin cədvəlində şarj nöqtəsindən 32 A → 22 kW sətri. Səhifədəki "%10–80 (DC 400 kW)" müddəti stansiya gücünə görə verildiyi üçün DC sahəsi boşdur. Mühərrik sayı və soket növü yazılmayıb. Volvo Türkiyənin EX60 səhifəsi EX60 Cross Country-ni də qeyd edir; texniki səhifədə yalnız P10 AWD var.',
+      },
+    ],
+  },
+  {
+    marka: "volvo",
+    model: "ES90",
+    slug: "volvo-es90",
+    gorunenModel: "ES90 Twin Motor Performance",
+    cekis: "dortCeker",
+    bataryaKwh: 106,
+    acKw: [11],
+    kaynaklar: [
+      {
+        ad: "Volvo Türkiye — ES90 teknik özellikler (Twin Motor Performance)",
+        url: "https://www.volvocars.com/tr/cars/es90-electric/specifications/",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh", "acKw"],
+      },
+      {
+        ad: "Volvo Türkiye destek — ES90 yaklaşık şarj süreleri (model yılı 2027)",
+        url: "https://www.volvocars.com/tr/support/car/es90/article/0ed816eed33d98cac0a8cc377bc12bc7-83c0c849d91ad5fac0a8cc3751bbe62b-8664b2fa77a7e089c0a8296870d1a409/",
+        erisim: "2026-12-22",
+        alanlar: ["acKw"],
+        tarih: "2026-11-02",
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Teknik özellikler sayfasında tek sürüm var: "Twin Motor Performance" — güç aktarma "AWD", akü enerjisi (nominal) 106 kWsa. AC 11 kW: şarj donanımları listesinde "11 kW Yerleşik Şarj Cihazı (OBC)"; destek sayfasındaki şarj noktası tablosu da en fazla 16 A → 11 kW. Sayfadaki "%10–80 (DC 350 kW)" süresi istasyon gücüne göre verildiği için DC alanı boş. Sürüm adı "Twin Motor" olsa da sayfa motor sayısını ayrıca yazmıyor; soket türü de yok.',
+        en: 'The specifications page lists one version: "Twin Motor Performance" — drivetrain "AWD", battery energy (nominal) 106 kWh. AC 11 kW: the charging equipment list shows an "11 kW on-board charger (OBC)", and the support page\'s charge point table also tops out at 16 A → 11 kW. The "10–80% (DC 350 kW)" time on the page is given by station power, so the DC field is blank. Although the version is called "Twin Motor", the page does not state the motor count separately; connector type is not given either.',
+        az: 'Texniki xüsusiyyətlər səhifəsində bir versiya var: "Twin Motor Performance" — ötürmə "AWD", akkumulyator enerjisi (nominal) 106 kWh. AC 11 kW: şarj avadanlığı siyahısında "11 kW daxili şarj cihazı (OBC)"; dəstək səhifəsindəki şarj nöqtəsi cədvəli də maksimum 16 A → 11 kW göstərir. Səhifədəki "%10–80 (DC 350 kW)" müddəti stansiya gücünə görə verildiyi üçün DC sahəsi boşdur. Versiyanın adı "Twin Motor" olsa da səhifə mühərrik sayını ayrıca yazmır; soket növü də yoxdur.',
+      },
+    ],
+  },
+  {
     marka: "mini",
     model: "Countryman E",
     slug: "mini-countryman-e",

@@ -279,6 +279,18 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.bmw.com.tr/tr/all-models/i-series/ix/bmw-ix.html',
     erisim: '2026-12-21',
   },
+  // Volvo EX60 / ES90: 22 Aralık 2026 — Volvo Türkiye model sayfalarındaki görseller (`?w=1600&format=jpg`, 16:9);
+  // ön çapraz, yan, arka çapraz ve iç mekân / gösterge paneli. Kişili yaşam tarzı görselleri seçilmedi.
+  'araclar/volvo-ex60': {
+    ad: 'Volvo Cars Türkiye — EX60 model sayfası',
+    url: 'https://www.volvocars.com/tr/cars/ex60-electric/',
+    erisim: '2026-12-22',
+  },
+  'araclar/volvo-es90': {
+    ad: 'Volvo Cars Türkiye — ES90 model sayfası',
+    url: 'https://www.volvocars.com/tr/cars/es90-electric/',
+    erisim: '2026-12-22',
+  },
   // Ürünler (odak planı adım 45, 20 Aralık 2026): mağazada teknik kaynak olarak gösterilen Vestel'in Türkiye sitesindeki
   // EVC04 PDF'inden iki ürün görseli (PDF'te CMYK + saydamlık maskesi; beyaz zemine çizildi, kare kenar boşluğu eklendi).
   'urunler/vestel-evc04': {
