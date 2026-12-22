@@ -14,7 +14,8 @@
 - AZ metinleri Azerbaycan Türkçesi (Latin: ə, ğ, ı, ö, ü, ç, ş, x, q) ile yazılır; yayından önce ana dili AZ olan biri gözden geçirmeli.
 
 ## Araçlar ve uyum
-- Araç verisi `src/data/aracDetaylari.ts`: yalnızca üreticinin resmi Türkiye kaynağı (kaynak + erişim tarihi); kaynakta olmayan alan boş, çıkarım yazılmaz (ör. motor sayısı ayrıca yazmıyorsa boş).
+- Site sahibinin kararı (22 Aralık 2026): araç sayfası **global**; Türkiye'de satılmayan modeller de eklenir, Çinli markalara ağırlık verilir. Fotoğraflar üreticilerin her ülkedeki resmi sitelerinden alınabilir (haber, bayi, fotoğrafçı siteleri kaynak olmaz).
+- Araç verisi `src/data/aracDetaylari.ts`: yalnızca üreticinin resmi kaynağı — önce Türkiye, yoksa Avrupa / global / Çin sitesi; hangi ülkenin sayfası olduğu kaynak adında yazılır (kaynak + erişim tarihi); kaynakta olmayan alan boş, çıkarım yazılmaz (ör. motor sayısı ayrıca yazmıyorsa boş).
 - Araca uygun ünite önerisi `src/lib/uyum.ts`: aracın kaynaklı en yüksek AC gücü ↔ ünitenin kaynaklı güç seçenekleri; 7,4 kW üstü üç faz gerektirir.
 - Güneşle şarj işareti (`gunes`) yalnızca üreticinin kaynağında açıkça yazıyorsa; gereken ek donanım notta.
 

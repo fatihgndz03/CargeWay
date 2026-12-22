@@ -279,6 +279,127 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.bmw.com.tr/tr/all-models/i-series/ix/bmw-ix.html',
     erisim: '2026-12-21',
   },
+  // 22 Aralık 2026 (site sahibinin kararı: sayfa global, fotoğraf her ülkeden): üreticilerin resmi global / ülke sitelerindeki görseller.
+  'araclar/byd-dolphin-surf': {
+    ad: "BYD Europe — DOLPHIN SURF model sayfası",
+    url: "https://www.byd.com/eu/electric-cars/dolphin-surf",
+    erisim: '2026-12-22',
+  },
+  'araclar/byd-tang': {
+    ad: "BYD Europe — TANG model sayfası",
+    url: "https://www.byd.com/eu/electric-cars/tang",
+    erisim: '2026-12-22',
+  },
+  'araclar/byd-han': {
+    ad: "BYD Europe — HAN model sayfası",
+    url: "https://www.byd.com/eu/electric-cars/han",
+    erisim: '2026-12-22',
+  },
+  'araclar/xpeng-g6': {
+    ad: "XPENG — G6 model sayfası",
+    url: "https://www.xpeng.com/bh/g6.html",
+    erisim: '2026-12-22',
+  },
+  'araclar/xpeng-g9': {
+    ad: "XPENG — G9 model sayfası",
+    url: "https://www.xpeng.com/bh/g9.html",
+    erisim: '2026-12-22',
+  },
+  'araclar/zeekr-7x': {
+    ad: "Zeekr — 7X model sayfası",
+    url: "https://www.zeekrlife.com/en-am/models/7x",
+    erisim: '2026-12-22',
+  },
+  'araclar/zeekr-x': {
+    ad: "Zeekr — X model sayfası",
+    url: "https://www.zeekrlife.com/en-am/models/x",
+    erisim: '2026-12-22',
+  },
+  'araclar/zeekr-001': {
+    ad: "Zeekr — 001 model sayfası",
+    url: "https://www.zeekrlife.com/en-am/models/001",
+    erisim: '2026-12-22',
+  },
+  'araclar/leapmotor-t03': {
+    ad: "Leapmotor Global — T03 model sayfası",
+    url: "https://www.leapmotor.net/models/t03",
+    erisim: '2026-12-22',
+  },
+  'araclar/leapmotor-b10': {
+    ad: "Leapmotor Global — B10 model sayfası",
+    url: "https://www.leapmotor.net/models/b10",
+    erisim: '2026-12-22',
+  },
+  'araclar/leapmotor-c10': {
+    ad: "Leapmotor Global — C10 model sayfası",
+    url: "https://www.leapmotor.net/models/c10",
+    erisim: '2026-12-22',
+  },
+  'araclar/mg-mg4': {
+    ad: "MG Birleşik Krallık — MG4 EV model sayfası",
+    url: "https://www.mg.co.uk/model/mg4-ev",
+    erisim: '2026-12-22',
+  },
+  'araclar/mg-mgs6': {
+    ad: "MG Birleşik Krallık — MGS6 EV model sayfası",
+    url: "https://www.mg.co.uk/model/mgs6-ev",
+    erisim: '2026-12-22',
+  },
+  'araclar/geely-ex5': {
+    ad: "Geely Birleşik Krallık — EX5 model sayfası",
+    url: "https://www.geelyauto.co.uk/models/geely-ex5",
+    erisim: '2026-12-22',
+  },
+  'araclar/nio-et5': {
+    ad: "NIO — ET5 model sayfası",
+    url: "https://www.nio.com/et5",
+    erisim: '2026-12-22',
+  },
+  'araclar/xiaomi-su7': {
+    ad: "Xiaomi EV — yeni nesil SU7 sayfası (Çin)",
+    url: "https://www.xiaomiev.com/su7",
+    erisim: '2026-12-22',
+  },
+  'araclar/xiaomi-yu7': {
+    ad: "Xiaomi EV — YU7 sayfası (Çin)",
+    url: "https://www.xiaomiev.com/yu7",
+    erisim: '2026-12-22',
+  },
+  'araclar/volvo-ex90': {
+    ad: "Volvo Birleşik Krallık — EX90 model sayfası",
+    url: "https://www.volvocars.com/uk/cars/ex90-electric/",
+    erisim: '2026-12-22',
+  },
+  'araclar/peugeot-e-308': {
+    ad: "Peugeot Birleşik Krallık — E-308 model sayfası",
+    url: "https://www.peugeot.co.uk/models/new-peugeot-308/electric.html",
+    erisim: '2026-12-22',
+  },
+  'araclar/honda-e-ny1': {
+    ad: "Honda Hollanda — e:Ny1 model sayfası",
+    url: "https://www.honda.nl/cars/new/e-ny1-electric-suv/overview.html",
+    erisim: '2026-12-22',
+  },
+  'araclar/toyota-bz4x': {
+    ad: "Toyota Birleşik Krallık — bZ4X model sayfası",
+    url: "https://www.toyota.co.uk/new-cars/bz4x",
+    erisim: '2026-12-22',
+  },
+  'araclar/ford-mustang-mach-e': {
+    ad: "Ford Birleşik Krallık — Mustang Mach-E model sayfası",
+    url: "https://www.ford.co.uk/cars/mustang-mach-e",
+    erisim: '2026-12-22',
+  },
+  'araclar/audi-q8-e-tron': {
+    ad: "Audi (global) — Q8 SUV e-tron fotoğraf albümü",
+    url: "https://www.audi.com/en/images/album/audi-q8-suv-e-tron-until-2025-2132",
+    erisim: '2026-12-22',
+  },
+  'araclar/volkswagen-id3': {
+    ad: "Volkswagen Birleşik Krallık — ID.3 Neo model sayfası",
+    url: "https://www.volkswagen.co.uk/en/electric-and-hybrid/electric-cars/id3-neo.html",
+    erisim: '2026-12-22',
+  },
   // 22 Aralık 2026 (canlı oturum): katalogda temsili görselle duran modeller. EQE / EQB sayfalarında tek ve küçük (696 px) görsel var;
   // ID.4 ana görseli çocuğu dışarıda bırakacak şekilde araca kırpıldı.
   'araclar/tesla-model-s': {

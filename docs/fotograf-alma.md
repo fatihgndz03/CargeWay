@@ -9,6 +9,9 @@ en büyük sürümü sayfa JS'iyle (`fetch` → blob → canvas) okunur, aynı `
 `FOTO_KAYNAKLARI`'nda `ad` "<Marka> Türkiye — <model> model sayfası", `url` model sayfasının adresi olur. Basın, bayi,
 haber ve yabancı ülke siteleri kaynak olmaz.
 
+**Ek karar (22 Aralık 2026):** Türkiye kaynağı yoksa üreticinin **her ülkedeki resmi sitesi** (global, Avrupa, Çin) kullanılabilir. Haber, bayi ve
+fotoğrafçı siteleri yine kaynak olmaz. Kaynak adında ülke yazılır.
+
 Bulut ortamından üretici sitelerine erişim kapalı; PDF, kullanıcının bilgisayarındaki **yerleşik tarayıcıda** açılır ve
 içindeki görseller sayfadaki JavaScript ile (yalnızca tarayıcının kendi API'leri; dışarıdan betik YÜKLENMEZ) okunur.
 

@@ -1177,6 +1177,557 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "byd",
+    model: "Dolphin Surf",
+    slug: "byd-dolphin-surf",
+    cekis: "on",
+    bataryaKwh: 43.2,
+    acKw: [11],
+    dcKw: 85,
+    kaynaklar: [
+      {
+        ad: "BYD Europe — DOLPHIN SURF tanıtım duyurusu ve teknik tablosu",
+        url: "https://www.byd.com/eu/news-list/BYD_brings_fun_future_ready_DOLPHIN_SURF_to_European_customers",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Avrupa sürümü. Değerler Boost ve Comfort için: 43,2 kWh batarya, en fazla 85 kW DC. Giriş sürümü Active 30 kWh ve 65 kW DC. Üç fazlı 11 kW AC tüm sürümlerde standart.",
+        en: "European version. Values are for Boost and Comfort: 43.2 kWh battery, up to 85 kW DC. The entry Active version has 30 kWh and 65 kW DC. Three-phase 11 kW AC is standard on all versions.",
+        az: "Avropa versiyası. Dəyərlər Boost və Comfort üçündür: 43,2 kWh batareya, maksimum 85 kW DC. Başlanğıc Active versiyası 30 kWh və 65 kW DC. Üç fazalı 11 kW AC bütün versiyalarda standartdır.",
+      },
+    ],
+  },
+  {
+    marka: "byd",
+    model: "Tang",
+    slug: "byd-tang",
+    cekis: "dortCeker",
+    bataryaKwh: 108.8,
+    dcKw: 170,
+    kaynaklar: [
+      {
+        ad: "BYD Europe — TANG model sayfası",
+        url: "https://www.byd.com/eu/electric-cars/tang",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Avrupa sürümü, 7 koltuklu. AC şarj gücü sayfada yazmıyor.",
+        en: "European version, 7 seats. AC charging power is not stated on the page.",
+        az: "Avropa versiyası, 7 oturacaqlı. AC şarj gücü səhifədə yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "byd",
+    model: "Han",
+    slug: "byd-han",
+    cekis: "dortCeker",
+    kaynaklar: [
+      {
+        ad: "BYD Europe — HAN model sayfası",
+        url: "https://www.byd.com/eu/electric-cars/han",
+        erisim: "2026-12-22",
+        alanlar: ["cekis"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Avrupa sürümü. Batarya kapasitesi ve şarj güçleri model sayfasında yazmıyor.",
+        en: "European version. Battery capacity and charging power are not stated on the model page.",
+        az: "Avropa versiyası. Batareya tutumu və şarj gücləri model səhifəsində yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "xpeng",
+    model: "G6 RWD Long Range",
+    slug: "xpeng-g6",
+    cekis: "arka",
+    bataryaKwh: 84,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 280,
+    soket: "CCS2",
+    kaynaklar: [
+      {
+        ad: "XPENG — 2025 G6 teknik özellikler (BAE sayfası)",
+        url: "https://www.xpeng.com/ae/g6specs.html",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "RWD Long Range sürümü: brüt 87,5 / net 84 kWh. RWD Standard Range net 65,34 kWh ve 215 kW DC; AWD Performance dört çeker, net 84 kWh.",
+        en: "RWD Long Range version: 87.5 kWh gross / 84 kWh net. RWD Standard Range has 65.34 kWh net and 215 kW DC; AWD Performance is all-wheel drive with 84 kWh net.",
+        az: "RWD Long Range versiyası: brüt 87,5 / net 84 kWh. RWD Standard Range net 65,34 kWh və 215 kW DC; AWD Performance dörd təkər çəkişli, net 84 kWh.",
+      },
+    ],
+  },
+  {
+    marka: "xpeng",
+    model: "G9 RWD Long Range",
+    slug: "xpeng-g9",
+    cekis: "arka",
+    bataryaKwh: 98,
+    bataryaTuru: "brut",
+    acKw: [11],
+    dcKw: 300,
+    soket: "CCS2",
+    kaynaklar: [
+      {
+        ad: "XPENG — 2025 G9 teknik özellikler (BAE sayfası)",
+        url: "https://www.xpeng.com/ae/g9specs.html",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "RWD Long Range sürümü: brüt 98 kWh, DC \"300 kW'a kadar\". RWD Standard Range brüt 78,2 kWh ve 260 kW DC; AWD Performance dört çeker. Net kapasite tabloda yok.",
+        en: "RWD Long Range version: 98 kWh gross, DC \"up to 300 kW\". RWD Standard Range has 78.2 kWh gross and 260 kW DC; AWD Performance is all-wheel drive. Net capacity is not in the table.",
+        az: "RWD Long Range versiyası: brüt 98 kWh, DC \"300 kW-a qədər\". RWD Standard Range brüt 78,2 kWh və 260 kW DC; AWD Performance dörd təkər çəkişlidir. Net tutum cədvəldə yoxdur.",
+      },
+    ],
+  },
+  {
+    marka: "zeekr",
+    model: "7X Long Range RWD",
+    slug: "zeekr-7x",
+    motorSayisi: 1,
+    cekis: "arka",
+    bataryaKwh: 100,
+    bataryaTuru: "brut",
+    kaynaklar: [
+      {
+        ad: "Zeekr Ermenistan — 7X model sayfası",
+        url: "https://www.zeekrlife.com/en-am/models/7x",
+        erisim: "2026-12-22",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Long Range RWD sürümü. Core RWD brüt 75 kWh; Privilege AWD iki motorlu, brüt 100 kWh. Sayfa şarj için yalnızca süre veriyor, güç yazmıyor.",
+        en: "Long Range RWD version. Core RWD has 75 kWh gross; Privilege AWD has two motors and 100 kWh gross. The page gives only charging times, not power.",
+        az: "Long Range RWD versiyası. Core RWD brüt 75 kWh; Privilege AWD iki mühərrikli, brüt 100 kWh. Səhifə şarj üçün yalnız müddət verir, güc yazmır.",
+      },
+    ],
+  },
+  {
+    marka: "zeekr",
+    model: "X Long Range RWD",
+    slug: "zeekr-x",
+    motorSayisi: 1,
+    cekis: "arka",
+    bataryaKwh: 66,
+    kaynaklar: [
+      {
+        ad: "Zeekr Ermenistan — X model sayfası",
+        url: "https://www.zeekrlife.com/en-am/models/x",
+        erisim: "2026-12-22",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Long Range RWD sürümü. Privilege AWD iki motorlu ve dört çeker. Şarj gücü sayfada araç değeri olarak yazmıyor.",
+        en: "Long Range RWD version. Privilege AWD has two motors and all-wheel drive. Charging power is not given as a vehicle value.",
+        az: "Long Range RWD versiyası. Privilege AWD iki mühərrikli və dörd təkər çəkişlidir. Şarj gücü səhifədə avtomobil dəyəri kimi yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "zeekr",
+    model: "001 Long Range RWD",
+    slug: "zeekr-001",
+    motorSayisi: 1,
+    cekis: "arka",
+    bataryaKwh: 100,
+    kaynaklar: [
+      {
+        ad: "Zeekr Ermenistan — 001 model sayfası",
+        url: "https://www.zeekrlife.com/en-am/models/001",
+        erisim: "2026-12-22",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Long Range RWD sürümü. Performance ve Privilege AWD iki motorlu ve dört çeker. Şarj gücü sayfada araç değeri olarak yazmıyor.",
+        en: "Long Range RWD version. Performance and Privilege AWD have two motors and all-wheel drive. Charging power is not given as a vehicle value.",
+        az: "Long Range RWD versiyası. Performance və Privilege AWD iki mühərrikli və dörd təkər çəkişlidir. Şarj gücü səhifədə avtomobil dəyəri kimi yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "leapmotor",
+    model: "T03",
+    slug: "leapmotor-t03",
+    bataryaKwh: 37.3,
+    dcKw: 45,
+    kaynaklar: [
+      {
+        ad: "Leapmotor Global — T03 model sayfası",
+        url: "https://www.leapmotor.net/models/t03",
+        erisim: "2026-12-22",
+        alanlar: ["bataryaKwh", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "AC şarj gücü ve çekiş sayfada yazmıyor.",
+        en: "AC charging power and drivetrain are not stated on the page.",
+        az: "AC şarj gücü və çəkiş səhifədə yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "leapmotor",
+    model: "B10 Design",
+    slug: "leapmotor-b10",
+    cekis: "arka",
+    bataryaKwh: 67.1,
+    acKw: [11],
+    dcKw: 168,
+    kaynaklar: [
+      {
+        ad: "Leapmotor International — B10 broşürü (PDF)",
+        url: "https://lpwebsite-prod-s3cdn.leapmotor-international.com/public/en-cms/1761702150882-leapmotor_b10_electric_suv_brochure_1025_v3.pdf",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Design sürümü (67,1 kWh). Life sürümü 56,2 kWh ve 140 kW DC. Menzil uzatıcılı hibrit sürümü de var; buradaki değerler tam elektrikli içindir.",
+        en: "Design version (67.1 kWh). The Life version has 56.2 kWh and 140 kW DC. A range-extender hybrid also exists; these values are for the fully electric car.",
+        az: "Design versiyası (67,1 kWh). Life versiyası 56,2 kWh və 140 kW DC. Hibrid versiyası da var; buradakı dəyərlər tam elektrik versiya üçündür.",
+      },
+    ],
+  },
+  {
+    marka: "leapmotor",
+    model: "C10 ProMax",
+    slug: "leapmotor-c10",
+    cekis: "arka",
+    bataryaKwh: 81.9,
+    acKw: [11],
+    dcKw: 180,
+    kaynaklar: [
+      {
+        ad: "Leapmotor Global — C10 broşürü (PDF)",
+        url: "https://www.leapmotor.net/docs/default-source/c10---documents/1768399695593_leapmotor_brochure_c10_compressed-1.pdf?sfvrsn=b7004d94_1",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "ProMax sürümü. Pro 69,9 kWh ve 84 kW DC; ProMax AWD dört çeker. Hibrit sürüm buradaki değerlere dahil değil.",
+        en: "ProMax version. Pro has 69.9 kWh and 84 kW DC; ProMax AWD is all-wheel drive. The hybrid version is not covered by these values.",
+        az: "ProMax versiyası. Pro 69,9 kWh və 84 kW DC; ProMax AWD dörd təkər çəkişlidir. Hibrid versiya bu dəyərlərə daxil deyil.",
+      },
+    ],
+  },
+  {
+    marka: "mg",
+    model: "MG4 EV Premium Long Range",
+    slug: "mg-mg4",
+    bataryaKwh: 64,
+    dcKw: 154,
+    kaynaklar: [
+      {
+        ad: "MG Birleşik Krallık — MG4 EV model sayfası",
+        url: "https://www.mg.co.uk/model/mg4-ev",
+        erisim: "2026-12-22",
+        alanlar: ["bataryaKwh", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık'taki Premium Long Range sürümü. 77 kWh bataryalı sürüm ve 320 kW çift motorlu dört çeker XPOWER da var.",
+        en: "UK Premium Long Range version. A 77 kWh version and the 320 kW dual-motor all-wheel drive XPOWER are also offered.",
+        az: "Böyük Britaniyadakı Premium Long Range versiyası. 77 kWh batareyalı versiya və 320 kW iki mühərrikli dörd təkər çəkişli XPOWER də var.",
+      },
+    ],
+  },
+  {
+    marka: "mg",
+    model: "MGS6 EV Long Range",
+    slug: "mg-mgs6",
+    cekis: "arka",
+    bataryaKwh: 74.3,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 144,
+    soket: "Tip 2 / CCS",
+    kaynaklar: [
+      {
+        ad: "MG Avrupa — MGS6 EV broşürü (PDF)",
+        url: "https://cdn.mgmotor.eu/files/MGS6_Brochure_EU_Digital_Nov-compressed.pdf",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Avrupa'daki Luxury Long Range sürümü: nominal 77 / kullanılabilir 74,3 kWh. Dual Motor sürümü dört çeker.",
+        en: "European Luxury Long Range version: 77 kWh nominal / 74.3 kWh usable. The Dual Motor version is all-wheel drive.",
+        az: "Avropadakı Luxury Long Range versiyası: nominal 77 / istifadə edilə bilən 74,3 kWh. Dual Motor versiyası dörd təkər çəkişlidir.",
+      },
+    ],
+  },
+  {
+    marka: "geely",
+    model: "EX5",
+    slug: "geely-ex5",
+    bataryaKwh: 68.4,
+    acKw: [11],
+    dcKw: 135,
+    kaynaklar: [
+      {
+        ad: "Geely Birleşik Krallık — EX5 model sayfası",
+        url: "https://www.geelyauto.co.uk/models/geely-ex5",
+        erisim: "2026-12-22",
+        alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Sayfa en yüksek DC gücünü \"135 kW'a kadar\" olarak veriyor; sürümler arasında fark olabilir. Çekiş sayfanın okunan bölümlerinde yazmıyor.",
+        en: "The page gives maximum DC power as \"up to 135 kW\"; versions may differ. Drivetrain is not stated in the sections read.",
+        az: "Səhifə maksimum DC gücünü \"135 kW-a qədər\" kimi verir; versiyalar arasında fərq ola bilər. Çəkiş səhifənin oxunan bölmələrində yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "nio",
+    model: "ET5",
+    slug: "nio-et5",
+    cekis: "dortCeker",
+    bataryaKwh: 100,
+    kaynaklar: [
+      {
+        ad: "NIO — ET5 model sayfası (Çin sürümü)",
+        url: "https://www.nio.com/et5",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Çin pazarındaki sürüm: dört çeker standart, uzun menzil bataryası 100 kWh. Sayfada 150 kWh seçenek de var. Şarj gücü yazmıyor.",
+        en: "China-market version: all-wheel drive is standard, long range battery is 100 kWh. A 150 kWh option is also listed. Charging power is not stated.",
+        az: "Çin bazarındakı versiya: dörd təkər çəkişi standartdır, uzun məsafə batareyası 100 kWh. Səhifədə 150 kWh seçimi də var. Şarj gücü yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "xiaomi",
+    model: "SU7",
+    slug: "xiaomi-su7",
+    kaynaklar: [
+      {
+        ad: "Xiaomi EV — yeni nesil SU7 sayfası (Çin)",
+        url: "https://www.xiaomiev.com/su7",
+        erisim: "2026-12-22",
+        alanlar: [],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Çin'de satılan model. Resmi model sayfasının okunabilen metninde batarya kapasitesi, şarj gücü ve çekiş sürüm bazında yazmıyor; değer yazılmadı.",
+        en: "Sold in China. The readable text of the official model page does not give battery capacity, charging power or drivetrain by version, so no values are listed.",
+        az: "Çində satılan model. Rəsmi model səhifəsinin oxuna bilən mətnində batareya tutumu, şarj gücü və çəkiş versiyalar üzrə yazılmayıb; dəyər yazılmadı.",
+      },
+    ],
+  },
+  {
+    marka: "xiaomi",
+    model: "YU7",
+    slug: "xiaomi-yu7",
+    kaynaklar: [
+      {
+        ad: "Xiaomi EV — YU7 sayfası (Çin)",
+        url: "https://www.xiaomiev.com/yu7",
+        erisim: "2026-12-22",
+        alanlar: [],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Çin'de satılan model. Sayfa 101,7 kWh batarya değerini sürüm belirtmeden veriyor; bu yüzden tabloya yazılmadı. Fotoğrafların bir bölümü YU7 GT sürümüne ait.",
+        en: "Sold in China. The page gives a 101.7 kWh battery figure without naming the version, so it is not entered in the table. Some photos show the YU7 GT.",
+        az: "Çində satılan model. Səhifə 101,7 kWh batareya dəyərini versiya göstərmədən verir; ona görə cədvələ yazılmadı. Fotoların bir hissəsi YU7 GT versiyasına aiddir.",
+      },
+    ],
+  },
+  {
+    marka: "volvo",
+    model: "EX90",
+    slug: "volvo-ex90",
+    cekis: "arka",
+    bataryaKwh: 92,
+    acKw: [11],
+    kaynaklar: [
+      {
+        ad: "Volvo Birleşik Krallık — EX90 teknik özellikler (Single Motor)",
+        url: "https://www.volvocars.com/uk/cars/ex90-electric/specifications/",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh", "acKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık'taki Single Motor sürümü: nominal 92 kWh, 11 kW yerleşik şarj cihazı. Twin Motor dört çeker ve 106 kWh. DC için yalnızca istasyon gücüyle süre verildiğinden o alan boş.",
+        en: "UK Single Motor version: 92 kWh nominal, 11 kW on-board charger. Twin Motor is all-wheel drive with 106 kWh. For DC only a time by station power is given, so that field is blank.",
+        az: "Böyük Britaniyadakı Single Motor versiyası: nominal 92 kWh, 11 kW daxili şarj cihazı. Twin Motor dörd təkər çəkişli və 106 kWh. DC üçün yalnız stansiya gücü ilə müddət verildiyindən həmin sahə boşdur.",
+      },
+    ],
+  },
+  {
+    marka: "peugeot",
+    model: "E-308",
+    slug: "peugeot-e-308",
+    kaynaklar: [
+      {
+        ad: "Peugeot Birleşik Krallık — E-308 model sayfası",
+        url: "https://www.peugeot.co.uk/models/new-peugeot-308/electric.html",
+        erisim: "2026-12-22",
+        alanlar: [],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Aynı sayfada batarya bir yerde 55, başka yerde 58 kWh yazıyor; hangisinin net, hangisinin brüt olduğu belirtilmediği için değer yazılmadı.",
+        en: "The same page gives the battery as 55 kWh in one place and 58 kWh in another without saying which is net or gross, so no value is listed.",
+        az: "Eyni səhifədə batareya bir yerdə 55, başqa yerdə 58 kWh yazılıb; hansının net, hansının brüt olduğu göstərilmədiyi üçün dəyər yazılmadı.",
+      },
+    ],
+  },
+  {
+    marka: "honda",
+    model: "e:Ny1",
+    slug: "honda-e-ny1",
+    bataryaKwh: 68.8,
+    acKw: [11],
+    dcKw: 78,
+    soket: "CCS2",
+    kaynaklar: [
+      {
+        ad: "Honda Hollanda — e:Ny1 teknik özellikler",
+        url: "https://www.honda.nl/cars/new/e-ny1-electric-suv/specifications.html",
+        erisim: "2026-12-22",
+        alanlar: ["bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Avrupa (Hollanda) sürümü. Çekiş sayfada yazmıyor.",
+        en: "European (Netherlands) version. Drivetrain is not stated on the page.",
+        az: "Avropa (Niderland) versiyası. Çəkiş səhifədə yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "toyota",
+    model: "bZ4X",
+    slug: "toyota-bz4x",
+    bataryaKwh: 73.1,
+    kaynaklar: [
+      {
+        ad: "Toyota Birleşik Krallık — bZ4X model sayfası",
+        url: "https://www.toyota.co.uk/new-cars/bz4x",
+        erisim: "2026-12-22",
+        alanlar: ["bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "165 kW motorlu 73,1 kWh sürüm. Önden çekişli 57,7 kWh (125 kW) giriş sürümü de var. Şarj gücü model sayfasında yazmıyor.",
+        en: "73.1 kWh version with the 165 kW motor. A front-wheel drive 57.7 kWh (125 kW) entry version is also offered. Charging power is not stated on the model page.",
+        az: "165 kW mühərrikli 73,1 kWh versiya. Ön çəkişli 57,7 kWh (125 kW) başlanğıc versiyası da var. Şarj gücü model səhifəsində yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "ford",
+    model: "Mustang Mach-E",
+    gorunenModel: "Mustang Mach-E Select RWD",
+    slug: "ford-mustang-mach-e",
+    cekis: "arka",
+    bataryaKwh: 72,
+    kaynaklar: [
+      {
+        ad: "Ford Birleşik Krallık — Mustang Mach-E model sayfası",
+        url: "https://www.ford.co.uk/cars/mustang-mach-e",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık'taki Select RWD Standard Range sürümü. Premium AWD ve GT sürümleri de var; fotoğraf GT sürümüne ait.",
+        en: "UK Select RWD Standard Range version. Premium AWD and GT versions are also offered; the photo shows the GT.",
+        az: "Böyük Britaniyadakı Select RWD Standard Range versiyası. Premium AWD və GT versiyaları da var; foto GT versiyasına aiddir.",
+      },
+    ],
+  },
+  {
+    marka: "audi",
+    model: "Q8 e-tron 55",
+    gorunenModel: "Q8 55 e-tron quattro",
+    slug: "audi-q8-e-tron",
+    cekis: "dortCeker",
+    bataryaKwh: 106,
+    bataryaTuru: "net",
+    acKw: [11, 22],
+    dcKw: 170,
+    kaynaklar: [
+      {
+        ad: "Audi (global) — Q8 e-tron, “The facts”",
+        url: "https://www.audi.com/en/the-audi-q8-e-tron-until-2025-15069/the-facts-15071",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Üretimi 2025'te sona eren model. Net 106 / brüt 114 kWh. 11 kW AC standart, 22 kW opsiyonel.",
+        en: "Production ended in 2025. 106 kWh net / 114 kWh gross. 11 kW AC is standard, 22 kW optional.",
+        az: "İstehsalı 2025-ci ildə bitən model. Net 106 / brüt 114 kWh. 11 kW AC standart, 22 kW opsiyadır.",
+      },
+    ],
+  },
+  {
+    marka: "volkswagen",
+    model: "ID.3 Neo",
+    slug: "volkswagen-id3",
+    bataryaKwh: 58,
+    kaynaklar: [
+      {
+        ad: "Volkswagen Birleşik Krallık — ID.3 Neo model sayfası",
+        url: "https://www.volkswagen.co.uk/en/electric-and-hybrid/electric-cars/id3-neo.html",
+        erisim: "2026-12-22",
+        alanlar: ["bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "ID.3'ün güncel adı ID.3 Neo. Değer 58 kWh (190 PS) sürümü için; 50 ve 79 kWh sürümleri de var. Şarj gücü okunan bölümlerde yazmıyor.",
+        en: "The ID.3 is now called ID.3 Neo. The value is for the 58 kWh (190 PS) version; 50 and 79 kWh versions are also offered. Charging power is not stated in the sections read.",
+        az: "ID.3-ün hazırkı adı ID.3 Neo-dur. Dəyər 58 kWh (190 PS) versiyası üçündür; 50 və 79 kWh versiyaları da var. Şarj gücü oxunan bölmələrdə yazılmayıb.",
+      },
+    ],
+  },
+  {
     marka: "volvo",
     model: "EX40",
     slug: "volvo-ex40",

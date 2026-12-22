@@ -10,7 +10,7 @@ Aynı gün verilen yanıtlar:
 - Solar: GES + şarj tanıtım sayfası, mağazada solar ürünler, güneşle şarj uyumlu ünitelerin işaretlenmesi.
 
 ## Kurallar (CLAUDE.md'de de)
-- Araç değerleri yalnızca üreticinin **resmi Türkiye** kaynağından (kaynak + belge tarihi + erişim tarihi). Kaynakta
+- (22 Aralık 2026: artık üreticinin her ülkedeki resmi kaynağı geçerli, önce Türkiye.) Araç değerleri yalnızca üreticinin **resmi Türkiye** kaynağından (kaynak + belge tarihi + erişim tarihi). Kaynakta
   ayrıca yazmayan alan boş; çıkarım yazılmaz (ör. "arkadan itiş" → motor sayısı yazılmaz).
 - İstasyon gücüyle verilen süre ("100 kW istasyonda 26 dk") aracın en yüksek DC gücü sayılmaz → DC boş.
 - Ürün değerleri üreticinin ürün / veri sayfasından; fiyat yok. Güneşle şarj işareti yalnızca üretici kaynağında açıkça
@@ -186,6 +186,14 @@ Aynı gün verilen yanıtlar:
 - **Kalan 7 (üreticinin TR sitesinde yok, kurala uygun fotoğraf kaynağı yok):** VW ID.3, Audi Q8 e-tron, Volvo EX90, Peugeot e-308
   (308 teknik broşürü 2026'da elektrikli sürüm yok), Ford Mustang Mach-E, Toyota bZ4X, Honda e:Ny1 → site sahibinin kararı (SORULAR 68).
 
+### 2026-12-22 (canlı oturum, 2) — global araç sayfası, Çinli modeller
+**Site sahibinin kararı:** "sayfadaki yazıyı değiştirelim, AZ ve EN dilleri ekledik, sayfa global olsun, her yerden fotoğraf alabilirsin, Çinli araçlardan daha çok model ekleyelim."
+- `/araclar` metinleri (TR/EN/AZ) "Türkiye'de satılan" yerine global. Kural güncellendi: fotoğraf ve değer, üreticinin herhangi bir ülkedeki resmi sitesinden olabilir (önce TR); aşağıdaki "yalnızca TR" kuralları bu kararla geçersiz.
+- 17 yeni Çinli model, 7 yeni marka: BYD Dolphin Surf / Tang / Han; MG4, MGS6; XPENG G6, G9; Zeekr 7X, X, 001; Leapmotor T03, B10, C10; Geely EX5; NIO ET5; Xiaomi SU7, YU7.
+- Fotoğrafsız kalan 7 model tamamlandı (EX90, E-308, e:Ny1, bZ4X, Mach-E, Q8 e-tron, ID.3 Neo). Toplam 77 model, hepsi fotoğraflı.
+- Değeri boş: Xiaomi SU7 / YU7 (sürüm bazında okunamadı), Peugeot E-308 (55 / 58 kWh çelişkisi).
+- Sıradaki Çinli adaylar: XPENG P7+ / X9, NIO EL6 / ET7, MG ZS / S5 EV, BYD Seagull / Sealion 5 EV, Omoda E5, Jaecoo J5 EV, GWM ORA 03, Hongqi, Lynk & Co 02, Denza Z9 GT, Zeekr 7GT.
+
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
 2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
@@ -286,9 +294,10 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
   gelince yeniden bak (21 Aralık: tablo iX benzeri değerler gösteriyor); BMW iX3 (NA5) TR'de satışa çıkınca teknik tabloyu oku.
 - [x] 59. (22 Aralık: TR sayfasında teknik tablo yok; ürün adı tüm değerleri doğruluyor → kaynak se.com/tr.) Mağazadaki ürün kaynakları: Schneider EVlink kablo 5 m artık se.com/tr'de var → ürün verisi kaynağını (şu an se.com/nz)
   TR sayfasına çevirmeden önce TR sayfasındaki akım / faz / uzunluk / soket değerlerini satır satır doğrula.
-- [ ] 55. (22 Aralık: 7 model kaldı, hepsi TR sitesinde yok → SORULAR 68 yanıtı beklenir.) Katalogda adı olan ama araç sayfası olmayan 16 model (`src/data/araclar.ts` → `MODELLER`; araç kartı temsili görselle duruyor): yeni model kuralının ilk adayları. Her çalışmada 1–2 tanesi için resmi TR kaynaktan veri + fotoğraf; Türkiye'de satılmıyorsa SORULAR'a “katalogdan çıkarılsın mı?” sorusu.
+- [x] 55. (22 Aralık: tamamlandı; global kaynak kararıyla kalan 7 model de fotoğraflandı.) Katalogda adı olan ama araç sayfası olmayan 16 model (`src/data/araclar.ts` → `MODELLER`; araç kartı temsili görselle duruyor): yeni model kuralının ilk adayları. Her çalışmada 1–2 tanesi için resmi TR kaynaktan veri + fotoğraf; Türkiye'de satılmıyorsa SORULAR'a “katalogdan çıkarılsın mı?” sorusu.
 
-- [ ] 60. Volvo EX90: Volvo Türkiye listesinde yok (22 Aralık). SORULAR 67/2 yanıtına göre katalogdan çıkar ya da kalsın; yanıt yoksa kalır.
+- [x] 60. (22 Aralık: Volvo Birleşik Krallık kaynağıyla sayfası açıldı, katalogda kalıyor.) Volvo EX90: Volvo Türkiye listesinde yok (22 Aralık). SORULAR 67/2 yanıtına göre katalogdan çıkar ya da kalsın; yanıt yoksa kalır.
+- [ ] 63. Xiaomi SU7 / YU7 ve Peugeot E-308 değerleri: resmi teknik tablo bulununca doldur. Çinli yeni modeller: yukarıdaki aday listesi, her çalışmada 2–3.
 - [ ] 61. Volvo EC40 (Volvo TR listesinde var, sitede yok): EX40 ile aynı yöntem (teknik özellikler + destek "Yaklaşık şarj süreleri") ile ekle.
 - [ ] 62. BMW i5 xDrive40 Sedan / M60 ve i5 Touring: SORULAR 67/3 "evet" derse `surumGrubu: 'bmw-i5'` ile ayrı sürüm sayfaları (teknik veri
   sayfasındaki seçiciden). BMW iX3 (NA5) TR'de satışa çıkınca teknik tabloyu oku.
