@@ -5,7 +5,7 @@ import { fotograflar } from '../data/fotograflar';
 import { bicim, useT } from '../i18n';
 
 /**
- * /araclar ilk görünümü (site sahibinin onayı, 22 Aralık 2026): her marka bir kart; basınca `?marka=` ile modelleri açılır.
+ * /araclar ilk görünümü (site sahibinin onayı, 22 Aralık 2026): her marka bir kart; basınca marka sayfası açılır.
  * Geniş ekranda kartın altında model bağlantıları da görünür (telefonda yer kaplamasın diye gizli, HTML'de duruyor).
  */
 const MARKA_LISTESI = MARKALAR.map((marka) => ({
@@ -16,7 +16,7 @@ const MARKA_LISTESI = MARKALAR.map((marka) => ({
   })),
 })).filter((x) => x.modeller.length > 0);
 
-export default function MarkaKartlari({ onSec }: { onSec: () => void }) {
+export default function MarkaKartlari() {
   const a = useT().araclarSayfa;
   return (
     <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
@@ -25,8 +25,7 @@ export default function MarkaKartlari({ onSec }: { onSec: () => void }) {
         return (
           <li key={marka.slug} className="flex flex-col overflow-hidden rounded-2xl border border-gray-800 bg-gray-950 transition-colors hover:border-green-500/40">
             <Link
-              to={`/araclar?marka=${marka.slug}`}
-              onClick={onSec}
+              to={`/araclar/marka/${marka.slug}`}
               aria-label={bicim(a.markaGoster, { marka: marka.ad })}
               className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-500"
             >

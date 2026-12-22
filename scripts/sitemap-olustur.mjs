@@ -27,10 +27,14 @@ const ARAC_YOLLARI = [
   ...[...ARAC_KAYNAK.matchAll(/^\s+slug: "([a-z0-9-]+)",$/gm)].map((m) => m[1]),
   ...[...ARAC_KAYNAK.matchAll(/^\s+fordSurumu\('(\w+)', '(\d+)'/gm)].map((m) => `ford-${m[1].toLowerCase()}-${m[2]}`),
 ].map((s) => `/araclar/${s}`);
-const STATIC_PATHS = ['/', '/sarj-haritasi', '/araclar', '/araclar/sarj-tablosu', ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/is-ortagi-ol', '/rehber', ...REHBER_YOLLARI, '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim', '/gizlilik', '/cerezler'];
+// Marka sayfaları: src/data/araclar.ts → MARKALAR (üç dilde; 22 Aralık 2026)
+const MARKA_YOLLARI = [
+  ...readFileSync(new URL('../src/data/araclar.ts', import.meta.url), 'utf8').matchAll(/^\s+\{ slug: "([a-z0-9-]+)", ad:/gm),
+].map((m) => `/araclar/marka/${m[1]}`);
+const STATIC_PATHS = ['/', '/sarj-haritasi', '/araclar', '/araclar/sarj-tablosu', ...MARKA_YOLLARI, ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/is-ortagi-ol', '/rehber', ...REHBER_YOLLARI, '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim', '/gizlilik', '/cerezler'];
 // İngilizce ve Azerbaycanca sürümü olan sayfalar
 for (const dil of ['en', 'az']) {
-  for (const p of ['/', '/araclar', '/araclar/sarj-tablosu', ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim']) STATIC_PATHS.push(p === '/' ? `/${dil}` : `/${dil}${p}`);
+  for (const p of ['/', '/araclar', '/araclar/sarj-tablosu', ...MARKA_YOLLARI, ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim']) STATIC_PATHS.push(p === '/' ? `/${dil}` : `/${dil}${p}`);
 }
 
 // Araç fotoğrafları (19 Aralık 2026): kaynağı `src/data/fotograflar.ts` → FOTO_KAYNAKLARI'na yazılmış klasörlerin

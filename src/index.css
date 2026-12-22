@@ -4,6 +4,48 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Başlık yazı tipi: Archivo (SIL OFL, src/assets/fontlar/OFL.txt), geniş kesim; yalnızca TR / EN / AZ harfleri */
+@font-face {
+  font-family: 'Archivo CW';
+  src: url('./assets/fontlar/archivo-latin.woff2') format('woff2');
+  font-weight: 600 900;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+2010-2212;
+}
+@font-face {
+  font-family: 'Archivo CW';
+  src: url('./assets/fontlar/archivo-latin-ext.woff2') format('woff2');
+  font-weight: 600 900;
+  font-display: swap;
+  unicode-range: U+011E-011F, U+0130, U+015E-0161, U+018F, U+0259;
+}
+@layer base {
+  h1,
+  h2 {
+    font-family: theme('fontFamily.baslik');
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Ana sayfa girişindeki şarj çubuğu: dolunca sıradaki araca geçilir */
+@keyframes sarj-dolum {
+  from {
+    transform: translateX(-100%);
+  }
+}
+.sarj-dolum {
+  animation: sarj-dolum var(--sure, 8s) linear;
+}
+.sarj-dolum-kisa {
+  animation: sarj-dolum 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sarj-dolum,
+  .sarj-dolum-kisa {
+    animation: none;
+  }
+}
+
 /* Leaflet popup: koyu tema */
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {

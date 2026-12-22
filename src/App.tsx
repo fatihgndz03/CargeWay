@@ -1,21 +1,12 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
-import UrunVitrini from './components/magaza/UrunVitrini';
-import Hero from './components/Hero';
-import News from './components/News';
-import GunesBolumu from './components/GunesBolumu';
-import WhyCargeWay from './components/WhyCargeWay';
-import MapTeaser from './components/MapTeaser';
-import Footer from './components/Footer';
-import InstallCta from './components/InstallCta';
-import HowItWorks from './components/HowItWorks';
 import { SHOW_COMING_SOON } from './lib/config';
-import { DILLER, adrestenDil, useDil, useT, useYol, yol, type Dil } from './i18n';
+import { DILLER, adrestenDil, useT, useYol, yol, type Dil } from './i18n';
 import DilSaglayici from './i18n/DilSaglayici';
 import { applyCanonical, applyAlternates, useSeo } from './lib/seo';
 
-// Harita (Leaflet) ve alt sayfalar ayrı dosyalara bölünür; ana sayfa daha hızlı açılır.
+// Harita (Leaflet) ve alt sayfalar ayrı dosyalara bölünür.
 const ComingSoon = lazy(() => import('./components/ComingSoon'));
 const MapPage = lazy(() => import('./pages/Map'));
 const StationDetailPage = lazy(() => import('./pages/StationDetail'));
@@ -29,8 +20,9 @@ const VehiclesPage = lazy(() => import('./pages/Vehicles'));
 const AracDetaySayfasi = lazy(() => import('./pages/AracDetaySayfasi'));
 const AracSarjTablosu = lazy(() => import('./pages/AracSarjTablosu'));
 const GunesEnerjisiSayfasi = lazy(() => import('./pages/GunesEnerjisi'));
-// Ana sayfa araç bölümü: araç verisi ana paketi büyütmesin diye ayrı dosya
-const Vehicles = lazy(() => import('./components/Vehicles'));
+// Araç verisi ana paketi büyütmesin diye ana sayfa da ayrı dosya (hazır HTML olduğu için içerik beklemez)
+const AnaSayfa = lazy(() => import('./pages/AnaSayfa'));
+const MarkaSayfasi = lazy(() => import('./pages/MarkaSayfasi'));
 const NotFoundPage = lazy(() => import('./pages/NotFound'));
 const KvkkPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.KvkkPage })));
 const PrivacyPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.PrivacyPage })));
@@ -56,41 +48,6 @@ function PageLoading() {
     <div className="bg-black min-h-screen flex items-center justify-center" role="status" aria-live="polite">
       <div className="h-10 w-10 rounded-full border-2 border-gray-800 border-t-green-500 animate-spin" />
       <span className="sr-only">{t.ortak.yukleniyor}</span>
-    </div>
-  );
-}
-
-function Home() {
-  const { hash } = useLocation();
-  const t = useT();
-  const dil = useDil();
-  useSeo(t.seo.anaBaslik, t.seo.anaAciklama);
-  // Başka bir sayfadan /#bolum bağlantısıyla gelindiğinde ilgili bölüme kaydır
-  useEffect(() => {
-    if (!hash) return;
-    const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (el) el.scrollIntoView();
-  }, [hash]);
-
-  return (
-    // overflow-x-clip: dekoratif bulanık daireler mobilde yatay kaydırma yaratmasın
-    <div className="bg-black min-h-screen overflow-x-clip">
-      <Header />
-      <Hero />
-      {/* Kullanıcı kararı (9 Aralık 2026): ana sayfa ürün satışına odaklı — önce ürünler ve kurulum */}
-      <UrunVitrini />
-      {/* Kullanıcı kararı (10 Aralık 2026): ağırlık araç modelleri, şarj üniteleri ve güneş enerjisi */}
-      <Suspense fallback={<section id="araclar" className="min-h-[900px] bg-black border-t border-gray-800" />}>
-        <Vehicles />
-      </Suspense>
-      <GunesBolumu />
-      <InstallCta />
-      <MapTeaser />
-      <HowItWorks />
-      {/* Haberler Türkiye kaynaklı ve Türkçe; EN/AZ sürümünde gösterilmez */}
-      {dil === 'tr' && <News />}
-      <WhyCargeWay />
-      <Footer />
     </div>
   );
 }
@@ -125,11 +82,12 @@ function DilSayfalari({ dil }: { dil: Dil }) {
           </Routes>
         ) : (
           <Routes>
-            <Route index element={<Home />} />
+            <Route index element={<AnaSayfa />} />
             <Route path="sarj-haritasi" element={<MapRoute />} />
             <Route path="istasyon/:slug" element={<StationDetailPage />} />
             <Route path="araclar" element={<VehiclesPage />} />
             <Route path="araclar/sarj-tablosu" element={<AracSarjTablosu />} />
+            <Route path="araclar/marka/:marka" element={<MarkaSayfasi />} />
             <Route path="araclar/:slug" element={<AracDetaySayfasi />} />
             <Route path="gunes-enerjisi" element={<GunesEnerjisiSayfasi />} />
             <Route path="sarj-unitesi-kurulumu" element={<InstallationPage />} />

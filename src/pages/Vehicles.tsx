@@ -38,7 +38,7 @@ export default function VehiclesPage() {
   const yalnizKaynakli = params.get('kaynakli') === '1';
   const yalnizFotografli = params.get('foto') === '1';
   const dcSirala = params.get('sira') === 'dc';
-  // Odak planı adım 51: marka da adreste (/araclar?marka=byd; araç sayfasındaki "Tüm … modellerini gör" bu adresle açar)
+  // Odak planı adım 51: marka da adreste (/araclar?marka=byd)
   const markaParam = params.get('marka');
   const marka = markaParam && MARKALAR.some((b) => b.slug === markaParam) ? markaParam : 'tumu';
   // Mobilde marka düğmeleri yatay kaydırılır: adresten gelen seçili marka görünür alana getirilir (sayfa dikeyde kaymaz)
@@ -64,15 +64,6 @@ export default function VehiclesPage() {
 
   // Süzgeç, arama ya da sıralama yokken 77 kart yerine marka kartları (site sahibinin onayı, 22 Aralık 2026)
   const markaGorunumu = !filtreVar;
-  // Marka kartına basılınca sonuçların başına in (liste kısaldığı için ekran sayfanın altında kalmasın)
-  const sonuclar = useRef<HTMLDivElement>(null);
-  const karttan = useRef(false);
-  useEffect(() => {
-    if (!karttan.current) return;
-    karttan.current = false;
-    sonuclar.current?.scrollIntoView();
-  }, [marka]);
-
   // Marka dışındaki filtrelerden geçen modeller (marka düğmelerindeki sayılar bunlardan)
   const filtreli = useMemo(() => {
     const q = normalize(arama.trim());
@@ -249,7 +240,6 @@ export default function VehiclesPage() {
             </div>
           </div>
 
-          <div ref={sonuclar} className="scroll-mt-24" />
           {marka !== 'tumu' && (
             <Link to="/araclar" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-green-400 hover:text-green-300">
               <ArrowLeft className="h-4 w-4" /> {a.tumMarkalar}
@@ -264,11 +254,7 @@ export default function VehiclesPage() {
           {toplam === 0 ? (
             <div className="mt-10 text-center text-gray-400">{a.bos}</div>
           ) : markaGorunumu ? (
-            <MarkaKartlari
-              onSec={() => {
-                karttan.current = true;
-              }}
-            />
+            <MarkaKartlari />
           ) : dcSirala ? (
             <>
               <p className="mt-2 text-xs text-gray-500">{a.dcSonNot}</p>

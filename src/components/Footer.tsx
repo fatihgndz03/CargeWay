@@ -43,8 +43,6 @@ export default function Footer() {
     [
       a.sirket,
       [
-        { label: a.nasil, to: '/#nasil-calisir' },
-        { label: a.neden, to: '/#neden-cargeway' },
         { label: a.isOrtagi, to: '/is-ortagi-ol' },
       ],
     ],

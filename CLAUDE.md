@@ -18,6 +18,12 @@
 - Araç verisi `src/data/aracDetaylari.ts`: yalnızca üreticinin resmi kaynağı — önce Türkiye, yoksa Avrupa / global / Çin sitesi; hangi ülkenin sayfası olduğu kaynak adında yazılır (kaynak + erişim tarihi); kaynakta olmayan alan boş, çıkarım yazılmaz (ör. motor sayısı ayrıca yazmıyorsa boş).
 - Araca uygun ünite önerisi `src/lib/uyum.ts`: aracın kaynaklı en yüksek AC gücü ↔ ünitenin kaynaklı güç seçenekleri; 7,4 kW üstü üç faz gerektirir.
 - Güneşle şarj işareti (`gunes`) yalnızca üreticinin kaynağında açıkça yazıyorsa; gereken ek donanım notta.
+- Marka sayfaları `/araclar/marka/<slug>` (üç dilde) `MARKALAR` listesinden kendiliğinden oluşur; marka bağlantıları oraya gider.
+
+## Ana sayfa
+- Site sahibinin kararı (22 Aralık 2026): kısa ve ilgi çekici. Sıra: araç seçip evde şarj süresini görme · harita · araçlar · ürünler · güneş · kurulum teklifi (+ TR'de haberler). Parçalar `src/components/anasayfa/`.
+- Girişteki süre `src/lib/uyum.ts` hesabıdır; batarya ya da AC gücü kaynakta olmayan araç listeye girmez. Haritadaki noktalar ülke şeklidir, istasyon gibi sunulmaz.
+- Başlık yazı tipi `font-baslik` (Archivo, yalnızca TR/EN/AZ harfleri içerir; yeni harf gerekirse dosya yeniden üretilir).
 
 ## Teklif formu
 - `kurulum_talepleri` kayıtları `ulke` (TR/AZ) ve `dil` (tr/en/az) taşır; Azerbaycan talep potansiyeli bu alanlarla ölçülür.
