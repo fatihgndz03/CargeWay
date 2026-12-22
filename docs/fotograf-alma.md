@@ -122,3 +122,10 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
   çoğu kişisiz); kontak sayfası için `?fmt=jpg&wid=640`.
 - Schneider Electric TR ürün sayfası `se.com/tr/tr/product/<kod>/` (yoksa "Tüm Ürünler"e yönlenir). Görsel `download.se.com/files?
   p_Doc_Ref=<ref>&p_File_Type=rendition_1500_jpg` (1000 / 800 yok); sekmeyi download.se.com'a götürüp aynı kökenden `fetch`.
+
+## Ek not (22 Aralık 2026) — Volvo EX60 / ES90, BMW i5
+- Volvo TR model sayfası görselleri: sayfadaki `img` / `source` `srcset` adresleri (`/images/...`), `?w=1600&format=jpg&quality=90&branch=prod_alias&iar=0`.
+  Galeride aynı görselin dikey (4:5, 640×800) ve yatay (16:9) sürümü var; yataylar genelde `-1` ya da `-16x9` sonekli.
+- Volvo teknik sayfasındaki "Özellikler → Şarj etme" akordeonu kapalı; `button` metni "Şarj etme" olanlara tıklanınca OBC gücü görünür.
+- Volvo destek "Yaklaşık şarj süreleri" makalesinin kimliği modelden bağımsız: `/tr/support/car/<model>/article/0ed816eed33d98cac0a8cc377bc12bc7-83c0c849d91ad5fac0a8cc3751bbe62b-8664b2fa77a7e089c0a8296870d1a409/`.
+- BMW i5 genel sayfası `…/bmw-i/i5/bir-bakista.html` (diğer adlar 404); model adresleri `/tr/all-models.html` HTML'inden bulunur.
