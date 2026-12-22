@@ -129,3 +129,6 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
 - Volvo teknik sayfasındaki "Özellikler → Şarj etme" akordeonu kapalı; `button` metni "Şarj etme" olanlara tıklanınca OBC gücü görünür.
 - Volvo destek "Yaklaşık şarj süreleri" makalesinin kimliği modelden bağımsız: `/tr/support/car/<model>/article/0ed816eed33d98cac0a8cc377bc12bc7-83c0c849d91ad5fac0a8cc3751bbe62b-8664b2fa77a7e089c0a8296870d1a409/`.
 - BMW i5 genel sayfası `…/bmw-i/i5/bir-bakista.html` (diğer adlar 404); model adresleri `/tr/all-models.html` HTML'inden bulunur.
+- VW TR (`binekarac.vw.com.tr`): `assets.volkswagen.com` görselleri yalnızca sayfadaki (base64 parametreli) adresle açılır; adresi sayfa ve
+  `.cslider` HTML'inden aynen alın. PNG'ler ağır: `fetch`'leri arka planda başlatıp sonucu ayrı çağrıda okuyun.
+- Audi TR: `emea-dam.audi.com/adobe/assets/<urn>/as/<ad>?width=1600`; adresler sayfa HTML'inde. Araç çıktısı ~460 bin karakterde kesiliyor.

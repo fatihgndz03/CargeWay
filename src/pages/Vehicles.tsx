@@ -9,12 +9,13 @@ import { bicim, useT } from '../i18n';
 import InstallCta from '../components/InstallCta';
 import IlgiliRehberler from '../components/IlgiliRehberler';
 import { MARKALAR, MODELLER } from '../data/araclar';
-import { ARAC_DETAYLARI } from '../data/aracDetaylari';
+import { ARAC_DETAYLARI, teknikBilgiVar } from '../data/aracDetaylari';
 import AracKarti from '../components/AracKarti';
 import { fotografiVar } from '../data/fotograflar';
 import { AC_SINIFLARI, aracAcSinifindaMi, type AcSinifi } from '../lib/uyum';
 
 const detayBul = (marka: string, model: string) => ARAC_DETAYLARI.find((d) => d.marka === marka && d.model === model);
+const KAYNAKLI_SAYI = ARAC_DETAYLARI.filter(teknikBilgiVar).length;
 const FOTOGRAFLI_SAYI = ARAC_DETAYLARI.filter((d) => fotografiVar('araclar', d.slug)).length;
 
 // "Ioniq"/"ioniq" ve "İstanbul"/"istanbul" gibi yazımlar eşleşsin diye ı/i farkı yok sayılır.
@@ -66,7 +67,7 @@ export default function VehiclesPage() {
     return MODELLER.map((v) => ({ v, detay: detayBul(v.marka, v.ad), markaAd: MARKALAR.find((b) => b.slug === v.marka)?.ad ?? v.marka }))
       .filter(({ v, detay, markaAd }) => {
         if (q && !normalize(`${markaAd} ${v.ad}`).includes(q)) return false;
-        if (yalnizKaynakli && !detay) return false;
+        if (yalnizKaynakli && !(detay && teknikBilgiVar(detay))) return false;
         if (yalnizFotografli && !(detay && fotografiVar('araclar', detay.slug))) return false;
         if (ac && !aracAcSinifindaMi(detay, ac)) return false;
         return true;
@@ -237,7 +238,7 @@ export default function VehiclesPage() {
           </div>
 
           <p className="mt-6 text-sm text-gray-500">
-            {bicim(a.modelSayisi, { n: toplam })} · {bicim(a.kaynakliSayi, { n: ARAC_DETAYLARI.length })} ·{' '}
+            {bicim(a.modelSayisi, { n: toplam })} · {bicim(a.kaynakliSayi, { n: KAYNAKLI_SAYI })} ·{' '}
             {bicim(a.fotografliSayi, { n: FOTOGRAFLI_SAYI })}
           </p>
           <p className="mt-2 text-xs text-gray-500 max-w-3xl">{a.temsiliNot}</p>

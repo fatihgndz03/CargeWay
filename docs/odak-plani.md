@@ -178,6 +178,14 @@ Aynı gün verilen yanıtlar:
   81,2 kWh, AC 11, DC 205 (21 Aralık'ta genel bakış SSS'si 200 kW diyordu → notta). "Bir bakışta" sayfasından 4 fotoğraf. Araç sayfası 47.
 - `ec18d6f` adım 59: Schneider kablo 5 m kaynağı se.com/tr (ürün adı faz / uzunluk / akım / iki uçta T2'yi doğruluyor; teknik tablo yok).
 
+### 2026-12-22 (canlı oturum) — site sahibi: "Görseli olmayan araçlar var hala"
+- Önceki "hepsi fotoğraflı" notu yalnızca **sayfası olan** araçları sayıyordu; listede 13 model temsili görselle duruyordu.
+- 6'sına resmi TR sayfasından fotoğraf + araç sayfası: Tesla Model S Plaid, BMW i4 (değer yok: TR sayfaları çelişkili), Audi Q4 SUV e-tron,
+  VW ID.4 Pure, Mercedes EQE Sedan / EQB (TR sayfaları açık ama satış listesinde yok; tek 696 px görsel, teknik değer yok).
+- "Kaynaklı bilgi" sayacı ve süzgeci artık en az bir kaynaklı değeri olanları sayıyor (`teknikBilgiVar`).
+- **Kalan 7 (üreticinin TR sitesinde yok, kurala uygun fotoğraf kaynağı yok):** VW ID.3, Audi Q8 e-tron, Volvo EX90, Peugeot e-308
+  (308 teknik broşürü 2026'da elektrikli sürüm yok), Ford Mustang Mach-E, Toyota bZ4X, Honda e:Ny1 → site sahibinin kararı (SORULAR 68).
+
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
 2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
@@ -278,7 +286,7 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
   gelince yeniden bak (21 Aralık: tablo iX benzeri değerler gösteriyor); BMW iX3 (NA5) TR'de satışa çıkınca teknik tabloyu oku.
 - [x] 59. (22 Aralık: TR sayfasında teknik tablo yok; ürün adı tüm değerleri doğruluyor → kaynak se.com/tr.) Mağazadaki ürün kaynakları: Schneider EVlink kablo 5 m artık se.com/tr'de var → ürün verisi kaynağını (şu an se.com/nz)
   TR sayfasına çevirmeden önce TR sayfasındaki akım / faz / uzunluk / soket değerlerini satır satır doğrula.
-- [ ] 55. Katalogda adı olan ama araç sayfası olmayan 16 model (`src/data/araclar.ts` → `MODELLER`; araç kartı temsili görselle duruyor): yeni model kuralının ilk adayları. Her çalışmada 1–2 tanesi için resmi TR kaynaktan veri + fotoğraf; Türkiye'de satılmıyorsa SORULAR'a “katalogdan çıkarılsın mı?” sorusu.
+- [ ] 55. (22 Aralık: 7 model kaldı, hepsi TR sitesinde yok → SORULAR 68 yanıtı beklenir.) Katalogda adı olan ama araç sayfası olmayan 16 model (`src/data/araclar.ts` → `MODELLER`; araç kartı temsili görselle duruyor): yeni model kuralının ilk adayları. Her çalışmada 1–2 tanesi için resmi TR kaynaktan veri + fotoğraf; Türkiye'de satılmıyorsa SORULAR'a “katalogdan çıkarılsın mı?” sorusu.
 
 - [ ] 60. Volvo EX90: Volvo Türkiye listesinde yok (22 Aralık). SORULAR 67/2 yanıtına göre katalogdan çıkar ya da kalsın; yanıt yoksa kalır.
 - [ ] 61. Volvo EC40 (Volvo TR listesinde var, sitede yok): EX40 ile aynı yöntem (teknik özellikler + destek "Yaklaşık şarj süreleri") ile ekle.

@@ -279,6 +279,38 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.bmw.com.tr/tr/all-models/i-series/ix/bmw-ix.html',
     erisim: '2026-12-21',
   },
+  // 22 Aralık 2026 (canlı oturum): katalogda temsili görselle duran modeller. EQE / EQB sayfalarında tek ve küçük (696 px) görsel var;
+  // ID.4 ana görseli çocuğu dışarıda bırakacak şekilde araca kırpıldı.
+  'araclar/tesla-model-s': {
+    ad: 'Tesla Türkiye — Model S sayfası',
+    url: 'https://www.tesla.com/tr_TR/models',
+    erisim: '2026-12-22',
+  },
+  'araclar/bmw-i4': {
+    ad: 'BMW Türkiye — BMW i4 eDrive40 Gran Coupé model sayfası',
+    url: 'https://www.bmw.com.tr/tr/all-models/i-series/i4/i4-gran-coupe-2024-g26bev.html',
+    erisim: '2026-12-22',
+  },
+  'araclar/audi-q4-e-tron': {
+    ad: 'Audi Türkiye — Q4 SUV e-tron model sayfası',
+    url: 'https://www.audi.com.tr/tr/modeller/q4-e-tron/q4-suv-e-tron/',
+    erisim: '2026-12-22',
+  },
+  'araclar/volkswagen-id4': {
+    ad: 'Volkswagen Türkiye — ID.4 model sayfası',
+    url: 'https://binekarac.vw.com.tr/tr/modeller-fiyatlar/arac-modelleri/id4.html',
+    erisim: '2026-12-22',
+  },
+  'araclar/mercedes-eqe': {
+    ad: 'Mercedes-Benz Türkiye — EQE Sedan sayfası',
+    url: 'https://www.mercedes-benz.com.tr/passengercars/models/saloon/eqe.html',
+    erisim: '2026-12-22',
+  },
+  'araclar/mercedes-eqb': {
+    ad: 'Mercedes-Benz Türkiye — EQB sayfası',
+    url: 'https://www.mercedes-benz.com.tr/passengercars/models/suv/eqb.html',
+    erisim: '2026-12-22',
+  },
   // BMW i5: 22 Aralık 2026 — BMW Türkiye i5 "Bir bakışta" sayfasındaki görseller (`bmw.scene7.com`, 1600 px); ilk görsel
   // (2,3:1) araca göre 16:9 kırpıldı. Izgara yakın çekimi ve başka araç gösteren bağlantı görselleri seçilmedi.
   'araclar/bmw-i5': {

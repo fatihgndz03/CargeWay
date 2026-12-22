@@ -1049,6 +1049,134 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "tesla",
+    model: "Model S Plaid",
+    slug: "tesla-model-s",
+    cekis: "dortCeker",
+    motorSayisi: 3,
+    dcKw: 250,
+    kaynaklar: [
+      {
+        ad: "Tesla Türkiye — Model S sayfası, “Model S Özellikleri” (Model S Plaid)",
+        url: "https://www.tesla.com/tr_TR/models",
+        erisim: "2026-12-22",
+        alanlar: ["cekis", "motorSayisi", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Değerler Tesla Türkiye'nin Model S sayfasındaki Model S Plaid için: \"üç motorlu dört çeker\", \"Maksimum Süperşarj 250 kW\". Aynı sayfada çift motorlu dört çeker Model S sürümü de var. Batarya kapasitesi, AC şarj gücü ve soket sayfada yok, boş bırakıldı.",
+        en: "Values are for the Model S Plaid on Tesla Turkey's Model S page: \"tri-motor all-wheel drive\", \"Maximum Supercharging 250 kW\". The same page also lists a dual-motor all-wheel drive Model S. Battery capacity, AC charging power and connector are not on the page and are left blank.",
+        az: "Dəyərlər Tesla Türkiyənin Model S səhifəsindəki Model S Plaid üçündür: \"üç mühərrikli dörd təkər çəkişi\", \"Maksimum Supercharging 250 kW\". Eyni səhifədə iki mühərrikli dörd təkər çəkişli Model S versiyası da var. Batareya tutumu, AC şarj gücü və soket səhifədə yoxdur, boş saxlanıldı.",
+      },
+    ],
+  },
+  {
+    marka: "bmw",
+    model: "i4 eDrive40",
+    slug: "bmw-i4",
+    kaynaklar: [
+      {
+        ad: "BMW Türkiye — BMW i4 eDrive40 Gran Coupé model sayfası",
+        url: "https://www.bmw.com.tr/tr/all-models/i-series/i4/i4-gran-coupe-2024-g26bev.html",
+        erisim: "2026-12-22",
+        alanlar: [],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Teknik değer yazılmadı, çünkü BMW Türkiye'nin iki sayfası birbirini tutmuyor: model sayfası i4 eDrive40 için 160 kW motor gücü yazıyor, eDrive40 adresli teknik veri sayfası ise 295 kW dört çeker bir sürümün tablosunu gösteriyor. Sayfa düzelince değerler eklenecek.",
+        en: "No technical values are given because two BMW Turkey pages contradict each other: the model page states 160 kW motor power for the i4 eDrive40, while the technical data page at the eDrive40 address shows the table of a 295 kW all-wheel drive version. Values will be added once the page is corrected.",
+        az: "Texniki dəyər yazılmadı, çünki BMW Türkiyənin iki səhifəsi bir-birinə uyğun gəlmir: model səhifəsi i4 eDrive40 üçün 160 kW mühərrik gücü yazır, eDrive40 ünvanlı texniki məlumat səhifəsi isə 295 kW dörd təkər çəkişli versiyanın cədvəlini göstərir. Səhifə düzələndə dəyərlər əlavə olunacaq.",
+      },
+    ],
+  },
+  {
+    marka: "mercedes",
+    model: "EQE 350+",
+    gorunenModel: "EQE Sedan",
+    slug: "mercedes-eqe",
+    kaynaklar: [
+      {
+        ad: "Mercedes-Benz Türkiye — EQE Sedan sayfası",
+        url: "https://www.mercedes-benz.com.tr/passengercars/models/saloon/eqe.html",
+        erisim: "2026-12-22",
+        alanlar: [],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Mercedes-Benz Türkiye'nin EQE Sedan sayfası hâlâ açık ama teknik değer içermiyor ve model, güncel model listesinde görünmüyor (22 Aralık 2026). Bu yüzden teknik alanlar boş.",
+        en: "Mercedes-Benz Turkey's EQE Sedan page is still online but contains no technical values, and the model does not appear in the current model list (22 December 2026). The technical fields are therefore blank.",
+        az: "Mercedes-Benz Türkiyənin EQE Sedan səhifəsi hələ açıqdır, amma texniki dəyər yoxdur və model hazırkı model siyahısında görünmür (22 dekabr 2026). Buna görə texniki sahələr boşdur.",
+      },
+    ],
+  },
+  {
+    marka: "mercedes",
+    model: "EQB 350 4MATIC",
+    gorunenModel: "EQB",
+    slug: "mercedes-eqb",
+    kaynaklar: [
+      {
+        ad: "Mercedes-Benz Türkiye — EQB sayfası",
+        url: "https://www.mercedes-benz.com.tr/passengercars/models/suv/eqb.html",
+        erisim: "2026-12-22",
+        alanlar: [],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Mercedes-Benz Türkiye'nin EQB sayfası hâlâ açık ama teknik değer içermiyor ve model, güncel model listesinde görünmüyor (22 Aralık 2026). Bu yüzden teknik alanlar boş.",
+        en: "Mercedes-Benz Turkey's EQB page is still online but contains no technical values, and the model does not appear in the current model list (22 December 2026). The technical fields are therefore blank.",
+        az: "Mercedes-Benz Türkiyənin EQB səhifəsi hələ açıqdır, amma texniki dəyər yoxdur və model hazırkı model siyahısında görünmür (22 dekabr 2026). Buna görə texniki sahələr boşdur.",
+      },
+    ],
+  },
+  {
+    marka: "volkswagen",
+    model: "ID.4 Pure",
+    slug: "volkswagen-id4",
+    bataryaKwh: 52,
+    bataryaTuru: "net",
+    kaynaklar: [
+      {
+        ad: "Volkswagen Türkiye — ID.4 model sayfası, “Elektrikli Motor ve Batarya”",
+        url: "https://binekarac.vw.com.tr/tr/modeller-fiyatlar/arac-modelleri/id4.html",
+        erisim: "2026-12-22",
+        alanlar: ["bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Volkswagen Türkiye sayfasındaki tek donanım seviyesi \"Pure\": \"net 52 kWh batarya kapasitesi\", 125 kW motor. DC için yalnızca yaklaşık süre var (%10–80, 25 dakika); AC ve DC şarj gücü, çekiş ve soket okunan bölümlerde yazmıyor, boş bırakıldı.",
+        en: "The only trim on Volkswagen Turkey's page is \"Pure\": \"net 52 kWh battery capacity\", 125 kW motor. For DC only an approximate time is given (10–80%, 25 minutes); AC and DC charging power, drivetrain and connector are not stated in the sections read and are left blank.",
+        az: "Volkswagen Türkiyə səhifəsindəki yeganə komplektasiya \"Pure\"dur: \"net 52 kWh batareya tutumu\", 125 kW mühərrik. DC üçün yalnız təxmini müddət var (%10–80, 25 dəqiqə); AC və DC şarj gücü, çəkiş və soket oxunan bölmələrdə yazılmayıb, boş saxlanıldı.",
+      },
+    ],
+  },
+  {
+    marka: "audi",
+    model: "Q4 SUV e-tron",
+    slug: "audi-q4-e-tron",
+    dcKw: 185,
+    kaynaklar: [
+      {
+        ad: "Audi Türkiye — Q4 SUV e-tron, “Menzil & Şarj”",
+        url: "https://www.audi.com.tr/tr/modeller/q4-e-tron/q4-suv-e-tron/reach-charging/",
+        erisim: "2026-12-22",
+        alanlar: ["dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Audi Türkiye sayfası \"185 kW'a kadar maksimum DC şarj gücü\" yazıyor, ama bunun hangi sürüme ait olduğunu belirtmiyor. Sayfadaki \"11 kW'a kadar\" ifadesi e-tron kompakt şarj ekipmanı için, bu yüzden aracın AC gücü boş. Batarya kapasitesi, çekiş ve soket yazmıyor.",
+        en: "Audi Turkey's page states \"maximum DC charging power of up to 185 kW\" but does not say which version it applies to. The \"up to 11 kW\" on the page refers to the e-tron compact charging equipment, so the car's AC power is blank. Battery capacity, drivetrain and connector are not stated.",
+        az: "Audi Türkiyə səhifəsi \"185 kW-a qədər maksimum DC şarj gücü\" yazır, amma bunun hansı versiyaya aid olduğunu göstərmir. Səhifədəki \"11 kW-a qədər\" ifadəsi e-tron kompakt şarj avadanlığı üçündür, ona görə avtomobilin AC gücü boşdur. Batareya tutumu, çəkiş və soket yazılmayıb.",
+      },
+    ],
+  },
+  {
     marka: "volvo",
     model: "EX40",
     slug: "volvo-ex40",
@@ -1323,3 +1451,6 @@ export function markaAdi(slug: string) {
 export function aracAdi(a: AracDetayi) {
   return `${markaAdi(a.marka)} ${a.gorunenModel ?? a.model}`;
 }
+
+/** Kaynaklı en az bir teknik değeri olan araç (yalnızca fotoğrafı olan kayıtlar "kaynaklı bilgi" sayacına ve süzgecine girmez). */
+export const teknikBilgiVar = (a: AracDetayi) => a.kaynaklar.some((k) => k.alanlar.length > 0);

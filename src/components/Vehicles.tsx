@@ -1,7 +1,7 @@
 import { Link } from './DilLink';
 import { ArrowRight, PlugZap, Table2 } from 'lucide-react';
 import { MARKALAR, MODELLER } from '../data/araclar';
-import { ARAC_DETAYLARI, markaAdi } from '../data/aracDetaylari';
+import { ARAC_DETAYLARI, markaAdi, teknikBilgiVar } from '../data/aracDetaylari';
 import { AC_SINIFLARI, aracAcSinifindaMi } from '../lib/uyum';
 import { bicim, useDil, useT } from '../i18n';
 import { sayiBicimle } from '../i18n/bicim';
@@ -44,7 +44,7 @@ export default function Vehicles() {
               <br />
               {v0.baslik2}
             </h2>
-            <p className="mt-4 text-gray-400 max-w-2xl">{bicim(v0.aciklama, { n: ARAC_DETAYLARI.length })}</p>
+            <p className="mt-4 text-gray-400 max-w-2xl">{bicim(v0.aciklama, { n: ARAC_DETAYLARI.filter(teknikBilgiVar).length })}</p>
           </div>
           <Link to="/araclar" className="inline-flex items-center gap-2 text-green-400 hover:text-green-300 font-semibold shrink-0 group">
             {bicim(v0.tumu, {
