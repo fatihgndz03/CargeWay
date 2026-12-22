@@ -318,4 +318,14 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
   sayfasındaki seçiciden). BMW iX3 (NA5) TR'de satışa çıkınca teknik tabloyu oku.
 
 ## Bilgisayara aktarılacak
-(Boş — 22 Aralık notları ILERLEME.md'ye aktarıldı.)
+**ILERLEME.md'ye (en üste):**
+## 2026-12-22 (canlı oturum, 6) — ana sayfa tanıtım videosu
+- İstek: yazısız, tüm alanları kapsayan, "nasıl yapıyoruz" tarzında, titiz ve profesyonel bir tanıtım videosu.
+- Yapılan (`87fcc02`): Blender (Cycles) ile 19,5 sn'lik markasız animasyon: mahallede ev seçimi → araç taraması ve batarya → garaj duvarında ölçü ve şarj ünitesi montajı → çatıya güneş panelleri → panellerden araca enerji akışı, hücreler dolar → CargeWay logosu. Web dosyası 1,7 MB (`public/video/tanitim.mp4`), kapak `tanitim-kapak.jpg`. Sahne betikleri `scripts/video/`.
+- Ana sayfada araç seçiminin altında "Keşiften şarja: nasıl çalışıyoruz" bölümü (TR/EN/AZ). Görünür alana gelince sessiz döngüde oynar; durdur/oynat düğmesi; hareketi azalt tercihinde kendiliğinden başlamaz.
+- Marka logoları videoda ve marka düğmelerinde kullanılmadı (tescilli işaretler).
+- Kontroller: typecheck, lint, build; 1366 / 1024 / 390 px'te TR/EN/AZ ana sayfa, video oynuyor, konsol hatası ve yatay taşma yok.
+- Önizleme: https://carge-way-git-gelistirme-fatihgndz03-6279s-projects.vercel.app/#nasil-calisiyoruz
+
+**SORULAR.md'ye:**
+- Tanıtım videosu ana sayfada araç seçiminin hemen altında. Yeri ve içeriği uygun mu; değiştirmek istediğiniz plan var mı?
