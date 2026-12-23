@@ -334,7 +334,7 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [ ] 66. Renault 4 E-Tech: üreticinin resmi bir ülke sitesinden (renault.co.uk / renault.fr teknik özellikler ya da broşür) batarya, AC, DC, çekiş ve fotoğraf.
 - [ ] 67. (23 Aralık, 2. çalışma: XPENG kısmı yapıldı — Almanya model sayfalarındaki Kasım 2026 "Preisliste und technische Daten" PDF'lerinden P7+ RWD Long Range ve X9 Long Range eklendi. Kalan: MG.) MG UK broşür sayfasındaki diğer elektrikli MG'ler (MG4 EV Urban, MG ZS EV varsa) ve XPENG P7+ / X9 için batarya içeren resmi teknik tablo (XPENG Avrupa ülke siteleri) — Çinli model ağırlığı.
 - [ ] 68. XPENG G6 / G9: Almanya model sayfalarında da Kasım 2026 tarihli "TechSpecs" PDF'leri var (şu an BAE sayfası, tarihsiz). Değerleri bu PDF'lerle karşılaştır; fark varsa notta belirt, kaynağı tarihli belgeye çevir.
-- [ ] 69. Xiaomi YU7 / SU7 diğer sürümleri (YU7 Pro / Max, SU7 Pro / Max): sürüm kartlarında batarya ve çekiş var → `surumGrubu` ile ayrı sürüm sayfaları (SORULAR 69/2 yanıtına göre).
+- [ ] 69. Xiaomi YU7 / SU7 diğer sürümleri (YU7 Pro / Max, SU7 Pro / Max): sürüm kartlarında batarya ve çekiş var → `surumGrubu` ile ayrı sürüm sayfaları (SORULAR 70/2 yanıtına göre).
 - [ ] 70. Kodda sabit model sayısı (ör. `src/pages/Vehicles.tsx` yorumunda "77 kart") ve metinlerdeki sayılar: veriden hesaplanan sayıya geç ya da güncelle.
 
 ## Bilgisayara aktarılacak
