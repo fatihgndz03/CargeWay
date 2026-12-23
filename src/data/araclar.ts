@@ -104,6 +104,7 @@ export const MODELLER: Model[] = [
   { marka: "volvo", ad: "EX30 Twin" },
   { marka: "volvo", ad: "EX90" },
   { marka: "volvo", ad: "EX40" },
+  { marka: "volvo", ad: "EC40" },
   { marka: "volvo", ad: "EX60" },
   { marka: "volvo", ad: "ES90" },
   { marka: "peugeot", ad: "e-2008" },

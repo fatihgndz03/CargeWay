@@ -193,6 +193,11 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.volvocars.com/tr/cars/ex40-electric/',
     erisim: '2026-12-18',
   },
+  'araclar/volvo-ec40': {
+    ad: 'Volvo Cars Türkiye — EC40 model sayfası',
+    url: 'https://www.volvocars.com/tr/cars/ec40-electric/',
+    erisim: '2026-12-23',
+  },
   'araclar/bmw-ix1': {
     ad: 'BMW Türkiye — iX1 model sayfası',
     url: 'https://www.bmw.com.tr/tr/all-models/i-series/ix1/bmw-ix1.html',

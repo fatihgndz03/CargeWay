@@ -1861,6 +1861,37 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   },
   {
     marka: "volvo",
+    model: "EC40",
+    slug: "volvo-ec40",
+    gorunenModel: "EC40 Single Motor Extended Range",
+    cekis: "arka",
+    motorSayisi: 1,
+    bataryaKwh: 82,
+    acKw: [11],
+    kaynaklar: [
+      {
+        ad: "Volvo Türkiye — EC40 teknik özellikler",
+        url: "https://www.volvocars.com/tr/cars/ec40-electric/specifications/",
+        erisim: "2026-12-23",
+        alanlar: ["cekis", "motorSayisi", "bataryaKwh"],
+      },
+      {
+        ad: "Volvo Türkiye destek — EC40 şarj süreleri (model yılı 2027)",
+        url: "https://www.volvocars.com/tr/support/car/ec40/article/0ed816eed33d98cac0a8cc377bc12bc7-83c0c849d91ad5fac0a8cc3751bbe62b-8664b2fa77a7e089c0a8296870d1a409/",
+        erisim: "2026-12-23",
+        alanlar: ["acKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Single Motor Extended Range arkadan itişli (RWD), batarya 82 kWh (nominal). Twin Motor sürümü dört çeker (AWD), bataryası yine 82 kWh. Destek sayfası: "Aracın ulaşabileceği maksimum şarj gücü 11 kW\'tır" (AC). Teknik sayfadaki "DC 200kW" / "DC 150kW" şarj süresi satırları istasyon gücüne göre verildiği için DC alanı boş.',
+        en: 'The Single Motor Extended Range is rear-wheel drive (RWD) with an 82 kWh (nominal) battery. The Twin Motor is all-wheel drive (AWD), also with 82 kWh. Support page: "the maximum charging power the car can reach is 11 kW" (AC). The "DC 200kW" / "DC 150kW" charging-time rows on the specifications page are given by station power, so the DC field is blank.',
+        az: 'Single Motor Extended Range arxa çəkişlidir (RWD), batareya 82 kWh (nominal). Twin Motor versiyası dörd təkər çəkişlidir (AWD), batareyası yenə 82 kWh. Dəstək səhifəsi: "avtomobilin çata biləcəyi maksimum şarj gücü 11 kW-dır" (AC). Texniki səhifədəki "DC 200kW" / "DC 150kW" şarj müddəti sətirləri stansiya gücünə görə verildiyi üçün DC sahəsi boşdur.',
+      },
+    ],
+  },
+  {
+    marka: "volvo",
     model: "EX60",
     slug: "volvo-ex60",
     cekis: "dortCeker",
