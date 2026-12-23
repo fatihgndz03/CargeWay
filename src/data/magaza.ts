@@ -7,13 +7,16 @@
  *   Kaynakta olmayan alan boş bırakılır; tahmin yazılmaz.
  * - Fiyat yok: `fiyat` yalnızca kullanıcı tarihli fiyat listesini verdiğinde doldurulur. Fiyatı olmayan ürün
  *   sepete eklenemez; "Fiyat / teklif iste" gösterilir.
- * - Ürün fotoğrafı yok (üretici görselleri telifli). Kartlarda kodla çizilen markasız çizim kullanılır.
+ * - Ürün fotoğrafları (site sahibinin kararı, 23 Aralık 2026): üreticinin resmi sitesinden — önce Türkiye, yoksa
+ *   üreticinin başka bir ülkedeki resmi sitesi (araçlardaki gibi; bayi / haber siteleri olmaz). Kaynak `src/data/fotograflar.ts`
+ *   → FOTO_KAYNAKLARI'nda; fotoğrafı olmayan üründe kodla çizilen markasız çizim kalır.
+ * - Aksesuarlar (23 Aralık 2026): kablo, taşınabilir şarj cihazı, adaptör, stand ve kablo askısı — değerler aynı kuralla.
  * - Stok / satış: ödeme altyapısı ve mesafeli satış belgeleri hazır olana kadar `MAGAZA_SATIS_ACIK = false`.
  */
 import type { Dil } from '../i18n';
 
 export type Ceviri = Record<Dil, string>;
-export type MagazaKategori = 'wallbox' | 'kablo' | 'inverter';
+export type MagazaKategori = 'wallbox' | 'kablo' | 'inverter' | 'tasinabilir' | 'adaptor' | 'aksesuar';
 
 /** Online satış (sepet + ödeme) açık mı? Ödeme sağlayıcısı, fiyatlar ve yasal metinler gelene kadar kapalı. */
 export const MAGAZA_SATIS_ACIK = false;
@@ -85,6 +88,7 @@ export interface MagazaUrunu {
 const ERISIM = '2026-12-09';
 const ERISIM2 = '2026-12-10';
 const ERISIM3 = '2026-12-11';
+const ERISIM4 = '2026-12-23';
 
 export const MAGAZA_URUNLERI: MagazaUrunu[] = [
   {
@@ -454,6 +458,290 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       tur: 'urunSayfasi',
       erisim: ERISIM,
     },
+  },
+  // 23 Aralık 2026 (site sahibinin isteği: "şarj üniteleri ve şarj aksesuarlarını çeşitlendir, resimlerini ekle"):
+  // yeni şarj ünitesi ve aksesuarlar — değerler üreticilerin resmi (global / Avrupa) ürün sayfalarından.
+  {
+    slug: 'juice-charger-me-3',
+    kategori: 'wallbox',
+    marka: 'Juice Technology',
+    model: 'JUICE CHARGER me 3 unlimited',
+    gucKw: [11, 22],
+    faz: '3',
+    akim: '6 – 32 A',
+    ip: 'IP67',
+    ik: 'IK10',
+    dc6ma: true,
+    ethernet: true,
+    ocpp: '1.5 / 1.6',
+    rfid: true,
+    yukYonetimi: 'dahil',
+    olculer: '280 × 280 × 125 mm',
+    agirlik: '6,5 kg',
+    notlar: [
+      {
+        tr: 'Çıkış 11 kW (16 A, üç faz); 22 kW\'a (32 A) ayarlanabilir. Giriş 230 V tek faz ya da 400 V üç faz, 6–32 A. Modbus TCP ve EEBUS; 250 üniteye kadar ana / bağımlı yük yönetimi; MID sayaç. Kurulumu yetkili elektrikçi yapmalı.',
+        en: 'Output 11 kW (16 A, three-phase); adjustable to 22 kW (32 A). Input 230 V single-phase or 400 V three-phase, 6–32 A. Modbus TCP and EEBUS; master / slave load management for up to 250 units; MID meter. Must be installed by a qualified electrician.',
+        az: 'Çıxış 11 kW (16 A, üç faza); 22 kW-a (32 A) tənzimlənə bilər. Giriş 230 V tək faza və ya 400 V üç faza, 6–32 A. Modbus TCP və EEBUS; 250 cihaza qədər əsas / asılı yük idarəsi; MID sayğac. Quraşdırmanı səlahiyyətli elektrik ustası etməlidir.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/juice-charger-me-3', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'juice-booster-3-air',
+    kategori: 'tasinabilir',
+    marka: 'Juice Technology',
+    model: 'JUICE BOOSTER 3 air',
+    gucKw: [11],
+    faz: '1/3',
+    akim: '6 – 16 A',
+    ip: 'IP67',
+    dc6ma: true,
+    olculer: 'Ø 53 × 213 mm',
+    agirlik: '0,7 kg (kablosuz) · 1,8 kg (kablo ve fişle)',
+    notlar: [
+      {
+        tr: 'Taşınabilir (mobil) şarj cihazı: 1,4–11 kW AC, 230 V tek faz / 400 V üç faz; araç tarafı Tip 2. Temel sette CEE16 / 400 V adaptör, sıcaklık sensörlü Schuko adaptör, taşıma çantası ve 2 RFID kart var. Duvara takılıp wallbox gibi de kullanılabilir (duvar tutucusu ayrı).',
+        en: 'Portable (mobile) charger: 1.4–11 kW AC, 230 V single-phase / 400 V three-phase; Type 2 on the vehicle side. The Basic Set includes a CEE16 / 400 V adapter, a Schuko adapter with temperature sensor, a carrying bag and 2 RFID cards. It can also be wall-mounted and used as a wallbox (mount sold separately).',
+        az: 'Daşına bilən (mobil) şarj cihazı: 1,4–11 kW AC, 230 V tək faza / 400 V üç faza; avtomobil tərəfi Tip 2. Əsas dəstdə CEE16 / 400 V adapter, temperatur sensorlu Schuko adapter, daşıma çantası və 2 RFID kart var. Divara bərkidilib wallbox kimi də istifadə oluna bilər (divar tutacağı ayrıca).',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/jb3air-basic-set', tur: 'urunSayfasi', erisim: ERISIM4 },
+    one: true,
+  },
+  {
+    slug: 'juice-booster-2',
+    kategori: 'tasinabilir',
+    marka: 'Juice Technology',
+    model: 'JUICE BOOSTER 2',
+    gucKw: [22],
+    faz: '1/3',
+    akim: '6 – 32 A',
+    kabloM: '3,1',
+    ip: 'IP67',
+    ik: 'IK10',
+    dc6ma: true,
+    olculer: 'Ø 70 × 225 mm',
+    agirlik: '1,0 kg (kablosuz) · 4,1 kg (kablo ve fişle)',
+    garanti: { tr: '24 ay', en: '24 months', az: '24 ay' },
+    notlar: [
+      {
+        tr: 'Taşınabilir şarj cihazı, wallbox ya da Tip 2 kablo olarak kullanılabilir (3\'ü 1 arada): 1,4–22 kW AC, araç tarafı Tip 2. Temel sette CEE32 / 400 V adaptör, sıcaklık sensörlü Schuko adaptör ve taşıma çantası var.',
+        en: 'Usable as a portable charger, wallbox or Type 2 cable (3-in-1): 1.4–22 kW AC, Type 2 on the vehicle side. The Basic Set includes a CEE32 / 400 V adapter, a Schuko adapter with temperature sensor and a carrying bag.',
+        az: 'Daşına bilən şarj cihazı, wallbox və ya Tip 2 kabel kimi istifadə oluna bilər (3-ü 1-də): 1,4–22 kW AC, avtomobil tərəfi Tip 2. Əsas dəstdə CEE32 / 400 V adapter, temperatur sensorlu Schuko adapter və daşıma çantası var.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/jb2-basic-set', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'juice-adaptor-tip2',
+    kategori: 'adaptor',
+    marka: 'Juice Technology',
+    model: 'JUICE CONNECTOR Tip 2 adaptörü',
+    gucKw: [13.8, 22],
+    faz: '3',
+    notlar: [
+      {
+        tr: 'JUICE BOOSTER\'ı Mod 3 şarj kablosuna çevirir (genel şarj istasyonlarının Tip 2 prizinde). En yüksek güç: JUICE BOOSTER 3 air ile 13,8 kW (400 V, 20 A), JUICE BOOSTER 2 ile 22 kW (400 V, 32 A). Yalnızca JUICE BOOSTER 3 air ve 2 ile uyumlu.',
+        en: 'Turns the JUICE BOOSTER into a Mode 3 charging cable (at the Type 2 socket of public stations). Maximum power: 13.8 kW (400 V, 20 A) with JUICE BOOSTER 3 air, 22 kW (400 V, 32 A) with JUICE BOOSTER 2. Compatible only with JUICE BOOSTER 3 air and 2.',
+        az: 'JUICE BOOSTER-i Mod 3 şarj kabelinə çevirir (ictimai stansiyaların Tip 2 rozetkasında). Ən yüksək güc: JUICE BOOSTER 3 air ilə 13,8 kW (400 V, 20 A), JUICE BOOSTER 2 ilə 22 kW (400 V, 32 A). Yalnız JUICE BOOSTER 3 air və 2 ilə uyğundur.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/adapter-typ2', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'juice-adaptor-cee16',
+    kategori: 'adaptor',
+    marka: 'Juice Technology',
+    model: 'JUICE CONNECTOR CEE16 / 400 V adaptörü',
+    gucKw: [11],
+    faz: '3',
+    akim: '16 A',
+    notlar: [
+      {
+        tr: 'Kırmızı CEE16 (400 V) sanayi prizinden şarj: 11 kW (16 A, üç faz). JUICE BOOSTER adaptörü tanıyıp gücü kendiliğinden ayarlar. JUICE BOOSTER 3 air ve 2 ile uyumlu.',
+        en: 'Charging from a red CEE16 (400 V) industrial socket: 11 kW (16 A, three-phase). The JUICE BOOSTER recognises the adapter and sets the power automatically. Compatible with JUICE BOOSTER 3 air and 2.',
+        az: 'Qırmızı CEE16 (400 V) sənaye rozetkasından şarj: 11 kW (16 A, üç faza). JUICE BOOSTER adapteri tanıyıb gücü özü tənzimləyir. JUICE BOOSTER 3 air və 2 ilə uyğundur.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/adapter-cee16-rot', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'juice-adaptor-schuko',
+    kategori: 'adaptor',
+    marka: 'Juice Technology',
+    model: 'JUICE CONNECTOR Schuko (AB) adaptörü',
+    gucKw: [3],
+    faz: '1',
+    akim: '13 A',
+    notlar: [
+      {
+        tr: 'Ev prizinden (Schuko, 230 V) şarj: 3,0 kW (13 A, tek faz). Pimlerdeki ısıyı izleyen sıcaklık sensörü var. JUICE BOOSTER 3 air ve 2 ile uyumlu.',
+        en: 'Charging from a household socket (Schuko, 230 V): 3.0 kW (13 A, single-phase). A temperature sensor monitors the heat at the pins. Compatible with JUICE BOOSTER 3 air and 2.',
+        az: 'Ev rozetkasından (Schuko, 230 V) şarj: 3,0 kW (13 A, tək faza). Sancaqlardakı istiliyi izləyən temperatur sensoru var. JUICE BOOSTER 3 air və 2 ilə uyğundur.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/adapter-schuko', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'juice-uzatma-kablosu-5m',
+    kategori: 'kablo',
+    marka: 'Juice Technology',
+    model: 'JUICE BOOSTER uzatma kablosu 5 m',
+    gucKw: [11, 22],
+    faz: '3',
+    kabloM: '5',
+    notlar: [
+      {
+        tr: 'JUICE BOOSTER ile adaptörü arasına takılır; iki sürüm: JUICE BOOSTER 3 air (11 kW, 16 A) ve JUICE BOOSTER 2 (22 kW, 32 A). Üretici notu: standart, güç kaynağı ile kablo içi koruma cihazı (IC-CPD) arasında uzatma kablosuna izin vermiyor; kablo bu açıdan standarda uymuyor, üretici güvenli ve test edilmiş olduğunu belirtiyor.',
+        en: 'Plugs in between the JUICE BOOSTER and its adapter; two versions: JUICE BOOSTER 3 air (11 kW, 16 A) and JUICE BOOSTER 2 (22 kW, 32 A). Manufacturer note: the standard does not allow extension cables between the power source and the IC-CPD, so in this respect the cable does not comply with the standard; the manufacturer states it is safe and tested.',
+        az: 'JUICE BOOSTER ilə adapteri arasına taxılır; iki versiya: JUICE BOOSTER 3 air (11 kW, 16 A) və JUICE BOOSTER 2 (22 kW, 32 A). İstehsalçı qeydi: standart enerji mənbəyi ilə kabel daxili qoruma cihazı (IC-CPD) arasında uzatma kabelinə icazə vermir; kabel bu baxımdan standarta uyğun deyil, istehsalçı onun təhlükəsiz və sınaqdan keçmiş olduğunu bildirir.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/verlangerungskabel-5m', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'wallbox-sarj-kablosu',
+    kategori: 'kablo',
+    marka: 'Wallbox',
+    model: 'Şarj kablosu Tip 2 (5 / 7 m)',
+    gucKw: [22],
+    faz: '3',
+    kabloM: '5 / 7',
+    akim: '32 A',
+    notlar: [
+      {
+        tr: 'Tip 2 (üç faz) ya da Tip 1 (tek faz) uçlu seçenekleri var; en fazla 32 A ve 22 kW. Wallbox Copper SB ve diğer markaların soketli üniteleriyle uyumlu. IP sınıfı kaynakta yok.',
+        en: 'Available with Type 2 (three-phase) or Type 1 (single-phase) connectors; up to 32 A and 22 kW. Compatible with the Wallbox Copper SB and other brands\' socket chargers. IP rating not given in the source.',
+        az: 'Tip 2 (üç faza) və ya Tip 1 (tək faza) uclu variantları var; ən çox 32 A və 22 kW. Wallbox Copper SB və digər markaların soketli cihazları ilə uyğundur. IP sinfi mənbədə yoxdur.',
+      },
+    ],
+    kaynak: { url: 'https://wallbox.com/en_uk/accessories-vehicle-electric', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'easee-sarj-kablosu',
+    kategori: 'kablo',
+    marka: 'Easee',
+    model: 'Easee Charging Cable (Tip 2)',
+    gucKw: [7.4, 11, 22],
+    faz: '1/3',
+    kabloM: '4 / 5 / 7,5',
+    akim: '32 A',
+    ip: 'IP54',
+    notlar: [
+      {
+        tr: 'Mod 3 kablo, iki ucu Tip 2; 7,4 kW (tek faz), 11 ve 22 kW (üç faz) sürümleri. IP54 (takılıyken IP44). Easee ünitesine kalıcı kilitlenebilir. Tasarım: Phoenix Contact.',
+        en: 'Mode 3 cable, Type 2 at both ends; 7.4 kW (single-phase), 11 and 22 kW (three-phase) versions. IP54 (IP44 when connected). Can be permanently locked to the Easee charger. Designed by Phoenix Contact.',
+        az: 'Mod 3 kabel, hər iki ucu Tip 2; 7,4 kW (tək faza), 11 və 22 kW (üç faza) versiyaları. IP54 (qoşulu olanda IP44). Easee cihazına daimi kilidlənə bilər. Dizayn: Phoenix Contact.',
+      },
+    ],
+    kaynak: { url: 'https://easee.com/en/products/accessories/charging-cable/', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'zaptec-sarj-kablosu',
+    kategori: 'kablo',
+    marka: 'Zaptec',
+    model: 'Şarj kablosu Tip 2, 32 A, üç faz (5 / 7,5 m)',
+    gucKw: [22],
+    faz: '3',
+    kabloM: '5 / 7,5',
+    akim: '32 A',
+    ip: 'IP54',
+    notlar: [
+      {
+        tr: 'Tip 2, 32 A üç faz, 22 kW; çalışma sıcaklığı −30 / +50 °C; IEC 62196-2. 5 m ve 7,5 m ayrı ürünler.',
+        en: 'Type 2, 32 A three-phase, 22 kW; operating temperature −30 / +50 °C; IEC 62196-2. The 5 m and 7.5 m versions are separate products.',
+        az: 'Tip 2, 32 A üç faza, 22 kW; iş temperaturu −30 / +50 °C; IEC 62196-2. 5 m və 7,5 m ayrı məhsullardır.',
+      },
+    ],
+    kaynak: { url: 'https://www.zaptec.com/accessories/charging-cable-5m-type-2-32a-3-fase', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'wallbox-pedestal',
+    kategori: 'aksesuar',
+    marka: 'Wallbox',
+    model: 'Pedestal (ayaklı stand)',
+    notlar: [
+      {
+        tr: 'Duvara montaj yerine ya da dış mekânda ünite için ayaklı stand; ev ve işyeri sürümleri (işyerinde tekli / çiftli). İsteğe bağlı yağmur kapağı. Ölçü ve malzeme kaynakta yok.',
+        en: 'A floor stand instead of a wall mount or for an outdoor charger; home and business versions (single / dual for business). Optional rain cover. Dimensions and material are not given in the source.',
+        az: 'Divara montaj əvəzinə və ya açıq havada cihaz üçün ayaqlı stend; ev və iş yeri versiyaları (iş yerində tək / qoşa). İstəyə bağlı yağış örtüyü. Ölçü və material mənbədə yoxdur.',
+      },
+    ],
+    kaynak: { url: 'https://wallbox.com/en_uk/accessories-vehicle-electric', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'easee-base',
+    kategori: 'aksesuar',
+    marka: 'Easee',
+    model: 'Easee Base (stand)',
+    olculer: '1170 × 160 × 80 mm (Y × G × D)',
+    notlar: [
+      {
+        tr: 'Alüminyum ve paslanmaz çelik, toz boyalı ayaklı stand; tek, çift ya da dört ünite (1 / 2 / 4 yönlü). "Power Rail" ile birden fazla stand seri bağlanabilir; kablo askıları entegre.',
+        en: 'Powder-coated aluminium and stainless-steel post for one, two or four chargers (1 / 2 / 4-way). Several posts can be connected in series via the "Power Rail"; integrated cable hooks.',
+        az: 'Alüminium və paslanmayan poladdan, toz boyalı ayaqlı stend; bir, iki və ya dörd cihaz (1 / 2 / 4 istiqamətli). "Power Rail" ilə bir neçə stend ardıcıl qoşula bilər; kabel asqıları inteqrasiya olunub.',
+      },
+    ],
+    kaynak: { url: 'https://easee.com/en/products/accessories/base/', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'juice-charger-me-3-stand',
+    kategori: 'aksesuar',
+    marka: 'Juice Technology',
+    model: 'JUICE CHARGER me 3 standı',
+    notlar: [
+      {
+        tr: 'Bir ya da iki JUICE CHARGER me 3 için iki parçalı stand, yaklaşık 1,5 m; her yanda kablo askısı ve fiş yuvası. Duvar montaj kiti ve yaylı kablo düzenleyici ayrı seçenekler.',
+        en: 'Two-part stand for one or two JUICE CHARGER me 3 units, about 1.5 m high; a cable holder and plug holder on each side. A wall-mounting kit and spring-loaded cable management are separate options.',
+        az: 'Bir və ya iki JUICE CHARGER me 3 üçün iki hissəli stend, təxminən 1,5 m; hər tərəfdə kabel asqısı və fiş yuvası. Divar montaj dəsti və yaylı kabel tənzimləyicisi ayrıca seçimlərdir.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/juice-charger-me-3-standfuss', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'wallbox-kablo-askisi',
+    kategori: 'aksesuar',
+    marka: 'Wallbox',
+    model: 'Kablo askısı (Cable Holder)',
+    notlar: [
+      {
+        tr: 'Tüm Wallbox ünitelerine uygun; plastik ya da alüminyum, siyah ya da beyaz; Tip 1 ve Tip 2 fişler için.',
+        en: 'Fits all Wallbox chargers; plastic or aluminium, black or white; for Type 1 and Type 2 connectors.',
+        az: 'Bütün Wallbox cihazlarına uyğundur; plastik və ya alüminium, qara və ya ağ; Tip 1 və Tip 2 fişlər üçün.',
+      },
+    ],
+    kaynak: { url: 'https://wallbox.com/en_uk/accessories-vehicle-electric', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'easee-u-hook',
+    kategori: 'aksesuar',
+    marka: 'Easee',
+    model: 'Easee U-Hook (kablo askısı)',
+    olculer: '50 × 70 × 46 mm (G × Y × D)',
+    notlar: [
+      {
+        tr: 'SS304 paslanmaz çelik, toz boyalı (beyaz / siyah / kırmızı); "Mirror" sürümü el ile parlatılmış SS316 aside dayanıklı çelik. Vidalarla duvara takılır.',
+        en: 'SS304 stainless steel, powder-coated (white / black / red); the "Mirror" edition is hand-polished SS316 acid-resistant steel. Screws to the wall.',
+        az: 'SS304 paslanmayan polad, toz boyalı (ağ / qara / qırmızı); "Mirror" versiyası əllə cilalanmış SS316 turşuya davamlı polad. Vintlərlə divara bərkidilir.',
+      },
+    ],
+    kaynak: { url: 'https://easee.com/en/products/accessories/u-hook/', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'zaptec-chill-kablo-askisi',
+    kategori: 'aksesuar',
+    marka: 'Zaptec',
+    model: 'Zaptec Chill (kablo askısı)',
+    garanti: { tr: '5 yıl', en: '5 years', az: '5 il' },
+    notlar: [
+      {
+        tr: 'Ağır şarj kabloları için sağlam kablo askısı; ev duvarında ya da garajda kullanılır. Ölçü ve malzeme kaynakta yok.',
+        en: 'A sturdy cable holder for heavy charging cables, for a house wall or garage. Dimensions and material are not given in the source.',
+        az: 'Ağır şarj kabelləri üçün möhkəm kabel asqısı; ev divarında və ya qarajda istifadə olunur. Ölçü və material mənbədə yoxdur.',
+      },
+    ],
+    kaynak: { url: 'https://www.zaptec.com/accessories/zaptec-chill-cableholder', tur: 'urunSayfasi', erisim: ERISIM4 },
   },
   // 10 Aralık 2026: güneş enerjisi (GES) entegre şarj üniteleri ve hibrit inverterler — yalnızca üretici kaynakları.
   {

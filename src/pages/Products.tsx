@@ -29,7 +29,10 @@ export default function ProductsPage() {
     { slug: 'wallbox', ad: m.kategoriler.wallbox },
     { slug: 'gunes', ad: m.gunesSekme },
     { slug: 'inverter', ad: m.kategoriler.inverter },
+    { slug: 'tasinabilir', ad: m.kategoriler.tasinabilir },
     { slug: 'kablo', ad: m.kategoriler.kablo },
+    { slug: 'adaptor', ad: m.kategoriler.adaptor },
+    { slug: 'aksesuar', ad: m.kategoriler.aksesuar },
   ];
 
   return (

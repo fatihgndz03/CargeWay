@@ -489,6 +489,27 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
   },
   // Ürünler (odak planı adım 45, 20 Aralık 2026): mağazada teknik kaynak olarak gösterilen Vestel'in Türkiye sitesindeki
   // EVC04 PDF'inden iki ürün görseli (PDF'te CMYK + saydamlık maskesi; beyaz zemine çizildi, kare kenar boşluğu eklendi).
+  // 23 Aralık 2026 (site sahibinin kararı: ürün fotoğrafları da üreticinin her ülkedeki resmi sitesinden, önce Türkiye):
+  'urunler/wallbox-pulsar-max': { ad: 'Wallbox — Pulsar Max ürün sayfası (Birleşik Krallık)', url: 'https://wallbox.com/en_uk/pulsar-max-ev-charger-socket', erisim: '2026-12-23' },
+  'urunler/tesla-wall-connector': { kartKapla: true, ad: 'Tesla Türkiye — Evde Şarj (Wall Connector) sayfası', url: 'https://www.tesla.com/tr_TR/home-charging', erisim: '2026-12-23' },
+  'urunler/easee-charge-core': { kartKapla: true, ad: 'Easee — Charge Core ürün sayfası (uluslararası)', url: 'https://easee.com/en/products/ev-chargers/charge-core/', erisim: '2026-12-23' },
+  'urunler/zaptec-go-2': { ad: 'Zaptec — Zaptec Go 2 ürün sayfası (uluslararası)', url: 'https://www.zaptec.com/charging-solutions/home-charging/zaptec-go-2', erisim: '2026-12-23' },
+  'urunler/juice-charger-me-3': { ad: 'Juice Technology — JUICE CHARGER me 3 unlimited ürün sayfası (İsviçre)', url: 'https://juice.world/en/products/juice-charger-me-3', erisim: '2026-12-23' },
+  'urunler/juice-booster-3-air': { ad: 'Juice Technology — JUICE BOOSTER 3 air ürün sayfası (İsviçre)', url: 'https://juice.world/en/products/jb3air-basic-set', erisim: '2026-12-23' },
+  'urunler/juice-booster-2': { ad: 'Juice Technology — JUICE BOOSTER 2 ürün sayfası (İsviçre)', url: 'https://juice.world/en/products/jb2-basic-set', erisim: '2026-12-23' },
+  'urunler/juice-adaptor-tip2': { ad: 'Juice Technology — Tip 2 adaptörü ürün sayfası (İsviçre)', url: 'https://juice.world/en/products/adapter-typ2', erisim: '2026-12-23' },
+  'urunler/juice-adaptor-cee16': { ad: 'Juice Technology — CEE16 / 400 V adaptörü ürün sayfası (İsviçre)', url: 'https://juice.world/en/products/adapter-cee16-rot', erisim: '2026-12-23' },
+  'urunler/juice-adaptor-schuko': { ad: 'Juice Technology — Schuko adaptörü ürün sayfası (İsviçre)', url: 'https://juice.world/en/products/adapter-schuko', erisim: '2026-12-23' },
+  'urunler/juice-uzatma-kablosu-5m': { ad: 'Juice Technology — uzatma kablosu 5 m ürün sayfası (İsviçre)', url: 'https://juice.world/en/products/verlangerungskabel-5m', erisim: '2026-12-23' },
+  'urunler/juice-charger-me-3-stand': { ad: 'Juice Technology — JUICE CHARGER me 3 montaj seçenekleri sayfası (İsviçre)', url: 'https://juice.world/en/products/juice-charger-me-3-standfuss', erisim: '2026-12-23' },
+  'urunler/wallbox-sarj-kablosu': { ad: 'Wallbox — Aksesuarlar sayfası (Birleşik Krallık)', url: 'https://wallbox.com/en_uk/accessories-vehicle-electric', erisim: '2026-12-23' },
+  'urunler/wallbox-pedestal': { ad: 'Wallbox — Aksesuarlar sayfası (Birleşik Krallık)', url: 'https://wallbox.com/en_uk/accessories-vehicle-electric', erisim: '2026-12-23' },
+  'urunler/wallbox-kablo-askisi': { ad: 'Wallbox — Aksesuarlar sayfası (Birleşik Krallık)', url: 'https://wallbox.com/en_uk/accessories-vehicle-electric', erisim: '2026-12-23' },
+  'urunler/easee-sarj-kablosu': { ad: 'Easee — Charging Cable ürün sayfası (uluslararası)', url: 'https://easee.com/en/products/accessories/charging-cable/', erisim: '2026-12-23' },
+  'urunler/easee-base': { ad: 'Easee — Easee Base ürün sayfası (uluslararası)', url: 'https://easee.com/en/products/accessories/base/', erisim: '2026-12-23' },
+  'urunler/easee-u-hook': { ad: 'Easee — U-Hook ürün sayfası (uluslararası)', url: 'https://easee.com/en/products/accessories/u-hook/', erisim: '2026-12-23' },
+  'urunler/zaptec-sarj-kablosu': { ad: 'Zaptec — şarj kablosu ürün sayfaları (uluslararası)', url: 'https://www.zaptec.com/accessories/charging-cable-5m-type-2-32a-3-fase', erisim: '2026-12-23' },
+  'urunler/zaptec-chill-kablo-askisi': { ad: 'Zaptec — Zaptec Chill ürün sayfası (uluslararası)', url: 'https://www.zaptec.com/accessories/zaptec-chill-cableholder', erisim: '2026-12-23' },
   'urunler/vestel-evc04': {
     ad: 'Vestel — EVC04 ürün dokümanı (PDF, statik.vestel.com.tr)',
     url: 'https://statik.vestel.com.tr/webfiles/20292743_k.pdf',

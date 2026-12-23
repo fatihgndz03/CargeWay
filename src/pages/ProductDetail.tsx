@@ -25,6 +25,9 @@ const KATEGORI_SEMA: Record<MagazaUrunu['kategori'], string> = {
   wallbox: 'Electric vehicle charger (AC wallbox)',
   kablo: 'Electric vehicle charging cable',
   inverter: 'Solar hybrid inverter',
+  tasinabilir: 'Portable electric vehicle charger',
+  adaptor: 'Electric vehicle charging adapter',
+  aksesuar: 'Electric vehicle charger accessory (stand / cable holder)',
 };
 
 function urunJsonLd(u: MagazaUrunu, url: string, resimler: string[]): Record<string, unknown> {

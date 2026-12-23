@@ -9,7 +9,8 @@
 - Site sahibinin kararı (10 Aralık 2026): ağırlık **araç modelleri, şarj üniteleri ve güneş enerjisi (GES)**. Menü sırası: Araçlar · Ürünler · Güneş Enerjisi · Kurulum · Şarj Haritası (+ TR'de Haberler · Rehber). Araç sayfaları (`/araclar/:slug`), güneş sayfası (`/gunes-enerjisi`) üç dilde. 3D araç çalışması (PR #5) bekletiliyor; dokunulmaz.
 
 ## Mağaza
-- Ürünler `src/data/magaza.ts`: teknik değerler yalnızca üreticinin kendi sayfası / veri sayfasından (kaynak + erişim tarihi); kaynakta olmayan alan boş. Ürün fotoğrafı yok (telif), kodla çizilen markasız çizim.
+- Ürünler `src/data/magaza.ts`: teknik değerler yalnızca üreticinin kendi sayfası / veri sayfasından (kaynak + erişim tarihi); kaynakta olmayan alan boş. Site sahibinin kararı (23 Aralık 2026): ürün fotoğrafları ve değerleri üreticinin resmi sitesinden — önce Türkiye, yoksa başka ülkedeki resmi sitesi (kaynak adında ülke; bayi / haber siteleri olmaz); kaynak `src/data/fotograflar.ts` → `FOTO_KAYNAKLARI`. Fotoğrafı olmayan üründe kodla çizilen markasız çizim kalır.
+- Kategoriler: şarj ünitesi, taşınabilir şarj cihazı, kablo, adaptör, stand ve kablo askısı (`aksesuar`), hibrit inverter. Araca uygun ünite önerisi yalnızca `wallbox` kategorisini kullanır.
 - Fiyat yalnızca site sahibinin verdiği tarihli listeden. `MAGAZA_SATIS_ACIK` (sepet / ödeme) ödeme altyapısı ve mesafeli satış belgeleri hazır olmadan açılmaz.
 - AZ metinleri Azerbaycan Türkçesi (Latin: ə, ğ, ı, ö, ü, ç, ş, x, q) ile yazılır; yayından önce ana dili AZ olan biri gözden geçirmeli.
 

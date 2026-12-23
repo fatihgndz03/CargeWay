@@ -1,11 +1,12 @@
 import type { MagazaUrunu } from '../../data/magaza';
 
 /**
- * Markasız ürün çizimi (üretici fotoğrafları telifli olduğu için kullanılmaz).
+ * Markasız ürün çizimi — yalnızca kaynaklı fotoğrafı olmayan üründe kullanılır (fotoğraflar: src/data/fotograflar.ts).
  * Wallbox: yuvarlatılmış gövde + LED şerit + soket ya da sarılı kablo. Kablo: kıvrılmış kablo ve iki Tip 2 fiş.
  */
 export default function UrunCizimi({ urun, className = '' }: { urun: MagazaUrunu; className?: string }) {
-  if (urun.kategori === 'kablo') {
+  // Kablo, taşınabilir cihaz, adaptör ve aksesuarlarda (fotoğrafı yoksa) kablo çizimi
+  if (urun.kategori !== 'wallbox' && urun.kategori !== 'inverter') {
     return (
       <svg viewBox="0 0 200 160" className={className} role="img" aria-hidden="true">
         <defs>
