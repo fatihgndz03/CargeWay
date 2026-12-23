@@ -1343,6 +1343,59 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "xpeng",
+    model: "P7+ RWD Long Range",
+    slug: "xpeng-p7-plus",
+    cekis: "arka",
+    bataryaKwh: 74.2,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 446,
+    soket: "CCS2",
+    kaynaklar: [
+      {
+        ad: "XPENG Deutschland — P7+ Preisliste und technische Daten (Almanya, PDF)",
+        url: "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/48fbcb09ca414e8aa700f91dba452733.pdf?name=Germany_P7%2B_TechSpecs_112026",
+        tarih: "2026-11",
+        erisim: "2026-12-23",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Almanya sürümü, RWD Long Range: brüt 74,9 / net 74,2 kWh (LFP), AC 11 kW (üç faz), DC 446 kW. RWD Standard Range net 61,1 kWh ve 350 kW DC; AWD Performance dört çeker, aynı batarya ve 446 kW. Belge \"öngörülen teknik veriler, homologasyona tabi\" diyor.",
+        en: "German version, RWD Long Range: 74.9 kWh gross / 74.2 kWh net (LFP), AC 11 kW (three-phase), DC 446 kW. RWD Standard Range has 61.1 kWh net and 350 kW DC; AWD Performance is all-wheel drive with the same battery and 446 kW. The document says the data are \"expected technical data, subject to homologation\".",
+        az: "Almaniya versiyası, RWD Long Range: brüt 74,9 / net 74,2 kWh (LFP), AC 11 kW (üç faza), DC 446 kW. RWD Standard Range net 61,1 kWh və 350 kW DC; AWD Performance dörd təkər çəkişli, eyni batareya və 446 kW. Sənəddə \"gözlənilən texniki məlumatlar, homoloqasiyaya tabedir\" yazılıb.",
+      },
+    ],
+  },
+  {
+    marka: "xpeng",
+    model: "X9 Long Range",
+    slug: "xpeng-x9",
+    cekis: "on",
+    bataryaKwh: 106.7,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 542,
+    kaynaklar: [
+      {
+        ad: "XPENG Deutschland — X9 Preisliste und technische Daten (Almanya, PDF)",
+        url: "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/862978fe309a4f8992a54160720278b9.pdf?name=Germany_X9_TechSpecs_112026",
+        tarih: "2026-11",
+        erisim: "2026-12-23",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Almanya sürümü, Long Range (7 koltuklu MPV): önden çekiş, brüt 110 / net 106,7 kWh (NCM), AC 11 kW, DC 542 kW. Standard Range önden çekiş, net 93,9 kWh (LFP) ve 537 kW DC; Performance dört çeker, Long Range ile aynı batarya ve 542 kW. Soket türü belgede yazmıyor.",
+        en: "German version, Long Range (7-seat MPV): front-wheel drive, 110 kWh gross / 106.7 kWh net (NCM), AC 11 kW, DC 542 kW. Standard Range is front-wheel drive with 93.9 kWh net (LFP) and 537 kW DC; Performance is all-wheel drive with the Long Range battery and 542 kW. The socket type is not stated in the document.",
+        az: "Almaniya versiyası, Long Range (7 yerlik MPV): ön təkər çəkişli, brüt 110 / net 106,7 kWh (NCM), AC 11 kW, DC 542 kW. Standard Range ön təkər çəkişli, net 93,9 kWh (LFP) və 537 kW DC; Performance dörd təkər çəkişli, Long Range ilə eyni batareya və 542 kW. Soket növü sənəddə yazılmayıb.",
+      },
+    ],
+  },
+  {
     marka: "zeekr",
     model: "7X Long Range RWD",
     slug: "zeekr-7x",
