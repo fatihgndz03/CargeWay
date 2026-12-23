@@ -523,6 +523,9 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
   'urunler/sma-echarger-22': { ad: 'SMA — SMA eCharger ürün sayfası (uluslararası)', url: 'https://www.sma.de/en/products/e-mobility-charging-solutions/sma-echarger', erisim: '2026-12-23' },
   'urunler/sma-sunny-tripower-smart-energy': { ad: 'SMA — Sunny Tripower Smart Energy ürün sayfası (uluslararası)', url: 'https://www.sma.de/en/products/hybrid-inverters/sunny-tripower-smart-energy', erisim: '2026-12-23' },
   'urunler/huawei-sun2000-ktl-m1': { kartKapla: true, ad: 'Huawei FusionSolar — SUN2000-3–10KTL-M1 ürün sayfası (uluslararası)', url: 'https://solar.huawei.com/en/products/sun2000-3-4-5-6-8-10ktl-m1/', erisim: '2026-12-23' },
+  'urunler/fronius-symo-gen24-plus': { ad: 'Fronius International — Symo GEN24 10.0 Plus ürün sayfası (uluslararası; Fronius Türkiye sayfası uluslararası siteye yönleniyor)', url: 'https://www.fronius.com/en/help-center/solar-energy/products/solar-inverters/gen24/symo-gen24-plus/fronius-symo-gen24-10-0-plus', erisim: '2026-12-23' },
+  'urunler/goodwe-hca-g3': { ad: 'GoodWe — HCA G3 Series ürün sayfası (uluslararası)', url: 'https://en.goodwe.com/hca-g3', erisim: '2026-12-23' },
+  'urunler/go-e-charger-gemini-flex-2': { ad: 'go-e — go-e Charger Gemini flex 2.0 ürün sayfası (Avusturya, uluslararası)', url: 'https://go-e.com/en/products/go-e-charger-gemini-flex-2-0', erisim: '2026-12-23' },
   'urunler/vestel-evc04': {
     ad: 'Vestel — EVC04 ürün dokümanı (PDF, statik.vestel.com.tr)',
     url: 'https://statik.vestel.com.tr/webfiles/20292743_k.pdf',

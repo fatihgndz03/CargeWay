@@ -534,6 +534,38 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     kaynak: { url: 'https://juice.world/en/products/jb2-basic-set', tur: 'urunSayfasi', erisim: ERISIM4 },
   },
   {
+    slug: 'go-e-charger-gemini-flex-2',
+    kategori: 'tasinabilir',
+    marka: 'go-e',
+    model: 'go-e Charger Gemini flex 2.0',
+    gucKw: [11, 22],
+    faz: '1/3',
+    akim: '6 – 16 A (11 kW) · 6 – 32 A (22 kW)',
+    wifi: true,
+    lte: true,
+    ocpp: '1.6',
+    rfid: true,
+    olculer: '≈ 155 × 260 × 110 mm',
+    agirlik: '≈ 1,63 kg (11 kW) · 1,82 kg (22 kW)',
+    notlar: [
+      {
+        tr: 'Taşınabilir (mobil) wallbox; duvar tutucusunda sabit de kullanılabilir. İki sürüm: 11 kW (30 cm kablo + kırmızı CEE 16 A fiş) ve 22 kW (CEE 32 A fiş); başka prizler için adaptör ayrı. 230 V tek faz / 400 V üç faz, uygulamadan 1 / 3 faz geçişi. Tip 2 soketli (araç için Tip 2 kablo gerekir). Doğru akım algılamalı DC koruma modülü, kablo kilidi, statik yük dengeleme; HTTP API, MQTT, Modbus TCP. Fabrikadan eSIM ile en az 5 yıl mobil bağlantı. Kurulum / bağlantı ülke kurallarına uygun yapılmalı.',
+        en: 'Portable (mobile) wallbox; can also be used fixed in the wall bracket. Two versions: 11 kW (30 cm cable + red CEE 16 A plug) and 22 kW (CEE 32 A plug); adapters for other sockets are sold separately. 230 V single-phase / 400 V three-phase, 1 / 3-phase switching via the app. Type 2 socket (a Type 2 cable is needed for the car). DC protection module with direct current detection, cable locking, static load balancing; HTTP API, MQTT, Modbus TCP. Factory eSIM with at least 5 years of cellular connectivity. Installation / connection must follow local rules.',
+        az: 'Daşına bilən (mobil) wallbox; divar tutacağında sabit də istifadə oluna bilər. İki versiya: 11 kW (30 sm kabel + qırmızı CEE 16 A fiş) və 22 kW (CEE 32 A fiş); digər rozetkalar üçün adapter ayrıca. 230 V tək faza / 400 V üç faza, tətbiqdən 1 / 3 faza keçidi. Tip 2 rozetkalı (avtomobil üçün Tip 2 kabel lazımdır). Sabit cərəyan aşkarlamalı DC qoruma modulu, kabel kilidi, statik yük balanslaşdırması; HTTP API, MQTT, Modbus TCP. Zavoddan eSIM ilə ən azı 5 il mobil əlaqə. Quraşdırma / qoşulma yerli qaydalara uyğun olmalıdır.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Üreticiye göre go-e Charger ve go-e Controller ile güneş fazlasıyla tam otomatik şarj ve dinamik yük yönetimi yapılır; API, OCPP ya da başka bir enerji yönetim sistemiyle de bağlanabilir.',
+        en: 'According to the manufacturer, the go-e Charger with the go-e Controller charges fully automatically with PV surplus and adds dynamic load management; it can also be connected via API, OCPP or another energy management system.',
+        az: 'İstehsalçıya görə go-e Charger və go-e Controller ilə günəş artığı ilə tam avtomatik şarj və dinamik yük idarəsi edilir; API, OCPP və ya başqa enerji idarəetmə sistemi ilə də qoşula bilər.',
+      },
+      kaynakUrl: 'https://go-e.com/en/products/go-e-charger-gemini-flex-2-0',
+      gerekli: { tur: 'enerjiYoneticisi', ad: 'go-e Controller' },
+    },
+    kaynak: { url: 'https://go-e.com/en/products/go-e-charger-gemini-flex-2-0', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
     slug: 'juice-adaptor-tip2',
     kategori: 'adaptor',
     marka: 'Juice Technology',
