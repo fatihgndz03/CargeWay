@@ -224,7 +224,7 @@ Aynı gün verilen yanıtlar:
 ### 2026-12-23 (canlı oturum) — mağaza: aksesuarlar ve ürün fotoğrafları
 **Site sahibinin isteği:** "şarj üniteleri ve şarj aksesuarlarını da çeşitlendirip resimlerini ekleyebilir miyiz" → kararlar: ürün fotoğrafı ve değerleri üreticinin her ülkedeki resmi sitesinden (önce Türkiye); aksesuar türleri: kablolar, taşınabilir şarj cihazı, stand ve kablo askısı, adaptörler.
 - Yeni kategoriler: `tasinabilir`, `adaptor`, `aksesuar` (TR/EN/AZ sekmeleri). 16 yeni ürün (Juice Technology, Wallbox, Easee, Zaptec), hepsi fotoğraflı.
-- Fotoğraf eklenen mevcut ürünler: Wallbox Pulsar Max, Tesla Wall Connector, Easee Charge Core, Zaptec Go 2, SMA eCharger, SMA STP Smart Energy, Huawei SUN2000-KTL-M1. Mağazada 37 ürünün 28'i fotoğraflı.
+- Fotoğraf eklenen mevcut ürünler: Wallbox Pulsar Max, Tesla Wall Connector, Easee Charge Core, Zaptec Go 2, SMA eCharger, SMA STP Smart Energy, Huawei SUN2000-KTL-M1. Mağazada 36 ürünün 27'si fotoğraflı.
 
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
