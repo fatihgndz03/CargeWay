@@ -62,7 +62,7 @@ export default function VehiclesPage() {
     setParams(new URLSearchParams(), { replace: true });
   };
 
-  // Süzgeç, arama ya da sıralama yokken 77 kart yerine marka kartları (site sahibinin onayı, 22 Aralık 2026)
+  // Süzgeç, arama ya da sıralama yokken tüm model kartları (MODELLER.length) yerine marka kartları (site sahibinin onayı, 22 Aralık 2026)
   const markaGorunumu = !filtreVar;
   // Marka dışındaki filtrelerden geçen modeller (marka düğmelerindeki sayılar bunlardan)
   const filtreli = useMemo(() => {
