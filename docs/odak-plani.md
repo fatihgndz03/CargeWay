@@ -221,6 +221,11 @@ Aynı gün verilen yanıtlar:
   eşleşmesi sayfa görüntüsüyle doğrulandı. 4'er fotoğraf Almanya model sayfalarından.
 - Xiaomi SU7 temel 73 kWh; YU7 Standard arkadan itiş, 73 kWh (sürüm kartları görsel). Toplam 84 model, hepsi fotoğraflı.
 
+### 2026-12-23 (canlı oturum) — mağaza: aksesuarlar ve ürün fotoğrafları
+**Site sahibinin isteği:** "şarj üniteleri ve şarj aksesuarlarını da çeşitlendirip resimlerini ekleyebilir miyiz" → kararlar: ürün fotoğrafı ve değerleri üreticinin her ülkedeki resmi sitesinden (önce Türkiye); aksesuar türleri: kablolar, taşınabilir şarj cihazı, stand ve kablo askısı, adaptörler.
+- Yeni kategoriler: `tasinabilir`, `adaptor`, `aksesuar` (TR/EN/AZ sekmeleri). 16 yeni ürün (Juice Technology, Wallbox, Easee, Zaptec), hepsi fotoğraflı.
+- Fotoğraf eklenen mevcut ürünler: Wallbox Pulsar Max, Tesla Wall Connector, Easee Charge Core, Zaptec Go 2, SMA eCharger, SMA STP Smart Energy, Huawei SUN2000-KTL-M1. Mağazada 37 ürünün 28'i fotoğraflı.
+
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
 2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
@@ -336,6 +341,8 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [ ] 68. XPENG G6 / G9: Almanya model sayfalarında da Kasım 2026 tarihli "TechSpecs" PDF'leri var (şu an BAE sayfası, tarihsiz). Değerleri bu PDF'lerle karşılaştır; fark varsa notta belirt, kaynağı tarihli belgeye çevir.
 - [ ] 69. Xiaomi YU7 / SU7 diğer sürümleri (YU7 Pro / Max, SU7 Pro / Max): sürüm kartlarında batarya ve çekiş var → `surumGrubu` ile ayrı sürüm sayfaları (SORULAR 70/2 yanıtına göre).
 - [ ] 70. Kodda sabit model sayısı (ör. `src/pages/Vehicles.tsx` yorumunda "77 kart") ve metinlerdeki sayılar: veriden hesaplanan sayıya geç ya da güncelle.
+- [ ] 71. Fotoğrafı hâlâ olmayan ürünler (23 Aralık, canlı oturum sonunda): Wallbox Pulsar Plus / Plus Socket (Wallbox UK sitesinde artık yok; yalnızca Pulsar Max ve Quasar 2 listeleniyor — katalogda kalsın mı, site sahibine sorulmalı), Schneider EVlink Pro AC ve 7 m kablo, GoodWe HCA G3 ve ET PLUS+, Fronius Wattpilot Flex Home (sayfadaki görseller kişi odaklı ya da ödül rozetli) ve Symo GEN24 Plus, SolarEdge Home EV Charger. Fronius'un Türkiye sitesi var (önce o denenmeli).
+- [ ] 72. Mağaza: aksesuar çeşidi — Tesla Mobile Connector / adaptörler (Tesla mağazası bot korumalı), go-e Gemini flex (taşınabilir), Mennekes / Phoenix Contact kabloları, Çinli üreticilerden (Autel, BYD, Huawei) ünite ve aksesuar.
 
 ## Bilgisayara aktarılacak
 (boş)

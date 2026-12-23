@@ -510,6 +510,9 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
   'urunler/easee-u-hook': { ad: 'Easee — U-Hook ürün sayfası (uluslararası)', url: 'https://easee.com/en/products/accessories/u-hook/', erisim: '2026-12-23' },
   'urunler/zaptec-sarj-kablosu': { ad: 'Zaptec — şarj kablosu ürün sayfaları (uluslararası)', url: 'https://www.zaptec.com/accessories/charging-cable-5m-type-2-32a-3-fase', erisim: '2026-12-23' },
   'urunler/zaptec-chill-kablo-askisi': { ad: 'Zaptec — Zaptec Chill ürün sayfası (uluslararası)', url: 'https://www.zaptec.com/accessories/zaptec-chill-cableholder', erisim: '2026-12-23' },
+  'urunler/sma-echarger-22': { ad: 'SMA — SMA eCharger ürün sayfası (uluslararası)', url: 'https://www.sma.de/en/products/e-mobility-charging-solutions/sma-echarger', erisim: '2026-12-23' },
+  'urunler/sma-sunny-tripower-smart-energy': { ad: 'SMA — Sunny Tripower Smart Energy ürün sayfası (uluslararası)', url: 'https://www.sma.de/en/products/hybrid-inverters/sunny-tripower-smart-energy', erisim: '2026-12-23' },
+  'urunler/huawei-sun2000-ktl-m1': { kartKapla: true, ad: 'Huawei FusionSolar — SUN2000-3–10KTL-M1 ürün sayfası (uluslararası)', url: 'https://solar.huawei.com/en/products/sun2000-3-4-5-6-8-10ktl-m1/', erisim: '2026-12-23' },
   'urunler/vestel-evc04': {
     ad: 'Vestel — EVC04 ürün dokümanı (PDF, statik.vestel.com.tr)',
     url: 'https://statik.vestel.com.tr/webfiles/20292743_k.pdf',
