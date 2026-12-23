@@ -135,3 +135,15 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
 - VW TR (`binekarac.vw.com.tr`): `assets.volkswagen.com` görselleri yalnızca sayfadaki (base64 parametreli) adresle açılır; adresi sayfa ve
   `.cslider` HTML'inden aynen alın. PNG'ler ağır: `fetch`'leri arka planda başlatıp sonucu ayrı çağrıda okuyun.
 - Audi TR: `emea-dam.audi.com/adobe/assets/<urn>/as/<ad>?width=1600`; adresler sayfa HTML'inde. Araç çıktısı ~460 bin karakterde kesiliyor.
+
+## Ek not (23 Aralık 2026) — MG UK, Kia UK, Volvo EC40
+- MG UK broşürleri `www.mg.co.uk/brochure` sayfasında listeli (`media.mgmotor.eu/<Model>_Brochure_<Ay>_<Yıl>.pdf`, ~10 MB). MGS5 broşüründe
+  görseller DCT RGB (`__disaT` doğrudan çalışır); MG IM5 broşüründe JPXDecode (JPEG 2000) → tarayıcı açamıyor, fotoğraflar
+  MG UK model sayfasından (`mgmotor-next.imgix.net/<ad>.jpg?w=1600&q=90&fm=jpg`, sekme imgix görseline götürülerek).
+- Teknik tabloyu okumak için görsel akışlarını **silmek yerine sıfırla doldurun** (`P.fill(0,start,end)`), sonra gzip: ofsetler
+  bozulmadığı için PDF 1.7 xref akışlı belgeler de `pdftotext` ile açılıyor (görselleri silinen sürümü qpdf onaramadı).
+  Parçalar 330 KB (~500 bin karakter) halinde tek tek alınabiliyor.
+- Kia UK teknik sayfası (`/uk/new-cars/<model>/specification/`): bölümler kapalı; başlık öğelerine `click()` sonra metin okunur.
+  Görseller `kia.com/content/dam/...` aynı kökende; adlarda `-m` / `-t` / `767x` mobil kırpımları atlanmalı.
+- Volvo stüdyo görsellerinde araç küçük kalıyor: 16:9 kırpılıp (1000–1100 px) kaydedildi.
+- Bir dönüşte ~600 KB'tan büyük webp köprüde kesiliyor; ormanlık / ayrıntılı fotoğrafları tek tek isteyin.

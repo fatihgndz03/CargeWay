@@ -192,7 +192,7 @@ Aynı gün verilen yanıtlar:
 - 17 yeni Çinli model, 7 yeni marka: BYD Dolphin Surf / Tang / Han; MG4, MGS6; XPENG G6, G9; Zeekr 7X, X, 001; Leapmotor T03, B10, C10; Geely EX5; NIO ET5; Xiaomi SU7, YU7.
 - Fotoğrafsız kalan 7 model tamamlandı (EX90, E-308, e:Ny1, bZ4X, Mach-E, Q8 e-tron, ID.3 Neo). Toplam 77 model, hepsi fotoğraflı.
 - Değeri boş: Xiaomi SU7 / YU7 (sürüm bazında okunamadı), Peugeot E-308 (55 / 58 kWh çelişkisi).
-- Sıradaki Çinli adaylar: XPENG P7+ / X9, NIO EL6 / ET7, MG ZS / S5 EV, BYD Seagull / Sealion 5 EV, Omoda E5, Jaecoo J5 EV, GWM ORA 03, Hongqi, Lynk & Co 02, Denza Z9 GT, Zeekr 7GT.
+- Sıradaki Çinli adaylar: XPENG P7+ / X9, NIO EL6 / ET7, MG ZS EV (~~MGS5 EV, MG IM5~~ 23 Aralık), BYD Seagull / Sealion 5 EV, Omoda E5, Jaecoo J5 EV, GWM ORA 03, Hongqi, Lynk & Co 02, Denza Z9 GT, Zeekr 7GT.
 
 ### 2026-12-22 (canlı oturum, 3) — site yapısı: hazır HTML, marka görünümü
 - Site sahibinin onayıyla: 324 sayfa derlemede hazır HTML (başlık, açıklama, hreflang, JSON-LD, araç / ürün fotoğraflı paylaşım görseli).
@@ -206,6 +206,13 @@ Aynı gün verilen yanıtlar:
 - "Nasıl çalışır" ve "Neden CargeWay" (çoğu "yakında" olan) bölümleri kaldırıldı; alt menüdeki bağlantıları da.
 - 26 marka sayfası × 3 dil (`/araclar/marka/<slug>`), sitemap 402 adres. Başlık yazı tipi Archivo.
 - Yeni AZ metinleri (`ana`, `markaSayfa`) ana dili AZ olan biri tarafından okunmalı.
+
+### 2026-12-23 (zamanlanmış çalışma) — sabit iş: MGS5 EV + MG IM5; adım 12 (Kia EV4 / EV5), adım 61 (Volvo EC40); adım 63 denendi
+- **MGS5 EV SE Long Range** ve **MG IM5 Long Range**: MG Birleşik Krallık broşür PDF'lerinden (media.mgmotor.eu, yayın tarihi Haziran 2026) çekiş, net batarya, AC, DC, soket. MGS5 fotoğrafları broşürden; IM5 broşür görselleri JPEG 2000 olduğundan MG UK model sayfasından.
+- **Kia EV4 Long Range** ve **Kia EV5**: Kia UK teknik özellik sayfalarından batarya, çekiş, AC 11 kW (şarj süresi satırı başlığından); DC satırları istasyon gücü → DC boş. Fotoğraflar Kia UK model sayfalarından.
+- **Volvo EC40 Single Motor Extended Range**: Volvo TR teknik özellikler (RWD, 82 kWh nominal) + destek "EC40 Şarj süreleri" (azami 11 kW, model yılı 2027); fotoğraflar Volvo TR model sayfasından.
+- Adım 63: Peugeot E-308 için Peugeot UK fiyat / donanım kılavuzu (new-308-price-spec-guide.pdf) okundu → 2021 tarihli, E-308 yok. XPENG P7+ / X9 BAE sayfalarında batarya / şarj gücü yok (yalnızca çekiş) → eklenmedi.
+- Toplam 82 model, hepsi fotoğraflı.
 
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
@@ -249,7 +256,7 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 
 - [x] 13. Şarj tablosunda "uygun ünite" sütunu çoğu araçta aynı sayı (mağazadaki ünitelerin çoğu 22 kW) → sütunu "güneşle şarj uyumlu ünite sayısı" ya da en uygun 2 ünite adıyla değiştirmeyi düşün.
 - [x] 11. (15 Aralık: föy PDF'i yerleşik tarayıcıdan alınıp sayfa görüntüsüyle okundu → 125 / 140 / 250 kW sayfaları + broşür fotoğrafları.) Ford Explorer EV: teknik föy PDF'ini sayfa görüntüsü olarak açıp sütun eşleşmesini doğrula, sonra ekle. (12 Aralık: PDF bağlantısı bulundu, görüntü alınamadı — kullanıcı PDF'i `veriler/` klasörüne koyarsa okunur; SORULAR 48.)
-- [ ] 12. (18 Aralık: yeniden denendi — Kia, Renault, Toyota TR model listelerinde yoklar.) Kia EV4 / EV5, Renault 4 E-Tech, Toyota bZ4X için Türkiye teknik föyü çıkınca yeniden dene.
+- [x] 12. (23 Aralık: global kaynak kararıyla Kia EV4 Long Range ve EV5 Kia UK teknik sayfalarından eklendi; bZ4X 22 Aralık'ta eklenmişti; Renault 4 E-Tech adım 66'ya taşındı.) (18 Aralık: yeniden denendi — Kia, Renault, Toyota TR model listelerinde yoklar.) Kia EV4 / EV5, Renault 4 E-Tech, Toyota bZ4X için Türkiye teknik föyü çıkınca yeniden dene.
 
 - [x] 14. Ürün sayfalarına da yapılandırılmış veri (schema.org Product, yalnızca üretici kaynaklı güç / faz / IP; fiyat ve stok yok → `offers` eklenmez; Google'ın Product zengin sonucu `offers` / `review` istediği için yalnızca temel bilgi olur).
 - [x] 15. Güneş sayfasından "güneşle şarj uyumlu üniteler" kartları ile her ünitenin gerektirdiği ek donanım tek tabloda (sayaç / enerji yöneticisi / inverter markası şartı).
@@ -312,12 +319,13 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 60. (22 Aralık: Volvo Birleşik Krallık kaynağıyla sayfası açıldı, katalogda kalıyor.) Volvo EX90: Volvo Türkiye listesinde yok (22 Aralık). SORULAR 67/2 yanıtına göre katalogdan çıkar ya da kalsın; yanıt yoksa kalır.
 - [x] 64. (22 Aralık) Marka sayfaları: `/araclar/marka/<slug>` (üç dil, sitemap, kendi başlığı); marka kartları oraya gitsin.
 - [x] 65. (22 Aralık) Ana sayfayı kısalt (telefonda ~18 ekran): harita, araçlar, ürünler ve kurulum teklifi önce görünsün. Bölüm sırası site sahibine sorulmalı.
-- [ ] 63. Xiaomi SU7 / YU7 ve Peugeot E-308 değerleri: resmi teknik tablo bulununca doldur. Çinli yeni modeller: yukarıdaki aday listesi, her çalışmada 2–3.
-- [ ] 61. Volvo EC40 (Volvo TR listesinde var, sitede yok): EX40 ile aynı yöntem (teknik özellikler + destek "Yaklaşık şarj süreleri") ile ekle.
+- [ ] 63. (23 Aralık: E-308 için Peugeot UK fiyat / donanım kılavuzu denendi — 2021 tarihli, E-308 yok; Çinli modellerden MGS5 EV ve MG IM5 eklendi; XPENG P7+ / X9 BAE sayfalarında batarya / şarj gücü yok.) Xiaomi SU7 / YU7 ve Peugeot E-308 değerleri: resmi teknik tablo bulununca doldur. Çinli yeni modeller: yukarıdaki aday listesi, her çalışmada 2–3.
+- [x] 61. (23 Aralık: yapıldı — teknik özellikler RWD / 82 kWh, destek sayfası azami 11 kW, model yılı 2027; DC boş.) Volvo EC40 (Volvo TR listesinde var, sitede yok): EX40 ile aynı yöntem (teknik özellikler + destek "Yaklaşık şarj süreleri") ile ekle.
 - [ ] 62. BMW i5 xDrive40 Sedan / M60 ve i5 Touring: SORULAR 67/3 "evet" derse `surumGrubu: 'bmw-i5'` ile ayrı sürüm sayfaları (teknik veri
   sayfasındaki seçiciden). BMW iX3 (NA5) TR'de satışa çıkınca teknik tabloyu oku.
 
+- [ ] 66. Renault 4 E-Tech: üreticinin resmi bir ülke sitesinden (renault.co.uk / renault.fr teknik özellikler ya da broşür) batarya, AC, DC, çekiş ve fotoğraf.
+- [ ] 67. MG UK broşür sayfasındaki diğer elektrikli MG'ler (MG4 EV Urban, MG ZS EV varsa) ve XPENG P7+ / X9 için batarya içeren resmi teknik tablo (XPENG Avrupa ülke siteleri) — Çinli model ağırlığı.
+
 ## Bilgisayara aktarılacak
-**ILERLEME.md'ye (en üste):**
-## 2026-12-22 (canlı oturum, 6) — tanıtım videosu denendi, geri alındı
-- Blender ile yazısız, markasız bir tanıtım videosu hazırlanıp ana sayfaya eklendi (`87fcc02`). Site sahibi görünümü fazla sade ve gerçekçi olmayan buldu; isteği üzerine geri alındı. Ana sayfa önceki düzeninde (araç seçimiyle başlıyor). Video yeniden ele alınırsa daha gerçekçi ışık, gökyüzü ve renkli malzeme gerekiyor.
+(boş)
