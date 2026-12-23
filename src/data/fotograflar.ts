@@ -340,6 +340,16 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.mg.co.uk/model/mg4-ev",
     erisim: '2026-12-22',
   },
+  'araclar/kia-ev4': {
+    ad: "Kia Birleşik Krallık — EV4 model sayfası",
+    url: "https://www.kia.com/uk/new-cars/ev4/",
+    erisim: '2026-12-23',
+  },
+  'araclar/kia-ev5': {
+    ad: "Kia Birleşik Krallık — EV5 model sayfası",
+    url: "https://www.kia.com/uk/new-cars/ev5/",
+    erisim: '2026-12-23',
+  },
   'araclar/mg-mgs5': {
     ad: "MG Birleşik Krallık — MGS5 EV broşürü (PDF, Temmuz 2026)",
     url: "https://media.mgmotor.eu/MGS5_EV_Brochure_Jul_2026.pdf",

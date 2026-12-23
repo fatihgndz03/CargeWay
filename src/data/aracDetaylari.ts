@@ -772,6 +772,52 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "kia",
+    model: "EV4 Long Range",
+    slug: "kia-ev4",
+    cekis: "on",
+    bataryaKwh: 81.4,
+    acKw: [11],
+    kaynaklar: [
+      {
+        ad: "Kia Birleşik Krallık — EV4 teknik özellikler",
+        url: "https://www.kia.com/uk/new-cars/ev4/specification/",
+        erisim: "2026-12-23",
+        alanlar: ["cekis", "bataryaKwh", "acKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Birleşik Krallık\'taki önden çekişli 81,4 kWh (Long Range) sürümü. 58,3 kWh bataryalı önden çekişli sürüm ve 81,4 kWh dört çeker GT da var. Tabloda ayrı bir "azami AC" satırı yok; 11 kW, "AC 230V 16A (10-100%) - 11kW" şarj süresi satırından. DC satırlarındaki 50 / 128 kW şarj istasyonunun gücü olduğu için aracın en yüksek DC gücü olarak yazılmadı. Soket türü yazmıyor.',
+        en: 'UK front-wheel-drive 81.4 kWh (Long Range) version. A 58.3 kWh front-wheel-drive version and an 81.4 kWh all-wheel-drive GT are also offered. The table has no separate "maximum AC" row; 11 kW comes from the "AC 230V 16A (10-100%) - 11kW" charging-time row. The 50 / 128 kW in the DC rows are charger powers, so they are not listed as the car\'s maximum DC power. Connector type is not stated.',
+        az: 'Böyük Britaniyadakı ön təkər çəkişli 81,4 kWh (Long Range) versiyası. 58,3 kWh batareyalı ön təkər çəkişli versiya və 81,4 kWh dörd təkər çəkişli GT də var. Cədvəldə ayrıca "maksimum AC" sətri yoxdur; 11 kW "AC 230V 16A (10-100%) - 11kW" şarj müddəti sətrindəndir. DC sətirlərindəki 50 / 128 kW şarj stansiyasının gücü olduğu üçün avtomobilin ən yüksək DC gücü kimi yazılmayıb. Soket növü yazılmayıb.',
+      },
+    ],
+  },
+  {
+    marka: "kia",
+    model: "EV5",
+    slug: "kia-ev5",
+    cekis: "on",
+    bataryaKwh: 81.4,
+    acKw: [11],
+    kaynaklar: [
+      {
+        ad: "Kia Birleşik Krallık — EV5 teknik özellikler",
+        url: "https://www.kia.com/uk/new-cars/ev5/specification/",
+        erisim: "2026-12-23",
+        alanlar: ["cekis", "bataryaKwh", "acKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: 'Birleşik Krallık\'taki önden çekişli sürüm (FWD 214bhp, 81,4 kWh). Dört çeker AWD ve AWD GT sürümlerinde de batarya 81,4 kWh. Tabloda ayrı bir "azami AC" satırı yok; 11 kW, "AC Charge Time 11kW 3 - Phase Charger (10-100%)" satırından. DC satırlarındaki 50 / 150 kW şarj istasyonunun gücü olduğu için aracın en yüksek DC gücü olarak yazılmadı. Soket türü yazmıyor.',
+        en: 'UK front-wheel-drive version (FWD 214bhp, 81.4 kWh). The AWD and AWD GT versions also have an 81.4 kWh battery. The table has no separate "maximum AC" row; 11 kW comes from the "AC Charge Time 11kW 3 - Phase Charger (10-100%)" row. The 50 / 150 kW in the DC rows are charger powers, so they are not listed as the car\'s maximum DC power. Connector type is not stated.',
+        az: 'Böyük Britaniyadakı ön təkər çəkişli versiya (FWD 214bhp, 81,4 kWh). Dörd təkər çəkişli AWD və AWD GT versiyalarında da batareya 81,4 kWh-dır. Cədvəldə ayrıca "maksimum AC" sətri yoxdur; 11 kW "AC Charge Time 11kW 3 - Phase Charger (10-100%)" sətrindəndir. DC sətirlərindəki 50 / 150 kW şarj stansiyasının gücü olduğu üçün avtomobilin ən yüksək DC gücü kimi yazılmayıb. Soket növü yazılmayıb.',
+      },
+    ],
+  },
+  {
     marka: "hyundai",
     model: "Inster",
     slug: "hyundai-inster",
