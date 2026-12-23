@@ -989,6 +989,30 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "renault",
+    model: "4 E-Tech",
+    slug: "renault-4-e-tech",
+    cekis: "on",
+    bataryaKwh: 52,
+    acKw: [11],
+    dcKw: 100,
+    kaynaklar: [
+      {
+        ad: "Renault UK — Renault 4 E-Tech electric teknik özellikler (Birleşik Krallık)",
+        url: "https://www.renault.co.uk/electric-vehicles/r4-e-tech-electric/specifications.html",
+        erisim: "2026-12-23",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık sürümü, evolution+ donanımı, 150 hp motor: önden çekiş (\"fwd\"), batarya 52 kWh, AC 11 kW ve DC 100 kW şarj (\"ac 11kw + dc 100kw rapid charger\"). Brüt / net, motor sayısı ve soket türü yazmıyor. Renault Türkiye sitesinde Renault 4 sayfası yok.",
+        en: "UK version, evolution+ trim, 150 hp motor: front-wheel drive (\"fwd\"), 52 kWh battery, AC 11 kW and DC 100 kW charging (\"ac 11kw + dc 100kw rapid charger\"). Gross / net, the number of motors and the socket type are not stated. Renault Türkiye has no Renault 4 page.",
+        az: "Böyük Britaniya versiyası, evolution+ komplektasiyası, 150 hp mühərrik: ön təkər çəkişli (\"fwd\"), batareya 52 kWh, AC 11 kW və DC 100 kW şarj (\"ac 11kw + dc 100kw rapid charger\"). Brüt / net, mühərrik sayı və rozetka növü yazılmayıb. Renault Türkiyə saytında Renault 4 səhifəsi yoxdur.",
+      },
+    ],
+  },
+  {
     marka: "mercedes",
     model: "CLA 200+",
     slug: "mercedes-cla-elektrikli",

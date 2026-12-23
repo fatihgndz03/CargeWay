@@ -81,6 +81,11 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: 'https://www.peugeot.com.tr/content/dam/peugeot/turkey/b2c/brosurler/2025/ocak/0009_E_2008_Teknik_Brosur.pdf',
     erisim: '2026-12-14',
   },
+  'araclar/renault-4-e-tech': {
+    ad: "Renault UK — Renault 4 E-Tech electric model sayfası (Birleşik Krallık)",
+    url: "https://www.renault.co.uk/electric-vehicles/r4-e-tech-electric.html",
+    erisim: '2026-12-23',
+  },
   'araclar/renault-5-e-tech': {
     ad: 'Renault Türkiye — Renault 5 E-Tech teknik broşür, 14.07.2026 (PDF)',
     url: 'https://cdn.group.renault.com/ren/tr/brochures/renault5-htb-ph1/RENAULT5-HTB-PH1-TEKNIK-BROSUR-14072026.pdf.asset.pdf/1f38f24c1f.pdf',

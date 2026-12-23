@@ -119,6 +119,7 @@ export const MODELLER: Model[] = [
   { marka: "renault", ad: "Megane E-Tech" },
   { marka: "renault", ad: "Scenic E-Tech" },
   { marka: "renault", ad: "5 E-Tech" },
+  { marka: "renault", ad: "4 E-Tech" },
   { marka: "ford", ad: "Mustang Mach-E" },
   { marka: "ford", ad: "Puma Gen-E" },
   { marka: "ford", ad: "Explorer 125 kW" },
