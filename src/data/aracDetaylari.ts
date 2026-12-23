@@ -1513,6 +1513,36 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   },
   {
     marka: "leapmotor",
+    model: "B05 ProMax",
+    slug: "leapmotor-b05",
+    motorSayisi: 1,
+    cekis: "arka",
+    bataryaKwh: 67.1,
+    acKw: [11],
+    kaynaklar: [
+      {
+        ad: "Leapmotor International — B05 broşürü (global, PDF)",
+        url: "https://www.leapmotor.net/docs/default-source/b05-library/leapmotor_brochure_b05final_compressed.pdf",
+        erisim: "2026-12-23",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh", "acKw"],
+      },
+      {
+        ad: "Leapmotor International — B05 model sayfası (global)",
+        url: "https://www.leapmotor.net/models/b05",
+        erisim: "2026-12-23",
+        alanlar: ["bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "ProMax sürümü: tek elektrik motoru (160 kW), arkadan itiş, 67,1 kWh, araç üstü şarj cihazı (OBC) 11 kW. Pro sürümü 56,2 kWh. DC şarj gücü kaynaklarda farklı: broşür 174 kW, model sayfası 168 kW yazıyor; çelişki çözülene kadar boş bırakıldı. Brüt / net ve soket türü yazmıyor; broşür tarihsiz.",
+        en: "ProMax version: single electric motor (160 kW), rear-wheel drive, 67.1 kWh, on-board charger (OBC) 11 kW. The Pro version has 56.2 kWh. The sources disagree on DC charging power: the brochure says 174 kW, the model page 168 kW, so it is left blank until resolved. Gross / net and the socket type are not stated; the brochure is undated.",
+        az: "ProMax versiyası: tək elektrik mühərriki (160 kW), arxa təkər çəkişli, 67,1 kWh, bort şarj cihazı (OBC) 11 kW. Pro versiyası 56,2 kWh. DC şarj gücü mənbələrdə fərqlidir: broşürdə 174 kW, model səhifəsində 168 kW; ziddiyyət həll olunana qədər boş saxlanılıb. Brüt / net və rozetka növü yazılmayıb; broşür tarixsizdir.",
+      },
+    ],
+  },
+  {
+    marka: "leapmotor",
     model: "C10 ProMax",
     slug: "leapmotor-c10",
     cekis: "arka",
@@ -1679,6 +1709,30 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         tr: "Çin pazarındaki sürüm: dört çeker standart, uzun menzil bataryası 100 kWh. Sayfada 150 kWh seçenek de var. Şarj gücü yazmıyor.",
         en: "China-market version: all-wheel drive is standard, long range battery is 100 kWh. A 150 kWh option is also listed. Charging power is not stated.",
         az: "Çin bazarındakı versiya: dörd təkər çəkişi standartdır, uzun məsafə batareyası 100 kWh. Səhifədə 150 kWh seçimi də var. Şarj gücü yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "polestar",
+    model: "4 Rear motor",
+    slug: "polestar-4",
+    cekis: "arka",
+    bataryaKwh: 100,
+    acKw: [11],
+    dcKw: 200,
+    kaynaklar: [
+      {
+        ad: "Polestar UK — Polestar 4 coupé teknik özellikler (Birleşik Krallık)",
+        url: "https://www.polestar.com/uk/polestar-4-models/polestar-4-coupe/specifications/",
+        erisim: "2026-12-23",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık sürümü, Rear motor (arkadan itiş): 400 V lityum iyon batarya, \"100 kWh kapasite\" (brüt / net yazmıyor), AC 11 kW'a kadar, DC 200 kW'a kadar. Dual motor sürümü dört çeker. Soket türü sayfada yazmıyor; Plug & Charge (ISO 15118) uyumlu.",
+        en: "UK version, Rear motor (rear-wheel drive): 400 V lithium-ion battery, \"100 kWh capacity\" (gross / net not stated), AC up to 11 kW, DC up to 200 kW. The Dual motor version is all-wheel drive. The socket type is not stated on the page; Plug & Charge (ISO 15118) compatible.",
+        az: "Böyük Britaniya versiyası, Rear motor (arxa təkər çəkişli): 400 V litium-ion batareya, \"100 kWh tutum\" (brüt / net yazılmayıb), AC 11 kW-a qədər, DC 200 kW-a qədər. Dual motor versiyası dörd təkər çəkişlidir. Rozetka növü səhifədə yazılmayıb; Plug & Charge (ISO 15118) uyğundur.",
       },
     ],
   },
