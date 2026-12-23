@@ -214,6 +214,13 @@ Aynı gün verilen yanıtlar:
 - Adım 63: Peugeot E-308 için Peugeot UK fiyat / donanım kılavuzu (new-308-price-spec-guide.pdf) okundu → 2021 tarihli, E-308 yok. XPENG P7+ / X9 BAE sayfalarında batarya / şarj gücü yok (yalnızca çekiş) → eklenmedi.
 - Toplam 82 model, hepsi fotoğraflı.
 
+### 2026-12-23 (2. zamanlanmış çalışma, aynı saatte paralel başladı) — sabit iş: XPENG P7+ ve X9; adım 63 (Xiaomi), 67 (XPENG)
+- İki çalışma aynı anda başladı; diğeri Volvo EC40'ı önce gönderdi → bu çalışmanın EC40 commit'i atıldı, onun üzerine kuruldu.
+- **XPENG P7+ RWD Long Range** (net 74,2 kWh, AC 11 üç faz, DC 446, arkadan itiş, CCS2) ve **XPENG X9 Long Range** (net 106,7 kWh, AC 11, DC 542,
+  önden çekiş; soket belgede yok): XPENG Almanya model sayfalarındaki PDF'ler (Kasım 2026, "öngörülen veriler, homologasyona tabi"). X9 sütun
+  eşleşmesi sayfa görüntüsüyle doğrulandı. 4'er fotoğraf Almanya model sayfalarından.
+- Xiaomi SU7 temel 73 kWh; YU7 Standard arkadan itiş, 73 kWh (sürüm kartları görsel). Toplam 84 model, hepsi fotoğraflı.
+
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
 2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
@@ -319,13 +326,16 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 60. (22 Aralık: Volvo Birleşik Krallık kaynağıyla sayfası açıldı, katalogda kalıyor.) Volvo EX90: Volvo Türkiye listesinde yok (22 Aralık). SORULAR 67/2 yanıtına göre katalogdan çıkar ya da kalsın; yanıt yoksa kalır.
 - [x] 64. (22 Aralık) Marka sayfaları: `/araclar/marka/<slug>` (üç dil, sitemap, kendi başlığı); marka kartları oraya gitsin.
 - [x] 65. (22 Aralık) Ana sayfayı kısalt (telefonda ~18 ekran): harita, araçlar, ürünler ve kurulum teklifi önce görünsün. Bölüm sırası site sahibine sorulmalı.
-- [ ] 63. (23 Aralık: E-308 için Peugeot UK fiyat / donanım kılavuzu denendi — 2021 tarihli, E-308 yok; Çinli modellerden MGS5 EV ve MG IM5 eklendi; XPENG P7+ / X9 BAE sayfalarında batarya / şarj gücü yok.) Xiaomi SU7 / YU7 ve Peugeot E-308 değerleri: resmi teknik tablo bulununca doldur. Çinli yeni modeller: yukarıdaki aday listesi, her çalışmada 2–3.
+- [ ] 63. (23 Aralık, 2. çalışma: Xiaomi kısmı yapıldı — Çin model sayfalarındaki "版本对比" sürüm kartları (görsel) okundu: SU7 temel 73 kWh; YU7 Standard arkadan itiş, 73 kWh; AC / DC şarj gücü sayfalarda yok. Kalan: Peugeot E-308.) (23 Aralık: E-308 için Peugeot UK fiyat / donanım kılavuzu denendi — 2021 tarihli, E-308 yok; Çinli modellerden MGS5 EV ve MG IM5 eklendi; XPENG P7+ / X9 BAE sayfalarında batarya / şarj gücü yok.) Xiaomi SU7 / YU7 ve Peugeot E-308 değerleri: resmi teknik tablo bulununca doldur. Çinli yeni modeller: yukarıdaki aday listesi, her çalışmada 2–3.
 - [x] 61. (23 Aralık: yapıldı — teknik özellikler RWD / 82 kWh, destek sayfası azami 11 kW, model yılı 2027; DC boş.) Volvo EC40 (Volvo TR listesinde var, sitede yok): EX40 ile aynı yöntem (teknik özellikler + destek "Yaklaşık şarj süreleri") ile ekle.
 - [ ] 62. BMW i5 xDrive40 Sedan / M60 ve i5 Touring: SORULAR 67/3 "evet" derse `surumGrubu: 'bmw-i5'` ile ayrı sürüm sayfaları (teknik veri
   sayfasındaki seçiciden). BMW iX3 (NA5) TR'de satışa çıkınca teknik tabloyu oku.
 
 - [ ] 66. Renault 4 E-Tech: üreticinin resmi bir ülke sitesinden (renault.co.uk / renault.fr teknik özellikler ya da broşür) batarya, AC, DC, çekiş ve fotoğraf.
-- [ ] 67. MG UK broşür sayfasındaki diğer elektrikli MG'ler (MG4 EV Urban, MG ZS EV varsa) ve XPENG P7+ / X9 için batarya içeren resmi teknik tablo (XPENG Avrupa ülke siteleri) — Çinli model ağırlığı.
+- [ ] 67. (23 Aralık, 2. çalışma: XPENG kısmı yapıldı — Almanya model sayfalarındaki Kasım 2026 "Preisliste und technische Daten" PDF'lerinden P7+ RWD Long Range ve X9 Long Range eklendi. Kalan: MG.) MG UK broşür sayfasındaki diğer elektrikli MG'ler (MG4 EV Urban, MG ZS EV varsa) ve XPENG P7+ / X9 için batarya içeren resmi teknik tablo (XPENG Avrupa ülke siteleri) — Çinli model ağırlığı.
+- [ ] 68. XPENG G6 / G9: Almanya model sayfalarında da Kasım 2026 tarihli "TechSpecs" PDF'leri var (şu an BAE sayfası, tarihsiz). Değerleri bu PDF'lerle karşılaştır; fark varsa notta belirt, kaynağı tarihli belgeye çevir.
+- [ ] 69. Xiaomi YU7 / SU7 diğer sürümleri (YU7 Pro / Max, SU7 Pro / Max): sürüm kartlarında batarya ve çekiş var → `surumGrubu` ile ayrı sürüm sayfaları (SORULAR 69/2 yanıtına göre).
+- [ ] 70. Kodda sabit model sayısı (ör. `src/pages/Vehicles.tsx` yorumunda "77 kart") ve metinlerdeki sayılar: veriden hesaplanan sayıya geç ya da güncelle.
 
 ## Bilgisayara aktarılacak
 (boş)

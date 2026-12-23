@@ -147,3 +147,9 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
   Görseller `kia.com/content/dam/...` aynı kökende; adlarda `-m` / `-t` / `767x` mobil kırpımları atlanmalı.
 - Volvo stüdyo görsellerinde araç küçük kalıyor: 16:9 kırpılıp (1000–1100 px) kaydedildi.
 - Bir dönüşte ~600 KB'tan büyük webp köprüde kesiliyor; ormanlık / ayrıntılı fotoğrafları tek tek isteyin.
+
+## Ek not (23 Aralık 2026, 2. çalışma) — XPENG Almanya, Xiaomi
+- XPENG Almanya (`xpeng.com/de/model/<model>`): sayfa HTML'inde "Technische Daten" PDF'i (`s-cdn.xpeng.com/commoncms/prod/.../<id>.pdf?name=Germany_<Model>_TechSpecs_<AAYYYY>`);
+  0,4–0,6 MB → tarayıcıda `fetch`, 300 KB'lık parçalar base64 alınıp bulutta `pdftotext -layout`. Birleşik sütunlarda (X9 "FWD") eşleşmeyi `pdftoppm` sayfa görüntüsüyle doğrulayın.
+- XPENG görselleri `s-cdn.xpeng.com` (CORS açık): `<adres>?x-oss-process=image/resize,w_1600/format,jpg/quality,Q_88`; kontak için `w_300`. `Mob` adlı dikey kırpımları atlayın.
+- Xiaomi EV (`xiaomiev.com/su7`, `/yu7`): sürüm karşılaştırması ("版本对比") metin değil görsel kart (`s1.xiaomiev.com/.../56-1.png`, `46-1.png`); kartlar tuvale çizilip okunur.
