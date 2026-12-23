@@ -226,6 +226,12 @@ Aynı gün verilen yanıtlar:
 - Yeni kategoriler: `tasinabilir`, `adaptor`, `aksesuar` (TR/EN/AZ sekmeleri). 16 yeni ürün (Juice Technology, Wallbox, Easee, Zaptec), hepsi fotoğraflı.
 - Fotoğraf eklenen mevcut ürünler: Wallbox Pulsar Max, Tesla Wall Connector, Easee Charge Core, Zaptec Go 2, SMA eCharger, SMA STP Smart Energy, Huawei SUN2000-KTL-M1. Mağazada 36 ürünün 27'si fotoğraflı.
 
+### 2026-12-23 (3. zamanlanmış çalışma) — sabit iş: Leapmotor B05 + Polestar 4; mağaza: Fronius / GoodWe fotoğrafları, go-e Gemini flex 2.0; adım 66, 70
+- Yeni modeller (Çinli ağırlık): **Leapmotor B05 ProMax** (global broşür PDF: tek motor, arkadan itiş, 67,1 kWh, OBC 11 kW; DC broşürde 174 kW, model sayfasında 168 kW → çelişki, boş bırakıldı, SORULAR 71) ve **Polestar 4 Rear motor** (Polestar UK teknik özellikler: arkadan itiş, "100 kWh", AC 11 / DC 200 kW; Polestar 4 Çin'de üretiliyor, Geely grubu). Yeni marka: Polestar. 4'er fotoğraf model sayfalarından.
+- Mağaza: Fronius Symo GEN24 Plus (Fronius TR teknik veri adresi uluslararası siteye yönleniyor → uluslararası ürün sayfası) ve GoodWe HCA G3 fotoğrafları; yeni ürün **go-e Charger Gemini flex 2.0** (taşınabilir, 11 / 22 kW; go-e ürün sayfası, 2 fotoğraf). Autel MaxiCharger AC Compact 2 denendi: TR sayfası 403 (Access Denied), AB ürün sayfasında teknik tablo yok → atlandı.
+- Adım 66 (Renault 4 E-Tech, Renault UK) ve 70 (sabit sayılar) yapıldı.
+- Yöntem notu: yalnızca metin gereken büyük broşürde (B05, 6,4 MB) görsel akışları atılıp gzip'lenen ~100 KB'lık PDF tek seferde alındı; `pdftotext` xref hatası verdi, **PyMuPDF** (`pip install pymupdf`) sorunsuz okudu.
+
 ## Kullanıcının doğrulaması gerekenler (yayından önce)
 1. **BYD Sealion 7 (160 kW)**: tarihli teknik tablo (1 Aralık 2026) DC 180 kW, model sayfası 150 kW → sayfada 180 kW + not.
 2. **Mercedes CLA 200+**: model sayfası AC 11 kW, basın bülteni "üç fazlı (22 kW)" süresi → sayfada 11 kW + not.
@@ -341,8 +347,11 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [ ] 68. XPENG G6 / G9: Almanya model sayfalarında da Kasım 2026 tarihli "TechSpecs" PDF'leri var (şu an BAE sayfası, tarihsiz). Değerleri bu PDF'lerle karşılaştır; fark varsa notta belirt, kaynağı tarihli belgeye çevir.
 - [ ] 69. Xiaomi YU7 / SU7 diğer sürümleri (YU7 Pro / Max, SU7 Pro / Max): sürüm kartlarında batarya ve çekiş var → `surumGrubu` ile ayrı sürüm sayfaları (SORULAR 70/2 yanıtına göre).
 - [x] 70. (23 Aralık, 3. çalışma: tarandı — arayüz metinlerinde sabit sayı yok; ana sayfa şeridi `MODELLER.length` / `MARKALAR.length` ile hesaplıyor. Tek sabit sayı `Vehicles.tsx` yorumundaki "77 kart"tı, düzeltildi.) Kodda sabit model sayısı (ör. `src/pages/Vehicles.tsx` yorumunda "77 kart") ve metinlerdeki sayılar: veriden hesaplanan sayıya geç ya da güncelle.
-- [ ] 71. Fotoğrafı hâlâ olmayan ürünler (23 Aralık, canlı oturum sonunda): Wallbox Pulsar Plus / Plus Socket (Wallbox UK sitesinde artık yok; yalnızca Pulsar Max ve Quasar 2 listeleniyor — katalogda kalsın mı, site sahibine sorulmalı), Schneider EVlink Pro AC ve 7 m kablo, GoodWe HCA G3 ve ET PLUS+, Fronius Wattpilot Flex Home (sayfadaki görseller kişi odaklı ya da ödül rozetli) ve Symo GEN24 Plus, SolarEdge Home EV Charger. Fronius'un Türkiye sitesi var (önce o denenmeli).
-- [ ] 72. Mağaza: aksesuar çeşidi — Tesla Mobile Connector / adaptörler (Tesla mağazası bot korumalı), go-e Gemini flex (taşınabilir), Mennekes / Phoenix Contact kabloları, Çinli üreticilerden (Autel, BYD, Huawei) ünite ve aksesuar.
+- [ ] 71. (23 Aralık, 3. çalışma: Fronius Symo GEN24 Plus ve GoodWe HCA G3 yapıldı. Kalan: Wallbox Pulsar Plus / Plus Socket, Schneider EVlink Pro AC ve 7 m kablo, GoodWe ET PLUS+, Fronius Wattpilot Flex Home, SolarEdge Home EV Charger.) Fotoğrafı hâlâ olmayan ürünler (23 Aralık, canlı oturum sonunda): Wallbox Pulsar Plus / Plus Socket (Wallbox UK sitesinde artık yok; yalnızca Pulsar Max ve Quasar 2 listeleniyor — katalogda kalsın mı, site sahibine sorulmalı), Schneider EVlink Pro AC ve 7 m kablo, GoodWe HCA G3 ve ET PLUS+, Fronius Wattpilot Flex Home (sayfadaki görseller kişi odaklı ya da ödül rozetli) ve Symo GEN24 Plus, SolarEdge Home EV Charger. Fronius'un Türkiye sitesi var (önce o denenmeli).
+- [ ] 72. (23 Aralık, 3. çalışma: go-e Charger Gemini flex 2.0 eklendi; Autel TR sayfası 403, AB sayfasında teknik tablo yok → atlandı. go-e'nin aksesuar sayfasında (go-e.com/en/products/accessories) adaptör / kablo / duvar tutucusu adayları var.) Mağaza: aksesuar çeşidi — Tesla Mobile Connector / adaptörler (Tesla mağazası bot korumalı), go-e Gemini flex (taşınabilir), Mennekes / Phoenix Contact kabloları, Çinli üreticilerden (Autel, BYD, Huawei) ünite ve aksesuar.
+- [ ] 73. Leapmotor B05 DC şarj gücü: broşür (tarihsiz) 174 kW, model sayfası 168 kW. Tarihli bir teknik belge bulunursa ya da SORULAR 71 yanıtına göre doldur.
+- [ ] 74. Polestar: Polestar 2 / Polestar 3 (Polestar UK teknik özellik sayfaları aynı düzende) — Çin'de üretilen Polestar modelleri; Polestar 4 SUV (2027) de var.
+- [ ] 75. Çinli yeni model adayları (her çalışmada 1–2): Leapmotor B03X, Zeekr 7GT, BYD Sealion 5 / Seal 6 (tam elektrikli olduğu resmi sayfadan doğrulanmalı), Smart #1 / #3 / #5 (smart Avrupa siteleri), Geely E5 / EX2, Omoda E5 / Jaecoo E5, Xpeng G7.
 
 ## Bilgisayara aktarılacak
 (boş)
