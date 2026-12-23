@@ -340,6 +340,17 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.mg.co.uk/model/mg4-ev",
     erisim: '2026-12-22',
   },
+  'araclar/mg-mgs5': {
+    ad: "MG Birleşik Krallık — MGS5 EV broşürü (PDF, Temmuz 2026)",
+    url: "https://media.mgmotor.eu/MGS5_EV_Brochure_Jul_2026.pdf",
+    erisim: '2026-12-23',
+  },
+  // Broşürdeki görseller JPEG 2000 (tarayıcıda açılamıyor); fotoğraflar MG UK model sayfasından.
+  'araclar/mg-im5': {
+    ad: "MG Birleşik Krallık — MG IM5 model sayfası",
+    url: "https://www.mg.co.uk/model/im5",
+    erisim: '2026-12-23',
+  },
   'araclar/mg-mgs6': {
     ad: "MG Birleşik Krallık — MGS6 EV model sayfası",
     url: "https://www.mg.co.uk/model/mgs6-ev",

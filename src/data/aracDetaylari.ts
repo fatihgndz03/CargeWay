@@ -1485,6 +1485,60 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "mg",
+    model: "MGS5 EV SE Long Range",
+    slug: "mg-mgs5",
+    cekis: "arka",
+    bataryaKwh: 62.1,
+    bataryaTuru: "net",
+    acKw: [7],
+    dcKw: 139,
+    soket: "Tip 2 / CCS",
+    kaynaklar: [
+      {
+        ad: "MG Birleşik Krallık — MGS5 EV broşürü (PDF, Temmuz 2026)",
+        url: "https://media.mgmotor.eu/MGS5_EV_Brochure_Jul_2026.pdf",
+        tarih: "2026-06",
+        erisim: "2026-12-23",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık'taki SE Long Range sürümü: nominal 64 / kullanılabilir 62,1 kWh (NCM). SE Standard Range: nominal 49 / kullanılabilir 47,1 kWh (LFP), DC 120 kW. Trophy Long Range değerleri SE Long Range ile aynı. Broşürdeki yayın tarihi Haziran 2026.",
+        en: "UK SE Long Range version: 64 kWh nominal / 62.1 kWh usable (NCM). SE Standard Range: 49 kWh nominal / 47.1 kWh usable (LFP), 120 kW DC. Trophy Long Range has the same values as SE Long Range. The brochure is dated June 2026.",
+        az: "Böyük Britaniyadakı SE Long Range versiyası: nominal 64 / istifadə edilə bilən 62,1 kWh (NCM). SE Standard Range: nominal 49 / istifadə edilə bilən 47,1 kWh (LFP), DC 120 kW. Trophy Long Range dəyərləri SE Long Range ilə eynidir. Broşürün nəşr tarixi 2026-cı ilin iyunudur.",
+      },
+    ],
+  },
+  {
+    marka: "mg",
+    model: "IM5 Long Range",
+    slug: "mg-im5",
+    cekis: "arka",
+    bataryaKwh: 96.5,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 396,
+    soket: "Tip 2 / CCS",
+    kaynaklar: [
+      {
+        ad: "MG Birleşik Krallık — MG IM5 broşürü (PDF, Eylül 2026)",
+        url: "https://media.mgmotor.eu/MG_IM5_Brochure_Sep_2026.pdf",
+        tarih: "2026-06",
+        erisim: "2026-12-23",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık'taki IM5 100 Long Range sürümü: nominal 100 / kullanılabilir 96,5 kWh. IM5 75 Standard Range: nominal 75 / kullanılabilir 73,5 kWh, DC 153 kW. IM5 100 Performance dört çeker (önde ve arkada motor), DC 396 kW. Broşürdeki yayın tarihi Haziran 2026.",
+        en: "UK IM5 100 Long Range version: 100 kWh nominal / 96.5 kWh usable. IM5 75 Standard Range: 75 kWh nominal / 73.5 kWh usable, 153 kW DC. IM5 100 Performance is all-wheel drive (front and rear motors), 396 kW DC. The brochure is dated June 2026.",
+        az: "Böyük Britaniyadakı IM5 100 Long Range versiyası: nominal 100 / istifadə edilə bilən 96,5 kWh. IM5 75 Standard Range: nominal 75 / istifadə edilə bilən 73,5 kWh, DC 153 kW. IM5 100 Performance dörd təkər çəkişlidir (öndə və arxada mühərrik), DC 396 kW. Broşürün nəşr tarixi 2026-cı ilin iyunudur.",
+      },
+    ],
+  },
+  {
     marka: "geely",
     model: "EX5",
     slug: "geely-ex5",
