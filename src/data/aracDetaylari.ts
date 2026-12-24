@@ -1783,7 +1783,35 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         az: "Səhifə maksimum DC gücünü \"135 kW-a qədər\" kimi verir; versiyalar arasında fərq ola bilər. Çəkiş səhifənin oxunan bölmələrində yazılmayıb.",
       },
     ],
+  },  {
+    marka: "mg",
+    model: "IM6 100 Long Range",
+    slug: "mg-im6",
+    motorSayisi: 1,
+    cekis: "arka",
+    bataryaKwh: 96.5,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 396,
+    soket: "Tip 2 / CCS",
+    kaynaklar: [
+      {
+        ad: "MG Birleşik Krallık — MG IM6 broşürü (PDF, Aralık 2026)",
+        url: "https://media.mgmotor.eu/102896.002_UK_Brochure_MG_IM6_Redesign_NEW_26%20v2.1.pdf",
+        tarih: "2026-12",
+        erisim: "2026-12-24",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık'taki 100 Long Range sürümü: arkadan itiş (motor arkada, 300 kW), NCM batarya nominal 100 / kullanılabilir 96,5 kWh, araç üstü şarj cihazı AC 11 kW, DC en fazla 396 kW, \"Combined Type 2 and CCS\" şarj girişi. 100 Performance ve 100 Launch Edition: aynı batarya ve şarj değerleriyle, önde ve arkada motorlu dört çeker (553 kW). Broşürün dosya adında tarih yok; PDF'in oluşturulma tarihi 22 Aralık 2026.",
+        en: "UK 100 Long Range version: rear-wheel drive (motor at the rear, 300 kW), NCM battery 100 kWh nominal / 96.5 kWh usable, on-board charger AC 11 kW, DC up to 396 kW, \"Combined Type 2 and CCS\" charging inlet. 100 Performance and 100 Launch Edition: same battery and charging values, all-wheel drive with front and rear motors (553 kW). The brochure's file name carries no date; the PDF was created on 22 December 2026.",
+        az: "Böyük Britaniyadakı 100 Long Range versiyası: arxa təkər çəkişli (mühərrik arxada, 300 kW), NCM batareya nominal 100 / istifadə edilə bilən 96,5 kWh, bort şarj cihazı AC 11 kW, DC ən çox 396 kW, \"Combined Type 2 and CCS\" şarj girişi. 100 Performance və 100 Launch Edition: eyni batareya və şarj dəyərləri ilə, öndə və arxada mühərrikli dörd təkər çəkişli (553 kW). Broşürün fayl adında tarix yoxdur; PDF 22 dekabr 2026-da yaradılıb.",
+      },
+    ],
   },
+
   {
     marka: "nio",
     model: "ET5",
