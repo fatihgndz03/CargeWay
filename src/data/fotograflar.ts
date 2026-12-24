@@ -559,6 +559,7 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
   'urunler/sma-sunny-tripower-smart-energy': { ad: 'SMA — Sunny Tripower Smart Energy ürün sayfası (uluslararası)', url: 'https://www.sma.de/en/products/hybrid-inverters/sunny-tripower-smart-energy', erisim: '2026-12-23' },
   'urunler/huawei-sun2000-ktl-m1': { kartKapla: true, ad: 'Huawei FusionSolar — SUN2000-3–10KTL-M1 ürün sayfası (uluslararası)', url: 'https://solar.huawei.com/en/products/sun2000-3-4-5-6-8-10ktl-m1/', erisim: '2026-12-23' },
   'urunler/fronius-symo-gen24-plus': { ad: 'Fronius International — Symo GEN24 10.0 Plus ürün sayfası (uluslararası; Fronius Türkiye sayfası uluslararası siteye yönleniyor)', url: 'https://www.fronius.com/en/help-center/solar-energy/products/solar-inverters/gen24/symo-gen24-plus/fronius-symo-gen24-10-0-plus', erisim: '2026-12-23' },
+  'urunler/sungrow-ac22e-01': { ad: 'Sungrow — AC22E-01 ürün sayfası (Çin / uluslararası)', url: 'https://www.sungrowpower.com/en/products/ev-charger/ac22-01', erisim: '2026-12-24' },
   'urunler/growatt-thor-ew1': { ad: 'Growatt — THOR 07/11/22AS-P-EW1 veri sayfası (Çin / uluslararası, PDF, Ekim 2026)', url: 'https://en.growatt.com/upload/file/THOR_07-22AS-P-EW1_Datasheet_EN_202610.pdf', erisim: '2026-12-24' },
   'urunler/goodwe-et-plus': { ad: 'GoodWe — ET PLUS+ Series ürün sayfası (uluslararası)', url: 'https://en.goodwe.com/et-plus-series-three-phase-hybrid-solar-inverter', erisim: '2026-12-24' },
   'urunler/goodwe-hca-g3': { ad: 'GoodWe — HCA G3 Series ürün sayfası (uluslararası)', url: 'https://en.goodwe.com/hca-g3', erisim: '2026-12-23' },
@@ -590,6 +591,13 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
   'urunler/schneider-evlink-pro-ac-22': {
     ad: 'Schneider Electric Almanya — EVB3S22N41 EVlink Pro AC ürün sayfası',
     url: 'https://www.se.com/de/de/product/EVB3S22N41/pro-ac-wallbox-22kw-t2s-steckdose-6ma-ip55-ik10-nfc-rfid-reader/',
+    erisim: '2026-12-24',
+  },
+  // 24 Aralık 2026 (2. çalışma): 7 m kablonun Schneider Almanya ürün sayfasındaki ana görsel de PB113589 (5 m kabloyla aynı
+  // ürün fotoğrafı, download.se.com 1500 px) → aynı dosyalar kopyalandı.
+  'urunler/schneider-evlink-kablo-7m': {
+    ad: 'Schneider Electric Almanya — EVP1CNL32322 EVlink şarj kablosu 7 m ürün sayfası',
+    url: 'https://www.se.com/de/de/product/EVP1CNL32322/evlink-ladekabel-t2t2-22kw3ph-32a-7m/',
     erisim: '2026-12-24',
   },
   'urunler/schneider-evlink-kablo-5m': {
