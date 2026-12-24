@@ -1857,6 +1857,31 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   },
   {
     marka: "smart",
+    model: "#3 Premium",
+    slug: "smart-3",
+    cekis: "arka",
+    bataryaKwh: 62,
+    bataryaTuru: "net",
+    acKw: [22],
+    dcKw: 150,
+    kaynaklar: [
+      {
+        ad: "smart UK — smart #3 teknik özellikler (Birleşik Krallık)",
+        url: "https://uk.smart.com/en/models/hashtag-three/specifications/",
+        erisim: "2026-12-24",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık sürümü, Premium donanım: arkadan itiş (200 kW), NCM batarya brüt 66 / net 62 kWh, AC 22 kW, DC 150 kW. Pro: LFP brüt 49 / net 47 kWh, AC 7,4 kW (tek faz), DC 130 kW; Pro+ ve Pro+ Black Collection: 66 / 62 kWh, AC 7,4 kW, DC 150 kW; BRABUS dört çeker (315 kW), AC 22 kW, DC 150 kW. Soket türü sayfada yazmıyor. smart #3, smart #1'in coupé-SUV kardeşidir ve Çin'de üretilir.",
+        en: "UK version, Premium trim: rear-wheel drive (200 kW), NCM battery 66 kWh gross / 62 kWh net, AC 22 kW, DC 150 kW. Pro: LFP 49 kWh gross / 47 kWh net, AC 7.4 kW (single-phase), DC 130 kW; Pro+ and Pro+ Black Collection: 66 / 62 kWh, AC 7.4 kW, DC 150 kW; BRABUS is all-wheel drive (315 kW), AC 22 kW, DC 150 kW. The socket type is not stated on the page. The smart #3 is the coupé-SUV sibling of the smart #1 and is built in China.",
+        az: "Böyük Britaniya versiyası, Premium komplektasiya: arxa təkər çəkişli (200 kW), NCM batareya brüt 66 / net 62 kWh, AC 22 kW, DC 150 kW. Pro: LFP brüt 49 / net 47 kWh, AC 7,4 kW (bir faza), DC 130 kW; Pro+ və Pro+ Black Collection: 66 / 62 kWh, AC 7,4 kW, DC 150 kW; BRABUS dörd təkər çəkişlidir (315 kW), AC 22 kW, DC 150 kW. Rozetka növü səhifədə yazılmayıb. smart #3 smart #1-in kupe-SUV variantıdır və Çində istehsal olunur.",
+      },
+    ],
+  },
+  {
+    marka: "smart",
     model: "#5 Premium",
     slug: "smart-5",
     cekis: "arka",

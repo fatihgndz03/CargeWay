@@ -103,6 +103,7 @@ export const MODELLER: Model[] = [
   { marka: "nio", ad: "ET5" },
   { marka: "polestar", ad: "4 Rear motor" },
   { marka: "smart", ad: "#1 Premium" },
+  { marka: "smart", ad: "#3 Premium" },
   { marka: "smart", ad: "#5 Premium" },
   { marka: "xiaomi", ad: "SU7" },
   { marka: "xiaomi", ad: "YU7" },

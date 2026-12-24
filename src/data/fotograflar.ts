@@ -375,6 +375,11 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://uk.smart.com/en/models/hashtag-one/",
     erisim: '2026-12-24',
   },
+  'araclar/smart-3': {
+    ad: "smart UK — smart #3 model sayfası (Birleşik Krallık)",
+    url: "https://uk.smart.com/en/models/hashtag-three/",
+    erisim: '2026-12-24',
+  },
   'araclar/smart-5': {
     ad: "smart UK — smart #5 model sayfası (Birleşik Krallık)",
     url: "https://uk.smart.com/en/models/hashtag-five/",
