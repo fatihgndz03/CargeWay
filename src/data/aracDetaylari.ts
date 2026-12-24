@@ -1734,6 +1734,34 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "mg",
+    model: "Cyberster Trophy",
+    slug: "mg-cyberster",
+    cekis: "arka",
+    bataryaKwh: 74.4,
+    bataryaTuru: "net",
+    acKw: [7],
+    dcKw: 144,
+    soket: "Tip 2 / CCS",
+    kaynaklar: [
+      {
+        ad: "MG Birleşik Krallık — MG Cyberster broşürü (PDF, Ağustos 2026)",
+        url: "https://media.mgmotor.eu/MG_Cyberster_Brochure_August_2026.pdf",
+        tarih: "2026-08",
+        erisim: "2026-12-24",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık'taki Trophy sürümü: arkadan itiş (250 kW), batarya nominal 77 / kullanılabilir 74,4 kWh, araç üstü şarj cihazı AC 7 kW, DC en fazla 144 kW, \"Combined Type 2 and CCS\" şarj girişi. GT sürümü aynı batarya ve şarj değerleriyle, 150 kW'lık ön motor eklenerek dört çeker (375 kW). Elektrikli roadster. Broşürün yayın tarihi Ağustos 2026.",
+        en: "UK Trophy version: rear-wheel drive (250 kW), battery 77 kWh nominal / 74.4 kWh usable, on-board charger AC 7 kW, DC up to 144 kW, \"Combined Type 2 and CCS\" charging inlet. The GT version has the same battery and charging values and adds a 150 kW front motor for all-wheel drive (375 kW). An electric roadster. The brochure is dated August 2026.",
+        az: "Böyük Britaniyadakı Trophy versiyası: arxa təkər çəkişli (250 kW), batareya nominal 77 / istifadə edilə bilən 74,4 kWh, bort şarj cihazı AC 7 kW, DC ən çox 144 kW, \"Combined Type 2 and CCS\" şarj girişi. GT versiyası eyni batareya və şarj dəyərləri ilə, 150 kW-lıq ön mühərrik əlavə olunaraq dörd təkər çəkişlidir (375 kW). Elektrik roadster. Broşürün nəşr tarixi avqust 2026.",
+      },
+    ],
+  },
+
+  {
     marka: "geely",
     model: "EX5",
     slug: "geely-ex5",
