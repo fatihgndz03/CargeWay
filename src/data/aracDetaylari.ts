@@ -1775,6 +1775,56 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "smart",
+    model: "#1 Premium",
+    slug: "smart-1",
+    cekis: "arka",
+    bataryaKwh: 62,
+    bataryaTuru: "net",
+    acKw: [22],
+    dcKw: 150,
+    kaynaklar: [
+      {
+        ad: "smart UK — smart #1 teknik özellikler (Birleşik Krallık)",
+        url: "https://uk.smart.com/en/models/hashtag-one/specifications/",
+        erisim: "2026-12-24",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık sürümü, Premium donanım: arkadan itiş (200 kW), NCM batarya brüt 66 / net 62 kWh, AC 22 kW, DC 150 kW. Pure ve Pro: LFP brüt 49 / net 47 kWh, AC 7,4 kW (tek faz), DC 130 kW; Pro+: 66 / 62 kWh, AC 7,4 kW, DC 150 kW; BRABUS dört çeker. Soket türü sayfada yazmıyor. smart, Mercedes-Benz ve Geely'nin ortak markasıdır; smart #1 Çin'de üretilir.",
+        en: "UK version, Premium trim: rear-wheel drive (200 kW), NCM battery 66 kWh gross / 62 kWh net, AC 22 kW, DC 150 kW. Pure and Pro: LFP 49 kWh gross / 47 kWh net, AC 7.4 kW (single-phase), DC 130 kW; Pro+: 66 / 62 kWh, AC 7.4 kW, DC 150 kW; BRABUS is all-wheel drive. The socket type is not stated on the page. smart is a joint brand of Mercedes-Benz and Geely; the smart #1 is built in China.",
+        az: "Böyük Britaniya versiyası, Premium komplektasiya: arxa təkər çəkişli (200 kW), NCM batareya brüt 66 / net 62 kWh, AC 22 kW, DC 150 kW. Pure və Pro: LFP brüt 49 / net 47 kWh, AC 7,4 kW (bir faza), DC 130 kW; Pro+: 66 / 62 kWh, AC 7,4 kW, DC 150 kW; BRABUS dörd təkər çəkişlidir. Rozetka növü səhifədə yazılmayıb. smart Mercedes-Benz və Geely-nin birgə markasıdır; smart #1 Çində istehsal olunur.",
+      },
+    ],
+  },
+  {
+    marka: "smart",
+    model: "#5 Premium",
+    slug: "smart-5",
+    cekis: "arka",
+    bataryaKwh: 94,
+    bataryaTuru: "net",
+    acKw: [22],
+    dcKw: 400,
+    kaynaklar: [
+      {
+        ad: "smart UK — smart #5 teknik özellikler (Birleşik Krallık)",
+        url: "https://uk.smart.com/en/models/hashtag-five/specifications/",
+        erisim: "2026-12-24",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık sürümü, Premium donanım: arkadan itiş (267 kW), NCM batarya brüt 100 / net 94 kWh, AC 22 kW, DC 400 kW. Pro+ aynı batarya ve şarj değerleriyle arkadan itiş; Premium AWD ve BRABUS dört çeker. Soket türü sayfada yazmıyor. smart #5 Çin'de üretilir.",
+        en: "UK version, Premium trim: rear-wheel drive (267 kW), NCM battery 100 kWh gross / 94 kWh net, AC 22 kW, DC 400 kW. Pro+ is rear-wheel drive with the same battery and charging values; Premium AWD and BRABUS are all-wheel drive. The socket type is not stated on the page. The smart #5 is built in China.",
+        az: "Böyük Britaniya versiyası, Premium komplektasiya: arxa təkər çəkişli (267 kW), NCM batareya brüt 100 / net 94 kWh, AC 22 kW, DC 400 kW. Pro+ eyni batareya və şarj dəyərləri ilə arxa təkər çəkişlidir; Premium AWD və BRABUS dörd təkər çəkişlidir. Rozetka növü səhifədə yazılmayıb. smart #5 Çində istehsal olunur.",
+      },
+    ],
+  },
+  {
     marka: "xiaomi",
     model: "SU7",
     slug: "xiaomi-su7",
