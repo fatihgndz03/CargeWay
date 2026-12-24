@@ -1706,6 +1706,34 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "mg",
+    model: "MG4 EV Urban Premium Long Range",
+    slug: "mg4-ev-urban",
+    motorSayisi: 1,
+    cekis: "on",
+    bataryaKwh: 52.8,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 87,
+    soket: "Tip 2 / CCS",
+    kaynaklar: [
+      {
+        ad: "MG Birleşik Krallık — MG4 EV Urban broşürü (PDF, Aralık 2026)",
+        url: "https://media.mgmotor.eu/MG4_EV_Urban_Brochure_Dec_2026.pdf",
+        tarih: "2026-12",
+        erisim: "2026-12-24",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık'taki Premium Long Range sürümü: önden çekiş (motor önde, 118 kW), LFP batarya nominal 53,9 / kullanılabilir 52,8 kWh, araç üstü şarj cihazı AC 11 kW, DC 87 kW, \"Combined Type 2 and CCS\" şarj girişi. Comfort Standard Range: nominal 42,8 / kullanılabilir 41,9 kWh, DC 82 kW. MG4 EV'den ayrı, daha küçük bir modeldir. Broşürdeki yayın tarihi Aralık 2026.",
+        en: "UK Premium Long Range version: front-wheel drive (motor at the front, 118 kW), LFP battery 53.9 kWh nominal / 52.8 kWh usable, on-board charger AC 11 kW, DC 87 kW, \"Combined Type 2 and CCS\" charging inlet. Comfort Standard Range: 42.8 kWh nominal / 41.9 kWh usable, DC 82 kW. A separate, smaller model from the MG4 EV. The brochure is dated December 2026.",
+        az: "Böyük Britaniyadakı Premium Long Range versiyası: ön təkər çəkişli (mühərrik öndə, 118 kW), LFP batareya nominal 53,9 / istifadə edilə bilən 52,8 kWh, bort şarj cihazı AC 11 kW, DC 87 kW, \"Combined Type 2 and CCS\" şarj girişi. Comfort Standard Range: nominal 42,8 / istifadə edilə bilən 41,9 kWh, DC 82 kW. MG4 EV-dən ayrı, daha kiçik modeldir. Broşürün nəşr tarixi dekabr 2026.",
+      },
+    ],
+  },
+  {
     marka: "geely",
     model: "EX5",
     slug: "geely-ex5",
