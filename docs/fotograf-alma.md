@@ -153,3 +153,11 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
   0,4–0,6 MB → tarayıcıda `fetch`, 300 KB'lık parçalar base64 alınıp bulutta `pdftotext -layout`. Birleşik sütunlarda (X9 "FWD") eşleşmeyi `pdftoppm` sayfa görüntüsüyle doğrulayın.
 - XPENG görselleri `s-cdn.xpeng.com` (CORS açık): `<adres>?x-oss-process=image/resize,w_1600/format,jpg/quality,Q_88`; kontak için `w_300`. `Mob` adlı dikey kırpımları atlayın.
 - Xiaomi EV (`xiaomiev.com/su7`, `/yu7`): sürüm karşılaştırması ("版本对比") metin değil görsel kart (`s1.xiaomiev.com/.../56-1.png`, `46-1.png`); kartlar tuvale çizilip okunur.
+
+## Ek not (24 Aralık 2026) — smart UK, MG4 EV Urban, Growatt, Schneider Almanya
+- smart UK (`uk.smart.com/en/models/hashtag-<one|five>/`): görseller `d3us6q6u6nvlci.cloudfront.net/storyblok/g/<id>/<hash>/<ad>.jpg` (CORS açık);
+  `?$smartResponsiveHiDPI$&wid=1600` ile tam boy. Teknik tablo `/specifications/` sayfasında metin olarak.
+- Görselleri silinip gzip'lenen PDF neredeyse boş çıkıyorsa (Zeekr 009 broşürü, Growatt veri sayfası) metin eğrilere çevrilmiştir: `pdffonts` boş → sayfa
+  `pdftoppm` ile görüntüye çevrilip okunur. Growatt veri sayfası (1,9 MB) 400 KB'lık parçalarla tümüyle alındı.
+- PDF'teki CMYK + SMask ürün görseli: `pymupdf` ile `Pixmap(csRGB, Pixmap(doc, xref))` + `extract_image(xref)['smask']` maskesi, beyaz zemine yapıştırılıp kareye tamamlandı.
+- Schneider ürün sayfasının ana görseli sayfa HTML'indeki ilk `p_Doc_Ref=..._Image_HR` (download.se.com `rendition_1500_jpg`).
