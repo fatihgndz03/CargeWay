@@ -89,6 +89,7 @@ const ERISIM = '2026-12-09';
 const ERISIM2 = '2026-12-10';
 const ERISIM3 = '2026-12-11';
 const ERISIM4 = '2026-12-23';
+const ERISIM5 = '2026-12-24';
 
 export const MAGAZA_URUNLERI: MagazaUrunu[] = [
   {
@@ -979,6 +980,45 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       tur: 'veriSayfasi',
       erisim: ERISIM3,
     },
+  },
+  {
+    slug: 'growatt-thor-ew1',
+    kategori: 'wallbox',
+    marka: 'Growatt',
+    model: 'THOR 07 / 11 / 22AS-P-EW1',
+    gucKw: [7, 11, 22],
+    faz: '1/3',
+    baglanti: 'kablolu',
+    kabloM: '5',
+    ip: 'IP65',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    lte: 'opsiyonel',
+    ocpp: '1.6',
+    rfid: true,
+    yukYonetimi: 'dahil',
+    olculer: '220 × 405 × 95 mm',
+    agirlik: '4,35 kg (7 kW) · 5,63 kg (11 / 22 kW)',
+    akim: '32 A (7 kW, 230 V) · 16 A (11 kW, 400 V) · 32 A (22 kW, 400 V)',
+    garanti: { tr: '3 yıl', en: '3 years', az: '3 il' },
+    notlar: [
+      {
+        tr: 'Veri sayfası Ekim 2026 (THOR_07-22AS-P-EW1_Datasheet_EN_202610). Üç sürüm: 7 kW tek faz (230 V), 11 ve 22 kW üç faz (400 V). IEC 62196-2 Tip 2, 5 m kablolu. AC 30 mA + DC 6 mA kaçak akım koruması, acil durdurma butonu, segment LCD. Şarj başlatma: uygulama, Plug & Charge, RFID. Çalışma modları: hızlı, güneş bağlantılı (PV Linkage), düşük tarife, yük dengeleme. Duvar tutucusu dahil, zemin direği opsiyonel. Konut kullanımı için. Growatt bir Çin (Shenzhen) üreticisidir; Türkiye\'de satışı doğrulanmadı.',
+        en: 'Datasheet October 2026 (THOR_07-22AS-P-EW1_Datasheet_EN_202610). Three versions: 7 kW single-phase (230 V), 11 and 22 kW three-phase (400 V). IEC 62196-2 Type 2, 5 m tethered cable. AC 30 mA + DC 6 mA residual current protection, emergency stop button, segment LCD. Charge activation: app, Plug & Charge, RFID. Work modes: fast, PV Linkage, off-peak, load balancing. Wall bracket included, ground-mounting pole optional. For private use. Growatt is a Chinese (Shenzhen) manufacturer; availability in Türkiye not verified.',
+        az: 'Məlumat vərəqi oktyabr 2026 (THOR_07-22AS-P-EW1_Datasheet_EN_202610). Üç versiya: 7 kW bir faza (230 V), 11 və 22 kW üç faza (400 V). IEC 62196-2 Tip 2, 5 m kabelli. AC 30 mA + DC 6 mA sızma cərəyanı qoruması, təcili dayandırma düyməsi, seqment LCD. Şarjın başladılması: tətbiq, Plug & Charge, RFID. İş rejimləri: sürətli, günəşlə əlaqəli (PV Linkage), aşağı tarif, yük balansı. Divar tutacağı daxil, yer dirəyi opsional. Şəxsi istifadə üçün. Growatt Çin (Şençjen) istehsalçısıdır; Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Üreticiye göre güneş fazlasıyla %100 şarj (PV Linkage modu) ve Growatt güneş / depolama sistemiyle kolay entegrasyon; GroHome Manager ile ek sayaç olmadan RF bağlantısı. Hangi inverter / sayacın gerektiği ürün sayfasında ayrıca yazmıyor; kurulumda kontrol edilmeli.',
+        en: 'According to the manufacturer, 100% solar surplus charging (PV Linkage mode) and easy integration into a Growatt solar / storage system; native RF linkage with GroHome Manager, no extra meter. The product page does not state which inverter / meter is required; check during installation.',
+        az: 'İstehsalçıya görə günəş artığı ilə 100% şarj (PV Linkage rejimi) və Growatt günəş / saxlama sistemi ilə asan inteqrasiya; GroHome Manager ilə əlavə sayğac olmadan RF əlaqəsi. Hansı inverter / sayğacın lazım olduğu məhsul səhifəsində ayrıca yazılmayıb; quraşdırmada yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://en.growatt.com/products/thor-07-11-22as-p-ew1',
+      gerekli: { tur: 'belirsiz' },
+    },
+    kaynak: { url: 'https://en.growatt.com/upload/file/THOR_07-22AS-P-EW1_Datasheet_EN_202610.pdf', tur: 'veriSayfasi', erisim: ERISIM5 },
   },
   {
     slug: 'huawei-sun2000-ktl-m1',

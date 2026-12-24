@@ -544,6 +544,8 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
   'urunler/sma-sunny-tripower-smart-energy': { ad: 'SMA — Sunny Tripower Smart Energy ürün sayfası (uluslararası)', url: 'https://www.sma.de/en/products/hybrid-inverters/sunny-tripower-smart-energy', erisim: '2026-12-23' },
   'urunler/huawei-sun2000-ktl-m1': { kartKapla: true, ad: 'Huawei FusionSolar — SUN2000-3–10KTL-M1 ürün sayfası (uluslararası)', url: 'https://solar.huawei.com/en/products/sun2000-3-4-5-6-8-10ktl-m1/', erisim: '2026-12-23' },
   'urunler/fronius-symo-gen24-plus': { ad: 'Fronius International — Symo GEN24 10.0 Plus ürün sayfası (uluslararası; Fronius Türkiye sayfası uluslararası siteye yönleniyor)', url: 'https://www.fronius.com/en/help-center/solar-energy/products/solar-inverters/gen24/symo-gen24-plus/fronius-symo-gen24-10-0-plus', erisim: '2026-12-23' },
+  'urunler/growatt-thor-ew1': { ad: 'Growatt — THOR 07/11/22AS-P-EW1 veri sayfası (Çin / uluslararası, PDF, Ekim 2026)', url: 'https://en.growatt.com/upload/file/THOR_07-22AS-P-EW1_Datasheet_EN_202610.pdf', erisim: '2026-12-24' },
+  'urunler/goodwe-et-plus': { ad: 'GoodWe — ET PLUS+ Series ürün sayfası (uluslararası)', url: 'https://en.goodwe.com/et-plus-series-three-phase-hybrid-solar-inverter', erisim: '2026-12-24' },
   'urunler/goodwe-hca-g3': { ad: 'GoodWe — HCA G3 Series ürün sayfası (uluslararası)', url: 'https://en.goodwe.com/hca-g3', erisim: '2026-12-23' },
   'urunler/go-e-charger-gemini-flex-2': { ad: 'go-e — go-e Charger Gemini flex 2.0 ürün sayfası (Avusturya, uluslararası)', url: 'https://go-e.com/en/products/go-e-charger-gemini-flex-2-0', erisim: '2026-12-23' },
   'urunler/vestel-evc04': {
@@ -569,6 +571,12 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
   },
   // 21 Aralık 2026 (2. çalışma, adım 45): Schneider Electric Türkiye ürün sayfasındaki ürün görseli (download.se.com,
   // PB113589, 1500 px, beyaz zemin). 7 m kablonun (EVP1CNL32322) Türkiye sayfası yok ("Tüm Ürünler"e yönleniyor) → çizim kalır.
+  // 24 Aralık 2026: EVlink Pro AC'nin Türkiye sayfası yok; Schneider Almanya ürün sayfasının ana görseli (download.se.com, 1500 px).
+  'urunler/schneider-evlink-pro-ac-22': {
+    ad: 'Schneider Electric Almanya — EVB3S22N41 EVlink Pro AC ürün sayfası',
+    url: 'https://www.se.com/de/de/product/EVB3S22N41/pro-ac-wallbox-22kw-t2s-steckdose-6ma-ip55-ik10-nfc-rfid-reader/',
+    erisim: '2026-12-24',
+  },
   'urunler/schneider-evlink-kablo-5m': {
     ad: 'Schneider Electric Türkiye — EVP1CNS32322 EVlink şarj kablosu 5 m ürün sayfası',
     url: 'https://www.se.com/tr/tr/product/EVP1CNS32322/',
