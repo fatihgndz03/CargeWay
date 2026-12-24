@@ -1836,6 +1836,30 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   },
   {
     marka: "polestar",
+    model: "3 Rear motor",
+    slug: "polestar-3",
+    motorSayisi: 1,
+    cekis: "arka",
+    bataryaKwh: 92,
+    dcKw: 310,
+    kaynaklar: [
+      {
+        ad: "Polestar UK — Polestar 3 teknik özellikler (Birleşik Krallık)",
+        url: "https://www.polestar.com/uk/polestar-3/specifications/",
+        erisim: "2026-12-24",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık sürümü, Rear motor: tek motor, arkadan itiş (245 kW), 800 V lityum iyon batarya, \"92 kWh kapasite\" (14 modül; brüt / net yazmıyor), DC 800 V istasyonda 310 kW'a, 400 V istasyonda 120 kW'a kadar. AC için sayfada yalnızca 11 kW AC ile %0–100 şarj süresi (10 saat) var; araç üstü şarj cihazının gücü ayrıca yazmadığından AC alanı boş bırakıldı. Dual motor ve Performance: dört çeker, 106 kWh (16 modül), DC 350 kW. Soket türü sayfada yazmıyor; Plug & Charge (ISO 15118) uyumlu.",
+        en: "UK version, Rear motor: single motor, rear-wheel drive (245 kW), 800 V lithium-ion battery, \"92 kWh capacity\" (14 modules; gross / net not stated), DC up to 310 kW at 800 V and up to 120 kW at 400 V. For AC the page only gives a 0–100% charging time with 11 kW AC (10 hours); the on-board charger rating is not stated separately, so the AC field is left empty. Dual motor and Performance: all-wheel drive, 106 kWh (16 modules), DC 350 kW. The socket type is not stated on the page; Plug & Charge (ISO 15118) compatible.",
+        az: "Böyük Britaniya versiyası, Rear motor: bir mühərrik, arxa təkər çəkişli (245 kW), 800 V litium-ion batareya, \"92 kWh tutum\" (14 modul; brüt / net yazılmayıb), DC 800 V stansiyada 310 kW-a, 400 V stansiyada 120 kW-a qədər. AC üçün səhifədə yalnız 11 kW AC ilə 0–100% şarj müddəti (10 saat) var; bort şarj cihazının gücü ayrıca yazılmadığı üçün AC sahəsi boş saxlanıldı. Dual motor və Performance: dörd təkər çəkişli, 106 kWh (16 modul), DC 350 kW. Rozetka növü səhifədə yazılmayıb; Plug & Charge (ISO 15118) uyğundur.",
+      },
+    ],
+  },
+  {
+    marka: "polestar",
     model: "4 Rear motor",
     slug: "polestar-4",
     cekis: "arka",
