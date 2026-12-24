@@ -161,3 +161,12 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
   `pdftoppm` ile görüntüye çevrilip okunur. Growatt veri sayfası (1,9 MB) 400 KB'lık parçalarla tümüyle alındı.
 - PDF'teki CMYK + SMask ürün görseli: `pymupdf` ile `Pixmap(csRGB, Pixmap(doc, xref))` + `extract_image(xref)['smask']` maskesi, beyaz zemine yapıştırılıp kareye tamamlandı.
 - Schneider ürün sayfasının ana görseli sayfa HTML'indeki ilk `p_Doc_Ref=..._Image_HR` (download.se.com `rendition_1500_jpg`).
+
+## Ek not (24 Aralık 2026, 2. çalışma) — MG UK, Polestar UK, Sungrow
+- MG UK broşürleri `media.mgmotor.eu/<ad>.pdf` (broşür sayfasının HTML'inde tam liste). Görselleri atılıp gzip'lenen PDF (~150–170 KB) tek
+  seferde alınır; `pdftotext` xref hatası verir, **PyMuPDF** okur. MG model sayfası görselleri `mgmotor-next.imgix.net/<ad>?w=1600&fm=jpg&q=90`
+  (CORS açık; mg.co.uk sekmesinden doğrudan `fetch`). Yapılandırıcı görsellerinin adında `engine-single` / `engine-dual` sürümü belirtir.
+- Polestar UK görselleri `polestar.com/dato-assets/<id>/<ad>?w=1600&fm=jpg&q=90` (aynı köken).
+- Sungrow: ürün sayfası `sungrowpower.com/en/products/ev-charger/<ürün>`, belgeler `?tab=2` (veri sayfası `info-support.sungrowpower.com/datasheet-materials/...pdf`,
+  1 MB → 420 KB'lık 4 base64 parça). Görseller `official-oversears-file.sungrowpower.com/page-assets/<id>.png` (saydam PNG; beyaz zemine çizildi).
+- Köprü sınırı: bir dönüşte ~490 KB'lık webp (≈ 650 KB base64) geçti; tam boy görselleri **tek tek** isteyin, aynı çağrıda ikincisi kesiliyor.
