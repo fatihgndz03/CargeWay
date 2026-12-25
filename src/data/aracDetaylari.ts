@@ -1868,6 +1868,30 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   },
   {
     marka: "polestar",
+    model: "2 Long range Single motor",
+    slug: "polestar-2",
+    motorSayisi: 1,
+    cekis: "arka",
+    bataryaKwh: 82,
+    dcKw: 205,
+    kaynaklar: [
+      {
+        ad: "Polestar UK — Polestar 2 teknik özellikler (Birleşik Krallık)",
+        url: "https://www.polestar.com/uk/polestar-2/specifications/",
+        erisim: "2026-12-25",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık sürümü, Long range Single motor: tek motor (220 kW), arkadan itiş, 400 V lityum iyon batarya, \"82 kWh kapasite\" (27 modül; brüt / net yazmıyor), DC 205 kW'a kadar (%10–80 28 dk). AC için sayfada yalnızca 11 kW AC (3 faz 16 A) ile %0–100 şarj süresi (8 saat) var; araç üstü şarj cihazının gücü ayrıca yazmadığından AC alanı boş bırakıldı. Standard range Single motor: 70 kWh (24 modül), DC 180 kW. Long range Dual motor: dört çeker, 82 kWh, DC 205 kW. Ek donanım olarak Tip 2 uçlu 32 A, 3 faz, 6 m AC şarj kablosu sunuluyor; araç soketi sayfada ayrıca yazmıyor. Plug & Charge (ISO 15118) uyumlu.",
+        en: "UK version, Long range Single motor: single motor (220 kW), rear-wheel drive, 400 V lithium-ion battery, \"82 kWh capacity\" (27 modules; gross / net not stated), DC up to 205 kW (10–80% in 28 min). For AC the page only gives a 0–100% charging time with 11 kW AC (3-phase 16 A) (8 hours); the on-board charger rating is not stated separately, so the AC field is left empty. Standard range Single motor: 70 kWh (24 modules), DC 180 kW. Long range Dual motor: all-wheel drive, 82 kWh, DC 205 kW. A 32 A, 3-phase, 6-metre AC charging cable with a Type 2 connector is offered as an option; the car's inlet is not stated separately. Plug & Charge (ISO 15118) compatible.",
+        az: "Böyük Britaniya versiyası, Long range Single motor: bir mühərrik (220 kW), arxa təkər çəkişli, 400 V litium-ion batareya, \"82 kWh tutum\" (27 modul; brüt / net yazılmayıb), DC 205 kW-a qədər (10–80% 28 dəq). AC üçün səhifədə yalnız 11 kW AC (3 faza 16 A) ilə 0–100% şarj müddəti (8 saat) var; bort şarj cihazının gücü ayrıca yazılmadığı üçün AC sahəsi boş saxlanıldı. Standard range Single motor: 70 kWh (24 modul), DC 180 kW. Long range Dual motor: dörd təkər çəkişli, 82 kWh, DC 205 kW. Əlavə avadanlıq kimi Tip 2 uclu 32 A, 3 faza, 6 m AC şarj kabeli təklif olunur; avtomobilin rozetkası səhifədə ayrıca yazılmayıb. Plug & Charge (ISO 15118) uyğundur.",
+      },
+    ],
+  },
+  {
+    marka: "polestar",
     model: "3 Rear motor",
     slug: "polestar-3",
     motorSayisi: 1,

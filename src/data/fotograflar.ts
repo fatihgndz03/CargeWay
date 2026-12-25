@@ -360,6 +360,11 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.leapmotor.net/models/b05",
     erisim: '2026-12-23',
   },
+  'araclar/polestar-2': {
+    ad: "Polestar UK — Polestar 2 model sayfası (Birleşik Krallık)",
+    url: "https://www.polestar.com/uk/polestar-2/",
+    erisim: '2026-12-25',
+  },
   'araclar/polestar-3': {
     ad: "Polestar UK — Polestar 3 model sayfası (Birleşik Krallık)",
     url: "https://www.polestar.com/uk/polestar-3/",
