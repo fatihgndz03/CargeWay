@@ -1316,6 +1316,39 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   },
   {
     marka: "xpeng",
+    model: "L03 Long Range",
+    slug: "xpeng-l03",
+    motorSayisi: 1,
+    cekis: "arka",
+    bataryaKwh: 70.4,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 236,
+    kaynaklar: [
+      {
+        ad: "XPENG Deutschland — L03 Preisliste und technische Daten (Almanya, PDF)",
+        url: "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/37c883ebfd164c0d8287756b8c20ae93.pdf?name=Germany_L03_TechSpecs_112026",
+        tarih: "2026-11",
+        erisim: "2026-12-25",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "XPENG Deutschland — L03 model sayfası (Almanya)",
+        url: "https://www.xpeng.com/de/model/L03",
+        erisim: "2026-12-25",
+        alanlar: [],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Almanya teknik veri belgesi (Kasım 2026), Long Range: arkadan itiş (\"Heckantrieb\"), tek arka motor (183 kW), LFP batarya brüt 71,1 / net 70,4 kWh, AC en çok 11 kW, DC en çok 236 kW (%10–80 20 dk). Aynı batarya Performance / Performance Ultra (dört çeker, ön + arka motor) sürümlerinde de var. Standard Range: arkadan itiş, net 57,6 kWh, DC 193 kW. PowerX Long Range menzil uzatıcılı (benzinli jeneratörlü) sürümdür, burada değil. Şarj bağlantısı belgede \"CSS\" yazıyor (büyük olasılıkla CCS); bu yüzden soket alanı boş bırakıldı.",
+        en: "Germany technical data sheet (November 2026), Long Range: rear-wheel drive (\"Heckantrieb\"), single rear motor (183 kW), LFP battery 71.1 kWh gross / 70.4 kWh net, AC up to 11 kW, DC up to 236 kW (10–80% in 20 min). The same battery is used in the Performance / Performance Ultra versions (all-wheel drive, front + rear motor). Standard Range: rear-wheel drive, 57.6 kWh net, DC 193 kW. PowerX Long Range is the range-extender (petrol generator) version and is not covered here. The charging connector is written as \"CSS\" in the document (most likely CCS), so the socket field is left empty.",
+        az: "Almaniya texniki məlumat sənədi (noyabr 2026), Long Range: arxa təkər çəkişli (\"Heckantrieb\"), tək arxa mühərrik (183 kW), LFP batareya brüt 71,1 / net 70,4 kWh, AC ən çox 11 kW, DC ən çox 236 kW (10–80% 20 dəq). Eyni batareya Performance / Performance Ultra (dörd təkər çəkişli, ön + arxa mühərrik) versiyalarında da var. Standard Range: arxa təkər çəkişli, net 57,6 kWh, DC 193 kW. PowerX Long Range məsafə artırıcılı (benzin generatorlu) versiyadır, burada deyil. Şarj bağlantısı sənəddə \"CSS\" yazılıb (çox güman ki CCS); buna görə rozetka sahəsi boş saxlanıldı.",
+      },
+    ],
+  },
+  {
+    marka: "xpeng",
     model: "G6 RWD Long Range",
     slug: "xpeng-g6",
     cekis: "arka",

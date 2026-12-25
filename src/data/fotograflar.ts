@@ -305,6 +305,11 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.byd.com/eu/electric-cars/han",
     erisim: '2026-12-22',
   },
+  'araclar/xpeng-l03': {
+    ad: "XPENG Deutschland — L03 model sayfası (Almanya)",
+    url: "https://www.xpeng.com/de/model/L03",
+    erisim: '2026-12-25',
+  },
   'araclar/xpeng-g6': {
     ad: "XPENG Deutschland — G6 model sayfası (Almanya)",
     url: "https://www.xpeng.com/de/model/g6",
