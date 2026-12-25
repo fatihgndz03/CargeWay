@@ -170,3 +170,11 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
 - Sungrow: ürün sayfası `sungrowpower.com/en/products/ev-charger/<ürün>`, belgeler `?tab=2` (veri sayfası `info-support.sungrowpower.com/datasheet-materials/...pdf`,
   1 MB → 420 KB'lık 4 base64 parça). Görseller `official-oversears-file.sungrowpower.com/page-assets/<id>.png` (saydam PNG; beyaz zemine çizildi).
 - Köprü sınırı: bir dönüşte ~490 KB'lık webp (≈ 650 KB base64) geçti; tam boy görselleri **tek tek** isteyin, aynı çağrıda ikincisi kesiliyor.
+
+## Ek not (25 Aralık 2026) — Polestar 2, Leapmotor B03X, XPENG Almanya, Fronius yardım merkezi, Growatt
+- Polestar UK model sayfasında galeri görselleri `dato-assets/94392/<id>-09-<n>-polestar-2-26-overview-gallery-d.png` (`-t` / `-m` tablet / mobil kırpımları atlayın); `?w=1600&fm=jpg&q=90`.
+- Leapmotor (`leapmotor.net/models/<model>`): görseller `/images/default-source/<model>/...jpg` (aynı köken, 2480 px); broşür `docs/default-source/<model>-documents/...pdf` (11 MB) → görsel akışları sıfırla doldurulup gzip'lenince ~630 KB, iki parça; PyMuPDF metni okur.
+- XPENG Almanya (`xpeng.com/de/model/<model>`): görseller `s-cdn.xpeng.com/commoncms/prod/<tarih>/<id>.jpg` (CORS açık); sayfa HTML'inden düzenli ifadeyle toplanıp kontak sayfası yapılır (dikey görseller mobil).
+- Fronius yardım merkezi ürün sayfası (`fronius.com/en/help-center/solar-energy/products/e-mobility/wallbox/wattpilot-flex/<ürün>`): indirme listesinde "Picture Productimage ..." resmi ürün görseli (`~/downloads/Solar%20Energy/Pictures/...png`), aynı kökenden `fetch`.
+- Growatt ürün sayfası ana görseli `upload/image/<tarih>.png` (600 px kare); veri sayfasında metin eğri → sayfa `pdftoppm` ile okunur.
+- Wallbox Pulsar Plus veri sayfaları (support.wallbox.com) yalnızca çizim içeriyor; ürün fotoğrafı yok.
