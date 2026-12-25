@@ -355,6 +355,12 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.leapmotor.net/models/b03x",
     erisim: '2026-12-25',
   },
+  'araclar/leapmotor-b03x-pro': {
+    ad: "Leapmotor International — B03X model sayfası (global)",
+    url: "https://www.leapmotor.net/models/b03x",
+    erisim: '2026-12-25',
+    klasor: 'araclar/leapmotor-b03x',
+  },
   'araclar/leapmotor-b05': {
     ad: "Leapmotor International — B05 model sayfası (global)",
     url: "https://www.leapmotor.net/models/b05",
