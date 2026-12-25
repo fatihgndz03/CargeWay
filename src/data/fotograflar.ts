@@ -306,14 +306,14 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     erisim: '2026-12-22',
   },
   'araclar/xpeng-g6': {
-    ad: "XPENG — G6 model sayfası",
-    url: "https://www.xpeng.com/bh/g6.html",
-    erisim: '2026-12-22',
+    ad: "XPENG Deutschland — G6 model sayfası (Almanya)",
+    url: "https://www.xpeng.com/de/model/g6",
+    erisim: '2026-12-25',
   },
   'araclar/xpeng-g9': {
-    ad: "XPENG — G9 model sayfası",
-    url: "https://www.xpeng.com/bh/g9.html",
-    erisim: '2026-12-22',
+    ad: "XPENG Deutschland — G9 model sayfası (Almanya)",
+    url: "https://www.xpeng.com/de/model/g9",
+    erisim: '2026-12-25',
   },
   'araclar/xpeng-p7-plus': {
     ad: "XPENG Deutschland — P7+ model sayfası (Almanya)",
