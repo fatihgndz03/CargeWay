@@ -90,6 +90,7 @@ const ERISIM2 = '2026-12-10';
 const ERISIM3 = '2026-12-11';
 const ERISIM4 = '2026-12-23';
 const ERISIM5 = '2026-12-24';
+const ERISIM6 = '2026-12-25';
 
 export const MAGAZA_URUNLERI: MagazaUrunu[] = [
   {
@@ -917,16 +918,15 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     faz: '1/3',
     baglanti: 'kablolu',
     kabloM: '6',
-    ip: 'IP66',
     wifi: true,
     ethernet: true,
     olculer: '325 × 195 × 105 mm',
     agirlik: '4,1 / 5,4 kg',
     notlar: [
       {
-        tr: "11 kW ve 22 kW sürümleri; 1 ve 3 faz arasında otomatik geçiş. Tip 2 fişli 6 m sabit kablo. \"Home\" sürümünde MID sayaç yok (\"Pro\" sürümünde var). Ürün sayfasında IK sınıfı, DC 6 mA algılama, OCPP ve garanti yazmıyor. Türkiye'de satışı doğrulanmadı.",
-        en: 'Available in 11 kW and 22 kW; automatic switching between 1 and 3 phases. 6 m tethered cable with Type 2 plug. The "Home" version has no MID meter (the "Pro" version does). The product page does not state IK rating, DC 6 mA detection, OCPP or warranty. Availability in Türkiye not verified.',
-        az: '11 kW və 22 kW versiyaları; 1 və 3 faza arasında avtomatik keçid. Tip 2 fişli 6 m sabit kabel. "Home" versiyasında MID sayğac yoxdur ("Pro" versiyasında var). Məhsul səhifəsində IK sinfi, DC 6 mA aşkarlama, OCPP və zəmanət yazılmayıb. Türkiyədə satışı təsdiqlənməyib.',
+        tr: "11 kW ve 22 kW sürümleri; 1 ve 3 faz arasında otomatik geçiş. Tip 2 fişli 6 m sabit kablo. \"Home\" sürümünde MID sayaç yok (\"Pro\" sürümünde var). Ürün sayfasında IK sınıfı, DC 6 mA algılama, OCPP ve garanti yazmıyor. Koruma sınıfı kaynaklarda farklı: ürün sayfası IP66, Fronius yardım merkezindeki Home 11 C6 teknik verisi IP54 yazıyor (25 Aralık 2026); çelişki çözülene kadar boş bırakıldı. Türkiye'de satışı doğrulanmadı.",
+        en: 'Available in 11 kW and 22 kW; automatic switching between 1 and 3 phases. 6 m tethered cable with Type 2 plug. The "Home" version has no MID meter (the "Pro" version does). The product page does not state IK rating, DC 6 mA detection, OCPP or warranty. The sources disagree on the protection rating: the product page says IP66, the Home 11 C6 technical data in the Fronius help center says IP54 (25 December 2026); left blank until resolved. Availability in Türkiye not verified.',
+        az: '11 kW və 22 kW versiyaları; 1 və 3 faza arasında avtomatik keçid. Tip 2 fişli 6 m sabit kabel. "Home" versiyasında MID sayğac yoxdur ("Pro" versiyasında var). Məhsul səhifəsində IK sinfi, DC 6 mA aşkarlama, OCPP və zəmanət yazılmayıb. Qoruma sinfi mənbələrdə fərqlidir: məhsul səhifəsi IP66, Fronius yardım mərkəzindəki Home 11 C6 texniki məlumatı IP54 yazır (25 dekabr 2026); ziddiyyət həll olunana qədər boş saxlanılıb. Türkiyədə satışı təsdiqlənməyib.',
       },
     ],
     gunes: {
@@ -1022,6 +1022,45 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       gerekli: { tur: 'belirsiz' },
     },
     kaynak: { url: 'https://en.growatt.com/upload/file/THOR_07-22AS-P-EW1_Datasheet_EN_202610.pdf', tur: 'veriSayfasi', erisim: ERISIM5 },
+  },
+  // 25 Aralık 2026: THOR'un soketli sürümü (odak planı adım 80).
+  {
+    slug: 'growatt-thor-s-ew1',
+    kategori: 'wallbox',
+    marka: 'Growatt',
+    model: 'THOR 07 / 11 / 22AS-S-EW1 (soketli)',
+    gucKw: [7, 11, 22],
+    faz: '1/3',
+    baglanti: 'soketli',
+    ip: 'IP65',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    lte: 'opsiyonel',
+    ocpp: '1.6',
+    rfid: true,
+    yukYonetimi: 'dahil',
+    olculer: '220 × 405 × 95 mm',
+    agirlik: '2,55 kg (7 kW) · 2,57 kg (11 / 22 kW)',
+    akim: '32 A (7 kW, 230 V) · 16 A (11 kW, 400 V) · 32 A (22 kW, 400 V)',
+    garanti: { tr: '3 yıl', en: '3 years', az: '3 il' },
+    notlar: [
+      {
+        tr: 'Veri sayfası Ekim 2026 (THOR_07-22AS-S-EW1_Datasheet_EN_202610). Kablolu THOR EW1\'in soketli sürümü: IEC 62196-2 Tip 2 priz (kablo ayrı), ürün sayfasına göre dahili kapaklı (shutter) koruma. Üç sürüm: 7 kW tek faz (230 V), 11 ve 22 kW üç faz (400 V). AC 30 mA + DC 6 mA kaçak akım koruması (ürün sayfası: Tip A RCD), acil durdurma butonu, segment LCD. Şarj başlatma: uygulama, Plug & Charge, RFID. Çalışma modları: hızlı, güneş bağlantılı (PV Linkage), düşük tarife, yük dengeleme. Duvar tutucusu dahil, zemin direği opsiyonel. Konut kullanımı için. Growatt bir Çin (Shenzhen) üreticisidir; Türkiye\'de satışı doğrulanmadı.',
+        en: 'Datasheet October 2026 (THOR_07-22AS-S-EW1_Datasheet_EN_202610). Socket version of the tethered THOR EW1: IEC 62196-2 Type 2 socket (cable sold separately), with a built-in shutter according to the product page. Three versions: 7 kW single-phase (230 V), 11 and 22 kW three-phase (400 V). AC 30 mA + DC 6 mA residual current protection (product page: Type A RCD), emergency stop button, segment LCD. Charge activation: app, Plug & Charge, RFID. Work modes: fast, PV Linkage, off-peak, load balancing. Wall bracket included, ground-mounting pole optional. For private use. Growatt is a Chinese (Shenzhen) manufacturer; availability in Türkiye not verified.',
+        az: 'Məlumat vərəqi oktyabr 2026 (THOR_07-22AS-S-EW1_Datasheet_EN_202610). Kabelli THOR EW1-in rozetkalı versiyası: IEC 62196-2 Tip 2 rozetka (kabel ayrıca), məhsul səhifəsinə görə daxili qapaqlı (shutter) qoruma. Üç versiya: 7 kW bir faza (230 V), 11 və 22 kW üç faza (400 V). AC 30 mA + DC 6 mA sızma cərəyanı qoruması (məhsul səhifəsi: Tip A RCD), təcili dayandırma düyməsi, seqment LCD. Şarjın başladılması: tətbiq, Plug & Charge, RFID. İş rejimləri: sürətli, günəşlə əlaqəli (PV Linkage), aşağı tarif, yük balansı. Divar tutacağı daxil, yer dirəyi opsional. Şəxsi istifadə üçün. Growatt Çin (Şençjen) istehsalçısıdır; Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Üreticiye göre güneş fazlasıyla %100 şarj (PV Linkage modu) ve Growatt güneş / depolama sistemiyle kolay entegrasyon; GroHome Manager ile ek sayaç olmadan RF bağlantısı. Hangi inverter / sayacın gerektiği ürün sayfasında ayrıca yazmıyor; kurulumda kontrol edilmeli.',
+        en: 'According to the manufacturer, 100% solar surplus charging (PV Linkage mode) and easy integration into a Growatt solar / storage system; native RF linkage with GroHome Manager, no extra meter. The product page does not state which inverter / meter is required; check during installation.',
+        az: 'İstehsalçıya görə günəş artığı ilə 100% şarj (PV Linkage rejimi) və Growatt günəş / saxlama sistemi ilə asan inteqrasiya; GroHome Manager ilə əlavə sayğac olmadan RF əlaqəsi. Hansı inverter / sayğacın lazım olduğu məhsul səhifəsində ayrıca yazılmayıb; quraşdırmada yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://en.growatt.com/products/thor-07-11-22as-s-ew1',
+      gerekli: { tur: 'belirsiz' },
+    },
+    kaynak: { url: 'https://en.growatt.com/upload/file/THOR_07-22AS-S-EW1_Datasheet_EN_202610.pdf', tur: 'veriSayfasi', erisim: ERISIM6 },
   },
   {
     slug: 'sungrow-ac22e-01',
