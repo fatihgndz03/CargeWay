@@ -1551,6 +1551,38 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   },
   {
     marka: "leapmotor",
+    model: "B03X ProMax",
+    slug: "leapmotor-b03x",
+    motorSayisi: 1,
+    cekis: "on",
+    bataryaKwh: 53,
+    acKw: [11],
+    dcKw: 133,
+    kaynaklar: [
+      {
+        ad: "Leapmotor International — B03X broşürü (uluslararası, Kasım 2026 güncellemesi, PDF)",
+        url: "https://www.leapmotor.net/docs/default-source/b03x-documents/b03x_brochure_international_update_nov2026.pdf",
+        tarih: "2026-11",
+        erisim: "2026-12-25",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Leapmotor International — B03X model sayfası (global)",
+        url: "https://www.leapmotor.net/models/b03x",
+        erisim: "2026-12-25",
+        alanlar: ["bataryaKwh", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "ProMax sürümü (broşürün teknik tablosu): tek elektrik motoru (PMS, 145 kW), önden çekiş (FWD), 53,0 kWh, araç üstü şarj cihazı (OBC) 11 kW, DC en çok 133 kW (%30–80 16 dk). Pro sürümü: 39,8 kWh, 130 kW, DC 100 kW, OBC 11 kW. Model sayfası da 53,0 kWh ve DC 133 kW yazıyor. Brüt / net ve soket türü yazmıyor. Broşür dosya adı \"nov2026\", PDF 30 Kasım 2026'da oluşturulmuş.",
+        en: "ProMax version (brochure's technical table): single electric motor (PMS, 145 kW), front-wheel drive (FWD), 53.0 kWh, on-board charger (OBC) 11 kW, DC up to 133 kW (30–80% in 16 min). Pro version: 39.8 kWh, 130 kW, DC 100 kW, OBC 11 kW. The model page also states 53.0 kWh and DC 133 kW. Gross / net and the socket type are not stated. Brochure file name \"nov2026\", PDF created on 30 November 2026.",
+        az: "ProMax versiyası (broşürün texniki cədvəli): tək elektrik mühərriki (PMS, 145 kW), ön təkər çəkişli (FWD), 53,0 kWh, bort şarj cihazı (OBC) 11 kW, DC ən çox 133 kW (30–80% 16 dəq). Pro versiyası: 39,8 kWh, 130 kW, DC 100 kW, OBC 11 kW. Model səhifəsində də 53,0 kWh və DC 133 kW yazılıb. Brüt / net və rozetka növü yazılmayıb. Broşürün fayl adı \"nov2026\", PDF 30 noyabr 2026-da yaradılıb.",
+      },
+    ],
+  },
+  {
+    marka: "leapmotor",
     model: "B05 ProMax",
     slug: "leapmotor-b05",
     motorSayisi: 1,
