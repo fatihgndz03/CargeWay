@@ -371,6 +371,18 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.polestar.com/uk/polestar-2/",
     erisim: '2026-12-25',
   },
+  'araclar/polestar-2-standard-range': {
+    ad: "Polestar UK — Polestar 2 model sayfası (Birleşik Krallık)",
+    url: "https://www.polestar.com/uk/polestar-2/",
+    erisim: '2026-12-25',
+    klasor: 'araclar/polestar-2',
+  },
+  'araclar/polestar-2-dual-motor': {
+    ad: "Polestar UK — Polestar 2 model sayfası (Birleşik Krallık)",
+    url: "https://www.polestar.com/uk/polestar-2/",
+    erisim: '2026-12-25',
+    klasor: 'araclar/polestar-2',
+  },
   'araclar/polestar-3': {
     ad: "Polestar UK — Polestar 3 model sayfası (Birleşik Krallık)",
     url: "https://www.polestar.com/uk/polestar-3/",

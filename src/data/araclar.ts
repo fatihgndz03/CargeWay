@@ -105,6 +105,8 @@ export const MODELLER: Model[] = [
   { marka: "geely", ad: "EX5" },
   { marka: "nio", ad: "ET5" },
   { marka: "polestar", ad: "2 Long range Single motor" },
+  { marka: "polestar", ad: "2 Standard range Single motor" },
+  { marka: "polestar", ad: "2 Long range Dual motor" },
   { marka: "polestar", ad: "3 Rear motor" },
   { marka: "polestar", ad: "4 Rear motor" },
   { marka: "smart", ad: "#1 Premium" },
