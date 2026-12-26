@@ -1,0 +1,1311 @@
+/**
+ * Mağaza ürünleri (kullanıcı kararı, 9 Aralık 2026: "sitenin ana yapısı ürün satışına odaklansın; kendi online
+ * mağazamız; popüler modelleri ekle, fiyatsız").
+ *
+ * KURALLAR
+ * - Teknik değerler YALNIZCA üreticinin kendi ürün sayfası / veri sayfasından (kaynak + erişim tarihi).
+ *   Kaynakta olmayan alan boş bırakılır; tahmin yazılmaz.
+ * - Fiyat yok: `fiyat` yalnızca kullanıcı tarihli fiyat listesini verdiğinde doldurulur. Fiyatı olmayan ürün
+ *   sepete eklenemez; "Fiyat / teklif iste" gösterilir.
+ * - Ürün fotoğrafları (site sahibinin kararı, 23 Aralık 2026): üreticinin resmi sitesinden — önce Türkiye, yoksa
+ *   üreticinin başka bir ülkedeki resmi sitesi (araçlardaki gibi; bayi / haber siteleri olmaz). Kaynak `src/data/fotograflar.ts`
+ *   → FOTO_KAYNAKLARI'nda; fotoğrafı olmayan üründe kodla çizilen markasız çizim kalır.
+ * - Aksesuarlar (23 Aralık 2026): kablo, taşınabilir şarj cihazı, adaptör, stand ve kablo askısı — değerler aynı kuralla.
+ * - Stok / satış: ödeme altyapısı ve mesafeli satış belgeleri hazır olana kadar `MAGAZA_SATIS_ACIK = false`.
+ */
+import type { Dil } from '../i18n';
+
+export type Ceviri = Record<Dil, string>;
+export type MagazaKategori = 'wallbox' | 'kablo' | 'inverter' | 'tasinabilir' | 'adaptor' | 'aksesuar';
+
+/** Online satış (sepet + ödeme) açık mı? Ödeme sağlayıcısı, fiyatlar ve yasal metinler gelene kadar kapalı. */
+export const MAGAZA_SATIS_ACIK = false;
+
+export type GunesGereksinimi = 'sayac' | 'enerjiYoneticisi' | 'inverter' | 'batarya' | 'belirsiz';
+
+export interface MagazaUrunu {
+  slug: string;
+  kategori: MagazaKategori;
+  marka: string;
+  model: string;
+  /** Desteklenen güç değerleri (kW). Kaynakta kW yoksa boş. */
+  gucKw?: number[];
+  faz?: '1' | '3' | '1/3';
+  /** Şarj ünitesinin bağlantısı (inverterde yok) */
+  baglanti?: 'soketli' | 'kablolu' | 'ikisi';
+  /** Kablo uzunluğu (m), metin olarak ("5", "5 / 7") */
+  kabloM?: string;
+  ip?: string;
+  ik?: string;
+  /** Dahili DC 6 mA kaçak akım algılama */
+  dc6ma?: boolean;
+  wifi?: boolean | 'opsiyonel';
+  ethernet?: boolean | 'opsiyonel';
+  lte?: boolean | 'opsiyonel';
+  bluetooth?: boolean | 'opsiyonel';
+  ocpp?: string;
+  rfid?: boolean;
+  /** Yük yönetimi: dahil / opsiyonel (harici ekipmanla) */
+  yukYonetimi?: 'dahil' | 'opsiyonel';
+  olculer?: string;
+  agirlik?: string;
+  garanti?: Ceviri;
+  akim?: string;
+  /** Kaynaktaki notlar / belirsizlikler (üç dilde) */
+  notlar?: Ceviri[];
+  kaynak: { url: string; tur: 'urunSayfasi' | 'veriSayfasi'; erisim: string };
+  /**
+   * Güneş enerjisiyle (GES fazlası) şarj — YALNIZCA üreticinin kaynağında açıkça yazıyorsa (10 Aralık 2026).
+   * Not: özelliğin adı ve gereken ek donanım (sayaç, inverter, enerji yöneticisi) kaynaktaki gibi.
+   */
+  gunes?: {
+    not: Ceviri;
+    kaynakUrl: string;
+    /**
+     * Güneşle şarj için gereken ek donanım — yalnızca yukarıdaki notta (üretici kaynağında) adı geçen (odak planı adım 15,
+     * 12 Aralık 2026). tur: sayac / enerjiYoneticisi / inverter / batarya; kaynakta yazmıyorsa 'belirsiz'. ad: kaynaktaki ürün adı.
+     */
+    gerekli: { tur: GunesGereksinimi; ad?: string };
+    /** Otomatik 1 ↔ 3 faz geçişi — yalnızca kaynakta yazıyorsa true. */
+    fazGecisi?: true;
+  };
+  /**
+   * İnverter: en yüksek verim (%, kaynaktaki değer). Seride modele göre değişiyorsa
+   * verimMin en düşük modelin, verimMaks en yüksek modelin değeri; tek değerse ikisi aynı.
+   * Metin, dile göre ozellikler.ts → verimMetni ile biçimlenir.
+   */
+  verimMin?: number;
+  verimMaks?: number;
+  /** İnverter: MPPT sayısı */
+  mppt?: number;
+  /** İnverter: bağlanabilen bataryalar (kaynaktaki adlarıyla; açıklama içerenler üç dilde) */
+  batarya?: string | Ceviri;
+  /** Kullanıcının verdiği tarihli fiyat (TL, KDV dahil) — şimdilik hiçbiri yok */
+  fiyat?: { tl: number; tarih: string };
+  one?: boolean;
+}
+
+const ERISIM = '2026-12-09';
+const ERISIM2 = '2026-12-10';
+const ERISIM3 = '2026-12-11';
+const ERISIM4 = '2026-12-23';
+const ERISIM5 = '2026-12-24';
+const ERISIM6 = '2026-12-25';
+const ERISIM7 = '2026-12-26';
+
+export const MAGAZA_URUNLERI: MagazaUrunu[] = [
+  {
+    slug: 'vestel-evc04',
+    kategori: 'wallbox',
+    marka: 'Vestel',
+    model: 'EVC04',
+    gucKw: [7.4, 11, 22],
+    faz: '1/3',
+    baglanti: 'ikisi',
+    ip: 'IP54',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: 'opsiyonel',
+    ethernet: 'opsiyonel',
+    lte: 'opsiyonel',
+    bluetooth: 'opsiyonel',
+    ocpp: '1.6 JSON',
+    rfid: true,
+    olculer: '315 × 460 × 135 mm',
+    agirlik: '5 – 6,8 kg',
+    garanti: { tr: '2 yıl', en: '2 years', az: '2 il' },
+    notlar: [
+      {
+        tr: 'Soketli ve kablolu, 7,4 / 11 / 22 kW varyantları var; Ethernet "akıllı" varyantlarda standart.',
+        en: 'Socket and tethered variants at 7.4 / 11 / 22 kW; Ethernet is standard on the "smart" variants.',
+        az: 'Soketli və kabelli, 7,4 / 11 / 22 kW variantları var; Ethernet "ağıllı" variantlarda standartdır.',
+      },
+    ],
+    kaynak: {
+      url: 'https://statik.vestel.com.tr/webfiles/20292743_k.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM,
+    },
+    one: true,
+  },
+  {
+    slug: 'abb-terra-ac',
+    kategori: 'wallbox',
+    marka: 'ABB',
+    model: 'Terra AC wallbox',
+    gucKw: [7.4, 11, 22],
+    faz: '1/3',
+    baglanti: 'ikisi',
+    kabloM: '5',
+    ip: 'IP54',
+    ik: 'IK10',
+    wifi: true,
+    ethernet: true,
+    lte: 'opsiyonel',
+    bluetooth: true,
+    ocpp: '1.6J',
+    rfid: true,
+    yukYonetimi: 'opsiyonel',
+    olculer: '320 × 195 × 110 mm',
+    agirlik: '≈3 kg (soketli)',
+    garanti: { tr: '24 ay', en: '24 months', az: '24 ay' },
+    notlar: [
+      {
+        tr: 'Dinamik yük yönetimi harici enerji sayacıyla. Özellikler varyanta göre değişir.',
+        en: 'Dynamic load management with an external energy meter. Features vary by variant.',
+        az: 'Dinamik yük idarəetməsi xarici enerji sayğacı ilə. Xüsusiyyətlər varianta görə dəyişir.',
+      },
+    ],
+    kaynak: {
+      url: 'https://library.e.abb.com/public/05df174f5caf47388976d89d75ebeb96/9AKK107680A2257_en_H_Terra%20AC%20wallbox%20brochure.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM,
+    },
+    one: true,
+  },
+  {
+    slug: 'wallbox-pulsar-plus',
+    kategori: 'wallbox',
+    marka: 'Wallbox',
+    model: 'Pulsar Plus',
+    gucKw: [7.4, 11, 22],
+    faz: '1/3',
+    baglanti: 'kablolu',
+    kabloM: '5 / 7',
+    ip: 'IP54',
+    ik: 'IK08',
+    dc6ma: true,
+    wifi: true,
+    bluetooth: true,
+    olculer: '166 × 163 × 82 mm',
+    agirlik: '1 kg (kablosuz)',
+    notlar: [
+      {
+        tr: '7,4 kW tek faz; 11 / 22 kW üç faz. Statik ve dinamik yük yönetimi, güneş enerjisiyle şarj (koşulları kaynakta net değil).',
+        en: '7.4 kW single phase; 11 / 22 kW three phase. Static and dynamic load management, solar charging (conditions not detailed in the source).',
+        az: '7,4 kW bir faza; 11 / 22 kW üç faza. Statik və dinamik yük idarəetməsi, günəş enerjisi ilə şarj (şərtləri mənbədə aydın deyil).',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Güneşle şarj (eski adı Eco-Smart): "Eco" modu güneş fazlasını şebekeyle karıştırır, "Full green" yalnızca güneşle şarj eder. Wallbox\'ın sattığı enerji sayacı gerekir; inverter kurulumcu tarafından "Export" ayarına alınmalıdır. Full green tek fazda yaklaşık 1,4 kW, üç fazda yaklaşık 4,1 kW fazla olduğunda başlar.',
+        en: 'Solar charging (formerly Eco-Smart): "Eco" mode blends solar surplus with grid power, "Full green" charges on solar only. Requires an energy meter sold by Wallbox; the installer must set the inverter to "Export". Full green starts at roughly 1.4 kW surplus on single phase and roughly 4.1 kW on three phase.',
+        az: 'Günəşlə şarj (köhnə adı Eco-Smart): "Eco" rejimi günəş artığını şəbəkə ilə qarışdırır, "Full green" yalnız günəşlə şarj edir. Wallbox-un satdığı enerji sayğacı lazımdır; inverter quraşdırıcı tərəfindən "Export" rejiminə qoyulmalıdır. Full green bir fazada təxminən 1,4 kW, üç fazada təxminən 4,1 kW artıq olduqda başlayır.',
+      },
+      kaynakUrl: 'https://support.wallbox.com/na/knowledge-base/how-to-activate-and-use-eco-smart',
+      gerekli: { tur: 'sayac', ad: 'Wallbox' },
+    },
+    kaynak: {
+      url: 'https://support.wallbox.com/wp-content/uploads/ht_kb/2025/06/Wallbox_Datasheet_PulsarPlus_Tethered_EN_b.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM,
+    },
+    one: true,
+  },
+  {
+    slug: 'wallbox-pulsar-plus-socket',
+    kategori: 'wallbox',
+    marka: 'Wallbox',
+    model: 'Pulsar Plus Socket',
+    gucKw: [7.4, 11, 22],
+    faz: '1/3',
+    baglanti: 'soketli',
+    ip: 'IP55',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: true,
+    bluetooth: true,
+    ocpp: '1.6J',
+    yukYonetimi: 'opsiyonel',
+    olculer: '204 × 313 × 143 mm',
+    agirlik: '2,5 kg',
+    gunes: {
+      not: {
+        tr: 'Veri sayfasında opsiyonel özellik olarak "solar charging" var. Wallbox\'a göre güneşle şarj uyumlu bir enerji sayacıyla çalışır.',
+        en: 'The datasheet lists "solar charging" as an optional feature. According to Wallbox, solar charging works with a compatible energy meter.',
+        az: 'Məlumat vərəqində opsional xüsusiyyət kimi "solar charging" var. Wallbox-a görə günəşlə şarj uyğun enerji sayğacı ilə işləyir.',
+      },
+      kaynakUrl: 'https://wallbox.com/media/landings/ecosmart-inbound/EN_INT_20221007_Eco-Smart_Pamphlet_A5_EN.pdf',
+      gerekli: { tur: 'sayac', ad: 'Wallbox' },
+    },
+    kaynak: {
+      url: 'https://support.wallbox.com/wp-content/uploads/ht_kb/2025/06/Wallbox_Datasheet_PulsarPlusSocket_EN_b.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM,
+    },
+  },
+  {
+    slug: 'wallbox-pulsar-max',
+    kategori: 'wallbox',
+    marka: 'Wallbox',
+    model: 'Pulsar Max',
+    gucKw: [7.4, 11, 22],
+    faz: '1/3',
+    baglanti: 'ikisi',
+    kabloM: '5 / 7',
+    ip: 'IP55',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: true,
+    bluetooth: true,
+    yukYonetimi: 'opsiyonel',
+    olculer: '198 × 201 × 99 mm (kablolu)',
+    agirlik: '1,3 kg (kablolu, kablosuz)',
+    notlar: [
+      {
+        tr: 'Tek faz ve üç faz ayrı modellerdir. Dinamik yük yönetimi harici sayaç gerektirir.',
+        en: 'Single- and three-phase are separate models. Dynamic load management requires an external meter.',
+        az: 'Bir fazalı və üç fazalı ayrı modellərdir. Dinamik yük idarəetməsi xarici sayğac tələb edir.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Wallbox\'a göre "solar-ready": Wallbox enerji sayacıyla birlikte güneşle şarja uyumlu (veri sayfası: harici sayaç gerekir).',
+        en: 'According to Wallbox it is "solar-ready": compatible with solar charging when paired with a Wallbox power meter (datasheet: requires an external meter).',
+        az: 'Wallbox-a görə "solar-ready"dir: Wallbox enerji sayğacı ilə birlikdə günəşlə şarja uyğundur (məlumat vərəqi: xarici sayğac lazımdır).',
+      },
+      kaynakUrl: 'https://support.wallbox.com/en/knowledge-base/pulsar-max-products-overview/',
+      gerekli: { tur: 'sayac', ad: 'Wallbox' },
+    },
+    kaynak: {
+      url: 'https://support.wallbox.com/wp-content/uploads/ht_kb/2025/06/Wallbox_Datasheet_PulsarMax_Tethered_Socket_EN_b.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM,
+    },
+  },
+  {
+    slug: 'schneider-evlink-pro-ac-22',
+    kategori: 'wallbox',
+    marka: 'Schneider Electric',
+    model: 'EVlink Pro AC 22 kW (EVB3S22N41)',
+    gucKw: [22],
+    faz: '3',
+    baglanti: 'soketli',
+    ip: 'IP55',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: 'opsiyonel',
+    lte: 'opsiyonel',
+    ocpp: '1.6J',
+    rfid: true,
+    notlar: [
+      {
+        tr: "İşyeri / otopark tipi. Üretici sayfasına göre satış 31.03.2027'de sona eriyor.",
+        en: 'Workplace / car park type. According to the manufacturer, sales end on 31.03.2027.',
+        az: 'İş yeri / dayanacaq tipi. İstehsalçıya görə satış 31.03.2027-də başa çatır.',
+      },
+    ],
+    kaynak: {
+      url: 'https://www.se.com/de/de/product/EVB3S22N41/pro-ac-wallbox-22kw-t2s-steckdose-6ma-ip55-ik10-nfc-rfid-reader/',
+      tur: 'urunSayfasi',
+      erisim: ERISIM,
+    },
+  },
+  {
+    slug: 'tesla-wall-connector',
+    kategori: 'wallbox',
+    marka: 'Tesla',
+    model: 'Wall Connector (3. nesil)',
+    faz: '1/3',
+    baglanti: 'kablolu',
+    kabloM: '7,3',
+    ip: 'IP55',
+    ik: 'IK08',
+    dc6ma: true,
+    wifi: true,
+    bluetooth: true,
+    rfid: true,
+    akim: '1 – 32 A',
+    olculer: '345 × 155 × 110 mm',
+    agirlik: '6,8 kg',
+    notlar: [
+      {
+        tr: "Kaynak cihaz için kW değeri vermiyor; akım kurulumda 32 A'e kadar ayarlanır. Tek faz 230 V ya da üç faz 400 V.",
+        en: 'The source gives no kW rating; current is set up to 32 A during installation. Single phase 230 V or three phase 400 V.',
+        az: 'Mənbə cihaz üçün kW dəyəri vermir; cərəyan quraşdırmada 32 A-ə qədər tənzimlənir. Bir faza 230 V və ya üç faza 400 V.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Tesla "Charge on Solar": fazla güneş enerjisiyle şarj; Tesla Powerwall 2 veya 3 şart. Tesla\'nın sayfaları araç uyumluluğu konusunda farklı şeyler söylüyor ve özelliğin Türkiye\'de kullanılabilirliği yazmıyor — kurulumdan önce doğrulanmalı.',
+        en: 'Tesla "Charge on Solar": charging with excess solar energy; a Tesla Powerwall 2 or 3 is required. Tesla\'s pages differ on vehicle compatibility and do not state availability in Türkiye — verify before installation.',
+        az: 'Tesla "Charge on Solar": artıq günəş enerjisi ilə şarj; Tesla Powerwall 2 və ya 3 şərtdir. Tesla-nın səhifələri avtomobil uyğunluğu barədə fərqli şeylər deyir və xüsusiyyətin Türkiyədə istifadəsi yazılmayıb — quraşdırmadan əvvəl yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://www.tesla.com/en_ca/support/charging/wall-connector/rate-plan-charging',
+      gerekli: { tur: 'batarya', ad: 'Tesla Powerwall 2 / 3' },
+    },
+    kaynak: {
+      url: 'https://energylibrary.tesla.com/docs/Public/Charging/WallConnector/Gen3/Install/3PT2/MID/en-us/GUID-E64AD189-C626-4201-9E0B-8B430EF4F6DB.html',
+      tur: 'veriSayfasi',
+      erisim: ERISIM,
+    },
+  },
+  {
+    slug: 'easee-charge-core',
+    kategori: 'wallbox',
+    marka: 'Easee',
+    model: 'Charge Core',
+    gucKw: [7.4, 22],
+    faz: '1/3',
+    baglanti: 'soketli',
+    ip: 'IP54',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: true,
+    lte: true,
+    bluetooth: true,
+    ocpp: '1.6J',
+    rfid: true,
+    yukYonetimi: 'dahil',
+    olculer: '256 × 193 × 106 mm',
+    agirlik: '1,5 kg',
+    garanti: { tr: '5 yıl', en: '5 years', az: '5 il' },
+    notlar: [
+      {
+        tr: "Güç ayarlanabilir: tek faz 1,4–7,4 kW, üç faz 4,1–22 kW. Türkiye'de satışı doğrulanmadı.",
+        en: 'Adjustable power: single phase 1.4–7.4 kW, three phase 4.1–22 kW. Availability in Türkiye not verified.',
+        az: 'Güc tənzimlənir: bir faza 1,4–7,4 kW, üç faza 4,1–22 kW. Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    kaynak: {
+      url: 'https://download.easee.com/m/59c6c661bcb76b21/original/EN_Charge_Core_Productsheet.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM,
+    },
+  },
+  {
+    slug: 'zaptec-go-2',
+    kategori: 'wallbox',
+    marka: 'Zaptec',
+    model: 'Go 2',
+    gucKw: [7.4, 22],
+    faz: '1/3',
+    baglanti: 'soketli',
+    ip: 'IP54',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: true,
+    lte: true,
+    bluetooth: true,
+    ocpp: '1.6J',
+    rfid: true,
+    olculer: '239 × 178 × 73 mm',
+    agirlik: '1,6 kg',
+    notlar: [
+      {
+        tr: "22 kW yalnızca üç faz TN şebekede. Türkiye'de satışı doğrulanmadı.",
+        en: '22 kW only on three-phase TN networks. Availability in Türkiye not verified.',
+        az: '22 kW yalnız üç fazalı TN şəbəkəsində. Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Zaptec: güneş sistemleriyle entegrasyon ve tek / üç faz geçişi destekleniyor. Adlandırılmış bir güneş modu yok; şarj akımı güneş üretimine göre dinamik yük dengeleme ya da OCPP 1.6J ile ayarlanıyor (bunu yapan enerji yöneticisi ayrıca gerekir).',
+        en: 'Zaptec: integration with solar systems and 1-to-3 phase switching are supported. There is no named solar mode; the charging current is adjusted to solar output via dynamic load balancing or OCPP 1.6J (an energy manager doing this is needed separately).',
+        az: 'Zaptec: günəş sistemləri ilə inteqrasiya və bir / üç faza keçidi dəstəklənir. Adlandırılmış günəş rejimi yoxdur; şarj cərəyanı günəş istehsalına görə dinamik yük balanslaşdırması və ya OCPP 1.6J ilə tənzimlənir (bunu edən enerji idarəedicisi ayrıca lazımdır).',
+      },
+      kaynakUrl: 'https://docs.zaptec.com/docs/solar-integration-and-zaptec',
+      gerekli: { tur: 'enerjiYoneticisi' },
+      fazGecisi: true,
+    },
+    kaynak: {
+      url: 'https://help.zaptec.com/hc/article_attachments/36068564256401',
+      tur: 'veriSayfasi',
+      erisim: ERISIM,
+    },
+  },
+  {
+    slug: 'schneider-evlink-kablo-5m',
+    kategori: 'kablo',
+    marka: 'Schneider Electric',
+    model: 'EVlink şarj kablosu 5 m (EVP1CNS32322)',
+    faz: '3',
+    baglanti: 'kablolu',
+    kabloM: '5',
+    akim: '32 A',
+    notlar: [
+      {
+        tr: 'Her iki ucu Tip 2. Kaynakta kW ve IP sınıfı yok.',
+        en: 'Type 2 at both ends. The source gives no kW or IP rating.',
+        az: 'Hər iki ucu Tip 2. Mənbədə kW və IP sinfi yoxdur.',
+      },
+    ],
+    kaynak: {
+      // 22 Aralık 2026 (odak planı adım 59): kaynak Schneider Electric Türkiye ürün sayfasına çevrildi. TR sayfasının ürün adı
+      // "Şarj Kablosu, EVlink, 5m, 32A, 3-Faz, T2 konektörlü kablonun iki ucunda" faz, uzunluk, akım ve iki uçta T2 değerlerini
+      // birebir doğruluyor; sayfada ayrı teknik tablo yok (kW ve IP yine yazmıyor). Eski kaynak: se.com/nz ürün sayfası.
+      url: 'https://www.se.com/tr/tr/product/EVP1CNS32322/',
+      tur: 'urunSayfasi',
+      erisim: '2026-12-22',
+    },
+    one: true,
+  },
+  {
+    slug: 'schneider-evlink-kablo-7m',
+    kategori: 'kablo',
+    marka: 'Schneider Electric',
+    model: 'EVlink şarj kablosu 7 m (EVP1CNL32322)',
+    gucKw: [22],
+    faz: '3',
+    baglanti: 'kablolu',
+    kabloM: '7',
+    akim: '32 A',
+    notlar: [
+      {
+        tr: 'Her iki ucu Tip 2; 22 kW, üç faz, 32 A (Schneider Almanya ürün adı: "Ladekabel T2-T2 22kW-3ph (32A) 7m"). Kaynakta IP sınıfı yok.',
+        en: 'Type 2 at both ends; 22 kW, three-phase, 32 A (Schneider Germany product name: "Ladekabel T2-T2 22kW-3ph (32A) 7m"). The source gives no IP rating.',
+        az: 'Hər iki ucu Tip 2; 22 kW, üç faza, 32 A (Schneider Almaniya məhsul adı: "Ladekabel T2-T2 22kW-3ph (32A) 7m"). Mənbədə IP sinfi yoxdur.',
+      },
+    ],
+    kaynak: {
+      // 24 Aralık 2026: kaynak Schneider Electric Almanya ürün sayfasına çevrildi (Türkiye sayfası yok). Ürün adı 22 kW, 3 faz,
+      // 32 A, 7 m ve iki uçta T2 değerlerini veriyor. Eski kaynak: se.com/in ürün sayfası (kW yazmıyordu).
+      url: 'https://www.se.com/de/de/product/EVP1CNL32322/evlink-ladekabel-t2t2-22kw3ph-32a-7m/',
+      tur: 'urunSayfasi',
+      erisim: ERISIM5,
+    },
+  },
+  // 23 Aralık 2026 (site sahibinin isteği: "şarj üniteleri ve şarj aksesuarlarını çeşitlendir, resimlerini ekle"):
+  // yeni şarj ünitesi ve aksesuarlar — değerler üreticilerin resmi (global / Avrupa) ürün sayfalarından.
+  {
+    slug: 'juice-charger-me-3',
+    kategori: 'wallbox',
+    marka: 'Juice Technology',
+    model: 'JUICE CHARGER me 3 unlimited',
+    gucKw: [11, 22],
+    faz: '3',
+    akim: '6 – 32 A',
+    ip: 'IP67',
+    ik: 'IK10',
+    dc6ma: true,
+    ethernet: true,
+    ocpp: '1.5 / 1.6',
+    rfid: true,
+    yukYonetimi: 'dahil',
+    olculer: '280 × 280 × 125 mm',
+    agirlik: '6,5 kg',
+    notlar: [
+      {
+        tr: 'Çıkış 11 kW (16 A, üç faz); 22 kW\'a (32 A) ayarlanabilir. Giriş 230 V tek faz ya da 400 V üç faz, 6–32 A. Modbus TCP ve EEBUS; 250 üniteye kadar ana / bağımlı yük yönetimi; MID sayaç. Kurulumu yetkili elektrikçi yapmalı.',
+        en: 'Output 11 kW (16 A, three-phase); adjustable to 22 kW (32 A). Input 230 V single-phase or 400 V three-phase, 6–32 A. Modbus TCP and EEBUS; master / slave load management for up to 250 units; MID meter. Must be installed by a qualified electrician.',
+        az: 'Çıxış 11 kW (16 A, üç faza); 22 kW-a (32 A) tənzimlənə bilər. Giriş 230 V tək faza və ya 400 V üç faza, 6–32 A. Modbus TCP və EEBUS; 250 cihaza qədər əsas / asılı yük idarəsi; MID sayğac. Quraşdırmanı səlahiyyətli elektrik ustası etməlidir.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/juice-charger-me-3', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'juice-booster-3-air',
+    kategori: 'tasinabilir',
+    marka: 'Juice Technology',
+    model: 'JUICE BOOSTER 3 air',
+    gucKw: [11],
+    faz: '1/3',
+    akim: '6 – 16 A',
+    ip: 'IP67',
+    dc6ma: true,
+    olculer: 'Ø 53 × 213 mm',
+    agirlik: '0,7 kg (kablosuz) · 1,8 kg (kablo ve fişle)',
+    notlar: [
+      {
+        tr: 'Taşınabilir (mobil) şarj cihazı: 1,4–11 kW AC, 230 V tek faz / 400 V üç faz; araç tarafı Tip 2. Temel sette CEE16 / 400 V adaptör, sıcaklık sensörlü Schuko adaptör, taşıma çantası ve 2 RFID kart var. Duvara takılıp wallbox gibi de kullanılabilir (duvar tutucusu ayrı).',
+        en: 'Portable (mobile) charger: 1.4–11 kW AC, 230 V single-phase / 400 V three-phase; Type 2 on the vehicle side. The Basic Set includes a CEE16 / 400 V adapter, a Schuko adapter with temperature sensor, a carrying bag and 2 RFID cards. It can also be wall-mounted and used as a wallbox (mount sold separately).',
+        az: 'Daşına bilən (mobil) şarj cihazı: 1,4–11 kW AC, 230 V tək faza / 400 V üç faza; avtomobil tərəfi Tip 2. Əsas dəstdə CEE16 / 400 V adapter, temperatur sensorlu Schuko adapter, daşıma çantası və 2 RFID kart var. Divara bərkidilib wallbox kimi də istifadə oluna bilər (divar tutacağı ayrıca).',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/jb3air-basic-set', tur: 'urunSayfasi', erisim: ERISIM4 },
+    one: true,
+  },
+  {
+    slug: 'juice-booster-2',
+    kategori: 'tasinabilir',
+    marka: 'Juice Technology',
+    model: 'JUICE BOOSTER 2',
+    gucKw: [22],
+    faz: '1/3',
+    akim: '6 – 32 A',
+    kabloM: '3,1',
+    ip: 'IP67',
+    ik: 'IK10',
+    dc6ma: true,
+    olculer: 'Ø 70 × 225 mm',
+    agirlik: '1,0 kg (kablosuz) · 4,1 kg (kablo ve fişle)',
+    garanti: { tr: '24 ay', en: '24 months', az: '24 ay' },
+    notlar: [
+      {
+        tr: 'Taşınabilir şarj cihazı, wallbox ya da Tip 2 kablo olarak kullanılabilir (3\'ü 1 arada): 1,4–22 kW AC, araç tarafı Tip 2. Temel sette CEE32 / 400 V adaptör, sıcaklık sensörlü Schuko adaptör ve taşıma çantası var.',
+        en: 'Usable as a portable charger, wallbox or Type 2 cable (3-in-1): 1.4–22 kW AC, Type 2 on the vehicle side. The Basic Set includes a CEE32 / 400 V adapter, a Schuko adapter with temperature sensor and a carrying bag.',
+        az: 'Daşına bilən şarj cihazı, wallbox və ya Tip 2 kabel kimi istifadə oluna bilər (3-ü 1-də): 1,4–22 kW AC, avtomobil tərəfi Tip 2. Əsas dəstdə CEE32 / 400 V adapter, temperatur sensorlu Schuko adapter və daşıma çantası var.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/jb2-basic-set', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'go-e-charger-gemini-flex-2',
+    kategori: 'tasinabilir',
+    marka: 'go-e',
+    model: 'go-e Charger Gemini flex 2.0',
+    gucKw: [11, 22],
+    faz: '1/3',
+    akim: '6 – 16 A (11 kW) · 6 – 32 A (22 kW)',
+    wifi: true,
+    lte: true,
+    ocpp: '1.6',
+    rfid: true,
+    olculer: '≈ 155 × 260 × 110 mm',
+    agirlik: '≈ 1,63 kg (11 kW) · 1,82 kg (22 kW)',
+    notlar: [
+      {
+        tr: 'Taşınabilir (mobil) wallbox; duvar tutucusunda sabit de kullanılabilir. İki sürüm: 11 kW (30 cm kablo + kırmızı CEE 16 A fiş) ve 22 kW (CEE 32 A fiş); başka prizler için adaptör ayrı. 230 V tek faz / 400 V üç faz, uygulamadan 1 / 3 faz geçişi. Tip 2 soketli (araç için Tip 2 kablo gerekir). Doğru akım algılamalı DC koruma modülü, kablo kilidi, statik yük dengeleme; HTTP API, MQTT, Modbus TCP. Fabrikadan eSIM ile en az 5 yıl mobil bağlantı. Kurulum / bağlantı ülke kurallarına uygun yapılmalı.',
+        en: 'Portable (mobile) wallbox; can also be used fixed in the wall bracket. Two versions: 11 kW (30 cm cable + red CEE 16 A plug) and 22 kW (CEE 32 A plug); adapters for other sockets are sold separately. 230 V single-phase / 400 V three-phase, 1 / 3-phase switching via the app. Type 2 socket (a Type 2 cable is needed for the car). DC protection module with direct current detection, cable locking, static load balancing; HTTP API, MQTT, Modbus TCP. Factory eSIM with at least 5 years of cellular connectivity. Installation / connection must follow local rules.',
+        az: 'Daşına bilən (mobil) wallbox; divar tutacağında sabit də istifadə oluna bilər. İki versiya: 11 kW (30 sm kabel + qırmızı CEE 16 A fiş) və 22 kW (CEE 32 A fiş); digər rozetkalar üçün adapter ayrıca. 230 V tək faza / 400 V üç faza, tətbiqdən 1 / 3 faza keçidi. Tip 2 rozetkalı (avtomobil üçün Tip 2 kabel lazımdır). Sabit cərəyan aşkarlamalı DC qoruma modulu, kabel kilidi, statik yük balanslaşdırması; HTTP API, MQTT, Modbus TCP. Zavoddan eSIM ilə ən azı 5 il mobil əlaqə. Quraşdırma / qoşulma yerli qaydalara uyğun olmalıdır.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Üreticiye göre go-e Charger ve go-e Controller ile güneş fazlasıyla tam otomatik şarj ve dinamik yük yönetimi yapılır; API, OCPP ya da başka bir enerji yönetim sistemiyle de bağlanabilir.',
+        en: 'According to the manufacturer, the go-e Charger with the go-e Controller charges fully automatically with PV surplus and adds dynamic load management; it can also be connected via API, OCPP or another energy management system.',
+        az: 'İstehsalçıya görə go-e Charger və go-e Controller ilə günəş artığı ilə tam avtomatik şarj və dinamik yük idarəsi edilir; API, OCPP və ya başqa enerji idarəetmə sistemi ilə də qoşula bilər.',
+      },
+      kaynakUrl: 'https://go-e.com/en/products/go-e-charger-gemini-flex-2-0',
+      gerekli: { tur: 'enerjiYoneticisi', ad: 'go-e Controller' },
+    },
+    kaynak: { url: 'https://go-e.com/en/products/go-e-charger-gemini-flex-2-0', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'juice-adaptor-tip2',
+    kategori: 'adaptor',
+    marka: 'Juice Technology',
+    model: 'JUICE CONNECTOR Tip 2 adaptörü',
+    gucKw: [13.8, 22],
+    faz: '3',
+    notlar: [
+      {
+        tr: 'JUICE BOOSTER\'ı Mod 3 şarj kablosuna çevirir (genel şarj istasyonlarının Tip 2 prizinde). En yüksek güç: JUICE BOOSTER 3 air ile 13,8 kW (400 V, 20 A), JUICE BOOSTER 2 ile 22 kW (400 V, 32 A). Yalnızca JUICE BOOSTER 3 air ve 2 ile uyumlu.',
+        en: 'Turns the JUICE BOOSTER into a Mode 3 charging cable (at the Type 2 socket of public stations). Maximum power: 13.8 kW (400 V, 20 A) with JUICE BOOSTER 3 air, 22 kW (400 V, 32 A) with JUICE BOOSTER 2. Compatible only with JUICE BOOSTER 3 air and 2.',
+        az: 'JUICE BOOSTER-i Mod 3 şarj kabelinə çevirir (ictimai stansiyaların Tip 2 rozetkasında). Ən yüksək güc: JUICE BOOSTER 3 air ilə 13,8 kW (400 V, 20 A), JUICE BOOSTER 2 ilə 22 kW (400 V, 32 A). Yalnız JUICE BOOSTER 3 air və 2 ilə uyğundur.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/adapter-typ2', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'juice-adaptor-cee16',
+    kategori: 'adaptor',
+    marka: 'Juice Technology',
+    model: 'JUICE CONNECTOR CEE16 / 400 V adaptörü',
+    gucKw: [11],
+    faz: '3',
+    akim: '16 A',
+    notlar: [
+      {
+        tr: 'Kırmızı CEE16 (400 V) sanayi prizinden şarj: 11 kW (16 A, üç faz). JUICE BOOSTER adaptörü tanıyıp gücü kendiliğinden ayarlar. JUICE BOOSTER 3 air ve 2 ile uyumlu.',
+        en: 'Charging from a red CEE16 (400 V) industrial socket: 11 kW (16 A, three-phase). The JUICE BOOSTER recognises the adapter and sets the power automatically. Compatible with JUICE BOOSTER 3 air and 2.',
+        az: 'Qırmızı CEE16 (400 V) sənaye rozetkasından şarj: 11 kW (16 A, üç faza). JUICE BOOSTER adapteri tanıyıb gücü özü tənzimləyir. JUICE BOOSTER 3 air və 2 ilə uyğundur.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/adapter-cee16-rot', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'juice-adaptor-schuko',
+    kategori: 'adaptor',
+    marka: 'Juice Technology',
+    model: 'JUICE CONNECTOR Schuko (AB) adaptörü',
+    gucKw: [3],
+    faz: '1',
+    akim: '13 A',
+    notlar: [
+      {
+        tr: 'Ev prizinden (Schuko, 230 V) şarj: 3,0 kW (13 A, tek faz). Pimlerdeki ısıyı izleyen sıcaklık sensörü var. JUICE BOOSTER 3 air ve 2 ile uyumlu.',
+        en: 'Charging from a household socket (Schuko, 230 V): 3.0 kW (13 A, single-phase). A temperature sensor monitors the heat at the pins. Compatible with JUICE BOOSTER 3 air and 2.',
+        az: 'Ev rozetkasından (Schuko, 230 V) şarj: 3,0 kW (13 A, tək faza). Sancaqlardakı istiliyi izləyən temperatur sensoru var. JUICE BOOSTER 3 air və 2 ilə uyğundur.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/adapter-schuko', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'juice-uzatma-kablosu-5m',
+    kategori: 'kablo',
+    marka: 'Juice Technology',
+    model: 'JUICE BOOSTER uzatma kablosu 5 m',
+    gucKw: [11, 22],
+    faz: '3',
+    kabloM: '5',
+    notlar: [
+      {
+        tr: 'JUICE BOOSTER ile adaptörü arasına takılır; iki sürüm: JUICE BOOSTER 3 air (11 kW, 16 A) ve JUICE BOOSTER 2 (22 kW, 32 A). Üretici notu: standart, güç kaynağı ile kablo içi koruma cihazı (IC-CPD) arasında uzatma kablosuna izin vermiyor; kablo bu açıdan standarda uymuyor, üretici güvenli ve test edilmiş olduğunu belirtiyor.',
+        en: 'Plugs in between the JUICE BOOSTER and its adapter; two versions: JUICE BOOSTER 3 air (11 kW, 16 A) and JUICE BOOSTER 2 (22 kW, 32 A). Manufacturer note: the standard does not allow extension cables between the power source and the IC-CPD, so in this respect the cable does not comply with the standard; the manufacturer states it is safe and tested.',
+        az: 'JUICE BOOSTER ilə adapteri arasına taxılır; iki versiya: JUICE BOOSTER 3 air (11 kW, 16 A) və JUICE BOOSTER 2 (22 kW, 32 A). İstehsalçı qeydi: standart enerji mənbəyi ilə kabel daxili qoruma cihazı (IC-CPD) arasında uzatma kabelinə icazə vermir; kabel bu baxımdan standarta uyğun deyil, istehsalçı onun təhlükəsiz və sınaqdan keçmiş olduğunu bildirir.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/verlangerungskabel-5m', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'wallbox-sarj-kablosu',
+    kategori: 'kablo',
+    marka: 'Wallbox',
+    model: 'Şarj kablosu Tip 2 (5 / 7 m)',
+    gucKw: [22],
+    faz: '3',
+    kabloM: '5 / 7',
+    akim: '32 A',
+    notlar: [
+      {
+        tr: 'Tip 2 (üç faz) ya da Tip 1 (tek faz) uçlu seçenekleri var; en fazla 32 A ve 22 kW. Wallbox Copper SB ve diğer markaların soketli üniteleriyle uyumlu. IP sınıfı kaynakta yok.',
+        en: 'Available with Type 2 (three-phase) or Type 1 (single-phase) connectors; up to 32 A and 22 kW. Compatible with the Wallbox Copper SB and other brands\' socket chargers. IP rating not given in the source.',
+        az: 'Tip 2 (üç faza) və ya Tip 1 (tək faza) uclu variantları var; ən çox 32 A və 22 kW. Wallbox Copper SB və digər markaların soketli cihazları ilə uyğundur. IP sinfi mənbədə yoxdur.',
+      },
+    ],
+    kaynak: { url: 'https://wallbox.com/en_uk/accessories-vehicle-electric', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'easee-sarj-kablosu',
+    kategori: 'kablo',
+    marka: 'Easee',
+    model: 'Easee Charging Cable (Tip 2)',
+    gucKw: [7.4, 11, 22],
+    faz: '1/3',
+    kabloM: '4 / 5 / 7,5',
+    akim: '32 A',
+    ip: 'IP54',
+    notlar: [
+      {
+        tr: 'Mod 3 kablo, iki ucu Tip 2; 7,4 kW (tek faz), 11 ve 22 kW (üç faz) sürümleri. IP54 (takılıyken IP44). Easee ünitesine kalıcı kilitlenebilir. Tasarım: Phoenix Contact.',
+        en: 'Mode 3 cable, Type 2 at both ends; 7.4 kW (single-phase), 11 and 22 kW (three-phase) versions. IP54 (IP44 when connected). Can be permanently locked to the Easee charger. Designed by Phoenix Contact.',
+        az: 'Mod 3 kabel, hər iki ucu Tip 2; 7,4 kW (tək faza), 11 və 22 kW (üç faza) versiyaları. IP54 (qoşulu olanda IP44). Easee cihazına daimi kilidlənə bilər. Dizayn: Phoenix Contact.',
+      },
+    ],
+    kaynak: { url: 'https://easee.com/en/products/accessories/charging-cable/', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'zaptec-sarj-kablosu',
+    kategori: 'kablo',
+    marka: 'Zaptec',
+    model: 'Şarj kablosu Tip 2, 32 A, üç faz (5 / 7,5 m)',
+    gucKw: [22],
+    faz: '3',
+    kabloM: '5 / 7,5',
+    akim: '32 A',
+    ip: 'IP54',
+    notlar: [
+      {
+        tr: 'Tip 2, 32 A üç faz, 22 kW; çalışma sıcaklığı −30 / +50 °C; IEC 62196-2. 5 m ve 7,5 m ayrı ürünler.',
+        en: 'Type 2, 32 A three-phase, 22 kW; operating temperature −30 / +50 °C; IEC 62196-2. The 5 m and 7.5 m versions are separate products.',
+        az: 'Tip 2, 32 A üç faza, 22 kW; iş temperaturu −30 / +50 °C; IEC 62196-2. 5 m və 7,5 m ayrı məhsullardır.',
+      },
+    ],
+    kaynak: { url: 'https://www.zaptec.com/accessories/charging-cable-5m-type-2-32a-3-fase', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'go-e-kablo-tip2-5m',
+    kategori: 'kablo',
+    marka: 'go-e',
+    model: 'Tip 2 kablo Black Edition (22 kW\'a kadar), 5 m',
+    gucKw: [22],
+    faz: '1/3',
+    kabloM: '5',
+    akim: '32 A',
+    ip: 'IP55',
+    agirlik: '3,29 kg',
+    notlar: [
+      {
+        tr: 'go-e resmi mağazasındaki ürün sayfası (makale no. CH-10-07-7): iki ucu Tip 2, tek ve üç faz şarj, 1,4–22 kW, en çok 32 A üç faz; kesit 5 × 6 mm², gümüş kaplı kontaklar, TPU kılıf; EN 50620:2017, EN 62196-1 / -2, CE. Tip 2 soketli tüm şarj ünitelerine ve Tip 2 girişli araçlara uygun. 2,5 m ve 7,5 m sürümleri ayrı ürünler. Menşei Çin. go-e bir Avusturya üreticisidir; Türkiye\'de satışı doğrulanmadı.',
+        en: 'Product page in the official go-e shop (article no. CH-10-07-7): Type 2 at both ends, single- and three-phase charging, 1.4–22 kW, up to 32 A three-phase; cross-section 5 × 6 mm², silver-plated contacts, TPU sheath; EN 50620:2017, EN 62196-1 / -2, CE. Suits all chargers with a Type 2 socket and cars with a Type 2 inlet. The 2.5 m and 7.5 m versions are separate products. Country of origin China. go-e is an Austrian manufacturer; availability in Türkiye not verified.',
+        az: 'go-e rəsmi mağazasındakı məhsul səhifəsi (məqalə no. CH-10-07-7): hər iki ucu Tip 2, tək və üç faza şarj, 1,4–22 kW, ən çox 32 A üç faza; en kəsiyi 5 × 6 mm², gümüş örtüklü kontaktlar, TPU örtük; EN 50620:2017, EN 62196-1 / -2, CE. Tip 2 rozetkalı bütün şarj cihazlarına və Tip 2 girişli avtomobillərə uyğundur. 2,5 m və 7,5 m versiyaları ayrı məhsullardır. Mənşəyi Çin. go-e Avstriya istehsalçısıdır; Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    kaynak: { url: 'https://shop.go-e.com/en/ev-charging-cable/type-2-charging-cable-black-5-m/', tur: 'urunSayfasi', erisim: ERISIM6 },
+  },
+  {
+    slug: 'go-e-kablo-tip2-tip1-5m',
+    kategori: 'kablo',
+    marka: 'go-e',
+    model: 'Tip 2 → Tip 1 kablo, 7,4 kW, 5 m',
+    gucKw: [7.4],
+    faz: '1',
+    kabloM: '5',
+    akim: '32 A',
+    agirlik: '2,30 kg',
+    notlar: [
+      {
+        tr: 'go-e resmi mağazasındaki ürün sayfası (makale no. CH-11-03): ünite tarafı Tip 2, araç tarafı Tip 1 uçlu kablo; Tip 1 girişli elektrikli ve şarj edilebilir hibrit araçları Tip 2 soketli ünitelerde şarj etmek için. Yalnızca tek faz, 1,4–7,4 kW, en çok 32 A; kesit 3 × 6 mm², gümüş kaplı kontaklar, TPU kılıf; EN 50620:2017, EN 62196-1 / -2, CE. IP sınıfı sayfada yok. Menşei Çin.',
+        en: 'Product page in the official go-e shop (article no. CH-11-03): cable with Type 2 on the charger side and Type 1 on the car side, for charging electric cars and plug-in hybrids with a Type 1 inlet at chargers with a Type 2 socket. Single-phase only, 1.4–7.4 kW, up to 32 A; cross-section 3 × 6 mm², silver-plated contacts, TPU sheath; EN 50620:2017, EN 62196-1 / -2, CE. IP rating not given on the page. Country of origin China.',
+        az: 'go-e rəsmi mağazasındakı məhsul səhifəsi (məqalə no. CH-11-03): cihaz tərəfi Tip 2, avtomobil tərəfi Tip 1 uclu kabel; Tip 1 girişli elektrik və plug-in hibrid avtomobilləri Tip 2 rozetkalı cihazlarda şarj etmək üçün. Yalnız tək faza, 1,4–7,4 kW, ən çox 32 A; en kəsiyi 3 × 6 mm², gümüş örtüklü kontaktlar, TPU örtük; EN 50620:2017, EN 62196-1 / -2, CE. IP sinfi səhifədə yoxdur. Mənşəyi Çin.',
+      },
+    ],
+    kaynak: { url: 'https://shop.go-e.com/en/ev-charging-cable/type-2-to-type%201-charging-cable-7-4-kw-5-m-black/', tur: 'urunSayfasi', erisim: ERISIM6 },
+  },
+  {
+    slug: 'go-e-adaptor-seti-gemini-flex-22',
+    kategori: 'adaptor',
+    marka: 'go-e',
+    model: 'Adaptör seti Gemini flex 22 kW (3 parça)',
+    gucKw: [3.7, 11],
+    faz: '1/3',
+    akim: '16 A',
+    ip: 'IP55',
+    notlar: [
+      {
+        tr: 'go-e resmi mağazasındaki ürün sayfası (makale no. CH-04-07): go-e Charger Gemini flex 22 kW ve Gemini flex 2.0 22 kW (32 A CEE kırmızı fişli) taşınabilir ünitelerini başka prizlere bağlayan 3 parçalı set; go-eCharger HOME+ 22 kW ile de uyumlu. Adaptör tanıma, şarj akımını kendiliğinden en çok 16 A\'e düşürür. CEE kırmızı 16 A (üç faz): en çok 11 kW (400 V, 16 A), 0,53 kg. CEE mavi 16 A (kamp prizi, tek faz): en çok 3,7 kW (230 V, 16 A), 0,45 kg. Topraklı ev prizi (tek faz): en çok 3,7 kW (230 V, 16 A), 10 A\'e düşürülünce 2,3 kW, 0,45 kg; üretici bu adaptörle 10 A önerir ve uygulamada ülke ayarının yapılmasını ister. Her adaptör 30 cm, IP55, menşei Avusturya. Üreticiye göre set İsviçre\'de, ev prizi adaptörü Birleşik Krallık\'ta kullanılamaz.',
+        en: 'Product page in the official go-e shop (article no. CH-04-07): a 3-piece set that connects the go-e Charger Gemini flex 22 kW and Gemini flex 2.0 22 kW (with a 32 A red CEE plug) portable chargers to other sockets; also compatible with the go-eCharger HOME+ 22 kW. Adapter recognition automatically limits the charging current to 16 A. CEE red 16 A (three-phase): up to 11 kW (400 V, 16 A), 0.53 kg. CEE blue 16 A (camping socket, single-phase): up to 3.7 kW (230 V, 16 A), 0.45 kg. Earthed household socket (single-phase): up to 3.7 kW (230 V, 16 A), 2.3 kW when reduced to 10 A, 0.45 kg; the manufacturer recommends 10 A with this adapter and requires the country setting in the app. Each adapter is 30 cm, IP55, made in Austria. According to the manufacturer the set may not be used in Switzerland, and the household-socket adapter may not be used in the UK.',
+        az: 'go-e rəsmi mağazasındakı məhsul səhifəsi (məqalə no. CH-04-07): go-e Charger Gemini flex 22 kW və Gemini flex 2.0 22 kW (32 A qırmızı CEE fişli) daşınan cihazlarını başqa rozetkalara qoşan 3 hissəli dəst; go-eCharger HOME+ 22 kW ilə də uyğundur. Adapter tanıma şarj cərəyanını özü ən çox 16 A-ya endirir. CEE qırmızı 16 A (üç faza): ən çox 11 kW (400 V, 16 A), 0,53 kq. CEE mavi 16 A (kamp rozetkası, tək faza): ən çox 3,7 kW (230 V, 16 A), 0,45 kq. Torpaqlanmış ev rozetkası (tək faza): ən çox 3,7 kW (230 V, 16 A), 10 A-ya endiriləndə 2,3 kW, 0,45 kq; istehsalçı bu adapterlə 10 A tövsiyə edir və tətbiqdə ölkə ayarının edilməsini tələb edir. Hər adapter 30 sm, IP55, mənşəyi Avstriya. İstehsalçıya görə dəst İsveçrədə, ev rozetkası adapteri Böyük Britaniyada istifadə edilə bilməz.',
+      },
+    ],
+    kaynak: { url: 'https://shop.go-e.com/en/adapters/adapter-set-gemini-flex-22-kw/', tur: 'urunSayfasi', erisim: ERISIM7 },
+  },
+  {
+    slug: 'go-e-standfuss-kablo-askili',
+    kategori: 'aksesuar',
+    marka: 'go-e',
+    model: 'Ayaklı stand MB, kablo askılı (antrasit)',
+    notlar: [
+      {
+        tr: 'go-e resmi mağazasındaki ürün sayfası (makale no. CH-20-20-02): duvar olmayan yerlerde go-e Charger Gemini ve Gemini 2.0 duvar ünitelerini dış mekâna kurmak için toz boyalı çelik stand; entegre kablo askısı. Yükseklik yaklaşık 151 cm; 2 mm et kalınlıklı dikdörtgen çelik profil, 10 mm çelik taban plakası, zemine 4 delikle sabitleme; besleme kablosu standın içinden geçirilir, sıçramaya dayanıklı kablo rakoru. Ünite montaj plakası ölçüsü 22 × 34 cm. Menşei Almanya. Şarj ünitesi ve Tip 2 kablo dahil değil; isteğe bağlı çatı ve betona gömme taban plakası ayrı ürünler. Üretici, standın topraklamasının yerinde bir elektrik uzmanınca kontrol edilmesini istiyor.',
+        en: 'Product page in the official go-e shop (article no. CH-20-20-02): a powder-coated steel stand for installing go-e Charger Gemini and Gemini 2.0 wall units outdoors where no wall is available; integrated cable holder. Height approx. 151 cm; rectangular steel tube with 2 mm walls, 10 mm steel base plate, floor anchoring via 4 holes; the supply cable runs through the stand, splash-proof cable gland. Mounting plate for the charger 22 × 34 cm. Made in Germany. Charger and Type 2 cable not included; an optional roof and a base plate for casting into concrete are separate products. The manufacturer requires the stand\'s earthing to be checked on site by a qualified electrician.',
+        az: 'go-e rəsmi mağazasındakı məhsul səhifəsi (məqalə no. CH-20-20-02): divar olmayan yerlərdə go-e Charger Gemini və Gemini 2.0 divar cihazlarını açıq havada quraşdırmaq üçün toz boyalı polad stend; inteqrasiya olunmuş kabel asqısı. Hündürlük təxminən 151 sm; 2 mm divar qalınlıqlı düzbucaqlı polad profil, 10 mm polad dayaq lövhəsi, yerə 4 deşiklə bərkitmə; qidalanma kabeli stendin içindən keçirilir, sıçramaya davamlı kabel rakoru. Cihaz montaj lövhəsinin ölçüsü 22 × 34 sm. Mənşəyi Almaniya. Şarj cihazı və Tip 2 kabel daxil deyil; istəyə bağlı dam və betona tökülən dayaq lövhəsi ayrı məhsullardır. İstehsalçı stendin torpaqlanmasının yerində elektrik mütəxəssisi tərəfindən yoxlanmasını tələb edir.',
+      },
+    ],
+    kaynak: { url: 'https://shop.go-e.com/en/accessories/pedestal-with-cable-holder-mb-anthracite/', tur: 'urunSayfasi', erisim: ERISIM7 },
+  },
+  {
+    slug: 'wallbox-pedestal',
+    kategori: 'aksesuar',
+    marka: 'Wallbox',
+    model: 'Pedestal (ayaklı stand)',
+    notlar: [
+      {
+        tr: 'Duvara montaj yerine ya da dış mekânda ünite için ayaklı stand; ev ve işyeri sürümleri (işyerinde tekli / çiftli). İsteğe bağlı yağmur kapağı. Ölçü ve malzeme kaynakta yok.',
+        en: 'A floor stand instead of a wall mount or for an outdoor charger; home and business versions (single / dual for business). Optional rain cover. Dimensions and material are not given in the source.',
+        az: 'Divara montaj əvəzinə və ya açıq havada cihaz üçün ayaqlı stend; ev və iş yeri versiyaları (iş yerində tək / qoşa). İstəyə bağlı yağış örtüyü. Ölçü və material mənbədə yoxdur.',
+      },
+    ],
+    kaynak: { url: 'https://wallbox.com/en_uk/accessories-vehicle-electric', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'easee-base',
+    kategori: 'aksesuar',
+    marka: 'Easee',
+    model: 'Easee Base (stand)',
+    olculer: '1170 × 160 × 80 mm (Y × G × D)',
+    notlar: [
+      {
+        tr: 'Alüminyum ve paslanmaz çelik, toz boyalı ayaklı stand; tek, çift ya da dört ünite (1 / 2 / 4 yönlü). "Power Rail" ile birden fazla stand seri bağlanabilir; kablo askıları entegre.',
+        en: 'Powder-coated aluminium and stainless-steel post for one, two or four chargers (1 / 2 / 4-way). Several posts can be connected in series via the "Power Rail"; integrated cable hooks.',
+        az: 'Alüminium və paslanmayan poladdan, toz boyalı ayaqlı stend; bir, iki və ya dörd cihaz (1 / 2 / 4 istiqamətli). "Power Rail" ilə bir neçə stend ardıcıl qoşula bilər; kabel asqıları inteqrasiya olunub.',
+      },
+    ],
+    kaynak: { url: 'https://easee.com/en/products/accessories/base/', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'juice-charger-me-3-stand',
+    kategori: 'aksesuar',
+    marka: 'Juice Technology',
+    model: 'JUICE CHARGER me 3 standı',
+    notlar: [
+      {
+        tr: 'Bir ya da iki JUICE CHARGER me 3 için iki parçalı stand, yaklaşık 1,5 m; her yanda kablo askısı ve fiş yuvası. Duvar montaj kiti ve yaylı kablo düzenleyici ayrı seçenekler.',
+        en: 'Two-part stand for one or two JUICE CHARGER me 3 units, about 1.5 m high; a cable holder and plug holder on each side. A wall-mounting kit and spring-loaded cable management are separate options.',
+        az: 'Bir və ya iki JUICE CHARGER me 3 üçün iki hissəli stend, təxminən 1,5 m; hər tərəfdə kabel asqısı və fiş yuvası. Divar montaj dəsti və yaylı kabel tənzimləyicisi ayrıca seçimlərdir.',
+      },
+    ],
+    kaynak: { url: 'https://juice.world/en/products/juice-charger-me-3-standfuss', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'wallbox-kablo-askisi',
+    kategori: 'aksesuar',
+    marka: 'Wallbox',
+    model: 'Kablo askısı (Cable Holder)',
+    notlar: [
+      {
+        tr: 'Tüm Wallbox ünitelerine uygun; plastik ya da alüminyum, siyah ya da beyaz; Tip 1 ve Tip 2 fişler için.',
+        en: 'Fits all Wallbox chargers; plastic or aluminium, black or white; for Type 1 and Type 2 connectors.',
+        az: 'Bütün Wallbox cihazlarına uyğundur; plastik və ya alüminium, qara və ya ağ; Tip 1 və Tip 2 fişlər üçün.',
+      },
+    ],
+    kaynak: { url: 'https://wallbox.com/en_uk/accessories-vehicle-electric', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'easee-u-hook',
+    kategori: 'aksesuar',
+    marka: 'Easee',
+    model: 'Easee U-Hook (kablo askısı)',
+    olculer: '50 × 70 × 46 mm (G × Y × D)',
+    notlar: [
+      {
+        tr: 'SS304 paslanmaz çelik, toz boyalı (beyaz / siyah / kırmızı); "Mirror" sürümü el ile parlatılmış SS316 aside dayanıklı çelik. Vidalarla duvara takılır.',
+        en: 'SS304 stainless steel, powder-coated (white / black / red); the "Mirror" edition is hand-polished SS316 acid-resistant steel. Screws to the wall.',
+        az: 'SS304 paslanmayan polad, toz boyalı (ağ / qara / qırmızı); "Mirror" versiyası əllə cilalanmış SS316 turşuya davamlı polad. Vintlərlə divara bərkidilir.',
+      },
+    ],
+    kaynak: { url: 'https://easee.com/en/products/accessories/u-hook/', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  {
+    slug: 'zaptec-chill-kablo-askisi',
+    kategori: 'aksesuar',
+    marka: 'Zaptec',
+    model: 'Zaptec Chill (kablo askısı)',
+    garanti: { tr: '5 yıl', en: '5 years', az: '5 il' },
+    notlar: [
+      {
+        tr: 'Ağır şarj kabloları için sağlam kablo askısı; ev duvarında ya da garajda kullanılır. Ölçü ve malzeme kaynakta yok.',
+        en: 'A sturdy cable holder for heavy charging cables, for a house wall or garage. Dimensions and material are not given in the source.',
+        az: 'Ağır şarj kabelləri üçün möhkəm kabel asqısı; ev divarında və ya qarajda istifadə olunur. Ölçü və material mənbədə yoxdur.',
+      },
+    ],
+    kaynak: { url: 'https://www.zaptec.com/accessories/zaptec-chill-cableholder', tur: 'urunSayfasi', erisim: ERISIM4 },
+  },
+  // 10 Aralık 2026: güneş enerjisi (GES) entegre şarj üniteleri ve hibrit inverterler — yalnızca üretici kaynakları.
+  {
+    slug: 'sma-echarger-22',
+    kategori: 'wallbox',
+    marka: 'SMA',
+    model: 'eCharger 22',
+    gucKw: [22],
+    faz: '1/3',
+    baglanti: 'soketli',
+    ip: 'IP54',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    rfid: true,
+    olculer: '270 × 495 × 190 mm',
+    agirlik: '5,0 kg',
+    garanti: {
+      tr: '5 yıl',
+      en: '5 years',
+      az: '5 il',
+    },
+    notlar: [
+      {
+        tr: 'Güç 1,38–22 kW arasında ayarlanabilir (en fazla 32 A); şifreyle sınırlanabilir (ör. 11 kW). Tip 2 soket; şarj kablosu opsiyonel (5 / 7,5 / 10 m). OCPP 1.6 JSON veri sayfasında "hazırlanıyor" (sonraki yazılım güncellemesi).',
+        en: 'Power adjustable from 1.38 to 22 kW (max 32 A); can be capped with a password (e.g. 11 kW). Type 2 socket; charging cable optional (5 / 7.5 / 10 m). OCPP 1.6 JSON is "in preparation" in the datasheet (next software update).',
+        az: 'Güc 1,38–22 kW arasında tənzimlənir (ən çox 32 A); şifrə ilə məhdudlaşdırıla bilər (məs. 11 kW). Tip 2 soket; şarj kabeli opsionaldır (5 / 7,5 / 10 m). OCPP 1.6 JSON məlumat vərəqində "hazırlanır" (növbəti proqram yeniləməsi).',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'SMA Sunny Home Manager 2.0 ile akıllı şarj modları; otomatik faz geçişiyle tek fazda da güneş fazlasıyla şarj.',
+        en: 'Intelligent charging modes with the SMA Sunny Home Manager 2.0; automatic phase switching allows single-phase solar surplus charging.',
+        az: 'SMA Sunny Home Manager 2.0 ilə ağıllı şarj rejimləri; avtomatik faza keçidi ilə bir fazada da günəş artığı ilə şarj.',
+      },
+      kaynakUrl: 'https://files.sma.de/downloads/eCharger-DS-en-20.pdf',
+      gerekli: { tur: 'enerjiYoneticisi', ad: 'SMA Sunny Home Manager 2.0' },
+      fazGecisi: true,
+    },
+    kaynak: {
+      url: 'https://files.sma.de/downloads/eCharger-DS-en-20.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM2,
+    },
+  },
+  {
+    slug: 'huawei-scharger',
+    kategori: 'wallbox',
+    marka: 'Huawei',
+    model: 'SCharger-7KS-S0 / 22KT-S0',
+    gucKw: [7.4, 22],
+    faz: '1/3',
+    baglanti: 'soketli',
+    ip: 'IP54',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    bluetooth: true,
+    ocpp: '1.6',
+    rfid: true,
+    olculer: '335 × 180 × 145 mm',
+    agirlik: '3 / 3,1 kg',
+    notlar: [
+      {
+        tr: '7KS tek faz (1,4–7,4 kW), 22KT üç faz (1,4–22 kW; tek fazla da şarj edebilir). Tip 2 soket. Yalnızca konut kullanımı için; OCPP ile ticari faturalama desteklenmiyor. Kaçak akım: Tip A (30 mA) + dahili DC 6 mA algılama.',
+        en: '7KS single phase (1.4–7.4 kW), 22KT three phase (1.4–22 kW; can also charge on one phase). Type 2 socket. For residential use only; commercial billing via OCPP is not supported. Residual current: Type A (30 mA) + integrated DC 6 mA detection.',
+        az: '7KS bir faza (1,4–7,4 kW), 22KT üç faza (1,4–22 kW; bir faza ilə də şarj edə bilər). Tip 2 soket. Yalnız yaşayış istifadəsi üçün; OCPP ilə kommersiya hesablaşması dəstəklənmir. Sızma cərəyanı: Tip A (30 mA) + daxili DC 6 mA aşkarlama.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: '"PV Power Preferred" (güneş öncelikli) şarj modu. Huawei inverter / sayaç şartı kaynakta yazmıyor; kurulumda doğrulanmalı.',
+        en: '"PV Power Preferred" charging mode. The source does not state whether a Huawei inverter / meter is required; verify at installation.',
+        az: '"PV Power Preferred" (günəş prioritetli) şarj rejimi. Huawei inverter / sayğac şərti mənbədə yazılmayıb; quraşdırmada yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://solar.huawei.com/en/products/SCharger-7KS-S0-22KT-S0/specs/',
+      gerekli: { tur: 'belirsiz' },
+    },
+    kaynak: {
+      url: 'https://solar.huawei.com/en/products/SCharger-7KS-S0-22KT-S0/specs/',
+      tur: 'urunSayfasi',
+      erisim: ERISIM2,
+    },
+  },
+  {
+    slug: 'goodwe-hca-g3',
+    kategori: 'wallbox',
+    marka: 'GoodWe',
+    model: 'HCA G3',
+    gucKw: [7, 11, 22],
+    faz: '1/3',
+    baglanti: 'ikisi',
+    kabloM: '7,5',
+    ip: 'IP65 (soketli: IP54)',
+    ik: 'IK09',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    lte: true,
+    bluetooth: true,
+    ocpp: '1.6J',
+    rfid: true,
+    olculer: '235 × 360 × 110 mm',
+    agirlik: '6,0–7,0 kg (kablolu), 3,5–4,0 kg (soketli)',
+    notlar: [
+      {
+        tr: '7 kW tek faz (32 A), 11 kW üç faz (16 A), 22 kW üç faz (32 A). 4G için SIM kart dahil değil. Kaçak akım: AC 30 mA + DC 6 mA.',
+        en: '7 kW single phase (32 A), 11 kW three phase (16 A), 22 kW three phase (32 A). SIM card for 4G not included. Residual current: AC 30 mA + DC 6 mA.',
+        az: '7 kW bir faza (32 A), 11 kW üç faza (16 A), 22 kW üç faza (32 A). 4G üçün SIM kart daxil deyil. Sızma cərəyanı: AC 30 mA + DC 6 mA.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: '"PV Priority" ve "PV + BAT" modları; tek / üç faz geçişi entegre. Akıllı enerji özellikleri için GoodWe EzManager3000 enerji yöneticisi gerekir.',
+        en: '"PV Priority" and "PV + BAT" modes; integrated 1/3-phase switching. The GoodWe EzManager3000 energy manager is required for smart energy features.',
+        az: '"PV Priority" və "PV + BAT" rejimləri; bir / üç faza keçidi inteqrasiya olunub. Ağıllı enerji funksiyaları üçün GoodWe EzManager3000 enerji idarəedicisi lazımdır.',
+      },
+      kaynakUrl: 'https://en.goodwe.com/hca-g3',
+      gerekli: { tur: 'enerjiYoneticisi', ad: 'GoodWe EzManager3000' },
+      fazGecisi: true,
+    },
+    kaynak: {
+      url: 'https://en.goodwe.com/Skippower/downloadFileF?id=4832&mid=60',
+      tur: 'veriSayfasi',
+      erisim: ERISIM2,
+    },
+  },
+  // 11 Aralık 2026 (odak planı adım 5): güneşle şarj odaklı iki ünite daha.
+  {
+    slug: 'fronius-wattpilot-flex-home',
+    kategori: 'wallbox',
+    marka: 'Fronius',
+    model: 'Wattpilot Flex Home 11 C6 / 22 C6',
+    gucKw: [11, 22],
+    faz: '1/3',
+    baglanti: 'kablolu',
+    kabloM: '6',
+    ip: 'IP54',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    ocpp: '1.6J',
+    rfid: true,
+    olculer: '325 × 195 × 105 mm',
+    agirlik: '4,1 / 5,4 kg',
+    notlar: [
+      {
+        tr: "Fronius veri sayfası (\"SE_DS_WattpilotFlex_EN\", 2 Aralık 2026): 11 kW ve 22 kW sürümleri (tek fazda 3,68 / 7,36 kW), 1 ve 3 faz arasında otomatik geçiş, ayarlanabilir akım 6–16 A / 6–32 A. Tip 2 fişli 6 m sabit kablo. Kaçak akım algılama cihazda: 20 mA AC, 6 mA DC (ayrıca üstte bir kaçak akım ve bir otomatik sigorta gerekir). Koruma sınıfı IP54, darbe dayanımı IK10; iç ve dış mekân. Arayüzler LAN, Wi-Fi, RFID, ISO 15118; OCPP 1.6 J; dinamik yük dengeleme dahil (internet bağlantısı gerekir). \"Home\" sürümünde kalibre (MID / Eichrecht) sayaç yok (\"Pro\" sürümünde var). Ağırlık kabloyla 4,1 / 5,4 kg. Koruma sınıfı daha önce ürün sayfasında IP66 görülmüştü; tarihli veri sayfası ve yardım merkezi IP54 dediği için IP54 yazıldı. Garanti veri sayfasında yok. Türkiye'de satışı doğrulanmadı.",
+        en: 'Fronius datasheet ("SE_DS_WattpilotFlex_EN", 2 December 2026): 11 kW and 22 kW versions (3.68 / 7.36 kW single-phase), automatic switching between 1 and 3 phases, configurable current 6–16 A / 6–32 A. 6 m tethered cable with Type 2 plug. Residual current detection in the device: 20 mA AC, 6 mA DC (an upstream RCD and circuit breaker are still required). Protection class IP54, impact resistance IK10; indoor and outdoor. Interfaces LAN, Wi-Fi, RFID, ISO 15118; OCPP 1.6 J; dynamic load balancing integrated (needs an internet connection). The "Home" version has no calibrated (MID / Eichrecht) meter (the "Pro" version does). Weight including cable 4.1 / 5.4 kg. The product page had earlier shown IP66; the dated datasheet and the help center both say IP54, so IP54 is used. Warranty is not stated in the datasheet. Availability in Türkiye not verified.',
+        az: 'Fronius məlumat vərəqi ("SE_DS_WattpilotFlex_EN", 2 dekabr 2026): 11 kW və 22 kW versiyaları (tək fazada 3,68 / 7,36 kW), 1 və 3 faza arasında avtomatik keçid, tənzimlənən cərəyan 6–16 A / 6–32 A. Tip 2 fişli 6 m sabit kabel. Sızma cərəyanı aşkarlama cihazdadır: 20 mA AC, 6 mA DC (yuxarıda əlavə sızma cərəyanı açarı və avtomat açar lazımdır). Qoruma sinfi IP54, zərbəyə davamlılıq IK10; daxili və açıq məkan. İnterfeyslər LAN, Wi-Fi, RFID, ISO 15118; OCPP 1.6 J; dinamik yük balanslaşdırma daxildir (internet bağlantısı lazımdır). "Home" versiyasında kalibrlənmiş (MID / Eichrecht) sayğac yoxdur ("Pro" versiyasında var). Kabel ilə çəki 4,1 / 5,4 kq. Qoruma sinfi əvvəllər məhsul səhifəsində IP66 görünmüşdü; tarixli məlumat vərəqi və yardım mərkəzi IP54 dediyi üçün IP54 yazıldı. Zəmanət məlumat vərəqində yoxdur. Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Güneş fazlasıyla 1,38 kW\'tan 11 / 22 kW\'a kadar şarj. Üretici, güneş fazlasıyla şarj için ek bileşenler gerektiğini yazıyor (ayrıntı kullanım kılavuzunda); hangi inverter / sayaç olduğu ürün sayfasında yok, kurulumda doğrulanmalı.',
+        en: 'Charges with solar surplus from 1.38 kW up to 11 / 22 kW. The manufacturer states that additional components are required for surplus PV charging (details in the operating instructions); the product page does not name the inverter / meter, so verify at installation.',
+        az: 'Günəş artığı ilə 1,38 kW-dan 11 / 22 kW-a qədər şarj. İstehsalçı günəş artığı ilə şarj üçün əlavə komponentlər lazım olduğunu yazır (təfərrüat istifadə təlimatında); hansı inverter / sayğac olduğu məhsul səhifəsində yoxdur, quraşdırmada yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://www.fronius.com/en/solar-energy/solar-solutions/e-mobility/wattpilot-flex',
+      gerekli: { tur: 'belirsiz' },
+      fazGecisi: true,
+    },
+    kaynak: {
+      url: 'https://www.fronius.com/~/downloads/Solar%20Energy/Datasheets/SE_DS_Fronius_Wattpilot_Flex_EN.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM7,
+    },
+  },
+  {
+    slug: 'solaredge-home-ev-charger',
+    kategori: 'wallbox',
+    marka: 'SolarEdge',
+    model: 'Home EV Charger (EU, 22 kW)',
+    gucKw: [4.6, 7.4, 11, 22],
+    faz: '1/3',
+    baglanti: 'ikisi',
+    kabloM: '6',
+    ip: 'IP54',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    olculer: '643 / 495 × 240 × 142 mm',
+    agirlik: '7,8 / 5 kg',
+    garanti: { tr: '3 yıl', en: '3 years', az: '3 il' },
+    notlar: [
+      {
+        tr: 'Veri sayfası DS-000191-EU (17 Haziran 2024). Akım 10 / 13 / 16 / 20 / 25 / 32 A ayarlanabilir, tek ya da üç faz. Kablolu (6 m) ve soketli sürümler; ölçü ve ağırlık "kablolu / soketli". RFID ve MID sayaç yalnızca bazı sürümlerde (SE-EVK22CRM-01, SE-EVK22SRM-01). OCPP: "SolarEdge OCPP önceden yapılandırılmış"; sürüm numarası yazmıyor. Türkiye\'de satışı doğrulanmadı.',
+        en: 'Datasheet DS-000191-EU (17 June 2024). Current configurable at 10 / 13 / 16 / 20 / 25 / 32 A, single or three phase. Tethered (6 m) and socket versions; dimensions and weight are "tethered / socket". RFID and MID meter only on some versions (SE-EVK22CRM-01, SE-EVK22SRM-01). OCPP: "SolarEdge OCPP pre-configured"; no version number given. Availability in Türkiye not verified.',
+        az: 'Məlumat vərəqi DS-000191-EU (17 iyun 2024). Cərəyan 10 / 13 / 16 / 20 / 25 / 32 A tənzimlənir, bir və ya üç faza. Kabelli (6 m) və soketli versiyalar; ölçü və çəki "kabelli / soketli". RFID və MID sayğac yalnız bəzi versiyalarda (SE-EVK22CRM-01, SE-EVK22SRM-01). OCPP: "SolarEdge OCPP əvvəlcədən konfiqurasiya edilib"; versiya nömrəsi yazılmayıb. Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Fazla güneş enerjisiyle araç şarjı. SetApp ile yapılandırılan uyumlu SolarEdge konut inverteri gerekir (veri sayfasında: Home Hub, Home Wave, Short String, Three Phase SE16K / SE17K); bir sahada en fazla üç ünite, inverter yazılımı 4.21 ve üstü.',
+        en: 'Charges the car with excess PV. Requires a compatible SolarEdge residential inverter configured with SetApp (per the datasheet: Home Hub, Home Wave, Short String, Three Phase SE16K / SE17K); up to three chargers per site, inverter firmware 4.21 or later.',
+        az: 'Artıq günəş enerjisi ilə avtomobil şarjı. SetApp ilə konfiqurasiya edilən uyğun SolarEdge yaşayış inverteri lazımdır (məlumat vərəqində: Home Hub, Home Wave, Short String, Three Phase SE16K / SE17K); bir obyektdə ən çox üç cihaz, inverter proqramı 4.21 və yuxarı.',
+      },
+      kaynakUrl: 'https://knowledge-center.solaredge.com/sites/kc/files/se-ev-charger-datasheet-eu.pdf',
+      gerekli: { tur: 'inverter', ad: 'SolarEdge (Home Hub, Home Wave, Short String, SE16K / SE17K)' },
+    },
+    kaynak: {
+      url: 'https://knowledge-center.solaredge.com/sites/kc/files/se-ev-charger-datasheet-eu.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM3,
+    },
+  },
+  {
+    slug: 'growatt-thor-ew1',
+    kategori: 'wallbox',
+    marka: 'Growatt',
+    model: 'THOR 07 / 11 / 22AS-P-EW1',
+    gucKw: [7, 11, 22],
+    faz: '1/3',
+    baglanti: 'kablolu',
+    kabloM: '5',
+    ip: 'IP65',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    lte: 'opsiyonel',
+    ocpp: '1.6',
+    rfid: true,
+    yukYonetimi: 'dahil',
+    olculer: '220 × 405 × 95 mm',
+    agirlik: '4,35 kg (7 kW) · 5,63 kg (11 / 22 kW)',
+    akim: '32 A (7 kW, 230 V) · 16 A (11 kW, 400 V) · 32 A (22 kW, 400 V)',
+    garanti: { tr: '3 yıl', en: '3 years', az: '3 il' },
+    notlar: [
+      {
+        tr: 'Veri sayfası Ekim 2026 (THOR_07-22AS-P-EW1_Datasheet_EN_202610). Üç sürüm: 7 kW tek faz (230 V), 11 ve 22 kW üç faz (400 V). IEC 62196-2 Tip 2, 5 m kablolu. AC 30 mA + DC 6 mA kaçak akım koruması, acil durdurma butonu, segment LCD. Şarj başlatma: uygulama, Plug & Charge, RFID. Çalışma modları: hızlı, güneş bağlantılı (PV Linkage), düşük tarife, yük dengeleme. Duvar tutucusu dahil, zemin direği opsiyonel. Konut kullanımı için. Growatt bir Çin (Shenzhen) üreticisidir; Türkiye\'de satışı doğrulanmadı.',
+        en: 'Datasheet October 2026 (THOR_07-22AS-P-EW1_Datasheet_EN_202610). Three versions: 7 kW single-phase (230 V), 11 and 22 kW three-phase (400 V). IEC 62196-2 Type 2, 5 m tethered cable. AC 30 mA + DC 6 mA residual current protection, emergency stop button, segment LCD. Charge activation: app, Plug & Charge, RFID. Work modes: fast, PV Linkage, off-peak, load balancing. Wall bracket included, ground-mounting pole optional. For private use. Growatt is a Chinese (Shenzhen) manufacturer; availability in Türkiye not verified.',
+        az: 'Məlumat vərəqi oktyabr 2026 (THOR_07-22AS-P-EW1_Datasheet_EN_202610). Üç versiya: 7 kW bir faza (230 V), 11 və 22 kW üç faza (400 V). IEC 62196-2 Tip 2, 5 m kabelli. AC 30 mA + DC 6 mA sızma cərəyanı qoruması, təcili dayandırma düyməsi, seqment LCD. Şarjın başladılması: tətbiq, Plug & Charge, RFID. İş rejimləri: sürətli, günəşlə əlaqəli (PV Linkage), aşağı tarif, yük balansı. Divar tutacağı daxil, yer dirəyi opsional. Şəxsi istifadə üçün. Growatt Çin (Şençjen) istehsalçısıdır; Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Üreticiye göre güneş fazlasıyla %100 şarj (PV Linkage modu) ve Growatt güneş / depolama sistemiyle kolay entegrasyon; GroHome Manager ile ek sayaç olmadan RF bağlantısı. Hangi inverter / sayacın gerektiği ürün sayfasında ayrıca yazmıyor; kurulumda kontrol edilmeli.',
+        en: 'According to the manufacturer, 100% solar surplus charging (PV Linkage mode) and easy integration into a Growatt solar / storage system; native RF linkage with GroHome Manager, no extra meter. The product page does not state which inverter / meter is required; check during installation.',
+        az: 'İstehsalçıya görə günəş artığı ilə 100% şarj (PV Linkage rejimi) və Growatt günəş / saxlama sistemi ilə asan inteqrasiya; GroHome Manager ilə əlavə sayğac olmadan RF əlaqəsi. Hansı inverter / sayğacın lazım olduğu məhsul səhifəsində ayrıca yazılmayıb; quraşdırmada yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://en.growatt.com/products/thor-07-11-22as-p-ew1',
+      gerekli: { tur: 'belirsiz' },
+    },
+    kaynak: { url: 'https://en.growatt.com/upload/file/THOR_07-22AS-P-EW1_Datasheet_EN_202610.pdf', tur: 'veriSayfasi', erisim: ERISIM5 },
+  },
+  // 25 Aralık 2026: THOR'un soketli sürümü (odak planı adım 80).
+  {
+    slug: 'growatt-thor-s-ew1',
+    kategori: 'wallbox',
+    marka: 'Growatt',
+    model: 'THOR 07 / 11 / 22AS-S-EW1 (soketli)',
+    gucKw: [7, 11, 22],
+    faz: '1/3',
+    baglanti: 'soketli',
+    ip: 'IP65',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    lte: 'opsiyonel',
+    ocpp: '1.6',
+    rfid: true,
+    yukYonetimi: 'dahil',
+    olculer: '220 × 405 × 95 mm',
+    agirlik: '2,55 kg (7 kW) · 2,57 kg (11 / 22 kW)',
+    akim: '32 A (7 kW, 230 V) · 16 A (11 kW, 400 V) · 32 A (22 kW, 400 V)',
+    garanti: { tr: '3 yıl', en: '3 years', az: '3 il' },
+    notlar: [
+      {
+        tr: 'Veri sayfası Ekim 2026 (THOR_07-22AS-S-EW1_Datasheet_EN_202610). Kablolu THOR EW1\'in soketli sürümü: IEC 62196-2 Tip 2 priz (kablo ayrı), ürün sayfasına göre dahili kapaklı (shutter) koruma. Üç sürüm: 7 kW tek faz (230 V), 11 ve 22 kW üç faz (400 V). AC 30 mA + DC 6 mA kaçak akım koruması (ürün sayfası: Tip A RCD), acil durdurma butonu, segment LCD. Şarj başlatma: uygulama, Plug & Charge, RFID. Çalışma modları: hızlı, güneş bağlantılı (PV Linkage), düşük tarife, yük dengeleme. Duvar tutucusu dahil, zemin direği opsiyonel. Konut kullanımı için. Growatt bir Çin (Shenzhen) üreticisidir; Türkiye\'de satışı doğrulanmadı.',
+        en: 'Datasheet October 2026 (THOR_07-22AS-S-EW1_Datasheet_EN_202610). Socket version of the tethered THOR EW1: IEC 62196-2 Type 2 socket (cable sold separately), with a built-in shutter according to the product page. Three versions: 7 kW single-phase (230 V), 11 and 22 kW three-phase (400 V). AC 30 mA + DC 6 mA residual current protection (product page: Type A RCD), emergency stop button, segment LCD. Charge activation: app, Plug & Charge, RFID. Work modes: fast, PV Linkage, off-peak, load balancing. Wall bracket included, ground-mounting pole optional. For private use. Growatt is a Chinese (Shenzhen) manufacturer; availability in Türkiye not verified.',
+        az: 'Məlumat vərəqi oktyabr 2026 (THOR_07-22AS-S-EW1_Datasheet_EN_202610). Kabelli THOR EW1-in rozetkalı versiyası: IEC 62196-2 Tip 2 rozetka (kabel ayrıca), məhsul səhifəsinə görə daxili qapaqlı (shutter) qoruma. Üç versiya: 7 kW bir faza (230 V), 11 və 22 kW üç faza (400 V). AC 30 mA + DC 6 mA sızma cərəyanı qoruması (məhsul səhifəsi: Tip A RCD), təcili dayandırma düyməsi, seqment LCD. Şarjın başladılması: tətbiq, Plug & Charge, RFID. İş rejimləri: sürətli, günəşlə əlaqəli (PV Linkage), aşağı tarif, yük balansı. Divar tutacağı daxil, yer dirəyi opsional. Şəxsi istifadə üçün. Growatt Çin (Şençjen) istehsalçısıdır; Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Üreticiye göre güneş fazlasıyla %100 şarj (PV Linkage modu) ve Growatt güneş / depolama sistemiyle kolay entegrasyon; GroHome Manager ile ek sayaç olmadan RF bağlantısı. Hangi inverter / sayacın gerektiği ürün sayfasında ayrıca yazmıyor; kurulumda kontrol edilmeli.',
+        en: 'According to the manufacturer, 100% solar surplus charging (PV Linkage mode) and easy integration into a Growatt solar / storage system; native RF linkage with GroHome Manager, no extra meter. The product page does not state which inverter / meter is required; check during installation.',
+        az: 'İstehsalçıya görə günəş artığı ilə 100% şarj (PV Linkage rejimi) və Growatt günəş / saxlama sistemi ilə asan inteqrasiya; GroHome Manager ilə əlavə sayğac olmadan RF əlaqəsi. Hansı inverter / sayğacın lazım olduğu məhsul səhifəsində ayrıca yazılmayıb; quraşdırmada yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://en.growatt.com/products/thor-07-11-22as-s-ew1',
+      gerekli: { tur: 'belirsiz' },
+    },
+    kaynak: { url: 'https://en.growatt.com/upload/file/THOR_07-22AS-S-EW1_Datasheet_EN_202610.pdf', tur: 'veriSayfasi', erisim: ERISIM6 },
+  },
+  {
+    slug: 'sungrow-ac22e-01',
+    kategori: 'wallbox',
+    marka: 'Sungrow',
+    model: 'AC22E-01',
+    gucKw: [7.4, 11, 22],
+    faz: '1/3',
+    baglanti: 'kablolu',
+    kabloM: '5 / 7',
+    ip: 'IP65',
+    ik: 'IK10',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    ocpp: '1.6J',
+    rfid: true,
+    yukYonetimi: 'opsiyonel',
+    olculer: '214 × 346 × 125 mm',
+    agirlik: '< 6,65 kg',
+    akim: '32 A / 16 A (ayarlanabilir)',
+    notlar: [
+      {
+        tr: 'Veri sayfası sürüm 7 (© 2025). Üç fazda 22 kW ya da 11 kW (ayarlanabilir), tek fazda 7,4 kW; otomatik faz geçişi. Tip 2 fişli kablo 5 m, 7 m isteğe bağlı. Haberleşme: WLAN / Ethernet / 4G ve RS485 (veri sayfası hangisinin standart olduğunu ayrıca yazmıyor). MID onaylı sayaç isteğe bağlı. Yük yönetimi / dengeleme için ayrıca Sungrow Smart Energy Meter gerekir. Duvara montaj standart, direk isteğe bağlı. Ürün sayfasında soketli ve kapaklı (Fransa standardı) sürümlerden de söz ediliyor. Garanti veri sayfasında yok. Sungrow bir Çin (Hefei) üreticisidir; Türkiye\'de satışı doğrulanmadı.',
+        en: 'Datasheet version 7 (© 2025). 22 kW or 11 kW three-phase (configurable), 7.4 kW single-phase; automatic phase switching. Tethered Type 2 cable 5 m, 7 m optional. Communication: WLAN / Ethernet / 4G and RS485 (the datasheet does not say which are standard). MID-certified meter optional. Load management / balancing needs an additional Sungrow Smart Energy Meter. Wall mounting by default, stand column optional. The product page also mentions socket and shutter (French standard) versions. No warranty on the datasheet. Sungrow is a Chinese (Hefei) manufacturer; availability in Türkiye not verified.',
+        az: 'Məlumat vərəqi versiya 7 (© 2025). Üç fazada 22 kW və ya 11 kW (tənzimlənir), bir fazada 7,4 kW; avtomatik faza keçidi. Tip 2 fişli kabel 5 m, 7 m opsional. Rabitə: WLAN / Ethernet / 4G və RS485 (məlumat vərəqi hansının standart olduğunu ayrıca yazmır). MID təsdiqli sayğac opsional. Yük idarəetməsi / balansı üçün əlavə Sungrow Smart Energy Meter lazımdır. Divara montaj standart, dirək opsional. Məhsul səhifəsində rozetkalı və qapaqlı (Fransa standartı) versiyalardan da bəhs olunur. Zəmanət məlumat vərəqində yoxdur. Sungrow Çin (Hefey) istehsalçısıdır; Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Veri sayfasına göre Sungrow hibrit çözümüyle birlikte güneş enerjisinden en yüksek yararlanma; uyumlu hibrit inverterler SHRT / SHRS / SHT. Farklı şarj modları yalnızca SHRT hibrit invertere doğrudan bağlıyken; SHT ve diğer Sungrow inverterlerinde Sungrow iHomeManager kurulmalı.',
+        en: 'Per the datasheet, maximum solar energy usage together with the Sungrow hybrid solution; compatible hybrid inverters SHRT / SHRS / SHT. The different charging modes are only available with a direct connection to an SHRT hybrid inverter; with SHT and other Sungrow inverters, the Sungrow iHomeManager must be installed.',
+        az: 'Məlumat vərəqinə görə Sungrow hibrid həlli ilə birlikdə günəş enerjisindən maksimum istifadə; uyğun hibrid inverterlər SHRT / SHRS / SHT. Müxtəlif şarj rejimləri yalnız SHRT hibrid invertera birbaşa qoşulduqda; SHT və digər Sungrow inverterlərində Sungrow iHomeManager quraşdırılmalıdır.',
+      },
+      kaynakUrl: 'https://info-support.sungrowpower.com/datasheet-materials/2105e8e5-a1b3-4114-a8b5-854bb4307d1b.pdf',
+      gerekli: { tur: 'inverter', ad: 'Sungrow SHRT / SHRS / SHT hibrit inverter (SHT ve diğerlerinde iHomeManager)' },
+      fazGecisi: true,
+    },
+    kaynak: {
+      url: 'https://info-support.sungrowpower.com/datasheet-materials/2105e8e5-a1b3-4114-a8b5-854bb4307d1b.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM5,
+    },
+  },
+  {
+    slug: 'huawei-sun2000-ktl-m1',
+    kategori: 'inverter',
+    marka: 'Huawei',
+    model: 'SUN2000-3–10KTL-M1',
+    gucKw: [3, 4, 5, 6, 8, 10],
+    faz: '3',
+    verimMin: 98.2,
+    verimMaks: 98.6,
+    mppt: 2,
+    batarya: 'Huawei LUNA2000-5/10/15-S0, LUNA2000-7/14/21-S1',
+    ip: 'IP65',
+    olculer: '525 × 470 × 146,5 mm',
+    agirlik: '17 kg',
+    notlar: [
+      {
+        tr: 'Üç fazlı ev tipi hibrit inverter serisi. En yüksek verim modele göre: 3 kW %98,2 · 4 kW %98,3 · 5 kW %98,4 · 6 / 8 / 10 kW %98,6. Garanti üretici sayfasında yazmıyor.',
+        en: 'Three-phase residential hybrid inverter series. Max efficiency by model: 3 kW 98.2% · 4 kW 98.3% · 5 kW 98.4% · 6 / 8 / 10 kW 98.6%. Warranty is not stated on the manufacturer page.',
+        az: 'Üç fazalı ev tipli hibrid inverter seriyası. Ən yüksək səmərəlilik modelə görə: 3 kW %98,2 · 4 kW %98,3 · 5 kW %98,4 · 6 / 8 / 10 kW %98,6. Zəmanət istehsalçı səhifəsində yazılmayıb.',
+      },
+    ],
+    kaynak: {
+      url: 'https://solar.huawei.com/en/products/sun2000-3-4-5-6-8-10ktl-m1/specs/',
+      tur: 'urunSayfasi',
+      erisim: ERISIM2,
+    },
+  },
+  {
+    slug: 'fronius-symo-gen24-plus',
+    kategori: 'inverter',
+    marka: 'Fronius',
+    model: 'Symo GEN24 10.0 Plus',
+    gucKw: [10],
+    faz: '3',
+    verimMin: 98.2,
+    verimMaks: 98.2,
+    mppt: 2,
+    batarya: 'Fronius Reserva / Reserva Pro, BYD Battery-Box HVS/HVM, HVS+/HVM+, LG FLEX',
+    ip: 'IP66',
+    olculer: '529 × 595 × 180 mm',
+    agirlik: '23,38 kg',
+    notlar: [
+      {
+        tr: "Değerler serinin 10.0 Plus modeline ait; seride 3.0 / 4.0 / 5.0 / 6.0 / 8.0 / 10.0 Plus ve 12.0 Plus SC var (diğerlerinin değerleri burada yok). Avrupa verimi (ηEU) %97,9. Fronius'un Türkiye'de resmi sitesi ve İstanbul ofisi var.",
+        en: "Values are for the series' 10.0 Plus; the series also has 3.0 / 4.0 / 5.0 / 6.0 / 8.0 / 10.0 Plus and 12.0 Plus SC (their values are not listed here). European efficiency (ηEU) 97.9%. Fronius has an official Türkiye website and an Istanbul office.",
+        az: 'Dəyərlər seriyanın 10.0 Plus modelinə aiddir; seriyada 3.0 / 4.0 / 5.0 / 6.0 / 8.0 / 10.0 Plus və 12.0 Plus SC var (digərlərinin dəyərləri burada yoxdur). Avropa səmərəliliyi (ηEU) %97,9. Fronius-un Türkiyədə rəsmi saytı və İstanbul ofisi var.',
+      },
+    ],
+    kaynak: {
+      url: 'https://www.fronius.com/en/help-center/solar-energy/products/solar-inverters/gen24/symo-gen24-plus/fronius-symo-gen24-10-0-plus',
+      tur: 'urunSayfasi',
+      erisim: ERISIM2,
+    },
+  },
+  {
+    slug: 'sma-sunny-tripower-smart-energy',
+    kategori: 'inverter',
+    marka: 'SMA',
+    model: 'Sunny Tripower Smart Energy',
+    gucKw: [5, 6, 8, 10],
+    faz: '3',
+    verimMin: 98.1,
+    verimMaks: 98.2,
+    mppt: 2,
+    batarya: {
+      tr: 'SMA onaylı yüksek voltaj Li-ion bataryalar (tek batarya)',
+      en: 'SMA-approved high-voltage Li-ion batteries (one battery)',
+      az: 'SMA tərəfindən təsdiqlənmiş yüksək gərginlikli Li-ion batareyalar (bir batareya)',
+    },
+    ip: 'IP65',
+    olculer: '500 × 598 × 173 mm',
+    agirlik: '30 kg',
+    garanti: {
+      tr: '5 yıl (koşullu 5 yıl ücretsiz uzatma)',
+      en: '5 years (free 5-year extension on conditions)',
+      az: '5 il (şərtlə 5 il pulsuz uzadılma)',
+    },
+    notlar: [
+      {
+        tr: "STP5.0 / 6.0 / 8.0 / 10.0-3SE-40. Elektrikli araçla akıllı kullanım için SMA Sunny Home Manager 2.0 gerekir. Uyumlu bataryalar SMA'nın onaylı batarya listesinde.",
+        en: "STP5.0 / 6.0 / 8.0 / 10.0-3SE-40. The SMA Sunny Home Manager 2.0 is required for smart use with an electric car. Compatible batteries are on SMA's approved battery list.",
+        az: 'STP5.0 / 6.0 / 8.0 / 10.0-3SE-40. Elektrik avtomobili ilə ağıllı istifadə üçün SMA Sunny Home Manager 2.0 lazımdır. Uyğun batareyalar SMA-nın təsdiqlənmiş batareya siyahısındadır.',
+      },
+    ],
+    kaynak: {
+      url: 'https://files.sma.de/downloads/STPxx-3SE-40-DS-en-20.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM2,
+    },
+  },
+  {
+    slug: 'goodwe-et-plus',
+    kategori: 'inverter',
+    marka: 'GoodWe',
+    model: 'ET PLUS+ (16A)',
+    gucKw: [5, 6.5, 8, 10],
+    faz: '3',
+    verimMin: 98.0,
+    verimMaks: 98.2,
+    mppt: 2,
+    batarya: {
+      tr: 'Li-ion, 180–600 V (GoodWe batarya listesi)',
+      en: 'Li-ion, 180–600 V (GoodWe battery list)',
+      az: 'Li-ion, 180–600 V (GoodWe batareya siyahısı)',
+    },
+    ip: 'IP66',
+    olculer: '415 × 516 × 180 mm',
+    agirlik: '24 kg',
+    notlar: [
+      {
+        tr: "GW5KN / 6.5KN / 8KN / 10KN-ET. En yüksek verim: 5 / 6,5 kW %98,0 · 8 / 10 kW %98,2. Garanti veri sayfasında yazmıyor. GoodWe'nin İzmir'de Türkiye ofisi var.",
+        en: 'GW5KN / 6.5KN / 8KN / 10KN-ET. Max efficiency: 5 / 6.5 kW 98.0% · 8 / 10 kW 98.2%. Warranty is not stated in the datasheet. GoodWe has a Türkiye office in Izmir.',
+        az: 'GW5KN / 6.5KN / 8KN / 10KN-ET. Ən yüksək səmərəlilik: 5 / 6,5 kW %98,0 · 8 / 10 kW %98,2. Zəmanət məlumat vərəqində yazılmayıb. GoodWe-nin İzmirdə Türkiyə ofisi var.',
+      },
+    ],
+    kaynak: {
+      url: 'https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_ET%20PLUS+%20(16A)_Datasheet-EN.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM2,
+    },
+  },
+];
+
+/** Güneş enerjisiyle şarj bilgisi kaynakta olan şarj üniteleri */
+export const gunesUyumluMu = (u: MagazaUrunu) => Boolean(u.gunes);
+
+export const magazaUrunuBul = (slug: string | undefined) => MAGAZA_URUNLERI.find((u) => u.slug === slug);
