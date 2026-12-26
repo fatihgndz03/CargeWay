@@ -769,7 +769,7 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     slug: 'go-e-stand-pro',
     kategori: 'aksesuar',
     marka: 'go-e',
-    model: 'Stand PRO & CORE (alüminyum ayaklı stand)',
+    model: 'Stand PRO & CORE',
     olculer: '≈ 1157 × 176 × 107,5 mm (Y × G × D)',
     agirlik: '≈ 5,39 kg',
     notlar: [
