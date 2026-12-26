@@ -990,15 +990,20 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     faz: '1/3',
     baglanti: 'kablolu',
     kabloM: '6',
+    ip: 'IP54',
+    ik: 'IK10',
+    dc6ma: true,
     wifi: true,
     ethernet: true,
+    ocpp: '1.6J',
+    rfid: true,
     olculer: '325 × 195 × 105 mm',
     agirlik: '4,1 / 5,4 kg',
     notlar: [
       {
-        tr: "11 kW ve 22 kW sürümleri; 1 ve 3 faz arasında otomatik geçiş. Tip 2 fişli 6 m sabit kablo. \"Home\" sürümünde MID sayaç yok (\"Pro\" sürümünde var). Ürün sayfasında IK sınıfı, DC 6 mA algılama, OCPP ve garanti yazmıyor. Koruma sınıfı kaynaklarda farklı: ürün sayfası IP66, Fronius yardım merkezindeki Home 11 C6 teknik verisi IP54 yazıyor (25 Aralık 2026); çelişki çözülene kadar boş bırakıldı. Türkiye'de satışı doğrulanmadı.",
-        en: 'Available in 11 kW and 22 kW; automatic switching between 1 and 3 phases. 6 m tethered cable with Type 2 plug. The "Home" version has no MID meter (the "Pro" version does). The product page does not state IK rating, DC 6 mA detection, OCPP or warranty. The sources disagree on the protection rating: the product page says IP66, the Home 11 C6 technical data in the Fronius help center says IP54 (25 December 2026); left blank until resolved. Availability in Türkiye not verified.',
-        az: '11 kW və 22 kW versiyaları; 1 və 3 faza arasında avtomatik keçid. Tip 2 fişli 6 m sabit kabel. "Home" versiyasında MID sayğac yoxdur ("Pro" versiyasında var). Məhsul səhifəsində IK sinfi, DC 6 mA aşkarlama, OCPP və zəmanət yazılmayıb. Qoruma sinfi mənbələrdə fərqlidir: məhsul səhifəsi IP66, Fronius yardım mərkəzindəki Home 11 C6 texniki məlumatı IP54 yazır (25 dekabr 2026); ziddiyyət həll olunana qədər boş saxlanılıb. Türkiyədə satışı təsdiqlənməyib.',
+        tr: "Fronius veri sayfası (\"SE_DS_WattpilotFlex_EN\", 2 Aralık 2026): 11 kW ve 22 kW sürümleri (tek fazda 3,68 / 7,36 kW), 1 ve 3 faz arasında otomatik geçiş, ayarlanabilir akım 6–16 A / 6–32 A. Tip 2 fişli 6 m sabit kablo. Kaçak akım algılama cihazda: 20 mA AC, 6 mA DC (ayrıca üstte bir kaçak akım ve bir otomatik sigorta gerekir). Koruma sınıfı IP54, darbe dayanımı IK10; iç ve dış mekân. Arayüzler LAN, Wi-Fi, RFID, ISO 15118; OCPP 1.6 J; dinamik yük dengeleme dahil (internet bağlantısı gerekir). \"Home\" sürümünde kalibre (MID / Eichrecht) sayaç yok (\"Pro\" sürümünde var). Ağırlık kabloyla 4,1 / 5,4 kg. Koruma sınıfı daha önce ürün sayfasında IP66 görülmüştü; tarihli veri sayfası ve yardım merkezi IP54 dediği için IP54 yazıldı. Garanti veri sayfasında yok. Türkiye'de satışı doğrulanmadı.",
+        en: 'Fronius datasheet ("SE_DS_WattpilotFlex_EN", 2 December 2026): 11 kW and 22 kW versions (3.68 / 7.36 kW single-phase), automatic switching between 1 and 3 phases, configurable current 6–16 A / 6–32 A. 6 m tethered cable with Type 2 plug. Residual current detection in the device: 20 mA AC, 6 mA DC (an upstream RCD and circuit breaker are still required). Protection class IP54, impact resistance IK10; indoor and outdoor. Interfaces LAN, Wi-Fi, RFID, ISO 15118; OCPP 1.6 J; dynamic load balancing integrated (needs an internet connection). The "Home" version has no calibrated (MID / Eichrecht) meter (the "Pro" version does). Weight including cable 4.1 / 5.4 kg. The product page had earlier shown IP66; the dated datasheet and the help center both say IP54, so IP54 is used. Warranty is not stated in the datasheet. Availability in Türkiye not verified.',
+        az: 'Fronius məlumat vərəqi ("SE_DS_WattpilotFlex_EN", 2 dekabr 2026): 11 kW və 22 kW versiyaları (tək fazada 3,68 / 7,36 kW), 1 və 3 faza arasında avtomatik keçid, tənzimlənən cərəyan 6–16 A / 6–32 A. Tip 2 fişli 6 m sabit kabel. Sızma cərəyanı aşkarlama cihazdadır: 20 mA AC, 6 mA DC (yuxarıda əlavə sızma cərəyanı açarı və avtomat açar lazımdır). Qoruma sinfi IP54, zərbəyə davamlılıq IK10; daxili və açıq məkan. İnterfeyslər LAN, Wi-Fi, RFID, ISO 15118; OCPP 1.6 J; dinamik yük balanslaşdırma daxildir (internet bağlantısı lazımdır). "Home" versiyasında kalibrlənmiş (MID / Eichrecht) sayğac yoxdur ("Pro" versiyasında var). Kabel ilə çəki 4,1 / 5,4 kq. Qoruma sinfi əvvəllər məhsul səhifəsində IP66 görünmüşdü; tarixli məlumat vərəqi və yardım mərkəzi IP54 dediyi üçün IP54 yazıldı. Zəmanət məlumat vərəqində yoxdur. Türkiyədə satışı təsdiqlənməyib.',
       },
     ],
     gunes: {
@@ -1012,9 +1017,9 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       fazGecisi: true,
     },
     kaynak: {
-      url: 'https://www.fronius.com/en/solar-energy/solar-solutions/e-mobility/wattpilot-flex',
-      tur: 'urunSayfasi',
-      erisim: ERISIM3,
+      url: 'https://www.fronius.com/~/downloads/Solar%20Energy/Datasheets/SE_DS_Fronius_Wattpilot_Flex_EN.pdf',
+      tur: 'veriSayfasi',
+      erisim: ERISIM7,
     },
   },
   {
