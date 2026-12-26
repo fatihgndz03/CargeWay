@@ -310,6 +310,18 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.xpeng.com/de/model/L03",
     erisim: '2026-12-25',
   },
+  'araclar/xpeng-l03-standard-range': {
+    ad: "XPENG Deutschland — L03 model sayfası (Almanya)",
+    url: "https://www.xpeng.com/de/model/L03",
+    erisim: '2026-12-25',
+    klasor: 'araclar/xpeng-l03',
+  },
+  'araclar/xpeng-l03-performance': {
+    ad: "XPENG Deutschland — L03 model sayfası (Almanya)",
+    url: "https://www.xpeng.com/de/model/L03",
+    erisim: '2026-12-25',
+    klasor: 'araclar/xpeng-l03',
+  },
   'araclar/xpeng-g6': {
     ad: "XPENG Deutschland — G6 model sayfası (Almanya)",
     url: "https://www.xpeng.com/de/model/g6",

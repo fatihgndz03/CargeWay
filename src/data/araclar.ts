@@ -94,6 +94,8 @@ export const MODELLER: Model[] = [
   { marka: "xpeng", ad: "P7+ RWD Long Range" },
   { marka: "xpeng", ad: "X9 Long Range" },
   { marka: "xpeng", ad: "L03 Long Range" },
+  { marka: "xpeng", ad: "L03 Standard Range" },
+  { marka: "xpeng", ad: "L03 Performance / Performance Ultra" },
   { marka: "zeekr", ad: "7X Long Range RWD" },
   { marka: "zeekr", ad: "X Long Range RWD" },
   { marka: "zeekr", ad: "001 Long Range RWD" },
