@@ -737,7 +737,7 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     slug: 'go-e-adaptor-seti-gemini-flex-22',
     kategori: 'adaptor',
     marka: 'go-e',
-    model: 'Adaptör seti Gemini flex 22 kW (CEE kırmızı 16 A / CEE mavi 16 A / ev prizi)',
+    model: 'Adaptör seti Gemini flex 22 kW (3 parça)',
     gucKw: [3.7, 11],
     faz: '1/3',
     akim: '16 A',
