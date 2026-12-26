@@ -487,6 +487,17 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.mg.co.uk/model/mgs6-ev",
     erisim: '2026-12-22',
   },
+  'araclar/geely-ex2': {
+    ad: "Geely Birleşik Krallık — EX2 model sayfası",
+    url: "https://www.geelyauto.co.uk/models/geely-ex2",
+    erisim: '2026-12-26',
+  },
+  'araclar/geely-ex2-pro': {
+    ad: "Geely Birleşik Krallık — EX2 model sayfası",
+    url: "https://www.geelyauto.co.uk/models/geely-ex2",
+    erisim: '2026-12-26',
+    klasor: 'araclar/geely-ex2',
+  },
   'araclar/geely-ex5': {
     ad: "Geely Birleşik Krallık — EX5 model sayfası",
     url: "https://www.geelyauto.co.uk/models/geely-ex5",

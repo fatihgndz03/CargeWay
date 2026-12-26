@@ -1987,6 +1987,68 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
 
   {
     marka: "geely",
+    model: "EX2 Max",
+    slug: "geely-ex2",
+    surumGrubu: "geely-ex2",
+    cekis: "arka",
+    bataryaKwh: 47,
+    dcKw: 80,
+    kaynaklar: [
+      {
+        ad: "Geely Birleşik Krallık — EX2 model sayfası (sürüm karşılaştırması)",
+        url: "https://www.geelyauto.co.uk/models/geely-ex2",
+        erisim: "2026-12-26",
+        alanlar: ["bataryaKwh", "dcKw"],
+      },
+      {
+        ad: "Geely Birleşik Krallık — EX2 UK Specification Guide (PDF, fiyatlar 15 Temmuz 2026)",
+        url: "https://www.geelyauto.co.uk/-/media/portal-site/file/geely-ex2/geely_ex2_spec-sheet_v2.pdf",
+        tarih: "2026-07",
+        erisim: "2026-12-26",
+        alanlar: ["cekis"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık'taki Max sürümü: model sayfası \"47 kWh battery with DC fast charging at up to 80kW\" diyor (brüt / net yazmıyor). Teknik özellik belgesinde tüm sürümler arkadan itiş (RWD); motor sayısı ayrıca yazmıyor. Araç üstü AC şarj gücü ve şarj soketi model sayfasında ve teknik özellik belgesinde yazmıyor (belgede yalnızca \"Type 2 Mode 3 Charging Cable\" var) → boş. Ultra sürümü aynı batarya ve DC değerleriyle Max'e donanım ekler. Fotoğraflar Geely UK model sayfasından.",
+        en: "UK Max version: the model page says \"47 kWh battery with DC fast charging at up to 80kW\" (gross / net not stated). The specification guide lists rear-wheel drive (RWD) for all trims; the number of motors is not stated separately. On-board AC charging power and the charging inlet are not stated on the model page or in the specification guide (it only lists a \"Type 2 Mode 3 Charging Cable\") → left empty. The Ultra trim adds equipment to the Max with the same battery and DC values. Photos from the Geely UK model page.",
+        az: "Böyük Britaniyadakı Max versiyası: model səhifəsi \"47 kWh battery with DC fast charging at up to 80kW\" deyir (brüt / net yazılmayıb). Texniki xüsusiyyətlər sənədində bütün versiyalar arxa təkər çəkişlidir (RWD); mühərrik sayı ayrıca yazılmayıb. Bort AC şarj gücü və şarj rozetkası model səhifəsində və texniki xüsusiyyətlər sənədində yazılmayıb (sənəddə yalnız \"Type 2 Mode 3 Charging Cable\" var) → boş. Ultra versiyası eyni batareya və DC dəyərləri ilə Max-a avadanlıq əlavə edir. Fotoşəkillər Geely UK model səhifəsindəndir.",
+      },
+    ],
+  },
+  {
+    marka: "geely",
+    model: "EX2 Pro",
+    slug: "geely-ex2-pro",
+    surumGrubu: "geely-ex2",
+    cekis: "arka",
+    bataryaKwh: 35,
+    dcKw: 60,
+    kaynaklar: [
+      {
+        ad: "Geely Birleşik Krallık — EX2 model sayfası (sürüm karşılaştırması)",
+        url: "https://www.geelyauto.co.uk/models/geely-ex2",
+        erisim: "2026-12-26",
+        alanlar: ["bataryaKwh", "dcKw"],
+      },
+      {
+        ad: "Geely Birleşik Krallık — EX2 UK Specification Guide (PDF, fiyatlar 15 Temmuz 2026)",
+        url: "https://www.geelyauto.co.uk/-/media/portal-site/file/geely-ex2/geely_ex2_spec-sheet_v2.pdf",
+        tarih: "2026-07",
+        erisim: "2026-12-26",
+        alanlar: ["cekis"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık'taki Pro sürümü: model sayfası \"35 kWh battery with DC fast charging at up to 60kW\" diyor (brüt / net yazmıyor). Teknik özellik belgesinde tüm sürümler arkadan itiş (RWD); motor sayısı ayrıca yazmıyor. Araç üstü AC şarj gücü ve şarj soketi model sayfasında ve teknik özellik belgesinde yazmıyor (belgede yalnızca \"Type 2 Mode 3 Charging Cable\" var) → boş. Fotoğraflar EX2 Max ile ortak.",
+        en: "UK Pro version: the model page says \"35 kWh battery with DC fast charging at up to 60kW\" (gross / net not stated). The specification guide lists rear-wheel drive (RWD) for all trims; the number of motors is not stated separately. On-board AC charging power and the charging inlet are not stated on the model page or in the specification guide (it only lists a \"Type 2 Mode 3 Charging Cable\") → left empty. Photos are shared with the EX2 Max.",
+        az: "Böyük Britaniyadakı Pro versiyası: model səhifəsi \"35 kWh battery with DC fast charging at up to 60kW\" deyir (brüt / net yazılmayıb). Texniki xüsusiyyətlər sənədində bütün versiyalar arxa təkər çəkişlidir (RWD); mühərrik sayı ayrıca yazılmayıb. Bort AC şarj gücü və şarj rozetkası model səhifəsində və texniki xüsusiyyətlər sənədində yazılmayıb (sənəddə yalnız \"Type 2 Mode 3 Charging Cable\" var) → boş. Fotoşəkillər EX2 Max ilə ortaqdır.",
+      },
+    ],
+  },
+  {
+    marka: "geely",
     model: "EX5",
     slug: "geely-ex5",
     bataryaKwh: 68.4,
