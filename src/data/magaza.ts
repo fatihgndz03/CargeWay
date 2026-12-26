@@ -91,6 +91,7 @@ const ERISIM3 = '2026-12-11';
 const ERISIM4 = '2026-12-23';
 const ERISIM5 = '2026-12-24';
 const ERISIM6 = '2026-12-25';
+const ERISIM7 = '2026-12-26';
 
 export const MAGAZA_URUNLERI: MagazaUrunu[] = [
   {
@@ -731,6 +732,38 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       },
     ],
     kaynak: { url: 'https://shop.go-e.com/en/ev-charging-cable/type-2-to-type%201-charging-cable-7-4-kw-5-m-black/', tur: 'urunSayfasi', erisim: ERISIM6 },
+  },
+  {
+    slug: 'go-e-adaptor-seti-gemini-flex-22',
+    kategori: 'adaptor',
+    marka: 'go-e',
+    model: 'Adaptör seti Gemini flex 22 kW (CEE kırmızı 16 A / CEE mavi 16 A / ev prizi)',
+    gucKw: [3.7, 11],
+    faz: '1/3',
+    akim: '16 A',
+    ip: 'IP55',
+    notlar: [
+      {
+        tr: 'go-e resmi mağazasındaki ürün sayfası (makale no. CH-04-07): go-e Charger Gemini flex 22 kW ve Gemini flex 2.0 22 kW (32 A CEE kırmızı fişli) taşınabilir ünitelerini başka prizlere bağlayan 3 parçalı set; go-eCharger HOME+ 22 kW ile de uyumlu. Adaptör tanıma, şarj akımını kendiliğinden en çok 16 A\'e düşürür. CEE kırmızı 16 A (üç faz): en çok 11 kW (400 V, 16 A), 0,53 kg. CEE mavi 16 A (kamp prizi, tek faz): en çok 3,7 kW (230 V, 16 A), 0,45 kg. Topraklı ev prizi (tek faz): en çok 3,7 kW (230 V, 16 A), 10 A\'e düşürülünce 2,3 kW, 0,45 kg; üretici bu adaptörle 10 A önerir ve uygulamada ülke ayarının yapılmasını ister. Her adaptör 30 cm, IP55, menşei Avusturya. Üreticiye göre set İsviçre\'de, ev prizi adaptörü Birleşik Krallık\'ta kullanılamaz.',
+        en: 'Product page in the official go-e shop (article no. CH-04-07): a 3-piece set that connects the go-e Charger Gemini flex 22 kW and Gemini flex 2.0 22 kW (with a 32 A red CEE plug) portable chargers to other sockets; also compatible with the go-eCharger HOME+ 22 kW. Adapter recognition automatically limits the charging current to 16 A. CEE red 16 A (three-phase): up to 11 kW (400 V, 16 A), 0.53 kg. CEE blue 16 A (camping socket, single-phase): up to 3.7 kW (230 V, 16 A), 0.45 kg. Earthed household socket (single-phase): up to 3.7 kW (230 V, 16 A), 2.3 kW when reduced to 10 A, 0.45 kg; the manufacturer recommends 10 A with this adapter and requires the country setting in the app. Each adapter is 30 cm, IP55, made in Austria. According to the manufacturer the set may not be used in Switzerland, and the household-socket adapter may not be used in the UK.',
+        az: 'go-e rəsmi mağazasındakı məhsul səhifəsi (məqalə no. CH-04-07): go-e Charger Gemini flex 22 kW və Gemini flex 2.0 22 kW (32 A qırmızı CEE fişli) daşınan cihazlarını başqa rozetkalara qoşan 3 hissəli dəst; go-eCharger HOME+ 22 kW ilə də uyğundur. Adapter tanıma şarj cərəyanını özü ən çox 16 A-ya endirir. CEE qırmızı 16 A (üç faza): ən çox 11 kW (400 V, 16 A), 0,53 kq. CEE mavi 16 A (kamp rozetkası, tək faza): ən çox 3,7 kW (230 V, 16 A), 0,45 kq. Torpaqlanmış ev rozetkası (tək faza): ən çox 3,7 kW (230 V, 16 A), 10 A-ya endiriləndə 2,3 kW, 0,45 kq; istehsalçı bu adapterlə 10 A tövsiyə edir və tətbiqdə ölkə ayarının edilməsini tələb edir. Hər adapter 30 sm, IP55, mənşəyi Avstriya. İstehsalçıya görə dəst İsveçrədə, ev rozetkası adapteri Böyük Britaniyada istifadə edilə bilməz.',
+      },
+    ],
+    kaynak: { url: 'https://shop.go-e.com/en/adapters/adapter-set-gemini-flex-22-kw/', tur: 'urunSayfasi', erisim: ERISIM7 },
+  },
+  {
+    slug: 'go-e-standfuss-kablo-askili',
+    kategori: 'aksesuar',
+    marka: 'go-e',
+    model: 'Ayaklı stand MB, kablo askılı (antrasit)',
+    notlar: [
+      {
+        tr: 'go-e resmi mağazasındaki ürün sayfası (makale no. CH-20-20-02): duvar olmayan yerlerde go-e Charger Gemini ve Gemini 2.0 duvar ünitelerini dış mekâna kurmak için toz boyalı çelik stand; entegre kablo askısı. Yükseklik yaklaşık 151 cm; 2 mm et kalınlıklı dikdörtgen çelik profil, 10 mm çelik taban plakası, zemine 4 delikle sabitleme; besleme kablosu standın içinden geçirilir, sıçramaya dayanıklı kablo rakoru. Ünite montaj plakası ölçüsü 22 × 34 cm. Menşei Almanya. Şarj ünitesi ve Tip 2 kablo dahil değil; isteğe bağlı çatı ve betona gömme taban plakası ayrı ürünler. Üretici, standın topraklamasının yerinde bir elektrik uzmanınca kontrol edilmesini istiyor.',
+        en: 'Product page in the official go-e shop (article no. CH-20-20-02): a powder-coated steel stand for installing go-e Charger Gemini and Gemini 2.0 wall units outdoors where no wall is available; integrated cable holder. Height approx. 151 cm; rectangular steel tube with 2 mm walls, 10 mm steel base plate, floor anchoring via 4 holes; the supply cable runs through the stand, splash-proof cable gland. Mounting plate for the charger 22 × 34 cm. Made in Germany. Charger and Type 2 cable not included; an optional roof and a base plate for casting into concrete are separate products. The manufacturer requires the stand\'s earthing to be checked on site by a qualified electrician.',
+        az: 'go-e rəsmi mağazasındakı məhsul səhifəsi (məqalə no. CH-20-20-02): divar olmayan yerlərdə go-e Charger Gemini və Gemini 2.0 divar cihazlarını açıq havada quraşdırmaq üçün toz boyalı polad stend; inteqrasiya olunmuş kabel asqısı. Hündürlük təxminən 151 sm; 2 mm divar qalınlıqlı düzbucaqlı polad profil, 10 mm polad dayaq lövhəsi, yerə 4 deşiklə bərkitmə; qidalanma kabeli stendin içindən keçirilir, sıçramaya davamlı kabel rakoru. Cihaz montaj lövhəsinin ölçüsü 22 × 34 sm. Mənşəyi Almaniya. Şarj cihazı və Tip 2 kabel daxil deyil; istəyə bağlı dam və betona tökülən dayaq lövhəsi ayrı məhsullardır. İstehsalçı stendin torpaqlanmasının yerində elektrik mütəxəssisi tərəfindən yoxlanmasını tələb edir.',
+      },
+    ],
+    kaynak: { url: 'https://shop.go-e.com/en/accessories/pedestal-with-cable-holder-mb-anthracite/', tur: 'urunSayfasi', erisim: ERISIM7 },
   },
   {
     slug: 'wallbox-pedestal',
