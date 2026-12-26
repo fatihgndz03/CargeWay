@@ -82,6 +82,8 @@ export const MODELLER: Model[] = [
   { marka: "byd", ad: "Dolphin Surf" },
   { marka: "byd", ad: "Tang" },
   { marka: "byd", ad: "Han" },
+  { marka: "byd", ad: "Atto 3 EVO Design" },
+  { marka: "byd", ad: "Atto 3 EVO Excellence" },
   { marka: "mg", ad: "MG4 EV Premium Long Range" },
   { marka: "mg", ad: "MGS6 EV Long Range" },
   { marka: "mg", ad: "MGS5 EV SE Long Range" },

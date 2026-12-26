@@ -305,6 +305,17 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.byd.com/eu/electric-cars/han",
     erisim: '2026-12-22',
   },
+  'araclar/byd-atto-3-evo': {
+    ad: "BYD Europe — ATTO 3 EVO model sayfası (Avrupa)",
+    url: "https://www.byd.com/eu/electric-cars/atto-3-evo",
+    erisim: '2026-12-26',
+  },
+  'araclar/byd-atto-3-evo-excellence': {
+    ad: "BYD Europe — ATTO 3 EVO model sayfası (Avrupa)",
+    url: "https://www.byd.com/eu/electric-cars/atto-3-evo",
+    erisim: '2026-12-26',
+    klasor: 'araclar/byd-atto-3-evo',
+  },
   'araclar/xpeng-l03': {
     ad: "XPENG Deutschland — L03 model sayfası (Almanya)",
     url: "https://www.xpeng.com/de/model/L03",
