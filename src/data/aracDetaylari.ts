@@ -1254,7 +1254,15 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     bataryaKwh: 43.2,
     acKw: [11],
     dcKw: 85,
+    soket: "CCS2",
     kaynaklar: [
+      {
+        ad: "BYD Europe — DOLPHIN SURF teknik özellikler belgesi (Avrupa, PDF \"Dolphin_surf-0625-BPS-EN-V2NEW\")",
+        url: "https://www.byd.com/material/byd-site/eu/pdfs/dolphin-surf/Dolphin_surf-0625-BPS-EN-V2NEW.pdf",
+        tarih: "2025-06",
+        erisim: "2026-12-26",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
       {
         ad: "BYD Europe — DOLPHIN SURF tanıtım duyurusu ve teknik tablosu",
         url: "https://www.byd.com/eu/news-list/BYD_brings_fun_future_ready_DOLPHIN_SURF_to_European_customers",
@@ -1264,9 +1272,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
     notlar: [
       {
-        tr: "Avrupa sürümü. Değerler Boost ve Comfort için: 43,2 kWh batarya, en fazla 85 kW DC. Giriş sürümü Active 30 kWh ve 65 kW DC. Üç fazlı 11 kW AC tüm sürümlerde standart.",
-        en: "European version. Values are for Boost and Comfort: 43.2 kWh battery, up to 85 kW DC. The entry Active version has 30 kWh and 65 kW DC. Three-phase 11 kW AC is standard on all versions.",
-        az: "Avropa versiyası. Dəyərlər Boost və Comfort üçündür: 43,2 kWh batareya, maksimum 85 kW DC. Başlanğıc Active versiyası 30 kWh və 65 kW DC. Üç fazalı 11 kW AC bütün versiyalarda standartdır.",
+        tr: "Avrupa sürümü. Değerler Boost ve Comfort için: BYD Blade (LFP) 43,2 kWh batarya, en fazla 85 kW DC. Giriş sürümü Active 30 kWh ve 65 kW DC. Önden çekiş, şarj soketi CCS2, üç fazlı 11 kW AC tüm sürümlerde. BYD Europe teknik özellikler belgesi (dosya adında 06/2025, PDF Ağustos 2025) bu değerleri doğruluyor (26 Aralık 2026).",
+        en: "European version. Values are for Boost and Comfort: BYD Blade (LFP) 43.2 kWh battery, up to 85 kW DC. The entry Active version has 30 kWh and 65 kW DC. Front-wheel drive, CCS2 charging port, three-phase 11 kW AC on all versions. The BYD Europe specification document (06/2025 in the file name, PDF August 2025) confirms these values (26 December 2026).",
+        az: "Avropa versiyası. Dəyərlər Boost və Comfort üçündür: BYD Blade (LFP) 43,2 kWh batareya, maksimum 85 kW DC. Başlanğıc Active versiyası 30 kWh və 65 kW DC. Ön təkər çəkişli, şarj rozetkası CCS2, üç fazalı 11 kW AC bütün versiyalarda. BYD Europe texniki xüsusiyyətlər sənədi (fayl adında 06/2025, PDF avqust 2025) bu dəyərləri təsdiqləyir (26 dekabr 2026).",
       },
     ],
   },
@@ -1276,8 +1284,17 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     slug: "byd-tang",
     cekis: "dortCeker",
     bataryaKwh: 108.8,
+    acKw: [11],
     dcKw: 170,
+    soket: "CCS2",
     kaynaklar: [
+      {
+        ad: "BYD Europe — TANG teknik özellikler belgesi (Avrupa, PDF \"TANG-0524-BPS-EN-V6-web\")",
+        url: "https://www.byd.com/material/byd-site/eu/pdfs/tang/TANG-0524-BPS-EN-V6-web.pdf",
+        tarih: "2024-05",
+        erisim: "2026-12-26",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
       {
         ad: "BYD Europe — TANG model sayfası",
         url: "https://www.byd.com/eu/electric-cars/tang",
@@ -1287,9 +1304,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
     notlar: [
       {
-        tr: "Avrupa sürümü, 7 koltuklu. AC şarj gücü sayfada yazmıyor.",
-        en: "European version, 7 seats. AC charging power is not stated on the page.",
-        az: "Avropa versiyası, 7 oturacaqlı. AC şarj gücü səhifədə yazılmayıb.",
+        tr: "Avrupa sürümü (Flagship), 7 koltuklu. BYD Europe teknik özellikler belgesi (dosya adında 05/2024, PDF Haziran 2024): BYD Blade (LFP) 108,8 kWh, 640 V nominal; şarj soketi CCS2, AC en çok 11 kW (11 kW üç faz ile %0–100 11 saat), DC en çok 170 kW (%10–80 46 dk). Çekiş \"Intelligent 4WD\", 380 kW; tork \"ön 350 / arka 350 N·m\" olarak verilmiş, motor sayısı ayrıca yazmıyor. Batarya ve DC değerleri model sayfasıyla aynı.",
+        en: "European version (Flagship), 7 seats. BYD Europe specification document (05/2024 in the file name, PDF June 2024): BYD Blade (LFP) 108.8 kWh, 640 V nominal; CCS2 charging port, AC up to 11 kW (0–100% in 11 h on 11 kW three-phase), DC up to 170 kW (10–80% in 46 min). Drive \"Intelligent 4WD\", 380 kW; torque is given as \"front 350 / rear 350 N·m\", the number of motors is not stated separately. Battery and DC values match the model page.",
+        az: "Avropa versiyası (Flagship), 7 oturacaqlı. BYD Europe texniki xüsusiyyətlər sənədi (fayl adında 05/2024, PDF iyun 2024): BYD Blade (LFP) 108,8 kWh, 640 V nominal; şarj rozetkası CCS2, AC ən çox 11 kW (11 kW üç faza ilə 0–100% 11 saat), DC ən çox 170 kW (10–80% 46 dəq). Çəkiş \"Intelligent 4WD\", 380 kW; fırlanma momenti \"ön 350 / arxa 350 N·m\" kimi verilib, mühərrik sayı ayrıca yazılmayıb. Batareya və DC dəyərləri model səhifəsi ilə eynidir.",
       },
     ],
   },
@@ -1298,7 +1315,18 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     model: "Han",
     slug: "byd-han",
     cekis: "dortCeker",
+    bataryaKwh: 85.4,
+    acKw: [7],
+    dcKw: 120,
+    soket: "CCS2",
     kaynaklar: [
+      {
+        ad: "BYD Europe — HAN teknik özellikler belgesi (Avrupa, PDF \"HAN-0224-BPS-EN-V5-web\")",
+        url: "https://www.byd.com/material/byd-site/eu/pdfs/han/HAN-0224-BPS-EN-V5-web.pdf",
+        tarih: "2024-02",
+        erisim: "2026-12-26",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
       {
         ad: "BYD Europe — HAN model sayfası",
         url: "https://www.byd.com/eu/electric-cars/han",
@@ -1308,9 +1336,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
     notlar: [
       {
-        tr: "Avrupa sürümü. Batarya kapasitesi ve şarj güçleri model sayfasında yazmıyor.",
-        en: "European version. Battery capacity and charging power are not stated on the model page.",
-        az: "Avropa versiyası. Batareya tutumu və şarj gücləri model səhifəsində yazılmayıb.",
+        tr: "Avrupa sürümü (Executive ve Emerald Edition aynı değerler). BYD Europe teknik özellikler belgesi (dosya adında 02/2024, PDF Şubat 2024): BYD Blade (LFP) 85,4 kWh, 569,6 V nominal; şarj soketi CCS2, AC en çok 7 kW (7 kW tek faz ile %0–100 14,4 saat), DC en çok 120 kW (%10–80 48 dk). Dört çeker (AWD), 380 kW; motor sayısı ayrıca yazmıyor. Model sayfasında batarya ve şarj güçleri yok.",
+        en: "European version (Executive and Emerald Edition share the values). BYD Europe specification document (02/2024 in the file name, PDF February 2024): BYD Blade (LFP) 85.4 kWh, 569.6 V nominal; CCS2 charging port, AC up to 7 kW (0–100% in 14.4 h on 7 kW single-phase), DC up to 120 kW (10–80% in 48 min). All-wheel drive (AWD), 380 kW; the number of motors is not stated separately. The model page gives no battery or charging power.",
+        az: "Avropa versiyası (Executive və Emerald Edition eyni dəyərlər). BYD Europe texniki xüsusiyyətlər sənədi (fayl adında 02/2024, PDF fevral 2024): BYD Blade (LFP) 85,4 kWh, 569,6 V nominal; şarj rozetkası CCS2, AC ən çox 7 kW (7 kW tək faza ilə 0–100% 14,4 saat), DC ən çox 120 kW (10–80% 48 dəq). Dörd təkər çəkişli (AWD), 380 kW; mühərrik sayı ayrıca yazılmayıb. Model səhifəsində batareya və şarj gücləri yoxdur.",
       },
     ],
   },
