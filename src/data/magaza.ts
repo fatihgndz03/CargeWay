@@ -766,6 +766,22 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     kaynak: { url: 'https://shop.go-e.com/en/accessories/pedestal-with-cable-holder-mb-anthracite/', tur: 'urunSayfasi', erisim: ERISIM7 },
   },
   {
+    slug: 'go-e-stand-pro',
+    kategori: 'aksesuar',
+    marka: 'go-e',
+    model: 'Stand PRO & CORE (alüminyum ayaklı stand)',
+    olculer: '≈ 1157 × 176 × 107,5 mm (Y × G × D)',
+    agirlik: '≈ 5,39 kg',
+    notlar: [
+      {
+        tr: "go-e resmi mağazasındaki ürün sayfası (makale no. CH-20-30): duvara montajın mümkün olmadığı yerlerde go-e Charger PRO ya da CORE serisinden bir veya iki şarj ünitesini taşıyan, toz boyalı alüminyum ayaklı stand (siyah); iç ve dış mekân. Ünitelerle gelen fiş tutucu standa takılabilir; kablolama standdaki açıklıklardan yapılır. Beton temele, birlikte gelen 4 adet M10×90 dübelle 4 gömme delikten sabitlenir. Menşei Avusturya. Şarj ünitesi, fiş tutucu ve Tip 2 kablo dahil değil. Üretici, standın topraklamasının yerinde bir uzmanca kontrol edilmesini istiyor. Gemini / Gemini 2.0 duvar üniteleri için ayrı \"ayaklı stand MB\" var.",
+        en: 'Product page in the official go-e shop (article no. CH-20-30): a powder-coated aluminium stand (black) that holds one or two chargers of the go-e Charger PRO or CORE series where wall mounting is not possible; indoor and outdoor. The plug holder supplied with the chargers can be mounted on the stand; cabling runs through the openings in the stand. It is anchored to a concrete foundation through 4 embedded holes with the supplied 4 × M10×90 bolt anchors. Made in Austria. Charger, plug holder and Type 2 cable not included. The manufacturer requires the stand\'s earthing to be checked on site by a qualified specialist. For Gemini / Gemini 2.0 wall units there is a separate "pedestal MB".',
+        az: 'go-e rəsmi mağazasındakı məhsul səhifəsi (məqalə no. CH-20-30): divara montajın mümkün olmadığı yerlərdə go-e Charger PRO və ya CORE seriyasından bir və ya iki şarj cihazını daşıyan, toz boyalı alüminium ayaqlı stend (qara); daxili və açıq məkan. Cihazlarla gələn fiş tutucu stendə taxıla bilər; kabelləmə stenddəki açıqlıqlardan aparılır. Beton bünövrəyə, birlikdə gələn 4 ədəd M10×90 dübellə 4 gömmə deşikdən bərkidilir. Mənşəyi Avstriya. Şarj cihazı, fiş tutucu və Tip 2 kabel daxil deyil. İstehsalçı stendin torpaqlanmasının yerində mütəxəssis tərəfindən yoxlanmasını tələb edir. Gemini / Gemini 2.0 divar cihazları üçün ayrıca "ayaqlı stend MB" var.',
+      },
+    ],
+    kaynak: { url: 'https://shop.go-e.com/en/accessories/go-e-stand-pro/', tur: 'urunSayfasi', erisim: ERISIM7 },
+  },
+  {
     slug: 'wallbox-pedestal',
     kategori: 'aksesuar',
     marka: 'Wallbox',
