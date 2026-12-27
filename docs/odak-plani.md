@@ -439,4 +439,10 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 91. Ana sayfa / araç listesi: AC gücü kaynakta olmayan araçlarda (ör. Geely EX2, XPENG L03 soket) kartta "AC gücü kaynakta yok" küçük notu gösterilsin mi — SORULAR 77 yanıtına göre.
 
 ## Bilgisayara aktarılacak
-(boş)
+**ILERLEME.md (en üste):** 2026-12-27 (canlı oturum, akşam) — Yayın öncesi kontroller (site sahibinin 20 maddelik listesi): form spam koruması + veritabanı gönderim sınırı migration'ı, güvenlik başlıkları (HSTS vb.) ve /assets önbelleği, gerçek 404 durum kodu, kullanım koşulları sayfası (taslak), Lighthouse / axe / kırık bağlantı ölçümleri ve düzeltmeleri (erişilebilirlik 100, kurulum sayfası CLS 0,17 → 0). `gelistirme` dalına push edildi (yeni PR açılmadı, SORULAR 77). Önizleme: https://carge-way-git-gelistirme-fatihgndz03-6279s-projects.vercel.app/kullanim-kosullari ve …/olmayan-sayfa (404 dönmeli). Sıradaki: adım 94 (analiz aracı, SORULAR yanıtı), sonra eski sıra.
+**SORULAR.md (yeni sorular):**
+1. Ziyaretçi analizi hangi araçla kurulsun? (a) Vercel Web Analytics — çerezsiz, onay penceresi gerekmez; Vercel panelinde "Analytics" açılmalı. (b) Google Analytics — çerezli; çerez onay penceresi ve çerez / gizlilik metni güncellemesi gerekir. (c) Şimdilik yok.
+2. Spam koruması için `supabase/migrations/20261227120000_form_gonderim_siniri.sql` canlı Supabase'e (SQL Editor) uygulanmalı; uygulanmadan formlardaki tuzak alanı çalışır ama veritabanı sınırı çalışmaz. Uyguladınız mı?
+3. `/kullanim-kosullari` taslak; künye bilgileri (SORULAR'daki künye sorusu) ve hukukçu kontrolü bekliyor. Metinde değişmesini istediğiniz bir şey var mı?
+4. Gri yardımcı metinler kontrast için biraz açıldı (#6b7280 → #7d8491). Görünüm sizce uygun mu?
+
