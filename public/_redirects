@@ -1,5 +1,9 @@
 # Eski (yazım hatalı) harita adresi kalıcı olarak yeni adrese yönlendirilir
 /sarcj-haritasi  /sarj-haritasi  301
 
-# SPA: tüm diğer yollar React uygulamasına gider
-/*  /app.html  200
+# İstasyon sayfaları canlı veriyle tarayıcıda oluşur → uygulama kabuğu
+/istasyon/*     /app.html  200
+/en/istasyon/*  /app.html  200
+/az/istasyon/*  /app.html  200
+
+# Diğer bilinen adresler derlemede dosya olarak yazılır (scripts/on-uretim.mjs); olmayan adres 404.html (404) döner.

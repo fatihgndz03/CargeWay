@@ -35,7 +35,7 @@ const ETIKET: Record<Dil, { taslak: string; guncelleme: string; tarih: string; a
   },
 };
 
-function LegalLayout({ title, children, yalnizTurkce = false }: { title: string; children: ReactNode; yalnizTurkce?: boolean }) {
+function LegalLayout({ title, children, yalnizTurkce = false, tarih }: { title: string; children: ReactNode; yalnizTurkce?: boolean; tarih?: string }) {
   const e = ETIKET[useDil()];
   useSeo(`${title} — CargeWay`, `CargeWay ${title}: ${e.aciklama}`);
   // Formlardaki "/kvkk#bolum" bağlantıları ilgili bölüme gitsin
@@ -52,7 +52,7 @@ function LegalLayout({ title, children, yalnizTurkce = false }: { title: string;
         )}
         <h1 className="text-3xl sm:text-4xl font-black text-white mb-2">{title}</h1>
         <p className="text-sm text-gray-500 mb-10">
-          {e.guncelleme}: {yalnizTurkce ? SON_GUNCELLEME : e.tarih}
+          {e.guncelleme}: {tarih ?? (yalnizTurkce ? SON_GUNCELLEME : e.tarih)}
         </p>
         {yalnizTurkce && <YalnizTurkceNotu />}
         <div className="space-y-6 leading-relaxed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:pt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1 [&_a]:text-green-400 [&_a:hover]:underline">
@@ -225,7 +225,7 @@ export function CookiesPage() {
 export function TermsPage() {
   const t = useT();
   return (
-    <LegalLayout title={t.alt.kosullar} yalnizTurkce={useDil() !== 'tr'}>
+    <LegalLayout title={t.alt.kosullar} yalnizTurkce={useDil() !== 'tr'} tarih="27 Aralık 2026">
       <p>
         Bu koşullar CargeWay internet sitesinin (cargeway.com) kullanımına ilişkindir. Siteyi kullanarak bu koşulları kabul
         etmiş sayılırsınız. Site sahibi ve iletişim bilgileri <Link to="/iletisim">İletişim ve Künye</Link> sayfasındadır.

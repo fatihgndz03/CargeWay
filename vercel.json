@@ -11,7 +11,11 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/istasyon/:slug",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/:dil(en|az)/istasyon/:slug",
       "destination": "/app.html"
     }
   ],

@@ -315,7 +315,7 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 **Yayın öncesi kontroller (site sahibinin kararı, 27 Aralık 2026: "eksikleri giderelim"; 20 maddelik yayın öncesi kontrol listesi). Öncelikli; aşağıdaki listeden önce yapılır.**
 - [x] 89. Form spam koruması: teklif, iş ortaklığı ve bülten formlarına gizli tuzak alanı + çok hızlı gönderim kontrolü (`src/lib/spamKorumasi.ts`, `TuzakAlani`); veritabanında gönderim sınırı (migration `20261227120000_form_gonderim_siniri.sql` — canlıya site sahibi uygular, SORULAR).
 - [x] 90. Güvenlik başlıkları: HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` / `frame-ancestors`, `Permissions-Policy` (konum yalnızca site); `/assets` için uzun süreli önbellek (Vercel `vercel.json`, Netlify `public/_headers`).
-- [ ] 91. Gerçek 404: bilinmeyen adresler 200 yerine 404 durum koduyla `404.html` döner (hazır HTML'de bilinen tüm adresler dosya olarak yazılır; `/istasyon/*` uygulama kabuğuna gider).
+- [x] 91. Gerçek 404: bilinmeyen adresler 200 yerine 404 durum koduyla `404.html` döner (hazır HTML'de bilinen tüm adresler dosya olarak yazılır; `/istasyon/*` uygulama kabuğuna gider).
 - [x] 92. Kullanım koşulları sayfası (`/kullanim-kosullari`, taslak; künye ve hukuki kontrol site sahibinde) + alt bilgi bağlantısı + sitemap.
 - [ ] 93. Ölçümler: Lighthouse (hız, erişilebilirlik, SEO), renk kontrastı (axe), kırık iç bağlantılar — derlenmiş sitede; bulunanları düzelt, sonuçları buraya yaz.
 - [ ] 94. Ziyaretçi analizi: araç seçimi site sahibinde (SORULAR). Çerezsiz araç (ör. Vercel Web Analytics) seçilirse onay penceresi gerekmez; çerezli araç seçilirse çerez onay penceresi + çerez / gizlilik metinleri güncellenir.
@@ -429,7 +429,7 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 88. (26 Aralık, 2. çalışma: yapıldı — Han: 85,4 kWh, CCS2, AC 7 kW tek faz, DC 120 kW (HAN-0224); Tang: AC 11 kW, CCS2 eklendi (TANG-0524); Dolphin Surf doğrulandı, CCS2 eklendi (0625). Belgelerin metni yazı tipi kodlaması yüzünden rakamsız çıkıyor → `pdftoppm` sayfa görüntüsüyle okundu. Han / Tang belgeleri 2024 tarihli; model sayfalarında daha yeni belge yok.) BYD Europe diğer tam elektrikli modeller: model sayfalarındaki "BPS" teknik belgeleri (`/material/byd-site/eu/pdfs/<model>/...BPS...pdf`) ile mevcut BYD sayfalarının (Dolphin Surf, Tang, Han) değerlerini tarihli belgeyle doğrula; Han / Tang'da eksik batarya ve AC değerleri belgede varsa doldur.
 - [ ] 89. Wallbox Pulsar Plus / Plus Socket: SORULAR 76 yanıtına göre katalogdan çıkar ya da Pulsar Max (Wallbox UK sayfası, soketli) ile değiştir.
 - [x] 90. (27 Aralık: global.geely.com 404, Geely AU / NZ siteleri yerleşik tarayıcıda açılamadı.) Geely EX2 AC şarj gücü: Geely'nin başka bir resmi ülke sitesinde (global.geely.com, Geely Avustralya / BAE) teknik tabloda araç üstü şarj cihazı gücü açıkça yazıyorsa `acKw` doldur (ev şarj süresi ve ünite önerisi o zaman görünür). Geely EX5 için de aynı belge türü ("UK Specification Guide" PDF) varsa tarihli kaynak olarak ekle.
-- [ ] 91. Ana sayfa / araç listesi: AC gücü kaynakta olmayan araçlarda (ör. Geely EX2, XPENG L03 soket) kartta "AC gücü kaynakta yok" küçük notu gösterilsin mi — SORULAR 77 yanıtına göre.
+- [x] 91. Ana sayfa / araç listesi: AC gücü kaynakta olmayan araçlarda (ör. Geely EX2, XPENG L03 soket) kartta "AC gücü kaynakta yok" küçük notu gösterilsin mi — SORULAR 77 yanıtına göre.
 
 ## Bilgisayara aktarılacak
 (boş)
