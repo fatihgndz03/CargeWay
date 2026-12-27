@@ -92,6 +92,7 @@ const ERISIM4 = '2026-12-23';
 const ERISIM5 = '2026-12-24';
 const ERISIM6 = '2026-12-25';
 const ERISIM7 = '2026-12-26';
+const ERISIM8 = '2026-12-27';
 
 export const MAGAZA_URUNLERI: MagazaUrunu[] = [
   {
@@ -764,6 +765,20 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       },
     ],
     kaynak: { url: 'https://shop.go-e.com/en/accessories/pedestal-with-cable-holder-mb-anthracite/', tur: 'urunSayfasi', erisim: ERISIM7 },
+  },
+  {
+    slug: 'go-e-ikiz-standfuss-kablo-askili',
+    kategori: 'aksesuar',
+    marka: 'go-e',
+    model: 'twin pedestal MB',
+    notlar: [
+      {
+        tr: 'go-e resmi mağazasındaki ürün sayfası (makale no. CH-20-20-03): duvar olmayan yerlerde iki go-e Charger Gemini ya da Gemini 2.0 duvar ünitesini tek direğe kurmak için dış mekâna uygun, toz boyalı çelik çift stand; 2 entegre kablo askısı. Yükseklik yaklaşık 151 cm; 2 mm et kalınlıklı dikdörtgen çelik profil, 10 mm çelik taban plakası, zemine 4 gömme delikle sabitleme; ünitelerin duvar montaj plakaları için 2 × 4 bağlantı noktası; besleme kablosu standın içinden geçirilir, sıçramaya dayanıklı kablo rakoru. Montaj plakası ölçüsü 22 × 34 cm. Kutu içeriği: çift stand, kablo askılı 2 duvar braketi, montaj malzemesi, kılavuz. Menşei Almanya. Şarj üniteleri ve Tip 2 kablolar dahil değil; isteğe bağlı çatı ve betona gömme taban plakası ayrı ürünler. Üretici, standın topraklamasının yerinde bir elektrik uzmanınca kontrol edilmesini istiyor.',
+        en: 'Product page in the official go-e shop (article no. CH-20-20-03): a weatherproof, powder-coated steel double stand for mounting two go-e Charger Gemini or Gemini 2.0 wall units on a single post where no wall is available; 2 integrated cable holders. Height approx. 151 cm; rectangular steel tube with 2 mm walls, 10 mm steel base plate, floor anchoring via 4 embedded holes; 2 × 4 mounting points for the chargers\' wall mounting plates; the supply cable runs through the stand, splash-proof cable gland. Mounting plate 22 × 34 cm. In the box: double stand, 2 wall brackets with cable holder, fixing material, instructions. Made in Germany. Chargers and Type 2 cables not included; an optional roof and a base plate for casting into concrete are separate products. The manufacturer requires the stand\'s earthing to be checked on site by a qualified electrician.',
+        az: 'go-e rəsmi mağazasındakı məhsul səhifəsi (məqalə no. CH-20-20-03): divar olmayan yerlərdə iki go-e Charger Gemini və ya Gemini 2.0 divar cihazını bir dirəyə quraşdırmaq üçün açıq havaya uyğun, toz boyalı polad qoşa stend; 2 inteqrasiya olunmuş kabel asqısı. Hündürlük təxminən 151 sm; 2 mm divar qalınlıqlı düzbucaqlı polad profil, 10 mm polad dayaq lövhəsi, yerə 4 gömmə deşiklə bərkitmə; cihazların divar montaj lövhələri üçün 2 × 4 bərkitmə nöqtəsi; qidalanma kabeli stendin içindən keçirilir, sıçramaya davamlı kabel rakoru. Montaj lövhəsinin ölçüsü 22 × 34 sm. Qutunun tərkibi: qoşa stend, kabel asqılı 2 divar braketi, montaj materialı, təlimat. Mənşəyi Almaniya. Şarj cihazları və Tip 2 kabellər daxil deyil; istəyə bağlı dam və betona tökülən dayaq lövhəsi ayrı məhsullardır. İstehsalçı stendin torpaqlanmasının yerində elektrik mütəxəssisi tərəfindən yoxlanmasını tələb edir.',
+      },
+    ],
+    kaynak: { url: 'https://shop.go-e.com/en/accessories/go-e-twin-pedestal-mb-anthracite-with-cable-holder/', tur: 'urunSayfasi', erisim: ERISIM8 },
   },
   {
     slug: 'go-e-stand-pro',
