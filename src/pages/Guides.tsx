@@ -104,7 +104,7 @@ export function GuidePage() {
           />
           <p className="mt-4 text-sm text-gray-400">
             Wallbox, şarj kablosu ve adaptör seçerken nelere bakılacağını{' '}
-            <Link to="/urunler" className="text-green-400 hover:underline">
+            <Link to="/urunler" className="text-green-400 underline underline-offset-2 hover:text-green-300">
               ürün rehberimizde
             </Link>{' '}
             özetledik.

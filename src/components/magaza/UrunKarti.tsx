@@ -45,7 +45,7 @@ export default function UrunKarti({ urun, gunesBaglantisi = false }: { urun: Mag
           )}
         </button>
       ) : (
-        <Link to={`/urunler/${urun.slug}`} className="block bg-gradient-to-b from-gray-900 to-gray-950 px-6 pt-6 pb-2">
+        <Link to={`/urunler/${urun.slug}`} aria-label={`${urun.marka} ${urun.model}`} className="block bg-gradient-to-b from-gray-900 to-gray-950 px-6 pt-6 pb-2">
           <UrunCizimi urun={urun} className="mx-auto h-36 w-auto" />
         </Link>
       )}

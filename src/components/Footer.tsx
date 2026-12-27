@@ -77,7 +77,7 @@ export default function Footer() {
 
           {links.map(([title, items]) => (
             <div key={title}>
-              <h3 className="text-white font-bold text-sm mb-5 tracking-wide">{title}</h3>
+              <h2 className="text-white font-bold text-sm mb-5 tracking-wide">{title}</h2>
               <ul className="space-y-3">
                 {items.map((item) => (
                   <li key={item.label}>

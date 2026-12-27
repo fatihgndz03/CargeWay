@@ -55,7 +55,7 @@ function LegalLayout({ title, children, yalnizTurkce = false, tarih }: { title: 
           {e.guncelleme}: {tarih ?? (yalnizTurkce ? SON_GUNCELLEME : e.tarih)}
         </p>
         {yalnizTurkce && <YalnizTurkceNotu />}
-        <div className="space-y-6 leading-relaxed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:pt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1 [&_a]:text-green-400 [&_a:hover]:underline">
+        <div className="space-y-6 leading-relaxed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:pt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1 [&_a]:text-green-400 [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-green-300">
           {children}
         </div>
       </main>

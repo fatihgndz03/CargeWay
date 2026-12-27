@@ -547,6 +547,7 @@ export default function MapPage() {
                 key={station.id}
                 position={[station.latitude, station.longitude]}
                 icon={markerIcon(station.operator?.color ?? FALLBACK_COLOR, hasCurrent(station, 'DC'))}
+                title={station.name}
                 eventHandlers={{ click: () => setSelectedId(station.id) }}
                 ref={(m) => {
                   if (m) markerRefs.current.set(station.id, m);

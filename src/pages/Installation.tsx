@@ -176,7 +176,7 @@ export default function InstallationPage() {
             </p>
             <p className="mt-3 text-xs text-gray-500 max-w-xl">
               {k.firmaMi}{' '}
-              <Link to="/is-ortagi-ol" className="text-green-400 hover:underline">
+              <Link to="/is-ortagi-ol" className="text-green-400 underline underline-offset-2 hover:text-green-300">
                 {k.isOrtagi}
               </Link>
               .

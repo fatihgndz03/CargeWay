@@ -214,7 +214,7 @@ export default function PartnerPage() {
               Başvuru, iş ortaklığı kurulacağı anlamına gelmez; her başvuru ayrı değerlendirilir. Talep sayısı bölgeye ve
               döneme göre değişir, belirli bir talep sayısı taahhüt edilmez. Ev veya işyerinize kurulum mu
               istiyorsunuz?{' '}
-              <Link to="/sarj-unitesi-kurulumu" className="text-green-400 hover:underline">
+              <Link to="/sarj-unitesi-kurulumu" className="text-green-400 underline underline-offset-2 hover:text-green-300">
                 Teklif formuna gidin
               </Link>
               .

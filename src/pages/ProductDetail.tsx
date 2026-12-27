@@ -166,7 +166,7 @@ export default function ProductDetailPage() {
                       {m.gunesKaynak} <ExternalLink className="w-3 h-3" />
                     </a>{' '}
                     ·{' '}
-                    <Link to={`/gunes-enerjisi#unite-${urun.slug}`} className="text-green-400 hover:underline">
+                    <Link to={`/gunes-enerjisi#unite-${urun.slug}`} className="text-green-400 underline underline-offset-2 hover:text-green-300">
                       {m.gunesTablodaGor}
                     </Link>
                   </p>
@@ -175,7 +175,7 @@ export default function ProductDetailPage() {
               {urun.kategori === 'inverter' && (
                 <p className="mt-6 text-sm text-gray-400">
                   {m.inverterNotu}{' '}
-                  <Link to={`/gunes-enerjisi#inverter-${urun.slug}`} className="text-green-400 hover:underline">
+                  <Link to={`/gunes-enerjisi#inverter-${urun.slug}`} className="text-green-400 underline underline-offset-2 hover:text-green-300">
                     {m.inverterTablodaGor} →
                   </Link>
                 </p>

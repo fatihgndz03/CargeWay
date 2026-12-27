@@ -75,7 +75,7 @@ export default function ProductsPage() {
               <Sun className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
               <span>
                 {secili === 'inverter' ? m.inverterNotu : t.gunes.unitelerAciklama}{' '}
-                <Link to="/gunes-enerjisi" className="text-green-400 hover:underline">
+                <Link to="/gunes-enerjisi" className="text-green-400 underline underline-offset-2 hover:text-green-300">
                   {m.gesSayfasi}
                 </Link>
                 {/* Odak planı adım 19: güneş sayfasındaki ilgili bölüme doğrudan bağlantı */}
@@ -90,6 +90,7 @@ export default function ProductsPage() {
               </span>
             </p>
           )}
+          <h2 className="sr-only">{m.urunListesi}</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {urunler.map((u) => (
               <UrunKarti key={u.slug} urun={u} />

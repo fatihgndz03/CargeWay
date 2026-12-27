@@ -289,7 +289,7 @@ export default function AracDetaySayfasi() {
               {/* Odak planı adım 22: tablo aracın markasıyla süzülü açılır; tüm araçlar ayrı bağlantı.
                   Adım 27: iki bağlantıda da tablo bu aracın satırına iner ve satırı vurgular (#arac-<slug>). */}
               <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                <Link to={`/araclar/sarj-tablosu?marka=${arac.marka}#arac-${arac.slug}`} className="text-green-400 hover:underline">
+                <Link to={`/araclar/sarj-tablosu?marka=${arac.marka}#arac-${arac.slug}`} className="text-green-400 underline underline-offset-2 hover:text-green-300">
                   {bicim(t.sarjTablosu.tabloyaGitMarka, { m: markaAdi(arac.marka) })} →
                 </Link>
                 <Link to={`/araclar/sarj-tablosu#arac-${arac.slug}`} className="text-gray-400 hover:text-green-400 hover:underline">
@@ -319,7 +319,7 @@ export default function AracDetaySayfasi() {
                   <Sun className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
                   <span>
                     {d.gunesNotu}{' '}
-                    <Link to="/gunes-enerjisi#gunes-uniteler" className="text-green-400 hover:underline">
+                    <Link to="/gunes-enerjisi#gunes-uniteler" className="text-green-400 underline underline-offset-2 hover:text-green-300">
                       {t.magaza.gesSayfasi}
                     </Link>
                   </span>
@@ -344,7 +344,7 @@ export default function AracDetaySayfasi() {
                       }`}
                     >
                       {s.gunes && <Sun className={`w-4 h-4 ${aktif ? 'text-black' : 'text-amber-400'}`} />}
-                      {s.ad} <span className={aktif ? 'text-black/60' : 'text-gray-500'}>{s.n}</span>
+                      {s.ad} <span className={aktif ? 'text-black/75' : 'text-gray-500'}>{s.n}</span>
                     </button>
                   );
                 })}

@@ -168,7 +168,7 @@ export default function AracSarjTablosu() {
                   setArama('');
                   setMarka('tumu');
                 }}
-                className="text-green-400 hover:underline"
+                className="text-green-400 underline underline-offset-2 hover:text-green-300"
               >
                 {t.araclarSayfa.filtreTemizle}
               </button>
