@@ -116,6 +116,7 @@ export const MODELLER: Model[] = [
   { marka: "polestar", ad: "2 Long range Dual motor" },
   { marka: "polestar", ad: "3 Rear motor" },
   { marka: "polestar", ad: "4 Rear motor" },
+  { marka: "polestar", ad: "5 Dual motor" },
   { marka: "smart", ad: "#1 Premium" },
   { marka: "smart", ad: "#3 Premium" },
   { marka: "smart", ad: "#5 Premium" },

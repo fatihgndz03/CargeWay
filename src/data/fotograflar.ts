@@ -421,6 +421,11 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.polestar.com/uk/polestar-4-models/polestar-4-coupe/",
     erisim: '2026-12-23',
   },
+  'araclar/polestar-5': {
+    ad: "Polestar UK — Polestar 5 model sayfası (Birleşik Krallık)",
+    url: "https://www.polestar.com/uk/polestar-5/",
+    erisim: '2026-12-27',
+  },
   'araclar/mg-im6': {
     ad: "MG Birleşik Krallık — MG IM6 model sayfası",
     url: "https://www.mg.co.uk/model/im6",

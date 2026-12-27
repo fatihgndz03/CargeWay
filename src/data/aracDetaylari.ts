@@ -2249,6 +2249,30 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   },
   {
     marka: "polestar",
+    model: "5 Dual motor",
+    slug: "polestar-5",
+    motorSayisi: 2,
+    cekis: "dortCeker",
+    bataryaKwh: 112,
+    dcKw: 350,
+    kaynaklar: [
+      {
+        ad: "Polestar UK — Polestar 5 teknik özellikler (Birleşik Krallık)",
+        url: "https://www.polestar.com/uk/polestar-5/specifications/",
+        erisim: "2026-12-27",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Birleşik Krallık sürümü, Dual motor: çift motor, dört çeker (550 kW), 800 V lityum iyon NMC batarya, \"112 kWh kapasite\" (8 modül, 192 hücre; brüt / net yazmıyor), DC 800 V istasyonda 350 kW'a, 400 V istasyonda 200 kW'a kadar (%10–80 22 dk, 350 kW DC). AC için sayfada yalnızca 11 kW AC ile %0–100 şarj süresi (11 saat) ve 32 A, üç fazlı, 6 m Tip 2 AC şarj kablosu (opsiyon) var; araç üstü şarj cihazının gücü ayrıca yazmadığından AC alanı boş bırakıldı. Performance sürümü de çift motorlu, dört çeker (650 kW); sayfadaki şarj bölümü iki sürüm için ortak.",
+        en: "UK version, Dual motor: two motors, all-wheel drive (550 kW), 800 V lithium-ion NMC battery, \"112 kWh capacity\" (8 modules, 192 cells; gross / net not stated), DC up to 350 kW at 800 V and up to 200 kW at 400 V (10–80% in 22 min at 350 kW DC). For AC the page only gives a 0–100% charging time with 11 kW AC (11 hours) and a 32 A, three-phase, 6 m Type 2 AC charging cable (option); the on-board charger rating is not stated separately, so the AC field is left empty. The Performance version is also dual-motor, all-wheel drive (650 kW); the charging section on the page is shared by both versions.",
+        az: "Böyük Britaniya versiyası, Dual motor: iki mühərrik, dörd təkər çəkişli (550 kW), 800 V litium-ion NMC batareya, \"112 kWh tutum\" (8 modul, 192 element; brüt / net yazılmayıb), DC 800 V stansiyada 350 kW-a, 400 V stansiyada 200 kW-a qədər (10–80% 22 dəq, 350 kW DC). AC üçün səhifədə yalnız 11 kW AC ilə 0–100% şarj müddəti (11 saat) və 32 A, üç fazalı, 6 m Tip 2 AC şarj kabeli (opsiya) var; bort şarj cihazının gücü ayrıca yazılmadığı üçün AC sahəsi boş saxlanıldı. Performance versiyası da iki mühərrikli, dörd təkər çəkişlidir (650 kW); səhifədəki şarj bölməsi hər iki versiya üçün ortaqdır.",
+      },
+    ],
+  },
+  {
+    marka: "polestar",
     model: "4 Rear motor",
     slug: "polestar-4",
     cekis: "arka",
