@@ -1822,12 +1822,18 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         erisim: "2026-12-23",
         alanlar: ["bataryaKwh"],
       },
+      {
+        ad: "Leapmotor Birleşik Krallık — B05 fiyat ve teknik özellik föyü (PDF, 1 Aralık 2026)",
+        url: "https://www.leapmotor.net/docs/lpmiwebsiteengblibraries/price---spec-guides/stel_12593729_q1_27_leapmotor_spec_sheet_b05_retailer.pdf",
+        erisim: "2026-12-27",
+        alanlar: ["cekis", "bataryaKwh"],
+      },
     ],
     notlar: [
       {
-        tr: "ProMax sürümü: tek elektrik motoru (160 kW), arkadan itiş, 67,1 kWh, araç üstü şarj cihazı (OBC) 11 kW. Pro sürümü 56,2 kWh. DC şarj gücü kaynaklarda farklı: broşür 174 kW, model sayfası 168 kW yazıyor; çelişki çözülene kadar boş bırakıldı. Brüt / net ve soket türü yazmıyor; broşür tarihsiz.",
-        en: "ProMax version: single electric motor (160 kW), rear-wheel drive, 67.1 kWh, on-board charger (OBC) 11 kW. The Pro version has 56.2 kWh. The sources disagree on DC charging power: the brochure says 174 kW, the model page 168 kW, so it is left blank until resolved. Gross / net and the socket type are not stated; the brochure is undated.",
-        az: "ProMax versiyası: tək elektrik mühərriki (160 kW), arxa təkər çəkişli, 67,1 kWh, bort şarj cihazı (OBC) 11 kW. Pro versiyası 56,2 kWh. DC şarj gücü mənbələrdə fərqlidir: broşürdə 174 kW, model səhifəsində 168 kW; ziddiyyət həll olunana qədər boş saxlanılıb. Brüt / net və rozetka növü yazılmayıb; broşür tarixsizdir.",
+        tr: "ProMax sürümü: tek elektrik motoru (160 kW), arkadan itiş, 67,1 kWh, araç üstü şarj cihazı (OBC) 11 kW. Pro sürümü 56,2 kWh. DC şarj gücü kaynaklarda farklı: broşür ve Birleşik Krallık model sayfası 174 kW (\"Standard 174kW charging capability\"), global model sayfası 168 kW yazıyor; Birleşik Krallık'ın 1 Aralık 2026 tarihli fiyat / teknik föyü 67,1 kWh ve arkadan itişi doğruluyor, DC gücü ise yazmıyor. Çelişki çözülene kadar DC boş bırakıldı. Brüt / net ve soket türü yazmıyor (föyde Tip 2 mod 2 ve mod 3 şarj kabloları var); broşür tarihsiz.",
+        en: "ProMax version: single electric motor (160 kW), rear-wheel drive, 67.1 kWh, on-board charger (OBC) 11 kW. The Pro version has 56.2 kWh. The sources disagree on DC charging power: the brochure and the UK model page say 174 kW (\"Standard 174kW charging capability\"), the global model page 168 kW; the UK price / spec sheet dated 1 December 2026 confirms 67.1 kWh and rear-wheel drive but does not give the DC power. DC is left blank until resolved. Gross / net and the socket type are not stated (the sheet lists Type 2 mode 2 and mode 3 charging cables); the brochure is undated.",
+        az: "ProMax versiyası: tək elektrik mühərriki (160 kW), arxa təkər çəkişli, 67,1 kWh, bort şarj cihazı (OBC) 11 kW. Pro versiyası 56,2 kWh. DC şarj gücü mənbələrdə fərqlidir: broşürdə və Böyük Britaniya model səhifəsində 174 kW (\"Standard 174kW charging capability\"), qlobal model səhifəsində 168 kW yazılıb; Böyük Britaniyanın 1 dekabr 2026 tarixli qiymət / texniki vərəqi 67,1 kWh və arxa təkər çəkişini təsdiqləyir, DC gücünü isə yazmır. Ziddiyyət həll olunana qədər DC boş saxlanılıb. Brüt / net və rozetka növü yazılmayıb (vərəqdə Tip 2 rejim 2 və rejim 3 şarj kabelləri var); broşür tarixsizdir.",
       },
     ],
   },
