@@ -52,6 +52,7 @@ export default function Footer() {
         { label: a.kvkk, to: '/kvkk' },
         { label: a.gizlilik, to: '/gizlilik' },
         { label: a.cerezler, to: '/cerezler' },
+        { label: a.kosullar, to: '/kullanim-kosullari' },
         { label: a.iletisim, to: '/iletisim' },
       ],
     ],

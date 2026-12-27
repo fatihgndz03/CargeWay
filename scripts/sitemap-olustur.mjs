@@ -31,7 +31,7 @@ const ARAC_YOLLARI = [
 const MARKA_YOLLARI = [
   ...readFileSync(new URL('../src/data/araclar.ts', import.meta.url), 'utf8').matchAll(/^\s+\{ slug: "([a-z0-9-]+)", ad:/gm),
 ].map((m) => `/araclar/marka/${m[1]}`);
-const STATIC_PATHS = ['/', '/sarj-haritasi', '/araclar', '/araclar/sarj-tablosu', ...MARKA_YOLLARI, ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/is-ortagi-ol', '/rehber', ...REHBER_YOLLARI, '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim', '/gizlilik', '/cerezler'];
+const STATIC_PATHS = ['/', '/sarj-haritasi', '/araclar', '/araclar/sarj-tablosu', ...MARKA_YOLLARI, ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/is-ortagi-ol', '/rehber', ...REHBER_YOLLARI, '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim', '/gizlilik', '/cerezler', '/kullanim-kosullari'];
 // İngilizce ve Azerbaycanca sürümü olan sayfalar
 for (const dil of ['en', 'az']) {
   for (const p of ['/', '/araclar', '/araclar/sarj-tablosu', ...MARKA_YOLLARI, ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim']) STATIC_PATHS.push(p === '/' ? `/${dil}` : `/${dil}${p}`);

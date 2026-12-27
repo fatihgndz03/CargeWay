@@ -316,7 +316,7 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 89. Form spam koruması: teklif, iş ortaklığı ve bülten formlarına gizli tuzak alanı + çok hızlı gönderim kontrolü (`src/lib/spamKorumasi.ts`, `TuzakAlani`); veritabanında gönderim sınırı (migration `20261227120000_form_gonderim_siniri.sql` — canlıya site sahibi uygular, SORULAR).
 - [x] 90. Güvenlik başlıkları: HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` / `frame-ancestors`, `Permissions-Policy` (konum yalnızca site); `/assets` için uzun süreli önbellek (Vercel `vercel.json`, Netlify `public/_headers`).
 - [ ] 91. Gerçek 404: bilinmeyen adresler 200 yerine 404 durum koduyla `404.html` döner (hazır HTML'de bilinen tüm adresler dosya olarak yazılır; `/istasyon/*` uygulama kabuğuna gider).
-- [ ] 92. Kullanım koşulları sayfası (`/kullanim-kosullari`, taslak; künye ve hukuki kontrol site sahibinde) + alt bilgi bağlantısı + sitemap.
+- [x] 92. Kullanım koşulları sayfası (`/kullanim-kosullari`, taslak; künye ve hukuki kontrol site sahibinde) + alt bilgi bağlantısı + sitemap.
 - [ ] 93. Ölçümler: Lighthouse (hız, erişilebilirlik, SEO), renk kontrastı (axe), kırık iç bağlantılar — derlenmiş sitede; bulunanları düzelt, sonuçları buraya yaz.
 - [ ] 94. Ziyaretçi analizi: araç seçimi site sahibinde (SORULAR). Çerezsiz araç (ör. Vercel Web Analytics) seçilirse onay penceresi gerekmez; çerezli araç seçilirse çerez onay penceresi + çerez / gizlilik metinleri güncellenir.
 - [x] 1. `/araclar` listesinde filtre: AC gücüne göre (7,4 / 11 / 22 kW) ve "yalnızca kaynaklı modeller"; kartta DC'ye göre sıralama.

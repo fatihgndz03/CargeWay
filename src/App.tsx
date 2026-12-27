@@ -28,6 +28,7 @@ const KvkkPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Kv
 const PrivacyPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.PrivacyPage })));
 const ContactPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.ContactPage })));
 const CookiesPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.CookiesPage })));
+const TermsPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.TermsPage })));
 
 /** Adres değişince canonical etiketini günceller ve (bölüm bağlantısı değilse) sayfanın başına döner. */
 function RouteEffects() {
@@ -77,6 +78,7 @@ function DilSayfalari({ dil }: { dil: Dil }) {
             <Route path="kvkk" element={<KvkkPage />} />
             <Route path="gizlilik" element={<PrivacyPage />} />
             <Route path="cerezler" element={<CookiesPage />} />
+            <Route path="kullanim-kosullari" element={<TermsPage />} />
             <Route path="iletisim" element={<ContactPage />} />
             <Route path="*" element={<ComingSoon />} />
           </Routes>
@@ -99,6 +101,7 @@ function DilSayfalari({ dil }: { dil: Dil }) {
             <Route path="kvkk" element={<KvkkPage />} />
             <Route path="gizlilik" element={<PrivacyPage />} />
             <Route path="cerezler" element={<CookiesPage />} />
+            <Route path="kullanim-kosullari" element={<TermsPage />} />
             <Route path="iletisim" element={<ContactPage />} />
             {/* Eski yazım hatalı adres */}
             <Route path="sarcj-haritasi" element={<EskiHaritaYonlendir />} />

@@ -221,6 +221,70 @@ export function CookiesPage() {
   );
 }
 
+/** Kullanım koşulları (27 Aralık 2026; TASLAK — hukuki kontrol gerekli). Yalnızca Türkçe; EN/AZ'de not gösterilir. */
+export function TermsPage() {
+  const t = useT();
+  return (
+    <LegalLayout title={t.alt.kosullar} yalnizTurkce={useDil() !== 'tr'}>
+      <p>
+        Bu koşullar CargeWay internet sitesinin (cargeway.com) kullanımına ilişkindir. Siteyi kullanarak bu koşulları kabul
+        etmiş sayılırsınız. Site sahibi ve iletişim bilgileri <Link to="/iletisim">İletişim ve Künye</Link> sayfasındadır.
+      </p>
+      <h2>Hizmetin niteliği</h2>
+      <ul>
+        <li>
+          CargeWay bağımsız bir bilgi platformudur: şarj istasyonu haritası, elektrikli araç ve şarj ürünü tanıtımları, kurulum
+          ve güneş enerjisi rehberleri sunar. CargeWay bir şarj operatörü değildir.
+        </li>
+        <li>Sitede ödeme alınmaz ve online satış yapılmaz. Ürün sayfaları tanıtım amaçlıdır; fiyat bilgisi talep üzerine verilir.</li>
+        <li>Siteyi kullanmak için hesap oluşturmanız gerekmez.</li>
+      </ul>
+      <h2>Bilgilerin doğruluğu</h2>
+      <ul>
+        <li>
+          Haritadaki istasyon, soket, güç ve erişim bilgileri bilgilendirme amaçlıdır; doğruluğu, güncelliği ve istasyonun
+          çalışır durumda olduğu garanti edilmez. Yola çıkmadan önce operatörün kendi uygulamasından kontrol edin.
+        </li>
+        <li>
+          Araç ve ürün teknik değerleri, sayfada belirtilen üretici kaynaklarından ve belirtilen erişim tarihindeki hâliyle
+          alınmıştır. Üretici değerleri sürüme, pazara ve zamana göre değişebilir; satın alma ve kurulum kararından önce üretici
+          veya yetkili satıcıyla doğrulayın.
+        </li>
+        <li>
+          Sitedeki şarj süresi hesapları yaklaşıktır ve sayfada yazan varsayımlara dayanır; gerçek süre araç, ünite, elektrik
+          tesisatı ve hava koşullarına göre farklı olabilir.
+        </li>
+      </ul>
+      <h2>Kurulum ve fiyat talepleri</h2>
+      <p>
+        "Teklif al" ve "Fiyat iste" formlarıyla gönderdiğiniz talepler, onayınızla anlaşmalı kurulum firmalarına iletilir.
+        Kurulum, ürün ve fiyat konusundaki sözleşme siz ve ilgili firma arasında kurulur; CargeWay bu sözleşmenin tarafı
+        değildir. Formlara gerçeğe uygun bilgi yazmanız gerekir. Kişisel verilerinizin işlenmesi için{' '}
+        <Link to="/kvkk">KVKK Aydınlatma Metni</Link>'ni inceleyin.
+      </p>
+      <h2>Fikrî haklar</h2>
+      <p>
+        Sitenin tasarımı, metinleri ve yazılımı CargeWay'e aittir; izinsiz kopyalanamaz ve çoğaltılamaz. Araç ve ürün
+        fotoğrafları ile marka adları sahiplerine aittir; her fotoğrafın kaynağı ilgili sayfada belirtilir.
+      </p>
+      <h2>Kullanım kuralları</h2>
+      <ul>
+        <li>Formları otomatik araçlarla, toplu olarak veya başkası adına izinsiz doldurmak yasaktır.</li>
+        <li>Sitenin çalışmasını bozacak, aşırı yük oluşturacak veya güvenlik önlemlerini aşmaya yönelik girişimler yasaktır.</li>
+      </ul>
+      <h2>Üçüncü taraf bağlantılar</h2>
+      <p>
+        Sitedeki bağlantılar sizi üretici, operatör, haber ve harita sitelerine götürebilir. Bu sitelerin içeriğinden ve
+        uygulamalarından CargeWay sorumlu değildir.
+      </p>
+      <h2>Değişiklikler</h2>
+      <p>
+        Bu koşullar gerektiğinde güncellenebilir; güncel metin her zaman bu sayfadadır. Sorularınız için: {ILETISIM}.
+      </p>
+    </LegalLayout>
+  );
+}
+
 export function ContactPage() {
   const dil = useDil();
   if (dil !== 'tr') return <ContactIntl dil={dil} />;
