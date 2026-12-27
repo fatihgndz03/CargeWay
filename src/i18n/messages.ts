@@ -217,6 +217,7 @@ const tr = {
     onay2:
       "Ad, telefon, e-posta, konum ve kurulum bilgilerimin teklif hazırlanması amacıyla CargeWay'in anlaşmalı kurulum firmalarıyla paylaşılmasına ve bu firmaların benimle iletişime geçmesine açık rıza veriyorum.",
     gonderHata: 'Talebiniz şu an gönderilemedi. Lütfen biraz sonra tekrar deneyin.',
+    cokFazla: 'Kısa sürede çok fazla talep gönderildi. Lütfen bir süre sonra tekrar deneyin.',
     gonder: 'Teklif iste',
   },
   galeri: {
@@ -530,6 +531,7 @@ const tr = {
     basari: 'Harika! Seni bilgilendireceğiz.',
     kayitli: 'Bu e-posta zaten kayıtlı.',
     hata: 'Bir hata oluştu. Lütfen tekrar dene.',
+    cokFazla: 'Kısa sürede çok fazla kayıt yapıldı. Lütfen biraz sonra tekrar dene.',
     onayOnce: "CargeWay'in lansman ve duyurularıyla ilgili bana e-posta göndermesini kabul ediyorum.",
     onayLink: 'KVKK Aydınlatma Metni',
     onaySonra: "'ni okudum. Onayımı istediğim zaman geri alabilirim.",
@@ -752,6 +754,7 @@ const en: Mesajlar = {
     onay2:
       'I explicitly consent to my name, phone, email, location and installation details being shared with CargeWay’s partner installers to prepare a quote, and to those installers contacting me.',
     gonderHata: 'Your request could not be sent right now. Please try again shortly.',
+    cokFazla: 'Too many requests were sent in a short time. Please try again later.',
     gonder: 'Request a quote',
   },
   galeri: {
@@ -1064,6 +1067,7 @@ const en: Mesajlar = {
     basari: 'Great! We’ll keep you posted.',
     kayitli: 'This email is already registered.',
     hata: 'Something went wrong. Please try again.',
+    cokFazla: 'Too many sign-ups in a short time. Please try again later.',
     onayOnce: 'I agree to receive emails from CargeWay about its launch and announcements.',
     onayLink: 'Privacy Notice',
     onaySonra: ': I have read it. I can withdraw my consent at any time.',
@@ -1284,6 +1288,7 @@ const az: Mesajlar = {
     onay2:
       'Adımın, telefonumun, e-poçtumun, məkanımın və quraşdırma məlumatlarımın təklif hazırlanması üçün CargeWay-in tərəfdaş quraşdırıcıları ilə paylaşılmasına və bu şirkətlərin mənimlə əlaqə saxlamasına açıq razılıq verirəm.',
     gonderHata: 'Sorğunuz hazırda göndərilə bilmədi. Zəhmət olmasa, bir az sonra yenidən cəhd edin.',
+    cokFazla: 'Qısa müddətdə çox sayda sorğu göndərildi. Zəhmət olmasa, bir müddət sonra yenidən cəhd edin.',
     gonder: 'Təklif istə',
   },
   galeri: {
@@ -1596,6 +1601,7 @@ const az: Mesajlar = {
     basari: 'Əla! Sizi məlumatlandıracağıq.',
     kayitli: 'Bu e-poçt artıq qeydiyyatdadır.',
     hata: 'Xəta baş verdi. Zəhmət olmasa, yenidən cəhd edin.',
+    cokFazla: 'Qısa müddətdə çox sayda qeydiyyat edildi. Zəhmət olmasa, bir az sonra yenidən cəhd edin.',
     onayOnce: 'CargeWay-in açılış və elanları barədə mənə e-poçt göndərməsinə razıyam.',
     onayLink: 'Məxfilik bildirişini',
     onaySonra: ' oxudum. Razılığımı istənilən vaxt geri götürə bilərəm.',

@@ -18,6 +18,8 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import KurulumEkibi from '../components/KurulumEkibi';
 import { useSeo } from '../lib/seo';
+import { useSpamKorumasi, sinirAsildi } from '../lib/spamKorumasi';
+import TuzakAlani from '../components/TuzakAlani';
 import { supabase } from '../lib/supabase';
 import { ILLER } from '../data/iller';
 import { AZ_SEHERLER } from '../data/azSeherler';
@@ -87,6 +89,7 @@ export default function InstallationPage() {
   const [kvkk, setKvkk] = useState(false);
   const [paylasim, setPaylasim] = useState(false);
   const [hataMesaji, setHataMesaji] = useState('');
+  const spam = useSpamKorumasi();
 
   const telefonGecerli = /^[0-9 +()-]{10,20}$/.test(telefon.trim());
   const epostaGecerli = !eposta.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(eposta.trim());
@@ -99,6 +102,11 @@ export default function InstallationPage() {
     if (!adim3Tamam || !supabase || !mekan) return;
     setDurum('gonderiliyor');
     setHataMesaji('');
+    // Bot tuzağı: şüpheli gönderim kaydedilmez, başarı gösterilir (lib/spamKorumasi)
+    if (spam.supheli()) {
+      setDurum('basarili');
+      return;
+    }
     const uniteSayi = parseInt(unite, 10);
     const { error } = await supabase.from('kurulum_talepleri').insert({
       mekan_tipi: mekan,
@@ -124,7 +132,7 @@ export default function InstallationPage() {
     if (error) {
       console.error('Talep gönderilemedi:', error.message);
       setDurum('hata');
-      setHataMesaji(k.gonderHata);
+      setHataMesaji(sinirAsildi(error) ? k.cokFazla : k.gonderHata);
       return;
     }
     setDurum('basarili');
@@ -195,7 +203,8 @@ export default function InstallationPage() {
                 </Link>
               </div>
             ) : (
-              <form onSubmit={gonder} noValidate>
+              <form onSubmit={gonder} noValidate className="relative">
+                <TuzakAlani deger={spam.tuzak} degistir={spam.setTuzak} />
                 {/* İlerleme */}
                 <div className="flex items-center gap-2 mb-6" aria-label={bicim(k.adim, { n: adim })}>
                   {[1, 2, 3].map((n) => (

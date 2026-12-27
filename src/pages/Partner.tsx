@@ -15,6 +15,8 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Alan, Secenekler, inputCls } from '../components/FormParcalari';
 import { useSeo } from '../lib/seo';
+import { useSpamKorumasi, sinirAsildi } from '../lib/spamKorumasi';
+import TuzakAlani from '../components/TuzakAlani';
 import { supabase } from '../lib/supabase';
 import { ILLER } from '../data/iller';
 import { YalnizTurkceNotu } from '../components/DilSecici';
@@ -90,6 +92,7 @@ export default function PartnerPage() {
   const [adim, setAdim] = useState(1);
   const [durum, setDurum] = useState<Durum>(supabase ? 'form' : 'kapali');
   const [hataMesaji, setHataMesaji] = useState('');
+  const spam = useSpamKorumasi();
 
   const [firma, setFirma] = useState('');
   const [web, setWeb] = useState('');
@@ -129,6 +132,11 @@ export default function PartnerPage() {
     if (!adim3Tamam || !adim1Tamam || !adim2Tamam || !supabase) return;
     setDurum('gonderiliyor');
     setHataMesaji('');
+    // Bot tuzağı: şüpheli gönderim kaydedilmez, başarı gösterilir (lib/spamKorumasi)
+    if (spam.supheli()) {
+      setDurum('basarili');
+      return;
+    }
     const { error } = await supabase.from('is_ortagi_basvurulari').insert({
       firma_adi: firma.trim().slice(0, 120),
       web_sitesi: web.trim().slice(0, 200) || null,
@@ -147,7 +155,11 @@ export default function PartnerPage() {
     if (error) {
       console.error('Başvuru gönderilemedi:', error.message);
       setDurum('hata');
-      setHataMesaji('Başvurunuz şu an gönderilemedi. Lütfen biraz sonra tekrar deneyin.');
+      setHataMesaji(
+        sinirAsildi(error)
+          ? 'Kısa sürede çok fazla başvuru gönderildi. Lütfen bir süre sonra tekrar deneyin.'
+          : 'Başvurunuz şu an gönderilemedi. Lütfen biraz sonra tekrar deneyin.'
+      );
       return;
     }
     setDurum('basarili');
@@ -228,7 +240,8 @@ export default function PartnerPage() {
                 </Link>
               </div>
             ) : (
-              <form onSubmit={gonder} noValidate>
+              <form onSubmit={gonder} noValidate className="relative">
+                <TuzakAlani deger={spam.tuzak} degistir={spam.setTuzak} />
                 <div className="flex items-center gap-2 mb-6" aria-label={`Adım ${adim} / 3`}>
                   {[1, 2, 3].map((n) => (
                     <div key={n} className={`h-1.5 flex-1 rounded-full ${n <= adim ? 'bg-green-500' : 'bg-gray-800'}`} />

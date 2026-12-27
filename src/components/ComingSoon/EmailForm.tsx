@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Link } from '../DilLink';
 import { Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { useSpamKorumasi, sinirAsildi } from '../../lib/spamKorumasi';
+import TuzakAlani from '../TuzakAlani';
 import { supabase } from '../../lib/supabase';
 import { useDil, useT } from '../../i18n';
 
-type Status = 'idle' | 'loading' | 'success' | 'error' | 'duplicate';
+type Status = 'idle' | 'loading' | 'success' | 'error' | 'duplicate' | 'limit';
 
 export default function EmailForm() {
   const [email, setEmail] = useState('');
@@ -13,6 +15,7 @@ export default function EmailForm() {
   const t = useT();
   const dil = useDil();
   const y = t.yakinda;
+  const spam = useSpamKorumasi(2000);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,6 +29,14 @@ export default function EmailForm() {
 
     setStatus('loading');
 
+    // Bot tuzağı: şüpheli gönderim kaydedilmez, başarı gösterilir (lib/spamKorumasi)
+    if (spam.supheli()) {
+      setStatus('success');
+      setEmail('');
+      setOnay(false);
+      return;
+    }
+
     const { error } = await supabase
       .from('email_subscribers')
       .insert({ email: email.trim().toLowerCase(), source: `coming_soon_${dil}` });
@@ -36,6 +47,8 @@ export default function EmailForm() {
       setOnay(false);
     } else if (error.code === '23505') {
       setStatus('duplicate');
+    } else if (sinirAsildi(error)) {
+      setStatus('limit');
     } else {
       setStatus('error');
     }
@@ -63,6 +76,7 @@ export default function EmailForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="relative flex items-center">
+          <TuzakAlani deger={spam.tuzak} degistir={spam.setTuzak} />
           <input
             type="email"
             value={email}
@@ -106,10 +120,10 @@ export default function EmailForm() {
         </label>
       )}
 
-      {status === 'error' && (
+      {(status === 'error' || status === 'limit') && (
         <div className="flex items-center gap-2 mt-3 text-red-400 text-xs">
           <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{y.hata}</span>
+          <span>{status === 'limit' ? y.cokFazla : y.hata}</span>
         </div>
       )}
     </div>
