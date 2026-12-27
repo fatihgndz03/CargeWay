@@ -1377,6 +1377,35 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       erisim: ERISIM2,
     },
   },
+  {
+    slug: 'sungrow-sh-t',
+    kategori: 'inverter',
+    marka: 'Sungrow',
+    model: 'SH5T / 6T / 8T / 10T / 12T',
+    gucKw: [5, 6, 8, 10, 12],
+    faz: '3',
+    verimMin: 98,
+    verimMaks: 98,
+    mppt: 2,
+    batarya: {
+      tr: 'Sungrow SBH (yüksek gerilim LFP, 10–40 kWh) ve SBR (yüksek gerilim LFP, 6,4–25,6 kWh) serileri',
+      en: 'Sungrow SBH (high-voltage LFP, 10–40 kWh) and SBR (high-voltage LFP, 6.4–25.6 kWh) series',
+      az: 'Sungrow SBH (yüksək gərginlikli LFP, 10–40 kWh) və SBR (yüksək gərginlikli LFP, 6,4–25,6 kWh) seriyaları',
+    },
+    ip: 'IP65',
+    notlar: [
+      {
+        tr: 'Sungrow ürün sayfası (uluslararası, "EU & AU & SEA"): üç fazlı ev tipi hibrit inverter serisi, nominal AC çıkış gücü 5–12 kW, nominal AC gerilimi 400 V, en yüksek PV giriş gerilimi 1000 V, en yüksek verim %98 (modele göre ayrılmıyor). 2 MPPT, 3 dizi, dizi başına 16 A giriş akımı, %200 DC/AC oranı. IP65 / C5 (su, korozyon ve toz), AFCI 2.0 (ark arızasında 200 ms\'de kapanma), şebeke kesintisinde 0 ms geçişle yedek güç. Sayfada ölçü, ağırlık ve garanti yazmıyor.',
+        en: 'Sungrow product page (international, "EU & AU & SEA"): three-phase residential hybrid inverter series, rated AC output 5–12 kW, rated AC voltage 400 V, max PV input voltage 1000 V, max efficiency 98% (not broken down by model). 2 MPPTs, 3 strings, 16 A input current per string, 200% DC/AC ratio. IP65 / C5 (water, corrosion and dust), AFCI 2.0 (200 ms shutdown on arc faults), backup power with 0 ms switchover during grid outages. Dimensions, weight and warranty are not stated on the page.',
+        az: 'Sungrow məhsul səhifəsi (beynəlxalq, "EU & AU & SEA"): üç fazalı ev tipli hibrid inverter seriyası, nominal AC çıxış gücü 5–12 kW, nominal AC gərginliyi 400 V, ən yüksək PV giriş gərginliyi 1000 V, ən yüksək səmərəlilik %98 (modelə görə ayrılmır). 2 MPPT, 3 sətir, sətir başına 16 A giriş cərəyanı, %200 DC/AC nisbəti. IP65 / C5 (su, korroziya və toz), AFCI 2.0 (qövs nasazlığında 200 ms-də söndürmə), şəbəkə kəsintisində 0 ms keçidlə ehtiyat enerji. Səhifədə ölçü, çəki və zəmanət yazılmayıb.',
+      },
+    ],
+    kaynak: {
+      url: 'https://www.sungrowpower.com/en/products/residential-energy-storage-system/sht-5-6-8-10-12',
+      tur: 'urunSayfasi',
+      erisim: ERISIM8,
+    },
+  },
 ];
 
 /** Güneş enerjisiyle şarj bilgisi kaynakta olan şarj üniteleri */
