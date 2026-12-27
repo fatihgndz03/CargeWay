@@ -2149,6 +2149,50 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "nio",
+    model: "ES9",
+    slug: "nio-es9",
+    motorSayisi: 2,
+    cekis: "dortCeker",
+    dcKw: 600,
+    kaynaklar: [
+      {
+        ad: "NIO — ES9 model sayfası (global İngilizce site, Çin sürümü)",
+        url: "https://www.nio.com/es9",
+        erisim: "2026-12-27",
+        alanlar: ["motorSayisi", "cekis", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Çin pazarındaki sürüm: 180 kW ön asenkron + 340 kW arka sabit mıknatıslı motor, çift motorlu akıllı dört çeker. Elektrik motoru, batarya ve güç elektroniği 925 V'a kadar çalışıyor; sayfaya göre en yüksek şarj gücü 600 kW (765 A). Batarya kapasitesi ve AC şarj gücü sayfada yazmıyor; bu yüzden ev şarj süresi gösterilmiyor.",
+        en: "China-market version: 180 kW front induction + 340 kW rear permanent-magnet motor, dual-motor intelligent all-wheel drive. The electric drive, battery and power electronics operate at up to 925 V; according to the page, peak charging power is 600 kW (765 A). Battery capacity and AC charging power are not stated on the page, so no home charging time is shown.",
+        az: "Çin bazarındakı versiya: 180 kW ön asinxron + 340 kW arxa daimi maqnitli mühərrik, iki mühərrikli ağıllı dörd təkər çəkişi. Elektrik mühərriki, batareya və güc elektronikası 925 V-a qədər işləyir; səhifəyə görə ən yüksək şarj gücü 600 kW-dır (765 A). Batareya tutumu və AC şarj gücü səhifədə yazılmayıb; buna görə evdə şarj müddəti göstərilmir.",
+      },
+    ],
+  },
+  {
+    marka: "nio",
+    model: "ES8",
+    slug: "nio-es8",
+    bataryaKwh: 102,
+    kaynaklar: [
+      {
+        ad: "NIO — ES8 model sayfası (global İngilizce site, Çin sürümü)",
+        url: "https://www.nio.com/es8",
+        erisim: "2026-12-27",
+        alanlar: ["bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Çin pazarındaki üç sıralı SUV (6 ya da 7 koltuk): sayfada \"Long Range Battery (102 kWh)\" yazıyor (brüt / net yazmıyor). Motor sayısı, çekiş, AC ve DC şarj gücü sayfada yazmıyor; bu yüzden ev şarj süresi gösterilmiyor.",
+        en: "China-market three-row SUV (6 or 7 seats): the page states \"Long Range Battery (102 kWh)\" (gross / net not stated). Number of motors, drivetrain, AC and DC charging power are not stated on the page, so no home charging time is shown.",
+        az: "Çin bazarındakı üç sıralı SUV (6 və ya 7 oturacaq): səhifədə \"Long Range Battery (102 kWh)\" yazılıb (brüt / net yazılmayıb). Mühərrik sayı, çəkiş, AC və DC şarj gücü səhifədə yazılmayıb; buna görə evdə şarj müddəti göstərilmir.",
+      },
+    ],
+  },
+  {
     marka: "polestar",
     model: "2 Long range Single motor",
     slug: "polestar-2",
