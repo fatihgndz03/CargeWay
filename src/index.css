@@ -19,6 +19,117 @@
   font-display: swap;
   unicode-range: U+011E-011F, U+0130, U+015E-0161, U+018F, U+0259;
 }
+/*
+ * Tema (site sahibinin isteği, 28 Aralık 2026): koyu varsayılan; html.acik açık tema. tailwind.config.js bu değişkenleri
+ * okur. Fotoğraf üstündeki bölümler (giriş görselleri, galeri) `.tema-koyu` ile iki temada da koyu kalır.
+ * Seçim localStorage 'cw-tema' (index.html'deki küçük betik boyamadan önce uygular; src/components/TemaDugmesi.tsx).
+ */
+:root,
+.tema-koyu {
+  --z-black: 0 0 0;
+  --m-white: 255 255 255;
+  --z-gray-700: 55 65 81;
+  --z-gray-800: 31 41 55;
+  --z-gray-900: 17 24 39;
+  --z-gray-950: 3 7 18;
+  --z-zinc-800: 39 39 42;
+  --z-zinc-900: 24 24 27;
+  --m-gray-100: 243 244 246;
+  --m-gray-200: 229 231 235;
+  --m-gray-300: 209 213 219;
+  --m-gray-400: 156 163 175;
+  --m-gray-500: 125 132 145;
+  --m-gray-600: 75 85 99;
+  --m-gray-700: 55 65 81;
+  --m-zinc-400: 161 161 170;
+  --m-zinc-500: 130 130 140;
+  --m-zinc-600: 82 82 91;
+  --z-green-950: 5 46 22;
+  --m-green-100: 220 252 231;
+  --m-green-300: 134 239 172;
+  --m-green-400: 74 222 128;
+  --m-green-500: 34 197 94;
+  --m-amber-100: 254 243 199;
+  --m-amber-200: 253 230 138;
+  --m-amber-300: 252 211 77;
+  --m-amber-400: 251 191 36;
+  --m-yellow-200: 254 240 138;
+  --m-yellow-300: 253 224 71;
+  --m-yellow-400: 250 204 21;
+  --m-yellow-500: 234 179 8;
+  --m-red-300: 252 165 165;
+  --m-red-400: 248 113 113;
+  --m-sky-400: 56 189 248;
+  --m-orange-400: 251 146 60;
+  --m-blue-200: 191 219 254;
+  --k-gray-600: 75 85 99;
+  --k-gray-700: 55 65 81;
+  --k-gray-800: 31 41 55;
+  --k-gray-900: 17 24 39;
+  --k-zinc-700: 63 63 70;
+  --k-zinc-800: 39 39 42;
+  color-scheme: dark;
+}
+html.acik {
+  --z-black: 246 247 249;
+  --z-gray-950: 255 255 255;
+  --z-gray-900: 255 255 255;
+  --z-gray-800: 240 242 245;
+  --z-gray-700: 226 229 234;
+  --z-zinc-900: 255 255 255;
+  --z-zinc-800: 240 242 245;
+  --m-white: 15 23 42;
+  --m-gray-100: 30 41 59;
+  --m-gray-200: 30 41 59;
+  --m-gray-300: 51 65 85;
+  --m-gray-400: 71 85 105;
+  --m-gray-500: 100 110 125;
+  --m-gray-600: 100 110 125;
+  --m-gray-700: 148 163 184;
+  --m-zinc-400: 71 85 105;
+  --m-zinc-500: 100 110 125;
+  --m-zinc-600: 100 110 125;
+  --z-green-950: 220 252 231;
+  --m-green-100: 20 83 45;
+  --m-green-300: 21 128 61;
+  --m-green-400: 21 128 61;
+  --m-green-500: 22 145 70;
+  --m-amber-100: 120 53 15;
+  --m-amber-200: 146 64 14;
+  --m-amber-300: 146 64 14;
+  --m-amber-400: 180 83 9;
+  --m-yellow-200: 113 63 18;
+  --m-yellow-300: 133 77 14;
+  --m-yellow-400: 161 98 7;
+  --m-yellow-500: 161 98 7;
+  --m-red-300: 185 28 28;
+  --m-red-400: 220 38 38;
+  --m-sky-400: 3 105 161;
+  --m-orange-400: 194 65 12;
+  --m-blue-200: 30 64 175;
+  --k-gray-600: 203 208 216;
+  --k-gray-700: 214 218 225;
+  --k-gray-800: 226 229 234;
+  --k-gray-900: 232 235 239;
+  --k-zinc-700: 214 218 225;
+  --k-zinc-800: 226 229 234;
+  color-scheme: light;
+}
+html.acik .tema-koyu {
+  color-scheme: dark;
+}
+body {
+  background-color: rgb(var(--z-black));
+}
+/* Açık temada kartlara hafif gölge: düz gri yerine katmanlı, sade görünüm */
+html.acik :is(.rounded-xl, .rounded-2xl, .rounded-3xl):is(.bg-gray-900, .bg-gray-950, .bg-zinc-900) {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 1px 3px rgb(15 23 42 / 0.04);
+}
+html.acik header.fixed,
+html.acik nav.fixed {
+  box-shadow: 0 1px 0 rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.04);
+}
+
 /* Telefon / tablet alt menü çubuğu yüksekliği (Header.tsx, 28 Aralık 2026): sayfa sonu çubuğun altında kalmasın */
 :root {
   --alt-cubuk: calc(4rem + env(safe-area-inset-bottom));

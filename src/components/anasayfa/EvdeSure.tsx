@@ -70,7 +70,7 @@ export default function EvdeSure() {
   ];
 
   return (
-    <section className="relative isolate overflow-hidden bg-black sm:flex sm:min-h-[min(100svh,900px)] sm:flex-col sm:justify-end">
+    <section className="tema-koyu relative isolate overflow-hidden bg-black sm:flex sm:min-h-[min(100svh,900px)] sm:flex-col sm:justify-end">
       <div className="absolute inset-x-0 top-0 -z-10 h-[62svh] max-h-[560px] sm:h-full sm:max-h-none" aria-hidden="true">
         {yuklenen.map((s) => {
           const f = fotograflar('araclar', s, '')[0];

@@ -22,6 +22,7 @@ import {
   type StationFilters,
   type StationsResult,
 } from '../lib/stations';
+import { useTema } from '../lib/tema';
 
 const HARITA_REHBERLERI = ['evde-sarj-unitesi-wallbox-kurulumu', 'dogru-sarj-unitesi-secimi'];
 
@@ -324,6 +325,7 @@ function StationList({ stations, onSelect, selectedId }: StationListProps) {
 }
 
 export default function MapPage() {
+  const tema = useTema();
   const [searchParams, setSearchParams] = useSearchParams();
   const [result, setResult] = useState<StationsResult | null>(null);
   const [filters, setFilters] = useState<StationFilters>(DEFAULT_FILTERS);
@@ -520,7 +522,8 @@ export default function MapPage() {
         <div className="relative flex-1">
           <MapContainer center={TURKEY_CENTER} zoom={6} style={{ width: '100%', height: '100%' }} className="z-10">
             <TileLayer
-              url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+              key={tema}
+              url={`https://{s}.basemaps.cartocdn.com/${tema === 'acik' ? 'light_all' : 'dark_all'}/{z}/{x}/{y}{r}.png`}
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları &copy; <a href="https://carto.com/attributions">CARTO</a>'
             />
             {/* Open Charge Map verisi CC BY 4.0 lisanslıdır; atıf zorunludur */}

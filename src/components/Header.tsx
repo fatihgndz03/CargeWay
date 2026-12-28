@@ -4,6 +4,7 @@ import { Link } from './DilLink';
 import { BookOpen, Car, Map as HaritaSimgesi, Menu, Newspaper, PlugZap, Sun, Wrench, X, Zap } from 'lucide-react';
 import { adrestenDil, useDil, useT } from '../i18n';
 import DilSecici from './DilSecici';
+import TemaDugmesi from './TemaDugmesi';
 
 type Simge = ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
 interface MenuOgesi {
@@ -92,6 +93,7 @@ export default function Header() {
             </nav>
 
             <div className="flex items-center gap-2 xl:gap-3">
+              <TemaDugmesi />
               <DilSecici />
               <Link
                 to="/sarj-haritasi"

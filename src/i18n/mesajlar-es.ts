@@ -35,6 +35,8 @@ export const es: Mesajlar = {
     haritaKisa: 'Mapa',
     anaBolumler: 'Secciones principales',
     dilSecici: 'Cambiar idioma',
+    temaAcik: 'Cambiar al tema claro',
+    temaKoyu: 'Cambiar al tema oscuro',
   },
   alt: {
     tanitim:

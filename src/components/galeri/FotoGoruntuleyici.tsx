@@ -71,7 +71,7 @@ export default function FotoGoruntuleyici({
       role="dialog"
       aria-modal="true"
       aria-label={g.pencere}
-      className="fixed inset-0 z-[100] flex flex-col bg-black/95 backdrop-blur-sm"
+      className="tema-koyu fixed inset-0 z-[100] flex flex-col bg-black/95 backdrop-blur-sm"
       onClick={(e) => e.target === e.currentTarget && onKapat()}
     >
       <div className="flex items-center justify-between px-4 py-3 text-sm text-gray-300">

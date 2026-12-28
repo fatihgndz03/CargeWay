@@ -161,7 +161,7 @@ export default function VehiclesPage() {
                   style={{ '--m': b.renk } as CSSProperties}
                   className={`group relative shrink-0 inline-flex items-center gap-2 overflow-hidden rounded-xl border py-2 pl-4 pr-3 text-sm font-bold tracking-wide transition-all ${
                     aktif
-                      ? 'border-[var(--m)] bg-[color-mix(in_srgb,var(--m)_18%,#030712)] text-white shadow-[0_0_0_1px_var(--m)]'
+                      ? 'border-[var(--m)] bg-[color-mix(in_srgb,var(--m)_18%,rgb(var(--z-gray-950)))] text-white shadow-[0_0_0_1px_var(--m)]'
                       : bos
                         ? 'border-gray-900 bg-gray-950 text-gray-600 cursor-not-allowed'
                         : 'border-gray-800 bg-gradient-to-b from-gray-900 to-gray-950 text-gray-200 hover:border-[color-mix(in_srgb,var(--m)_60%,transparent)] hover:text-white'

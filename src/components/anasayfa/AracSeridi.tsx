@@ -52,7 +52,7 @@ export default function AracSeridi() {
             const bilgi = [a.bataryaKwh && `${sayiBicimle(a.bataryaKwh, dil)} kWh`, a.dcKw && `DC ${sayiBicimle(a.dcKw, dil)} kW`].filter(Boolean);
             return (
               <li key={a.slug} className="w-[78vw] max-w-[340px] shrink-0 snap-start">
-                <Link to={`/araclar/${a.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-gray-900">
+                <Link to={`/araclar/${a.slug}`} className="tema-koyu group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-gray-900">
                   {f && (
                     <img
                       src={f.kucuk ?? f.src}

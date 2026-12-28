@@ -35,6 +35,8 @@ export const de: Mesajlar = {
     haritaKisa: 'Karte',
     anaBolumler: 'Hauptbereiche',
     dilSecici: 'Sprache ändern',
+    temaAcik: 'Zum hellen Design wechseln',
+    temaKoyu: 'Zum dunklen Design wechseln',
   },
   alt: {
     tanitim:

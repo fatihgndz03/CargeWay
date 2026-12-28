@@ -10,6 +10,11 @@
 - Mağaza (`/urunler`, `/urunler/:slug`) ve kurulum sayfası tüm dillerde ve menüde önde (site sahibinin kararı, 9 Aralık 2026: site ürün satışına odaklı). Ürünlerin altındaki seçim kriterleri (`src/data/urunler.ts`) yalnızca Türkçe.
 - Site sahibinin kararı (10 Aralık 2026): ağırlık **araç modelleri, şarj üniteleri ve güneş enerjisi (GES)**. Menü sırası: Araçlar · Ürünler · Güneş Enerjisi · Kurulum · Şarj Haritası (+ TR'de Haberler · Rehber). Araç sayfaları (`/araclar/:slug`), güneş sayfası (`/gunes-enerjisi`) tüm dillerde. 3D araç çalışması (PR #5) bekletiliyor; dokunulmaz.
 
+## Tema (açık / koyu)
+- Site sahibinin isteği (28 Aralık 2026): koyu varsayılan (marka kimliği: siyah zemin, yeşil #22c55e), üst çubuktaki güneş / ay düğmesiyle açık tema; seçim `localStorage` `cw-tema` (`src/components/TemaDugmesi.tsx`, `src/lib/tema.ts`; `index.html`'deki küçük betik boyamadan önce uygular).
+- Renkler `tailwind.config.js` → CSS değişkeni (`src/index.css`): `bg-black`, `bg-gray-700…950`, `text-white`, `text-gray-*`, `text-green-*`, `border-gray-*` vb. temaya göre değişir; `bg-white` (ürün fotoğrafı zemini), `text-black` ve yeşil zeminler sabit. Yeni renk sınıfı (ör. `text-green-200`, `bg-green-900`) ya da sabit `#hex` kullanılacaksa önce bu eşlemeye eklenir; yoksa açık temada okunmaz.
+- Fotoğraf üstündeki bölümler (giriş görselleri, marka kapağı, galeri, bakım sayfası) `tema-koyu` sınıfıyla iki temada da koyu kalır.
+
 ## Mağaza
 - Ürünler `src/data/magaza.ts`: teknik değerler yalnızca üreticinin kendi sayfası / veri sayfasından (kaynak + erişim tarihi); kaynakta olmayan alan boş. Site sahibinin kararı (23 Aralık 2026): ürün fotoğrafları ve değerleri üreticinin resmi sitesinden — önce Türkiye, yoksa başka ülkedeki resmi sitesi (kaynak adında ülke; bayi / haber siteleri olmaz); kaynak `src/data/fotograflar.ts` → `FOTO_KAYNAKLARI`. Fotoğrafı olmayan üründe kodla çizilen markasız çizim kalır.
 - Kategoriler: şarj ünitesi, taşınabilir şarj cihazı, kablo, adaptör, stand ve kablo askısı (`aksesuar`), hibrit inverter. Araca uygun ünite önerisi yalnızca `wallbox` kategorisini kullanır.

@@ -12,7 +12,7 @@ export default function GunesVeKurulum() {
   const g = t.gunes;
   return (
     <>
-      <section id="gunes-enerjisi" className="relative isolate scroll-mt-16 overflow-hidden bg-black">
+      <section id="gunes-enerjisi" className="tema-koyu relative isolate scroll-mt-16 overflow-hidden bg-black">
         <picture>
           <source media="(max-width: 639px)" srcSet={FOTO.kucuk} />
           <img src={FOTO.buyuk} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover" />

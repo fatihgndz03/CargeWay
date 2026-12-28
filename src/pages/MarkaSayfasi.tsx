@@ -64,7 +64,7 @@ function Icerik({ marka }: { marka: Marka }) {
     <div className="flex min-h-screen flex-col bg-black">
       <Header />
       <main className="flex-1 pb-24">
-        <div className="relative isolate overflow-hidden pt-18">
+        <div className="tema-koyu relative isolate overflow-hidden pt-18">
           {kapak && (
             <img src={kapak.src} alt="" {...{ fetchpriority: 'high' }} className="absolute inset-0 -z-10 h-full w-full object-cover" />
           )}

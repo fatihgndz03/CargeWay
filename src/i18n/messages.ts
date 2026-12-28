@@ -40,6 +40,8 @@ const tr = {
     haritaKisa: 'Harita',
     anaBolumler: 'Ana bölümler',
     dilSecici: 'Dili değiştir',
+    temaAcik: 'Açık temaya geç',
+    temaKoyu: 'Koyu temaya geç',
   },
   alt: {
     tanitim:
@@ -584,6 +586,8 @@ const en: Mesajlar = {
     haritaKisa: 'Map',
     anaBolumler: 'Main sections',
     dilSecici: 'Change language',
+    temaAcik: 'Switch to light theme',
+    temaKoyu: 'Switch to dark theme',
   },
   alt: {
     tanitim:
@@ -1124,6 +1128,8 @@ const az: Mesajlar = {
     haritaKisa: 'Xəritə',
     anaBolumler: 'Əsas bölmələr',
     dilSecici: 'Dili dəyiş',
+    temaAcik: 'Açıq temaya keç',
+    temaKoyu: 'Tünd temaya keç',
   },
   alt: {
     tanitim:

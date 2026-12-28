@@ -8,7 +8,7 @@ export default function ComingSoon() {
   const t = useT();
   const y = t.yakinda;
   return (
-    <div className="relative min-h-screen bg-[#080808] flex flex-col items-center justify-center overflow-hidden px-6 py-12">
+    <div className="tema-koyu relative min-h-screen bg-[#080808] flex flex-col items-center justify-center overflow-hidden px-6 py-12">
       <GridBackground />
       <GlowOrbs />
 

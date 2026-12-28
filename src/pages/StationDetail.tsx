@@ -25,6 +25,7 @@ import {
   type Station,
   type StationDetail as StationDetailT,
 } from '../lib/stations';
+import { useTema } from '../lib/tema';
 
 const pinIcon = L.divIcon({
   className: '',
@@ -111,6 +112,7 @@ export default function StationDetailPage() {
 }
 
 function Detail({ station: s, nearby }: { station: StationDetailT; nearby: { station: Station; distance: number }[] }) {
+  const tema = useTema();
   const power = maxPower(s);
   const place = [s.district, s.city].filter(Boolean).join(', ');
   const src = sourceLabel(s.source);
@@ -217,7 +219,8 @@ function Detail({ station: s, nearby }: { station: StationDetailT; nearby: { sta
                 className="z-10"
               >
                 <TileLayer
-                  url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+                  key={tema}
+                  url={`https://{s}.basemaps.cartocdn.com/${tema === 'acik' ? 'light_all' : 'dark_all'}/{z}/{x}/{y}{r}.png`}
                   attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
                 />
                 <Marker position={[s.latitude, s.longitude]} icon={pinIcon} />
