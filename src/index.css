@@ -131,25 +131,34 @@ html.acik nav.fixed {
 }
 /*
  * Açık temada yeşil çerçeveler (site sahibinin isteği, 28 Aralık 2026: "çerçevelerdeki hafif yeşillik biraz daha
- * kalın olsun"): kartların ve kutuların çerçevesi hafif yeşil ve biraz kalın; zaten yeşil olan çerçeveler belirgin.
- * Üzerine gelince / seçiliyken Tailwind'in kendi rengi geçerli kalsın diye :hover ve düğmeler dışarıda.
+ * kalın olsun"): kartların ve kutuların çerçevesi yeşil ve 2 px; zaten yeşil olan çerçeveler belirgin; fare
+ * üzerindeki tıklanabilir kart tam yeşil çerçeve ve hafif haleyle ayrılır. Düğmeler (marka / filtre) kendi stilinde kalır.
  */
 html.acik header.fixed {
   border-bottom-width: 2px;
-  border-bottom-color: rgb(34 197 94 / 0.4);
+  border-bottom-color: rgb(34 197 94 / 0.5);
 }
 html.acik nav.fixed {
   border-top-width: 2px;
-  border-top-color: rgb(34 197 94 / 0.4);
+  border-top-color: rgb(34 197 94 / 0.5);
 }
-html.acik
-  :is(.rounded-xl, .rounded-2xl, .rounded-3xl).border:is(.bg-gray-900, .bg-gray-950, .bg-zinc-900, .from-gray-900):not(button):not(:hover):not(:focus-within) {
-  border-width: 1.5px;
-  border-color: rgb(34 197 94 / 0.28);
+html.acik :is(.rounded-xl, .rounded-2xl, .rounded-3xl).border:is(.bg-gray-900, .bg-gray-950, .bg-zinc-900, .from-gray-900):not(button) {
+  border-width: 2px;
+  border-color: rgb(34 197 94 / 0.45);
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
-html.acik .border:is([class*='border-green-500/'], [class*='border-green-400/']):not(:hover) {
-  border-width: 1.5px;
-  border-color: rgb(34 197 94 / 0.5);
+/* Fare üzerindeki tıklanabilir kart net seçilsin (site sahibinin isteği, 28 Aralık 2026): tam yeşil çerçeve + hafif hale */
+html.acik :is(.rounded-xl, .rounded-2xl, .rounded-3xl).border:is(.bg-gray-900, .bg-gray-950, .bg-zinc-900, .from-gray-900):not(button):is(a, :has(a)):hover,
+html.acik :is(.rounded-xl, .rounded-2xl, .rounded-3xl).border:is(.bg-gray-900, .bg-gray-950, .bg-zinc-900, .from-gray-900):not(button):is(a, :has(a)):focus-within {
+  border-color: rgb(34 197 94);
+  box-shadow: 0 0 0 3px rgb(34 197 94 / 0.18), 0 10px 24px rgb(15 23 42 / 0.08);
+}
+html.acik .border:is([class*='border-green-500/'], [class*='border-green-400/']) {
+  border-width: 2px;
+  border-color: rgb(34 197 94 / 0.55);
+}
+html.acik .border:is([class*='border-green-500/'], [class*='border-green-400/']):is(a, button):hover {
+  border-color: rgb(34 197 94);
 }
 
 /* Telefon / tablet alt menü çubuğu yüksekliği (Header.tsx, 28 Aralık 2026): sayfa sonu çubuğun altında kalmasın */
