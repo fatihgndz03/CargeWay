@@ -234,12 +234,12 @@ export default function VehiclesPage() {
                 />
                 {a.yalnizFotografli}
               </label>
-              <label className="inline-flex items-center gap-2 text-sm text-gray-300">
-                {a.sirala}
+              <label className="inline-flex max-w-full min-w-0 items-center gap-2 text-sm text-gray-300">
+                <span className="shrink-0">{a.sirala}</span>
                 <select
                   value={dcSirala ? 'dc' : 'marka'}
                   onChange={(e) => paramAyarla('sira', e.target.value === 'dc' ? 'dc' : null)}
-                  className="rounded-lg border border-gray-800 bg-gray-900 px-3 py-1.5 text-sm text-white focus:border-green-500/60 focus:outline-none"
+                  className="min-w-0 max-w-full rounded-lg border border-gray-800 bg-gray-900 px-3 py-1.5 text-sm text-white focus:border-green-500/60 focus:outline-none"
                 >
                   <option value="marka">{a.siralar.marka}</option>
                   <option value="dc">{a.siralar.dc}</option>
