@@ -15,6 +15,7 @@ import { MAGAZA_SATIS_ACIK, magazaUrunuBul, type MagazaUrunu } from '../data/mag
 import { ARAC_DETAYLARI, aracAdi } from '../data/aracDetaylari';
 import { sureParcalari, uniteIleSure, uniteyeUygunAraclar } from '../lib/uyum';
 import NotFoundPage from './NotFound';
+import KarsilastirDugmesi from '../components/karsilastirma/KarsilastirDugmesi';
 
 /**
  * Yapılandırılmış veri (odak planı adım 14, 12 Aralık 2026): schema.org Product, yalnızca üretici kaynaklı alanlar
@@ -143,6 +144,7 @@ export default function ProductDetailPage() {
                     <PlugZap className="w-4 h-4" /> {m.kurulumluTeklif}
                   </Link>
                 )}
+                <KarsilastirDugmesi tur="urun" slug={urun.slug} className="px-5 py-3" />
               </div>
 
               <h2 className="mt-10 text-xl font-bold text-white">{m.teknik}</h2>

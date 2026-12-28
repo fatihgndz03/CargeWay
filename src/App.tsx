@@ -27,6 +27,8 @@ const NotFoundPage = lazy(() => import('./pages/NotFound'));
 const KvkkPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.KvkkPage })));
 const PrivacyPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.PrivacyPage })));
 const ContactPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.ContactPage })));
+const AracKarsilastir = lazy(() => import('./pages/AracKarsilastir'));
+const UrunKarsilastir = lazy(() => import('./pages/UrunKarsilastir'));
 const CookiesPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.CookiesPage })));
 const TermsPage = lazy(() => import('./pages/Legal').then((m) => ({ default: m.TermsPage })));
 
@@ -89,6 +91,7 @@ function DilSayfalari({ dil }: { dil: Dil }) {
             <Route path="istasyon/:slug" element={<StationDetailPage />} />
             <Route path="araclar" element={<VehiclesPage />} />
             <Route path="araclar/sarj-tablosu" element={<AracSarjTablosu />} />
+            <Route path="araclar/karsilastir" element={<AracKarsilastir />} />
             <Route path="araclar/marka/:marka" element={<MarkaSayfasi />} />
             <Route path="araclar/:slug" element={<AracDetaySayfasi />} />
             <Route path="gunes-enerjisi" element={<GunesEnerjisiSayfasi />} />
@@ -97,6 +100,7 @@ function DilSayfalari({ dil }: { dil: Dil }) {
             <Route path="rehber" element={<GuidesIndexPage />} />
             <Route path="rehber/:slug" element={<GuidePage />} />
             <Route path="urunler" element={<ProductsPage />} />
+            <Route path="urunler/karsilastir" element={<UrunKarsilastir />} />
             <Route path="urunler/:slug" element={<ProductDetailPage />} />
             <Route path="kvkk" element={<KvkkPage />} />
             <Route path="gizlilik" element={<PrivacyPage />} />

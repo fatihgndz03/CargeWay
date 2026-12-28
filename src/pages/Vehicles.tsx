@@ -9,7 +9,7 @@ import { bicim, useT } from '../i18n';
 import InstallCta from '../components/InstallCta';
 import IlgiliRehberler from '../components/IlgiliRehberler';
 import { MARKALAR, MODELLER } from '../data/araclar';
-import { ARAC_DETAYLARI, teknikBilgiVar, type AracCekis, type AracDetayi } from '../data/aracDetaylari';
+import { ARAC_DETAYLARI, ARAC_KASALARI, teknikBilgiVar, type AracCekis, type AracDetayi } from '../data/aracDetaylari';
 import AracKarti from '../components/AracKarti';
 import MarkaKartlari from '../components/MarkaKartlari';
 import { fotografiVar } from '../data/fotograflar';
@@ -31,12 +31,23 @@ const DC_SINIFLARI = ['d100', 'd150', 'd250'] as const;
 type DcSinifi = (typeof DC_SINIFLARI)[number];
 const dcSinifinda = (d: AracDetayi | undefined, s: DcSinifi) => (d?.dcKw ?? 0) >= Number(s.slice(1));
 const CEKISLER: AracCekis[] = ['on', 'arka', 'dortCeker'];
-const SIRALAR = ['marka', 'dc', 'batarya', 'ac'] as const;
+const MENZIL_SINIFLARI = ['m300', 'm450', 'm600', 'u600'] as const;
+type MenzilSinifi = (typeof MENZIL_SINIFLARI)[number];
+const menzilSinifinda = (d: AracDetayi | undefined, s: MenzilSinifi) => {
+  const m = d?.menzilKm;
+  if (!m) return false;
+  return s === 'm300' ? m < 300 : s === 'm450' ? m >= 300 && m < 450 : s === 'm600' ? m >= 450 && m < 600 : m >= 600;
+};
+// Menzil / kasa filtreleri yalnızca kaynaklı verisi olan model varken görünür (veri her çalışmada doldurulur)
+const MENZILLI_VAR = ARAC_DETAYLARI.some((d) => d.menzilKm);
+const KASALAR = ARAC_KASALARI.filter((k) => ARAC_DETAYLARI.some((d) => d.kasa === k));
+const SIRALAR = ['marka', 'dc', 'batarya', 'ac', 'menzil'] as const;
 type Siralama = (typeof SIRALAR)[number];
 const siraDegeri: Record<Exclude<Siralama, 'marka'>, (d: AracDetayi | undefined) => number> = {
   dc: (d) => d?.dcKw ?? -1,
   batarya: (d) => d?.bataryaKwh ?? -1,
   ac: (d) => (d?.acKw?.length ? Math.max(...d.acKw) : -1),
+  menzil: (d) => d?.menzilKm ?? -1,
 };
 const gecerli = <T extends string>(liste: readonly T[], deger: string | null): T | null =>
   deger && (liste as readonly string[]).includes(deger) ? (deger as T) : null;
@@ -62,6 +73,8 @@ export default function VehiclesPage() {
   const bat = gecerli(BATARYA_SINIFLARI, params.get('bat'));
   const dc = gecerli(DC_SINIFLARI, params.get('dc'));
   const cekis = gecerli(CEKISLER, params.get('cekis'));
+  const menzil = gecerli(MENZIL_SINIFLARI, params.get('menzil'));
+  const kasa = gecerli(KASALAR, params.get('kasa'));
   const sira: Siralama = gecerli(SIRALAR, params.get('sira')) ?? 'marka';
   const [panelAcik, setPanelAcik] = useState(false);
   // Odak planı adım 51: marka da adreste (/araclar?marka=byd)
@@ -82,7 +95,7 @@ export default function VehiclesPage() {
     else yeni.delete(ad);
     setParams(yeni, { replace: true });
   };
-  const filtreSayisi = [ac, bat, dc, cekis].filter(Boolean).length + (yalnizKaynakli ? 1 : 0) + (yalnizFotografli ? 1 : 0);
+  const filtreSayisi = [ac, bat, dc, cekis, menzil, kasa].filter(Boolean).length + (yalnizKaynakli ? 1 : 0) + (yalnizFotografli ? 1 : 0);
   const filtreVar = filtreSayisi > 0 || sira !== 'marka' || marka !== 'tumu' || !!arama;
   const temizle = () => {
     setArama('');
@@ -103,9 +116,11 @@ export default function VehiclesPage() {
         if (bat && !bataryaSinifinda(detay, bat)) return false;
         if (dc && !dcSinifinda(detay, dc)) return false;
         if (cekis && detay?.cekis !== cekis) return false;
+        if (menzil && !menzilSinifinda(detay, menzil)) return false;
+        if (kasa && detay?.kasa !== kasa) return false;
         return true;
       });
-  }, [arama, yalnizKaynakli, yalnizFotografli, ac, bat, dc, cekis]);
+  }, [arama, yalnizKaynakli, yalnizFotografli, ac, bat, dc, cekis, menzil, kasa]);
 
   const sayilar = useMemo(() => {
     const m: Record<string, number> = {};
@@ -293,6 +308,7 @@ export default function VehiclesPage() {
                     <option value="dc">{a.siralar.dc}</option>
                     <option value="batarya">{a.siraBatarya}</option>
                     <option value="ac">{a.siraAc}</option>
+                    {MENZILLI_VAR && <option value="menzil">{a.siraMenzil}</option>}
                   </select>
                 </label>
                 {filtreVar && (
@@ -308,6 +324,10 @@ export default function VehiclesPage() {
               {secenekGrubu('bat-filtre-baslik', a.bataryaFiltre, BATARYA_SINIFLARI, bat, (s) => a.bataryaSecenekler[s], 'bat')}
               {secenekGrubu('dc-filtre-baslik', a.dcFiltre, DC_SINIFLARI, dc, (s) => a.dcSecenekler[s], 'dc')}
               {secenekGrubu('cekis-filtre-baslik', a.cekisFiltre, CEKISLER, cekis, (s) => a.cekisSecenekler[s], 'cekis')}
+              {MENZILLI_VAR &&
+                secenekGrubu('menzil-filtre-baslik', a.menzilFiltre, MENZIL_SINIFLARI, menzil, (s) => a.menzilSecenekler[s], 'menzil')}
+              {KASALAR.length > 0 &&
+                secenekGrubu('kasa-filtre-baslik', a.kasaFiltre, KASALAR, kasa, (s) => (s === 'tumu' ? a.tumu : a.kasalar[s]), 'kasa')}
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3 lg:col-span-2 xl:col-span-4">
                 <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-300">
                   <input
@@ -329,6 +349,7 @@ export default function VehiclesPage() {
                 </label>
               </div>
               {ac && <p className="text-xs text-gray-500 lg:col-span-2 xl:col-span-4">{a.acIpucu}</p>}
+              {MENZILLI_VAR && <p className="text-xs text-gray-500 lg:col-span-2 xl:col-span-4">{a.menzilNotu}</p>}
               <p className="text-xs text-gray-500 lg:col-span-2 xl:col-span-4">{a.filtreKaynakNotu}</p>
             </div>
           </div>

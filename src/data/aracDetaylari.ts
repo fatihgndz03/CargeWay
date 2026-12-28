@@ -15,7 +15,12 @@ export type AracCekis = 'arka' | 'on' | 'dortCeker';
 /** Şarj soketi yeri (araca göre, sürücü solda) — 3D sahnedeki SoketYeri ile aynı adlar. */
 export type AracSoketYeri = 'arkaSol' | 'arkaSag' | 'onSol' | 'onSag';
 /** Kaynakla desteklenebilen alanlar. */
-export type AracAlani = 'motorSayisi' | 'cekis' | 'bataryaKwh' | 'acKw' | 'dcKw' | 'soket' | 'soketYeri';
+export type AracAlani = 'motorSayisi' | 'cekis' | 'bataryaKwh' | 'acKw' | 'dcKw' | 'soket' | 'soketYeri' | 'menzilKm' | 'kasa';
+/** Kasa tipi — yalnızca üreticinin kaynağı açıkça söylüyorsa (ör. model sayfasında "SUV"); görünüşten çıkarım yazılmaz. */
+export type AracKasa = 'suv' | 'sedan' | 'hatchback' | 'station' | 'coupe' | 'mpv' | 'pickup' | 'van';
+export const ARAC_KASALARI: AracKasa[] = ['suv', 'sedan', 'hatchback', 'station', 'coupe', 'mpv', 'pickup', 'van'];
+/** Menzil ölçüm standardı (kaynakta yazan); standartlar birbiriyle karşılaştırılamaz, değer hep standardıyla gösterilir. */
+export type MenzilOlcumu = 'WLTP' | 'CLTC' | 'EPA' | 'NEDC';
 
 export interface AracKaynagi {
   /** Kaynağın adı (üretici sayfası / broşür / kullanım kılavuzu). */
@@ -59,6 +64,13 @@ export interface AracDetayi {
   /** Soket türü, kaynaktaki adıyla (ör. "Tip 2 / CCS2"). */
   soket?: string;
   soketYeri?: AracSoketYeri;
+  /**
+   * Menzil (km) ve ölçüm standardı (site sahibinin kararı, 28 Aralık 2026: menzil ve kasa tipi doldurulsun). Yalnızca
+   * üreticinin resmi kaynağından; aynı sürümün değeri (sürüme göre değişiyorsa sayfadaki sürüm); standart yazmıyorsa boş.
+   */
+  menzilKm?: number;
+  menzilOlcumu?: MenzilOlcumu;
+  kasa?: AracKasa;
   kaynaklar: AracKaynagi[];
   /** Kaynağa dair açıklamalar (hangi pakete ait, kaynakta ne yok vb.). */
   notlar?: Ceviri[];

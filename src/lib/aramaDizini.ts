@@ -44,11 +44,12 @@ export function aramaDizini(t: Mesajlar, dil: Dil): AramaKaydi[] {
       d.bataryaKwh ? `${sayi(d.bataryaKwh)} kWh` : '',
       d.acKw?.length ? `AC ${d.acKw.map(sayi).join(' / ')} kW` : '',
       d.dcKw ? `DC ${sayi(d.dcKw)} kW` : '',
+      d.menzilKm ? `${sayi(d.menzilKm)} km${d.menzilOlcumu ? ` ${d.menzilOlcumu}` : ''}` : '',
     ].filter(Boolean);
     out.push(
       kayit(
         { tur: 'arac', baslik: ad, alt: bilgi.join(' · ') || undefined, yol: `/araclar/${d.slug}`, foto: fotograflar('araclar', d.slug, ad)[0]?.kucuk },
-        `${d.model} ${d.cekis ? t.araclarSayfa.cekisler[d.cekis] : ''}`,
+        `${d.model} ${d.cekis ? t.araclarSayfa.cekisler[d.cekis] : ''} ${d.kasa ? t.araclarSayfa.kasalar[d.kasa] : ''}`,
       ),
     );
   }

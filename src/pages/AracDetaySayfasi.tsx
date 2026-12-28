@@ -18,6 +18,7 @@ import { ARAC_GORSELLERI } from '../data/aracGorselleri';
 import { MAGAZA_URUNLERI } from '../data/magaza';
 import { AC_SINIFLARI, aracAcMaks, aracAcSinifindaMi, aracaUygunUniteler, evSarjSureleri, sureParcalari, TEK_FAZ_SINIRI_KW } from '../lib/uyum';
 import NotFoundPage from './NotFound';
+import KarsilastirDugmesi from '../components/karsilastirma/KarsilastirDugmesi';
 
 /**
  * /araclar/:slug — araç sayfası (kullanıcı kararı, 10 Aralık 2026: ağırlık araç modelleri ve şarj üniteleri).
@@ -92,6 +93,8 @@ export default function AracDetaySayfasi() {
     satirlar.push([a.batarya, `${sayi(arac.bataryaKwh)} kWh${arac.bataryaTuru ? ` (${a[arac.bataryaTuru]})` : ''}`]);
   if (arac.acKw?.length) satirlar.push([a.acSarj, `${arac.acKw.map(sayi).join(' / ')} kW`]);
   if (arac.dcKw) satirlar.push([a.dcSarj, `${sayi(arac.dcKw)} kW`]);
+  if (arac.menzilKm) satirlar.push([a.menzil, `${sayi(arac.menzilKm)} km${arac.menzilOlcumu ? ` (${arac.menzilOlcumu})` : ''}`]);
+  if (arac.kasa) satirlar.push([a.kasa, a.kasalar[arac.kasa]]);
   if (arac.cekis) satirlar.push([a.cekis, a.cekisler[arac.cekis]]);
   if (arac.motorSayisi) satirlar.push([a.motor, String(arac.motorSayisi)]);
   if (arac.soket) satirlar.push([a.soket, arac.soket]);
@@ -236,6 +239,7 @@ export default function AracDetaySayfasi() {
                 >
                   <PlugZap className="w-4 h-4" /> {d.teklif}
                 </Link>
+                <KarsilastirDugmesi tur="arac" slug={arac.slug} className="ml-3 py-3" />
               </div>
             </div>
           </div>

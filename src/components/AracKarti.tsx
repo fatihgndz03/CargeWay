@@ -7,6 +7,7 @@ import type { AracDetayi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI as GORSELLER } from '../data/aracGorselleri';
 import { fotograflar } from '../data/fotograflar';
 import FotoGoruntuleyici from './galeri/FotoGoruntuleyici';
+import KarsilastirDugmesi from './karsilastirma/KarsilastirDugmesi';
 import { AC_SINIFLARI, aracAcSinifindaMi } from '../lib/uyum';
 
 /**
@@ -35,6 +36,8 @@ export default function AracKarti({
     satirlar.push([a.batarya, `${sayi(detay.bataryaKwh)} kWh${detay.bataryaTuru ? ` (${a[detay.bataryaTuru]})` : ''}`]);
   if (detay?.acKw?.length) satirlar.push([a.acSarj, `${detay.acKw.map(sayi).join(' / ')} kW`]);
   if (detay?.dcKw) satirlar.push([a.dcSarj, `${sayi(detay.dcKw)} kW`]);
+  if (detay?.menzilKm) satirlar.push([a.menzil, `${sayi(detay.menzilKm)} km${detay.menzilOlcumu ? ` (${detay.menzilOlcumu})` : ''}`]);
+  if (detay?.kasa) satirlar.push([a.kasa, a.kasalar[detay.kasa]]);
   if (detay?.cekis) satirlar.push([a.cekis, a.cekisler[detay.cekis]]);
   if (detay?.motorSayisi) satirlar.push([a.motor, String(detay.motorSayisi)]);
   if (detay?.soket) satirlar.push([a.soket, detay.soket]);
@@ -142,13 +145,14 @@ export default function AracKarti({
             </span>
           </a>
         )}
-        <div className="mt-auto pt-4">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
           <Link
             to={detay ? `/araclar/${detay.slug}` : '/urunler'}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-green-400 hover:text-green-300"
           >
             <PlugZap className="h-4 w-4" /> {detay ? a.detay : a.uygunWallbox}
           </Link>
+          {detay && <KarsilastirDugmesi tur="arac" slug={detay.slug} />}
         </div>
       </div>
     </article>

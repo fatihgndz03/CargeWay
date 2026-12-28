@@ -5,9 +5,12 @@ import { BookOpen, Car, Map as HaritaSimgesi, Menu, Newspaper, PlugZap, Search, 
 import { adrestenDil, useDil, useT } from '../i18n';
 import DilSecici from './DilSecici';
 import TemaDugmesi from './TemaDugmesi';
+import { useKarsilastirma } from '../lib/karsilastirma';
 
 // Site içi arama (28 Aralık 2026): dizin ve pencere yalnızca açılınca yüklenir.
 const AramaPenceresi = lazy(() => import('./arama/AramaPenceresi'));
+// Karşılaştırma çubuğu: yalnızca seçim varken yüklenir (araç / ürün verisi ilk yüklemeye girmesin).
+const KarsilastirmaCubugu = lazy(() => import('./karsilastirma/KarsilastirmaCubugu'));
 
 type Simge = ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
 interface MenuOgesi {
@@ -49,6 +52,7 @@ export default function Header() {
       : [];
   const hashHref = (h: string) => (dil === 'tr' ? h : `/${dil}${h.slice(1)}`);
   const [aramaAcik, setAramaAcik] = useState(false);
+  const secimVar = useKarsilastirma('arac').liste.length + useKarsilastirma('urun').liste.length > 0;
   // Ctrl / ⌘ + K ya da (bir alana yazılmıyorken) "/" aramayı açar
   useEffect(() => {
     const tus = (e: KeyboardEvent) => {
@@ -167,6 +171,11 @@ export default function Header() {
         )}
       </header>
 
+      {secimVar && (
+        <Suspense fallback={null}>
+          <KarsilastirmaCubugu />
+        </Suspense>
+      )}
       {aramaAcik && (
         <Suspense fallback={null}>
           <AramaPenceresi onKapat={() => setAramaAcik(false)} />

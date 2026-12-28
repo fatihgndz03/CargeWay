@@ -34,7 +34,9 @@ const MARKA_YOLLARI = [
 const STATIC_PATHS = ['/', '/sarj-haritasi', '/araclar', '/araclar/sarj-tablosu', ...MARKA_YOLLARI, ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/is-ortagi-ol', '/rehber', ...REHBER_YOLLARI, '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim', '/gizlilik', '/cerezler', '/kullanim-kosullari'];
 // Sitenin bilinen tüm adresleri (beş dilde — ES / DE 28 Aralık 2026; sitemap'te olmayan EN / AZ sayfaları dahil). scripts/on-uretim.mjs bunları dosya
 // olarak yazar; dosyası olmayan adres 404 durum koduyla dist/404.html döner (27 Aralık 2026).
-const BILINEN_YOLLAR = ['', '/en', '/az', '/es', '/de'].flatMap((onek) => STATIC_PATHS.map((p) => (p === '/' ? onek || '/' : `${onek}${p}`)));
+// Karşılaştırma sayfaları (28 Aralık 2026): içerik adresteki seçime bağlı, noindex → sitemap'te yok, uygulama kabuğuyla sunulur
+const KARSILASTIRMA_YOLLARI = ['/araclar/karsilastir', '/urunler/karsilastir'];
+const BILINEN_YOLLAR = ['', '/en', '/az', '/es', '/de'].flatMap((onek) => [...STATIC_PATHS, ...KARSILASTIRMA_YOLLARI].map((p) => (p === '/' ? onek || '/' : `${onek}${p}`)));
 // İngilizce ve Azerbaycanca sürümü olan sayfalar
 for (const dil of ['en', 'az', 'es', 'de']) {
   for (const p of ['/', '/araclar', '/araclar/sarj-tablosu', ...MARKA_YOLLARI, ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim']) STATIC_PATHS.push(p === '/' ? `/${dil}` : `/${dil}${p}`);

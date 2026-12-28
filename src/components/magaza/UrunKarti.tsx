@@ -7,6 +7,7 @@ import FotoGoruntuleyici from '../galeri/FotoGoruntuleyici';
 import { MAGAZA_SATIS_ACIK, type MagazaUrunu } from '../../data/magaza';
 import UrunCizimi from './UrunCizimi';
 import { fiyatIstemeYolu, kisaEtiketler } from './ozellikler';
+import KarsilastirDugmesi from '../karsilastirma/KarsilastirDugmesi';
 
 /**
  * gunesBaglantisi: güneşle şarj uyumlu ünitelerde güneş sayfasındaki tablo satırına
@@ -93,6 +94,7 @@ export default function UrunKarti({ urun, gunesBaglantisi = false }: { urun: Mag
           >
             {m.incele} <ArrowRight className="w-4 h-4" />
           </Link>
+          <KarsilastirDugmesi tur="urun" slug={urun.slug} className="ml-auto" />
         </div>
       </div>
     </article>
