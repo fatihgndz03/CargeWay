@@ -93,6 +93,7 @@ const ERISIM5 = '2026-12-24';
 const ERISIM6 = '2026-12-25';
 const ERISIM7 = '2026-12-26';
 const ERISIM8 = '2026-12-27';
+const ERISIM9 = '2026-12-28';
 
 export const MAGAZA_URUNLERI: MagazaUrunu[] = [
   {
@@ -795,6 +796,22 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       },
     ],
     kaynak: { url: 'https://shop.go-e.com/en/accessories/go-e-tower-fbs-gemini/', tur: 'urunSayfasi', erisim: ERISIM8 },
+  },
+  {
+    slug: 'go-e-tower-fbs-wall-gemini',
+    kategori: 'aksesuar',
+    marka: 'go-e',
+    model: 'Tower FBS Wall Gemini',
+    olculer: '≈ 26,5 × 56,3 × 24,2 cm (G × Y × D)',
+    agirlik: '13,5 kg',
+    notlar: [
+      {
+        tr: 'go-e resmi mağazasındaki ürün sayfası (makale no. CH-20-03): go-e Charger Gemini / Gemini 2.0 (11 ya da 22 kW) duvar ünitesini duvara monte etmek için çatılı hava koruma kutusu; galvanizli, toz boyalı çelik (siyah / gri), kilitli kapı (anahtarlı), duvar montaj plakası için 4 bağlantı noktası, besleme kablosu alttan bağlantı kapağından sıçramaya dayanıklı kablo rakoruyla içeri alınır. Üreticiye göre çatı ve öne çıkan yan paneller IP65 sınıfındaki üniteyi rüzgâr ve hava koşullarına karşı ayrıca korur. Kutu içeriği: gövde, ekipman rafı, kilit plakası, iç gövde, Gemini kapısı (anahtarlı), ön montajlı bağlantı kapağı ve vida takımı. Menşei Almanya. Şarj ünitesi dahil değil; go-eCharger HOMEfix kapısı ve otoparka kurulum için Tower FBS Base zemin sütunu ayrıca sunuluyor. Üretici, olası topraklamanın yerinde bir uzmanca kontrol edilmesini istiyor.',
+        en: 'Product page in the official go-e shop (article no. CH-20-03): a weather protection housing with roof for mounting a go-e Charger Gemini / Gemini 2.0 (11 or 22 kW) wall unit on a wall; galvanised, powder-coated steel (black / grey), lockable door (with key), 4 mounting points for the wall mounting plate, the supply cable is fed in from below through the connection flap with a splash-proof cable gland. According to the manufacturer, the roof and extended side panels give the IP65 unit extra protection against wind and weather. In the box: housing, equipment rack, locking plate, inner casing, Gemini door (with key), pre-assembled connection flap and screws. Made in Germany. Charger not included; a go-eCharger HOMEfix door and the Tower FBS Base floor column for car park installation are offered separately. The manufacturer requires any earthing to be checked on site by a qualified specialist.',
+        az: 'go-e rəsmi mağazasındakı məhsul səhifəsi (məqalə no. CH-20-03): go-e Charger Gemini / Gemini 2.0 (11 və ya 22 kW) divar cihazını divara quraşdırmaq üçün damlı hava qoruma qutusu; sinklənmiş, toz boyalı polad (qara / boz), kilidli qapı (açarlı), divar montaj lövhəsi üçün 4 bərkitmə nöqtəsi, qidalanma kabeli aşağıdan qoşulma qapağından sıçramaya davamlı kabel rakoru ilə içəri salınır. İstehsalçıya görə dam və önə çıxan yan panellər IP65 sinifli cihazı külək və hava şəraitindən əlavə qoruyur. Qutunun tərkibi: gövdə, avadanlıq rəfi, kilid lövhəsi, daxili gövdə, Gemini qapısı (açarlı), əvvəlcədən quraşdırılmış qoşulma qapağı və vint dəsti. Mənşəyi Almaniya. Şarj cihazı daxil deyil; go-eCharger HOMEfix qapısı və dayanacağa quraşdırma üçün Tower FBS Base yer sütunu ayrıca təklif olunur. İstehsalçı mümkün torpaqlamanın yerində mütəxəssis tərəfindən yoxlanmasını tələb edir.',
+      },
+    ],
+    kaynak: { url: 'https://shop.go-e.com/en/accessories/go-e-tower-fbs-wall-gemini/', tur: 'urunSayfasi', erisim: ERISIM9 },
   },
   {
     slug: 'go-e-stand-pro',
