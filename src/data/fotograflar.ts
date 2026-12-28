@@ -513,6 +513,11 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.nio.com/et5",
     erisim: '2026-12-22',
   },
+  'araclar/nio-et5t': {
+    ad: "NIO — yeni ET5T model sayfası (global İngilizce site)",
+    url: "https://www.nio.com/et5t",
+    erisim: '2026-12-28',
+  },
   'araclar/nio-es9': {
     ad: "NIO — ES9 model sayfası (global İngilizce site)",
     url: "https://www.nio.com/es9",

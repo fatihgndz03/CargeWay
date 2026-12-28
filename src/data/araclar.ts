@@ -111,6 +111,7 @@ export const MODELLER: Model[] = [
   { marka: "geely", ad: "EX2 Max" },
   { marka: "geely", ad: "EX2 Pro" },
   { marka: "nio", ad: "ET5" },
+  { marka: "nio", ad: "ET5T" },
   { marka: "nio", ad: "ES9" },
   { marka: "nio", ad: "ES8" },
   { marka: "nio", ad: "ES6" },

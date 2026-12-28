@@ -2175,6 +2175,29 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   },
   {
     marka: "nio",
+    model: "ET5T",
+    slug: "nio-et5t",
+    menzilKm: 805,
+    menzilOlcumu: "CLTC",
+    bataryaKwh: 102,
+    kaynaklar: [
+      {
+        ad: "NIO — yeni ET5T model sayfası (global İngilizce site, Çin sürümü)",
+        url: "https://www.nio.com/et5t",
+        erisim: "2026-12-28",
+        alanlar: ["bataryaKwh", "menzilKm"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Çin pazarındaki yeni ET5T (tourer), Long Range sürümü: sayfaya göre 102 kWh \"4C\" uzun menzil bataryası standart (brüt / net yazmıyor); menzil 805 km CLTC (102 kWh bataryalı araç için resmi test sonucu). Performance Signature sürümü: çift motor, 480 kW tepe gücü, 755 km CLTC. Long Range sürümünün motor sayısı ve çekişi, AC ve DC şarj gücü sayfada yazmıyor; bu yüzden ev şarj süresi gösterilmiyor. NIO'nun Çin'deki batarya değiştirme ağıyla da kullanılıyor.",
+        en: "China-market All-New ET5T (tourer), Long Range Version: according to the page, a 102 kWh \"4C\" long range battery is standard (gross / net not stated); range 805 km CLTC (official test result for the car with the 102 kWh battery). Performance Signature Version: dual motors, 480 kW peak power, 755 km CLTC. The Long Range Version's number of motors and drivetrain, AC and DC charging power are not stated on the page, so no home charging time is shown. It also works with NIO's battery swapping network in China.",
+        az: "Çin bazarındakı yeni ET5T (tourer), Long Range versiyası: səhifəyə görə 102 kWh \"4C\" uzun məsafə batareyası standartdır (brüt / net yazılmayıb); məsafə 805 km CLTC (102 kWh batareyalı avtomobil üçün rəsmi test nəticəsi). Performance Signature versiyası: iki mühərrik, 480 kW pik güc, 755 km CLTC. Long Range versiyasının mühərrik sayı və çəkişi, AC və DC şarj gücü səhifədə yazılmayıb; buna görə evdə şarj müddəti göstərilmir. NIO-nun Çindəki batareya dəyişdirmə şəbəkəsi ilə də istifadə olunur.",
+      },
+    ],
+  },
+  {
+    marka: "nio",
     model: "ES9",
     slug: "nio-es9",
     motorSayisi: 2,
