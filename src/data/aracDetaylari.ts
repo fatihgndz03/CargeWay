@@ -2155,6 +2155,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "nio",
     model: "ET5",
     slug: "nio-et5",
+    menzilKm: 740,
+    menzilOlcumu: "CLTC",
+    motorSayisi: 2,
     cekis: "dortCeker",
     bataryaKwh: 100,
     kaynaklar: [
@@ -2164,12 +2167,18 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         erisim: "2026-12-22",
         alanlar: ["cekis", "bataryaKwh"],
       },
+      {
+        ad: "NIO — ET5 model sayfası (global İngilizce site, Çin sürümü; menzil ve motorlar)",
+        url: "https://www.nio.com/et5",
+        erisim: "2026-12-28",
+        alanlar: ["menzilKm", "motorSayisi"],
+      },
     ],
     notlar: [
       {
-        tr: "Çin pazarındaki sürüm: dört çeker standart, uzun menzil bataryası 100 kWh. Sayfada 150 kWh seçenek de var. Şarj gücü yazmıyor.",
-        en: "China-market version: all-wheel drive is standard, long range battery is 100 kWh. A 150 kWh option is also listed. Charging power is not stated.",
-        az: "Çin bazarındakı versiya: dörd təkər çəkişi standartdır, uzun məsafə batareyası 100 kWh. Səhifədə 150 kWh seçimi də var. Şarj gücü yazılmayıb.",
+        tr: "Çin pazarındaki sürüm: dört çeker standart (arkada 210 kW, önde 150 kW motor), uzun menzil bataryası 100 kWh, menzil 740 km CLTC. Sayfada 150 kWh seçenek de var (1.055 km CLTC; sonradan yükseltme olarak sunuluyor). Şarj gücü yazmıyor.",
+        en: "China-market version: all-wheel drive is standard (210 kW rear and 150 kW front motor), long range battery is 100 kWh, range 740 km CLTC. A 150 kWh option is also listed (1,055 km CLTC; offered as a flexible upgrade). Charging power is not stated.",
+        az: "Çin bazarındakı versiya: dörd təkər çəkişi standartdır (arxada 210 kW, öndə 150 kW mühərrik), uzun məsafə batareyası 100 kWh, məsafə 740 km CLTC. Səhifədə 150 kWh seçimi də var (1.055 km CLTC; sonradan təkmilləşdirmə kimi təklif olunur). Şarj gücü yazılmayıb.",
       },
     ],
   },
