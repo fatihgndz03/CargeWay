@@ -108,7 +108,7 @@ export default function InstallationPage() {
       return;
     }
     const uniteSayi = parseInt(unite, 10);
-    const { error } = await supabase.from('kurulum_talepleri').insert({
+    const kayit = {
       mekan_tipi: mekan,
       otopark_tipi: otopark || null,
       tahmini_mesafe: mesafe || null,
@@ -128,7 +128,12 @@ export default function InstallationPage() {
       kvkk_onay: kvkk,
       paylasim_onay: paylasim,
       onay_metni_surumu: ONAY_METNI_SURUMU,
-    });
+    };
+    let { error } = await supabase.from('kurulum_talepleri').insert(kayit);
+    // ES / DE: migration 20261228120000 canlıya uygulanmadıysa `dil` kısıtı (23514) reddeder → dil 'en' olarak kaydedilir.
+    if (error && error.code === '23514' && (dil === 'es' || dil === 'de')) {
+      ({ error } = await supabase.from('kurulum_talepleri').insert({ ...kayit, dil: 'en' }));
+    }
     if (error) {
       console.error('Talep gönderilemedi:', error.message);
       setDurum('hata');

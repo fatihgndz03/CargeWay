@@ -29,7 +29,7 @@
 - Başlık yazı tipi `font-baslik` (Archivo, yalnızca TR/EN/AZ harfleri içerir; yeni harf gerekirse dosya yeniden üretilir).
 
 ## Teklif formu
-- `kurulum_talepleri` kayıtları `ulke` (TR/AZ) ve `dil` (tr/en/az) taşır; Azerbaycan talep potansiyeli bu alanlarla ölçülür.
+- `kurulum_talepleri` kayıtları `ulke` (TR/AZ) ve `dil` (tr/en/az/es/de; es/de için migration 20261228120000 gerekir, uygulanana kadar form `en` yazar) taşır; Azerbaycan talep potansiyeli bu alanlarla ölçülür.
 - Yeni sütun = yeni migration dosyası (uygulanmış migration'lar düzenlenmez).
 
 ## Genel
