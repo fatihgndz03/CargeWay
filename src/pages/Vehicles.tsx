@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
-import { ArrowLeft, Clock, MapPin, Search, X } from 'lucide-react';
+import { ArrowLeft, Clock, MapPin, Search, SlidersHorizontal, X } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useSeo } from '../lib/seo';
@@ -9,7 +9,7 @@ import { bicim, useT } from '../i18n';
 import InstallCta from '../components/InstallCta';
 import IlgiliRehberler from '../components/IlgiliRehberler';
 import { MARKALAR, MODELLER } from '../data/araclar';
-import { ARAC_DETAYLARI, teknikBilgiVar } from '../data/aracDetaylari';
+import { ARAC_DETAYLARI, teknikBilgiVar, type AracCekis, type AracDetayi } from '../data/aracDetaylari';
 import AracKarti from '../components/AracKarti';
 import MarkaKartlari from '../components/MarkaKartlari';
 import { fotografiVar } from '../data/fotograflar';
@@ -18,6 +18,28 @@ import { AC_SINIFLARI, aracAcSinifindaMi, type AcSinifi } from '../lib/uyum';
 const detayBul = (marka: string, model: string) => ARAC_DETAYLARI.find((d) => d.marka === marka && d.model === model);
 const KAYNAKLI_SAYI = ARAC_DETAYLARI.filter(teknikBilgiVar).length;
 const FOTOGRAFLI_SAYI = ARAC_DETAYLARI.filter((d) => fotografiVar('araclar', d.slug)).length;
+
+// Ek filtreler ve sıralamalar (site sahibinin isteği, 28 Aralık 2026). Yalnızca üretici kaynağındaki değerlerle çalışır.
+const BATARYA_SINIFLARI = ['k50', 'o50', 'b80'] as const;
+type BataryaSinifi = (typeof BATARYA_SINIFLARI)[number];
+const bataryaSinifinda = (d: AracDetayi | undefined, s: BataryaSinifi) => {
+  const b = d?.bataryaKwh;
+  if (!b) return false;
+  return s === 'k50' ? b < 50 : s === 'o50' ? b >= 50 && b < 80 : b >= 80;
+};
+const DC_SINIFLARI = ['d100', 'd150', 'd250'] as const;
+type DcSinifi = (typeof DC_SINIFLARI)[number];
+const dcSinifinda = (d: AracDetayi | undefined, s: DcSinifi) => (d?.dcKw ?? 0) >= Number(s.slice(1));
+const CEKISLER: AracCekis[] = ['on', 'arka', 'dortCeker'];
+const SIRALAR = ['marka', 'dc', 'batarya', 'ac'] as const;
+type Siralama = (typeof SIRALAR)[number];
+const siraDegeri: Record<Exclude<Siralama, 'marka'>, (d: AracDetayi | undefined) => number> = {
+  dc: (d) => d?.dcKw ?? -1,
+  batarya: (d) => d?.bataryaKwh ?? -1,
+  ac: (d) => (d?.acKw?.length ? Math.max(...d.acKw) : -1),
+};
+const gecerli = <T extends string>(liste: readonly T[], deger: string | null): T | null =>
+  deger && (liste as readonly string[]).includes(deger) ? (deger as T) : null;
 
 // "Ioniq"/"ioniq" ve "İstanbul"/"istanbul" gibi yazımlar eşleşsin diye ı/i farkı yok sayılır.
 const normalize = (s: string) => s.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').replace(/̇/g, '');
@@ -37,7 +59,11 @@ export default function VehiclesPage() {
   const ac: AcSinifi | null = AC_SINIFLARI.includes(acParam as AcSinifi) ? (acParam as AcSinifi) : null;
   const yalnizKaynakli = params.get('kaynakli') === '1';
   const yalnizFotografli = params.get('foto') === '1';
-  const dcSirala = params.get('sira') === 'dc';
+  const bat = gecerli(BATARYA_SINIFLARI, params.get('bat'));
+  const dc = gecerli(DC_SINIFLARI, params.get('dc'));
+  const cekis = gecerli(CEKISLER, params.get('cekis'));
+  const sira: Siralama = gecerli(SIRALAR, params.get('sira')) ?? 'marka';
+  const [panelAcik, setPanelAcik] = useState(false);
   // Odak planı adım 51: marka da adreste (/araclar?marka=byd)
   const markaParam = params.get('marka');
   const marka = markaParam && MARKALAR.some((b) => b.slug === markaParam) ? markaParam : 'tumu';
@@ -56,7 +82,8 @@ export default function VehiclesPage() {
     else yeni.delete(ad);
     setParams(yeni, { replace: true });
   };
-  const filtreVar = !!ac || yalnizKaynakli || yalnizFotografli || dcSirala || marka !== 'tumu' || !!arama;
+  const filtreSayisi = [ac, bat, dc, cekis].filter(Boolean).length + (yalnizKaynakli ? 1 : 0) + (yalnizFotografli ? 1 : 0);
+  const filtreVar = filtreSayisi > 0 || sira !== 'marka' || marka !== 'tumu' || !!arama;
   const temizle = () => {
     setArama('');
     setParams(new URLSearchParams(), { replace: true });
@@ -73,9 +100,12 @@ export default function VehiclesPage() {
         if (yalnizKaynakli && !(detay && teknikBilgiVar(detay))) return false;
         if (yalnizFotografli && !(detay && fotografiVar('araclar', detay.slug))) return false;
         if (ac && !aracAcSinifindaMi(detay, ac)) return false;
+        if (bat && !bataryaSinifinda(detay, bat)) return false;
+        if (dc && !dcSinifinda(detay, dc)) return false;
+        if (cekis && detay?.cekis !== cekis) return false;
         return true;
       });
-  }, [arama, yalnizKaynakli, yalnizFotografli, ac]);
+  }, [arama, yalnizKaynakli, yalnizFotografli, ac, bat, dc, cekis]);
 
   const sayilar = useMemo(() => {
     const m: Record<string, number> = {};
@@ -97,13 +127,43 @@ export default function VehiclesPage() {
     [secili],
   );
 
-  // DC sıralaması: kaynaklı DC gücü yüksekten düşüğe; DC'si kaynakta olmayanlar sonda (kendi sıralarıyla)
-  const dcSirali = useMemo(
-    () =>
-      secili
-        .map((x, i) => ({ ...x, i }))
-        .sort((p, q) => (q.detay?.dcKw ?? -1) - (p.detay?.dcKw ?? -1) || p.i - q.i),
-    [secili],
+  // Değere göre sıralama (DC / batarya / AC): yüksekten düşüğe; değeri kaynakta olmayanlar sonda (kendi sıralarıyla)
+  const degerSirali = useMemo(() => {
+    if (sira === 'marka') return [];
+    const f = siraDegeri[sira];
+    return secili.map((x, i) => ({ ...x, i })).sort((p, q) => f(q.detay) - f(p.detay) || p.i - q.i);
+  }, [secili, sira]);
+
+  const hizliSecimler: { ad: string; param: string; deger: string; aktif: boolean }[] = [
+    { ad: a.hizli.b80, param: 'bat', deger: 'b80', aktif: bat === 'b80' },
+    { ad: a.hizli.dc150, param: 'dc', deger: 'd150', aktif: dc === 'd150' },
+    { ad: a.hizli.k22, param: 'ac', deger: 'k22', aktif: ac === 'k22' },
+    { ad: a.hizli.dortCeker, param: 'cekis', deger: 'dortCeker', aktif: cekis === 'dortCeker' },
+  ];
+  const grupSinifi = (aktif: boolean) =>
+    `px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors ${
+      aktif ? 'bg-green-500 text-black' : 'bg-gray-900 border border-gray-800 text-gray-300 hover:border-green-500/50'
+    }`;
+  const secenekGrubu = <T extends string>(
+    id: string,
+    baslik: string,
+    liste: readonly T[],
+    deger: T | null,
+    ad: (s: T | 'tumu') => string,
+    param: string,
+  ) => (
+    <div className="min-w-0">
+      <p className="text-xs font-semibold uppercase tracking-wider text-gray-500" id={id}>
+        {baslik}
+      </p>
+      <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby={id}>
+        {([null, ...liste] as (T | null)[]).map((s) => (
+          <button key={s ?? 'tumu'} onClick={() => paramAyarla(param, s)} aria-pressed={deger === s} className={grupSinifi(deger === s)}>
+            {ad(s ?? 'tumu')}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 
   const toplam = secili.length;
@@ -189,67 +249,87 @@ export default function VehiclesPage() {
             )}
           </div>
 
-          <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wider text-gray-500" id="ac-filtre-baslik">
-                {a.acFiltre}
-              </p>
-              <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="ac-filtre-baslik">
-                {([null, ...AC_SINIFLARI] as (AcSinifi | null)[]).map((s) => {
-                  const aktif = ac === s;
-                  return (
-                    <button
-                      key={s ?? 'tumu'}
-                      onClick={() => paramAyarla('ac', s)}
-                      aria-pressed={aktif}
-                      className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors ${
-                        aktif
-                          ? 'bg-green-500 text-black'
-                          : 'bg-gray-900 border border-gray-800 text-gray-300 hover:border-green-500/50'
-                      }`}
-                    >
-                      {a.acSecenekler[s ?? 'tumu']}
-                    </button>
-                  );
-                })}
+          {/* Hızlı seçim: tek dokunuşla sık kullanılan filtreler */}
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-gray-500">{a.hizliSecim}</span>
+            {hizliSecimler.map((h) => (
+              <button
+                key={h.param}
+                onClick={() => paramAyarla(h.param, h.aktif ? null : h.deger)}
+                aria-pressed={h.aktif}
+                className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+                  h.aktif ? 'border-green-500 bg-green-500 text-black' : 'border-green-500/30 bg-green-500/5 text-green-400 hover:border-green-500/60'
+                }`}
+              >
+                {h.ad}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-5 rounded-2xl border border-gray-800 bg-gray-950 p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setPanelAcik((x) => !x)}
+                aria-expanded={panelAcik}
+                aria-controls="arac-filtreleri"
+                className="inline-flex items-center gap-2 text-sm font-bold text-white lg:pointer-events-none"
+              >
+                <SlidersHorizontal className="h-4 w-4 text-green-400" aria-hidden="true" />
+                {a.filtreler}
+                {filtreSayisi > 0 && (
+                  <span className="rounded-full bg-green-500 px-2 text-xs font-bold text-black">{filtreSayisi}</span>
+                )}
+              </button>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <label className="inline-flex max-w-full min-w-0 items-center gap-2 text-sm text-gray-300">
+                  <span className="shrink-0">{a.sirala}</span>
+                  <select
+                    value={sira}
+                    onChange={(e) => paramAyarla('sira', e.target.value === 'marka' ? null : e.target.value)}
+                    className="min-w-0 max-w-full rounded-lg border border-gray-800 bg-gray-900 px-3 py-1.5 text-sm text-white focus:border-green-500/60 focus:outline-none"
+                  >
+                    <option value="marka">{a.siralar.marka}</option>
+                    <option value="dc">{a.siralar.dc}</option>
+                    <option value="batarya">{a.siraBatarya}</option>
+                    <option value="ac">{a.siraAc}</option>
+                  </select>
+                </label>
+                {filtreVar && (
+                  <button onClick={temizle} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-white">
+                    <X className="h-4 w-4" /> {a.filtreTemizle}
+                  </button>
+                )}
               </div>
-              {ac && <p className="mt-2 max-w-2xl text-xs text-gray-500">{a.acIpucu}</p>}
             </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-300">
-                <input
-                  type="checkbox"
-                  checked={yalnizKaynakli}
-                  onChange={(e) => paramAyarla('kaynakli', e.target.checked ? '1' : null)}
-                  className="h-4 w-4 accent-green-500"
-                />
-                {a.yalnizKaynakli}
-              </label>
-              <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-300">
-                <input
-                  type="checkbox"
-                  checked={yalnizFotografli}
-                  onChange={(e) => paramAyarla('foto', e.target.checked ? '1' : null)}
-                  className="h-4 w-4 accent-green-500"
-                />
-                {a.yalnizFotografli}
-              </label>
-              <label className="inline-flex max-w-full min-w-0 items-center gap-2 text-sm text-gray-300">
-                <span className="shrink-0">{a.sirala}</span>
-                <select
-                  value={dcSirala ? 'dc' : 'marka'}
-                  onChange={(e) => paramAyarla('sira', e.target.value === 'dc' ? 'dc' : null)}
-                  className="min-w-0 max-w-full rounded-lg border border-gray-800 bg-gray-900 px-3 py-1.5 text-sm text-white focus:border-green-500/60 focus:outline-none"
-                >
-                  <option value="marka">{a.siralar.marka}</option>
-                  <option value="dc">{a.siralar.dc}</option>
-                </select>
-              </label>
-              {filtreVar && (
-                <button onClick={temizle} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-white">
-                  <X className="h-4 w-4" /> {a.filtreTemizle}
-                </button>
-              )}
+
+            <div id="arac-filtreleri" className={`${panelAcik ? 'grid' : 'hidden'} mt-5 gap-5 lg:grid lg:grid-cols-2 xl:grid-cols-4`}>
+              {secenekGrubu('ac-filtre-baslik', a.acFiltre, AC_SINIFLARI, ac, (s) => a.acSecenekler[s], 'ac')}
+              {secenekGrubu('bat-filtre-baslik', a.bataryaFiltre, BATARYA_SINIFLARI, bat, (s) => a.bataryaSecenekler[s], 'bat')}
+              {secenekGrubu('dc-filtre-baslik', a.dcFiltre, DC_SINIFLARI, dc, (s) => a.dcSecenekler[s], 'dc')}
+              {secenekGrubu('cekis-filtre-baslik', a.cekisFiltre, CEKISLER, cekis, (s) => a.cekisSecenekler[s], 'cekis')}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 lg:col-span-2 xl:col-span-4">
+                <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-300">
+                  <input
+                    type="checkbox"
+                    checked={yalnizKaynakli}
+                    onChange={(e) => paramAyarla('kaynakli', e.target.checked ? '1' : null)}
+                    className="h-4 w-4 accent-green-500"
+                  />
+                  {a.yalnizKaynakli}
+                </label>
+                <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-300">
+                  <input
+                    type="checkbox"
+                    checked={yalnizFotografli}
+                    onChange={(e) => paramAyarla('foto', e.target.checked ? '1' : null)}
+                    className="h-4 w-4 accent-green-500"
+                  />
+                  {a.yalnizFotografli}
+                </label>
+              </div>
+              {ac && <p className="text-xs text-gray-500 lg:col-span-2 xl:col-span-4">{a.acIpucu}</p>}
+              <p className="text-xs text-gray-500 lg:col-span-2 xl:col-span-4">{a.filtreKaynakNotu}</p>
             </div>
           </div>
 
@@ -268,11 +348,11 @@ export default function VehiclesPage() {
             <div className="mt-10 text-center text-gray-400">{a.bos}</div>
           ) : markaGorunumu ? (
             <MarkaKartlari />
-          ) : dcSirala ? (
+          ) : sira !== 'marka' ? (
             <>
-              <p className="mt-2 text-xs text-gray-500">{a.dcSonNot}</p>
+              <p className="mt-2 text-xs text-gray-500">{sira === 'dc' ? a.dcSonNot : a.siraSonNot}</p>
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {dcSirali.map(({ v, detay, markaAd }, i) => (
+                {degerSirali.map(({ v, detay, markaAd }, i) => (
                   <AracKarti key={`${v.marka}-${v.ad}`} markaAd={markaAd} model={v.ad} detay={detay} sira={i} />
                 ))}
               </div>

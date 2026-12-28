@@ -442,5 +442,7 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 
 - [x] 96. (28 Aralık, canlı oturum — site sahibinin isteği) Açık tema: güneş / ay düğmesi, koyu varsayılan; açık temada açık gri zemin üzerinde beyaz kartlar, koyu metin, okunur yeşil tonlar, harita açık karolar; fotoğraf üstü bölümler koyu kalır. Teklif formu ES / DE için dil kısıtı migration'ı (20261228120000; canlıya uygulanmalı). 28 Aralık, 2: site sahibinin kararıyla seçim yoksa cihaz teması izleniyor; açık temada çerçeveler hafif yeşil ve kalın.
 
+- [x] 97. (28 Aralık, canlı oturum — site sahibinin isteği, dolubatarya.com karşılaştırması) Site içi arama (her sayfada, Ctrl + K) ve filtreler: Araçlar'da hızlı seçim + batarya / DC / çekiş / AC filtreleri, batarya / AC sıralaması; Ürünler'de arama, marka, güç, faz, bağlantı. Fiyat / menzil / kasa tipi verisi kaynaklı olarak tutulmadığından bu filtreler eklenmedi. Sırada (öneri): araç karşılaştırma (2–3 aracı yan yana), menzil / kasa tipi alanları (üretici kaynağından) eklenirse filtreleri.
+
 ## Bilgisayara aktarılacak
 (boş)

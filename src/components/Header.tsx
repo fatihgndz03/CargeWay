@@ -1,10 +1,13 @@
-import { useState, type ComponentType } from 'react';
+import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Link } from './DilLink';
-import { BookOpen, Car, Map as HaritaSimgesi, Menu, Newspaper, PlugZap, Sun, Wrench, X, Zap } from 'lucide-react';
+import { BookOpen, Car, Map as HaritaSimgesi, Menu, Newspaper, PlugZap, Search, Sun, Wrench, X, Zap } from 'lucide-react';
 import { adrestenDil, useDil, useT } from '../i18n';
 import DilSecici from './DilSecici';
 import TemaDugmesi from './TemaDugmesi';
+
+// Site içi arama (28 Aralık 2026): dizin ve pencere yalnızca açılınca yüklenir.
+const AramaPenceresi = lazy(() => import('./arama/AramaPenceresi'));
 
 type Simge = ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
 interface MenuOgesi {
@@ -45,10 +48,25 @@ export default function Header() {
         ]
       : [];
   const hashHref = (h: string) => (dil === 'tr' ? h : `/${dil}${h.slice(1)}`);
+  const [aramaAcik, setAramaAcik] = useState(false);
+  // Ctrl / ⌘ + K ya da (bir alana yazılmıyorken) "/" aramayı açar
+  useEffect(() => {
+    const tus = (e: KeyboardEvent) => {
+      const hedef = e.target as HTMLElement | null;
+      const yaziyor = !!hedef && (hedef.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(hedef.tagName));
+      if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !yaziyor)) {
+        e.preventDefault();
+        setAramaAcik(true);
+      }
+    };
+    document.addEventListener('keydown', tus);
+    return () => document.removeEventListener('keydown', tus);
+  }, []);
+  useEffect(() => setAramaAcik(false), [pathname]);
 
   const ustBaglanti = (item: MenuOgesi, ekSinif = '') => {
     const aktif = aktifMi(ic, item.href);
-    const sinif = `flex items-center gap-1.5 px-2.5 xl:px-3 py-2 text-sm whitespace-nowrap rounded-lg transition-all duration-200 font-medium ${
+    const sinif = `flex items-center gap-1.5 px-2.5 py-2 text-sm whitespace-nowrap rounded-lg transition-all duration-200 font-medium ${
       aktif ? 'text-green-400 bg-green-500/10' : 'text-gray-400 hover:text-green-400 hover:bg-green-500/10'
     } ${ekSinif}`;
     const icerik = (
@@ -87,12 +105,21 @@ export default function Header() {
               </span>
             </Link>
 
-            <nav aria-label={t.ust.anaBolumler} className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+            <nav aria-label={t.ust.anaBolumler} className="hidden lg:flex items-center gap-0.5">
               {anaOgeler.map((item) => ustBaglanti(item))}
               {ekOgeler.map((item) => ustBaglanti(item, 'hidden xl:flex'))}
             </nav>
 
-            <div className="flex items-center gap-2 xl:gap-3">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setAramaAcik(true)}
+                aria-label={t.arama.baslik}
+                title={`${t.arama.baslik} (Ctrl + K)`}
+                className="flex h-8 items-center gap-2 rounded-lg border border-gray-800 px-2 text-gray-300 transition-colors hover:border-gray-700 hover:text-white"
+              >
+                <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                              </button>
               <TemaDugmesi />
               <DilSecici />
               <Link
@@ -139,6 +166,12 @@ export default function Header() {
           </div>
         )}
       </header>
+
+      {aramaAcik && (
+        <Suspense fallback={null}>
+          <AramaPenceresi onKapat={() => setAramaAcik(false)} />
+        </Suspense>
+      )}
 
       {/* Telefon / tablet: ana bölümler ekranın altında, simgeli sabit çubuk (28 Aralık 2026) */}
       <nav

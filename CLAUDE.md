@@ -10,6 +10,10 @@
 - Mağaza (`/urunler`, `/urunler/:slug`) ve kurulum sayfası tüm dillerde ve menüde önde (site sahibinin kararı, 9 Aralık 2026: site ürün satışına odaklı). Ürünlerin altındaki seçim kriterleri (`src/data/urunler.ts`) yalnızca Türkçe.
 - Site sahibinin kararı (10 Aralık 2026): ağırlık **araç modelleri, şarj üniteleri ve güneş enerjisi (GES)**. Menü sırası: Araçlar · Ürünler · Güneş Enerjisi · Kurulum · Şarj Haritası (+ TR'de Haberler · Rehber). Araç sayfaları (`/araclar/:slug`), güneş sayfası (`/gunes-enerjisi`) tüm dillerde. 3D araç çalışması (PR #5) bekletiliyor; dokunulmaz.
 
+## Arama ve filtreler
+- Site içi arama (site sahibinin isteği, 28 Aralık 2026): üst çubuktaki büyüteç, Ctrl / ⌘ + K ya da "/" ile açılır (`src/components/arama/AramaPenceresi.tsx`, yalnızca açılınca yüklenir). Dizin `src/lib/aramaDizini.ts`: araçlar (`ARAC_DETAYLARI`), markalar, mağaza ürünleri, ana sayfalar ve (TR'de) rehberler; yeni araç / ürün kendiliğinden aranır.
+- Araçlar sayfası filtreleri adreste: `marka`, `ac`, `bat` (k50 / o50 / b80), `dc` (d100 / d150 / d250), `cekis`, `kaynakli`, `foto`, `sira` (marka / dc / batarya / ac). Ürünler: `kat`, `marka`, `guc`, `faz`, `bag`, `q`. Filtreler yalnızca üretici kaynağındaki değerlerle çalışır; fiyat / menzil / kasa tipi kaynakta tutulmadığı için bu filtreler yok (uydurma değer eklenmez).
+
 ## Tema (açık / koyu)
 - Site sahibinin isteği (28 Aralık 2026): ziyaretçi seçim yapmadıysa cihazın teması izlenir (cihaz açıksa site açık, değilse koyu — marka kimliği: siyah zemin, yeşil #22c55e); üst çubuktaki güneş / ay düğmesiyle yapılan seçim `localStorage` `cw-tema`'da saklanır ve cihaz temasının önüne geçer (`src/components/TemaDugmesi.tsx`, `src/lib/tema.ts`; `index.html`'deki küçük betik boyamadan önce uygular).
 - Açık temada kart / kutu çerçeveleri yeşil ve 2 px, üst / alt çubuk çizgisi 2 px yeşil; fare üzerindeki tıklanabilir kart (iki temada da) tam yeşil çerçeve + hafif hale / dış halka; beyaz fotoğraf zemininin yanında da görünür (`src/index.css`; site sahibinin isteği).

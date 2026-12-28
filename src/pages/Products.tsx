@@ -1,12 +1,15 @@
-import { useState } from 'react';
+import { useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/DilLink';
-import { ArrowRight, BookOpen, CheckCircle2, Info, Sun } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Info, Search, SlidersHorizontal, Sun, X } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import InstallCta from '../components/InstallCta';
 import UrunKarti from '../components/magaza/UrunKarti';
 import { useSeo } from '../lib/seo';
-import { useDil, useT } from '../i18n';
+import { bicim, useDil, useT } from '../i18n';
+import { sayiBicimle } from '../i18n/bicim';
+import { normalize } from '../lib/aramaDizini';
 import { MAGAZA_SATIS_ACIK, MAGAZA_URUNLERI, type MagazaKategori } from '../data/magaza';
 import { KATEGORILER } from '../data/urunler';
 
@@ -20,10 +23,44 @@ export default function ProductsPage() {
   const dil = useDil();
   const m = t.magaza;
   useSeo(m.seoBaslik, m.seoAciklama);
-  const [secili, setSecili] = useState<MagazaKategori | 'tumu' | 'gunes'>('tumu');
-  const urunler = MAGAZA_URUNLERI.filter(
-    (u) => secili === 'tumu' || (secili === 'gunes' ? Boolean(u.gunes) : u.kategori === secili),
-  );
+  // Filtreler adreste (site sahibinin isteği, 28 Aralık 2026): ?kat=wallbox&marka=go-e&guc=22&faz=uc&bag=soketli&q=…
+  const [params, setParams] = useSearchParams();
+  const paramAyarla = (ad: string, deger: string | null) => {
+    const yeni = new URLSearchParams(params);
+    if (deger) yeni.set(ad, deger);
+    else yeni.delete(ad);
+    setParams(yeni, { replace: true });
+  };
+  const katParam = params.get('kat');
+  const secili: MagazaKategori | 'tumu' | 'gunes' =
+    katParam === 'gunes' || MAGAZA_URUNLERI.some((u) => u.kategori === katParam) ? (katParam as MagazaKategori | 'gunes') : 'tumu';
+  const markalar = useMemo(() => [...new Set(MAGAZA_URUNLERI.map((u) => u.marka))].sort((x, y) => x.localeCompare(y, 'tr')), []);
+  const markaParam = params.get('marka');
+  const marka = markaParam && markalar.includes(markaParam) ? markaParam : null;
+  const GUCLER = [7.4, 11, 22];
+  const guc = GUCLER.find((g) => String(g) === params.get('guc')) ?? null;
+  const faz = params.get('faz') === 'tek' || params.get('faz') === 'uc' ? (params.get('faz') as 'tek' | 'uc') : null;
+  const bag = params.get('bag') === 'soketli' || params.get('bag') === 'kablolu' ? (params.get('bag') as 'soketli' | 'kablolu') : null;
+  const q = params.get('q') ?? '';
+  const filtreSayisi = [marka, guc, faz, bag].filter((x) => x !== null).length;
+  const urunler = MAGAZA_URUNLERI.filter((u) => {
+    if (secili !== 'tumu' && !(secili === 'gunes' ? Boolean(u.gunes) : u.kategori === secili)) return false;
+    if (marka && u.marka !== marka) return false;
+    // Filtreler yalnızca üreticinin kaynağındaki değerlerle (değeri olmayan ürün o filtrede görünmez)
+    if (guc !== null && !u.gucKw?.includes(guc)) return false;
+    if (faz && !(u.faz === '1/3' || u.faz === (faz === 'tek' ? '1' : '3'))) return false;
+    if (bag && !(u.baglanti === 'ikisi' || u.baglanti === bag)) return false;
+    if (q.trim()) {
+      const metin = normalize(`${u.marka} ${u.model} ${m.kategoriler[u.kategori]}`);
+      if (!normalize(q).split(/\s+/).filter(Boolean).every((w) => metin.includes(w))) return false;
+    }
+    return true;
+  });
+  const temizle = () => setParams(new URLSearchParams(), { replace: true });
+  const cip = (aktif: boolean) =>
+    `px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors ${
+      aktif ? 'bg-green-500 text-black' : 'bg-gray-900 border border-gray-800 text-gray-300 hover:border-green-500/50'
+    }`;
   const sekmeler: { slug: MagazaKategori | 'tumu' | 'gunes'; ad: string }[] = [
     { slug: 'tumu', ad: m.tumu },
     { slug: 'wallbox', ad: m.kategoriler.wallbox },
@@ -58,7 +95,7 @@ export default function ProductsPage() {
                 type="button"
                 role="tab"
                 aria-selected={secili === k.slug}
-                onClick={() => setSecili(k.slug)}
+                onClick={() => paramAyarla('kat', k.slug === 'tumu' ? null : k.slug)}
                 className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
                   secili === k.slug
                     ? 'bg-green-500 text-black border-green-500'
@@ -68,6 +105,83 @@ export default function ProductsPage() {
                 {k.ad}
               </button>
             ))}
+          </div>
+
+          <div className="mt-5 rounded-2xl border border-gray-800 bg-gray-950 p-4 sm:p-5">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 text-sm font-bold text-white">
+                <SlidersHorizontal className="h-4 w-4 text-green-400" aria-hidden="true" />
+                {m.filtreler}
+                {filtreSayisi > 0 && <span className="rounded-full bg-green-500 px-2 text-xs font-bold text-black">{filtreSayisi}</span>}
+              </span>
+              <div className="relative min-w-0 flex-1 sm:max-w-xs">
+                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" aria-hidden="true" />
+                <input
+                  type="search"
+                  value={q}
+                  onChange={(e) => paramAyarla('q', e.target.value || null)}
+                  placeholder={m.aramaYer}
+                  aria-label={m.aramaYer}
+                  className="w-full rounded-lg border border-gray-800 bg-gray-900 py-2 pl-9 pr-3 text-sm text-white placeholder-gray-500 focus:border-green-500/60 focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+                />
+              </div>
+              <label className="inline-flex min-w-0 items-center gap-2 text-sm text-gray-300">
+                <span className="shrink-0">{m.marka}</span>
+                <select
+                  value={marka ?? ''}
+                  onChange={(e) => paramAyarla('marka', e.target.value || null)}
+                  className="min-w-0 max-w-full rounded-lg border border-gray-800 bg-gray-900 px-3 py-2 text-sm text-white focus:border-green-500/60 focus:outline-none"
+                >
+                  <option value="">{m.tumMarkalar}</option>
+                  {markalar.map((x) => (
+                    <option key={x} value={x}>
+                      {x}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {(filtreSayisi > 0 || q || secili !== 'tumu') && (
+                <button onClick={temizle} className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-white">
+                  <X className="h-4 w-4" aria-hidden="true" /> {m.filtreTemizle}
+                </button>
+              )}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-x-8 gap-y-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-gray-500" id="guc-filtre">{m.gucFiltre}</p>
+                <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="guc-filtre">
+                  <button onClick={() => paramAyarla('guc', null)} aria-pressed={guc === null} className={cip(guc === null)}>{m.tumu}</button>
+                  {GUCLER.map((g) => (
+                    <button key={g} onClick={() => paramAyarla('guc', String(g))} aria-pressed={guc === g} className={cip(guc === g)}>
+                      {sayiBicimle(g, dil)} kW
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-gray-500" id="faz-filtre">{m.fazFiltre}</p>
+                <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="faz-filtre">
+                  <button onClick={() => paramAyarla('faz', null)} aria-pressed={faz === null} className={cip(faz === null)}>{m.tumu}</button>
+                  {(['tek', 'uc'] as const).map((f) => (
+                    <button key={f} onClick={() => paramAyarla('faz', f)} aria-pressed={faz === f} className={cip(faz === f)}>
+                      {m.fazSecenekler[f]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-gray-500" id="bag-filtre">{m.baglantiFiltre}</p>
+                <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="bag-filtre">
+                  <button onClick={() => paramAyarla('bag', null)} aria-pressed={bag === null} className={cip(bag === null)}>{m.tumu}</button>
+                  {(['soketli', 'kablolu'] as const).map((b) => (
+                    <button key={b} onClick={() => paramAyarla('bag', b)} aria-pressed={bag === b} className={cip(bag === b)}>
+                      {m.baglantiSecenekler[b]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <p className="mt-4 text-xs text-gray-500">{m.filtreKaynakNotu}</p>
           </div>
 
           {(secili === 'gunes' || secili === 'inverter') && (
@@ -91,7 +205,9 @@ export default function ProductsPage() {
             </p>
           )}
           <h2 className="sr-only">{m.urunListesi}</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <p className="mt-6 text-sm text-gray-500" aria-live="polite">{bicim(m.urunSayisi, { n: urunler.length })}</p>
+          {urunler.length === 0 && <p className="mt-6 text-center text-gray-400">{m.bos}</p>}
+          <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {urunler.map((u) => (
               <UrunKarti key={u.slug} urun={u} />
             ))}
