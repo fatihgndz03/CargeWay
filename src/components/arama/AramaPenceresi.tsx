@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowRight, BookOpen, Car, CornerDownLeft, FileText, PlugZap, Search, Tag, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Car, Clock, CornerDownLeft, Handshake, Map as HaritaSimgesi, PlugZap, Search, Tag, X } from 'lucide-react';
 import { bicim, useDil, useT } from '../../i18n';
 import { useNavigate } from '../../lib/useDilNavigate';
 import { ara, aramaDizini, type AramaKaydi, type AramaTuru } from '../../lib/aramaDizini';
 
-const SIMGE: Record<AramaTuru, typeof Car> = { arac: Car, marka: Tag, urun: PlugZap, sayfa: FileText, rehber: BookOpen };
+const SIMGE: Record<AramaTuru, typeof Car> = { arac: Car, marka: Tag, urun: PlugZap, sayfa: Car, rehber: BookOpen };
+const SAYFA_SIMGESI: Record<NonNullable<AramaKaydi['simge']>, typeof Car> = { harita: HaritaSimgesi, rehber: BookOpen, ortak: Handshake, tablo: Clock };
 
 /**
  * Site içi arama penceresi (site sahibinin isteği, 28 Aralık 2026): araçlar, markalar, ürünler, sayfalar ve (TR'de)
@@ -103,7 +104,7 @@ export default function AramaPenceresi({ onKapat }: { onKapat: () => void }) {
             <li className="px-3 py-8 text-center text-sm text-gray-400">{bicim(a.bos, { q: sorgu.trim() })}</li>
           )}
           {sonuclar.map((k, i) => {
-            const Simge = SIMGE[k.tur];
+            const Simge = k.simge ? SAYFA_SIMGESI[k.simge] : SIMGE[k.tur];
             const aktif = i === secili;
             const grupBasi = i === 0 || sonuclar[i - 1].tur !== k.tur;
             return (
@@ -125,10 +126,15 @@ export default function AramaPenceresi({ onKapat }: { onKapat: () => void }) {
                   className={`flex items-center gap-3 rounded-xl px-3 py-2.5 ${aktif ? 'bg-green-500/10' : ''}`}
                 >
                   {k.foto ? (
-                    <img src={k.foto} alt="" loading="lazy" className="h-10 w-14 shrink-0 rounded-md bg-white object-cover" />
+                    <img
+                      src={k.foto}
+                      alt=""
+                      loading="lazy"
+                      className={`h-11 w-16 shrink-0 rounded-lg bg-white ${k.sigdir ? 'object-contain p-0.5' : 'object-cover'}`}
+                    />
                   ) : (
-                    <span className="flex h-10 w-14 shrink-0 items-center justify-center rounded-md bg-gray-900">
-                      <Simge className="h-5 w-5 text-green-400" aria-hidden="true" />
+                    <span className="flex h-11 w-16 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-green-500 to-green-600">
+                      <Simge className="h-5 w-5 text-black" aria-hidden="true" />
                     </span>
                   )}
                   <span className="min-w-0 flex-1">

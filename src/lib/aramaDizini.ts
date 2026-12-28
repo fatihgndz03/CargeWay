@@ -6,6 +6,7 @@ import { MAGAZA_URUNLERI } from '../data/magaza';
 import { REHBERLER } from '../data/rehberler';
 import { fotograflar } from '../data/fotograflar';
 import { sayiBicimle } from '../i18n/bicim';
+import { GES_FOTOGRAFLARI } from '../data/gesReferanslari';
 
 /**
  * Site içi arama dizini (site sahibinin isteği, 28 Aralık 2026). Yalnızca arama penceresi açılınca yüklenir
@@ -18,6 +19,10 @@ export interface AramaKaydi {
   alt?: string;
   yol: string;
   foto?: string;
+  /** Ürün fotoğrafı: beyaz zeminde kırpmadan (araç / GES fotoğrafları kutuyu doldurur). */
+  sigdir?: boolean;
+  /** Fotoğrafı olmayan sayfaların simgesi (AramaPenceresi). */
+  simge?: 'harita' | 'rehber' | 'ortak' | 'tablo';
   /** Eşleşme metni (normalize edilmiş). */
   metin: string;
 }
@@ -53,32 +58,39 @@ export function aramaDizini(t: Mesajlar, dil: Dil): AramaKaydi[] {
       ),
     );
   }
+  const ilkFoto = (tur: 'araclar' | 'urunler', slug: string) => fotograflar(tur, slug, '')[0]?.kucuk;
   for (const m of MARKALAR) {
-    const n = ARAC_DETAYLARI.filter((d) => d.marka === m.slug).length;
-    out.push(kayit({ tur: 'marka', baslik: m.ad, alt: bicim(t.araclarSayfa.modelSayisi, { n }), yol: `/araclar/marka/${m.slug}` }));
+    const modeller = ARAC_DETAYLARI.filter((d) => d.marka === m.slug);
+    // Marka sayfasındaki kapakla aynı mantık: fotoğrafı olan ilk model
+    const foto = modeller.map((d) => ilkFoto('araclar', d.slug)).find(Boolean);
+    out.push(kayit({ tur: 'marka', baslik: m.ad, alt: bicim(t.araclarSayfa.modelSayisi, { n: modeller.length }), yol: `/araclar/marka/${m.slug}`, foto }));
   }
   for (const u of MAGAZA_URUNLERI) {
     const kat = t.magaza.kategoriler[u.kategori];
     const guc = u.gucKw?.length ? `${u.gucKw.map(sayi).join(' / ')} kW` : '';
     out.push(
       kayit(
-        { tur: 'urun', baslik: `${u.marka} ${u.model}`, alt: [kat, guc].filter(Boolean).join(' · '), yol: `/urunler/${u.slug}`, foto: fotograflar('urunler', u.slug, u.model)[0]?.kucuk },
+        { tur: 'urun', baslik: `${u.marka} ${u.model}`, alt: [kat, guc].filter(Boolean).join(' · '), yol: `/urunler/${u.slug}`, foto: ilkFoto('urunler', u.slug), sigdir: true },
         `${u.gunes ? t.ust.gunes : ''} ${(u.notlar ?? []).map((n) => n[veriDili(dil)]).join(' ').slice(0, 300)}`,
       ),
     );
   }
-  const sayfalar: [string, string, string?][] = [
-    [t.ust.araclar, '/araclar'],
-    [t.ust.urunler, '/urunler', 'wallbox'],
-    [t.ust.gunes, '/gunes-enerjisi', 'GES solar PV inverter'],
-    [t.ust.kurulum, '/sarj-unitesi-kurulumu', t.ortak.teklifAl],
-    [t.ust.harita, '/sarj-haritasi'],
-    [t.sarjTablosu.baslik, '/araclar/sarj-tablosu'],
+  // Sayfalar sitedeki gerçek görsellerle (site sahibinin isteği, 28 Aralık 2026: genel belge simgesi yerine); görseli
+  // uymayan sayfalara kendi simgesi.
+  const ges = (anahtar: string) => GES_FOTOGRAFLARI.find((f) => f.anahtar === anahtar)?.kucuk;
+  const sayfalar: { baslik: string; yol: string; ek?: string; foto?: string; sigdir?: boolean; simge?: AramaKaydi['simge'] }[] = [
+    { baslik: t.ust.araclar, yol: '/araclar', foto: ilkFoto('araclar', 'togg-t10x-v2') },
+    { baslik: t.ust.urunler, yol: '/urunler', ek: 'wallbox', foto: ilkFoto('urunler', 'vestel-evc04'), sigdir: true },
+    { baslik: t.ust.gunes, yol: '/gunes-enerjisi', ek: 'GES solar PV inverter', foto: ges('araziSalihli') },
+    { baslik: t.ust.kurulum, yol: '/sarj-unitesi-kurulumu', ek: t.ortak.teklifAl, foto: ges('pano') },
+    { baslik: t.ust.harita, yol: '/sarj-haritasi', simge: 'harita' },
+    { baslik: t.sarjTablosu.baslik, yol: '/araclar/sarj-tablosu', simge: 'tablo' },
   ];
-  if (dil === 'tr') sayfalar.push([t.ust.rehber, '/rehber'], [t.alt.isOrtagi, '/is-ortagi-ol']);
-  for (const [baslik, yol, ek] of sayfalar) out.push(kayit({ tur: 'sayfa', baslik, yol }, ek));
+  if (dil === 'tr')
+    sayfalar.push({ baslik: t.ust.rehber, yol: '/rehber', simge: 'rehber' }, { baslik: t.alt.isOrtagi, yol: '/is-ortagi-ol', simge: 'ortak' });
+  for (const { ek, ...k } of sayfalar) out.push(kayit({ tur: 'sayfa', ...k }, ek));
   // Rehberler yalnızca Türkçe (CLAUDE.md)
-  if (dil === 'tr') for (const r of REHBERLER) out.push(kayit({ tur: 'rehber', baslik: r.baslik, alt: r.ozet, yol: `/rehber/${r.slug}` }));
+  if (dil === 'tr') for (const r of REHBERLER) out.push(kayit({ tur: 'rehber', baslik: r.baslik, alt: r.ozet, yol: `/rehber/${r.slug}`, simge: 'rehber' }));
   return out;
 }
 
