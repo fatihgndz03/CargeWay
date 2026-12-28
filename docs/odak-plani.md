@@ -440,7 +440,7 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 
 - [x] 95. (28 Aralık, canlı oturum — site sahibinin isteği) Menü simgeli: 1024 px'ten itibaren üst çubukta (1024–1279 px kısa adlarla), telefonda ekranın altında 5 simgeli sabit çubuk; ☰ yalnızca TR'deki Haberler / Rehber için. Dil seçimi dünya simgeli açılır menü. İspanyolca (/es) ve Almanca (/de) eklendi: arayüz metinleri `src/i18n/mesajlar-es.ts` / `mesajlar-de.ts`; araç / ürün notları ve hukuki taslaklar ES / DE'de İngilizce. Sırada: ES / DE metinlerinin ana dili olan biri tarafından gözden geçirilmesi; istenirse veri notlarının ES / DE çevirisi.
 
-- [x] 96. (28 Aralık, canlı oturum — site sahibinin isteği) Açık tema: güneş / ay düğmesi, koyu varsayılan; açık temada açık gri zemin üzerinde beyaz kartlar, koyu metin, okunur yeşil tonlar, harita açık karolar; fotoğraf üstü bölümler koyu kalır. Teklif formu ES / DE için dil kısıtı migration'ı (20261228120000; canlıya uygulanmalı). Sırada: site sahibinin görünüm geri bildirimi; istenirse varsayılanın cihaz ayarına (sistem teması) göre seçilmesi.
+- [x] 96. (28 Aralık, canlı oturum — site sahibinin isteği) Açık tema: güneş / ay düğmesi, koyu varsayılan; açık temada açık gri zemin üzerinde beyaz kartlar, koyu metin, okunur yeşil tonlar, harita açık karolar; fotoğraf üstü bölümler koyu kalır. Teklif formu ES / DE için dil kısıtı migration'ı (20261228120000; canlıya uygulanmalı). 28 Aralık, 2: site sahibinin kararıyla seçim yoksa cihaz teması izleniyor; açık temada çerçeveler hafif yeşil ve kalın.
 
 ## Bilgisayara aktarılacak
 (boş)

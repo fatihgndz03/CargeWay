@@ -1,18 +1,18 @@
 import { Moon, Sun } from 'lucide-react';
 import { useT } from '../i18n';
-import { TEMA_ANAHTARI, TEMA_RENGI, temaOku, useTema, type Tema } from '../lib/tema';
+import { TEMA_ANAHTARI, temaOku, temaUygula, useCihazTemasiniIzle, useTema, type Tema } from '../lib/tema';
 
 /**
- * Açık / koyu tema düğmesi (site sahibinin isteği, 28 Aralık 2026). Varsayılan koyu (marka kimliği); seçim
- * localStorage'da saklanır.
+ * Açık / koyu tema düğmesi (site sahibinin isteği, 28 Aralık 2026). Seçim yoksa cihazın teması (yoksa koyu);
+ * düğmeyle yapılan seçim localStorage'da saklanır ve cihaz temasının önüne geçer.
  */
 export default function TemaDugmesi({ className = '' }: { className?: string }) {
   const t = useT();
   const tema = useTema();
+  useCihazTemasiniIzle();
   const degistir = () => {
     const yeni: Tema = temaOku() === 'acik' ? 'koyu' : 'acik';
-    document.documentElement.classList.toggle('acik', yeni === 'acik');
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', TEMA_RENGI[yeni]);
+    temaUygula(yeni);
     try {
       localStorage.setItem(TEMA_ANAHTARI, yeni);
     } catch {

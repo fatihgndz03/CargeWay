@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
     <script>
-      // Tema seçimi boyamadan önce (src/components/TemaDugmesi.tsx; varsayılan koyu)
+      // Tema boyamadan önce (src/lib/tema.ts): ziyaretçinin seçimi; seçim yoksa cihazın teması (28 Aralık 2026)
       try {
-        if (localStorage.getItem('cw-tema') === 'acik') {
+        var secim = localStorage.getItem('cw-tema');
+        if (secim === 'acik' || (!secim && window.matchMedia('(prefers-color-scheme: light)').matches)) {
           document.documentElement.classList.add('acik');
           document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f7f9');
         }

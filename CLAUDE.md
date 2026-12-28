@@ -11,7 +11,8 @@
 - Site sahibinin kararı (10 Aralık 2026): ağırlık **araç modelleri, şarj üniteleri ve güneş enerjisi (GES)**. Menü sırası: Araçlar · Ürünler · Güneş Enerjisi · Kurulum · Şarj Haritası (+ TR'de Haberler · Rehber). Araç sayfaları (`/araclar/:slug`), güneş sayfası (`/gunes-enerjisi`) tüm dillerde. 3D araç çalışması (PR #5) bekletiliyor; dokunulmaz.
 
 ## Tema (açık / koyu)
-- Site sahibinin isteği (28 Aralık 2026): koyu varsayılan (marka kimliği: siyah zemin, yeşil #22c55e), üst çubuktaki güneş / ay düğmesiyle açık tema; seçim `localStorage` `cw-tema` (`src/components/TemaDugmesi.tsx`, `src/lib/tema.ts`; `index.html`'deki küçük betik boyamadan önce uygular).
+- Site sahibinin isteği (28 Aralık 2026): ziyaretçi seçim yapmadıysa cihazın teması izlenir (cihaz açıksa site açık, değilse koyu — marka kimliği: siyah zemin, yeşil #22c55e); üst çubuktaki güneş / ay düğmesiyle yapılan seçim `localStorage` `cw-tema`'da saklanır ve cihaz temasının önüne geçer (`src/components/TemaDugmesi.tsx`, `src/lib/tema.ts`; `index.html`'deki küçük betik boyamadan önce uygular).
+- Açık temada kart / kutu çerçeveleri hafif yeşil ve 1,5 px, üst / alt çubuk çizgisi 2 px yeşil (`src/index.css`; site sahibinin isteği).
 - Renkler `tailwind.config.js` → CSS değişkeni (`src/index.css`): `bg-black`, `bg-gray-700…950`, `text-white`, `text-gray-*`, `text-green-*`, `border-gray-*` vb. temaya göre değişir; `bg-white` (ürün fotoğrafı zemini), `text-black` ve yeşil zeminler sabit. Yeni renk sınıfı (ör. `text-green-200`, `bg-green-900`) ya da sabit `#hex` kullanılacaksa önce bu eşlemeye eklenir; yoksa açık temada okunmaz.
 - Fotoğraf üstündeki bölümler (giriş görselleri, marka kapağı, galeri, bakım sayfası) `tema-koyu` sınıfıyla iki temada da koyu kalır.
 
