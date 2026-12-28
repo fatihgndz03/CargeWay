@@ -814,6 +814,22 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     kaynak: { url: 'https://shop.go-e.com/en/accessories/go-e-tower-fbs-wall-gemini/', tur: 'urunSayfasi', erisim: ERISIM9 },
   },
   {
+    slug: 'go-e-tower-fbs-base',
+    kategori: 'aksesuar',
+    marka: 'go-e',
+    model: 'Tower FBS Base',
+    olculer: '≈ 26,5 × 89 × 24,2 cm (G × Y × D)',
+    agirlik: '15,7 kg',
+    notlar: [
+      {
+        tr: 'go-e resmi mağazasındaki ürün sayfası (makale no. CH-20-05): go-e Tower FBS Wall Gemini ve Tower FBS Wall HOME koruma kutularını otoparkta zemine kurmak için alt sütun; galvanizli, toz boyalı çelik (siyah / gri), 2 mm çelik sac, bağlantı kablosu zeminden sütunun içinden geçirilir (sıçramaya dayanıklı kablo rakoru), zemine 4 gömme delikle sabitlenebilir. Kutu içeriği: kapılı alt gövde ve vida takımı. Menşei Almanya. Koruma kutusu ve şarj ünitesi dahil değil.',
+        en: 'Product page in the official go-e shop (article no. CH-20-05): a base column for installing the go-e Tower FBS Wall Gemini and Tower FBS Wall HOME housings on the ground in a car park; galvanised, powder-coated steel (black / grey), 2 mm steel plate, the connection cable is led up through the column from the ground (splash-proof cable gland), can be anchored to the ground through 4 embedded holes. In the box: base enclosure with door and screws. Made in Germany. Housing and charger not included.',
+        az: 'go-e rəsmi mağazasındakı məhsul səhifəsi (məqalə no. CH-20-05): go-e Tower FBS Wall Gemini və Tower FBS Wall HOME qoruma qutularını dayanacaqda yerə quraşdırmaq üçün alt sütun; sinklənmiş, toz boyalı polad (qara / boz), 2 mm polad təbəqə, qoşulma kabeli yerdən sütunun içindən keçirilir (sıçramaya davamlı kabel rakoru), yerə 4 gömmə deşiklə bərkidilə bilər. Qutunun tərkibi: qapılı alt gövdə və vint dəsti. Mənşəyi Almaniya. Qoruma qutusu və şarj cihazı daxil deyil.',
+      },
+    ],
+    kaynak: { url: 'https://shop.go-e.com/en/accessories/go-e-tower-fbs-base/', tur: 'urunSayfasi', erisim: ERISIM9 },
+  },
+  {
     slug: 'go-e-stand-pro',
     kategori: 'aksesuar',
     marka: 'go-e',
