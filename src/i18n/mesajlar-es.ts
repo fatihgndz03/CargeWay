@@ -37,6 +37,8 @@ export const es: Mesajlar = {
     dilSecici: 'Cambiar idioma',
     temaAcik: 'Cambiar al tema claro',
     temaKoyu: 'Cambiar al tema oscuro',
+    temaAnahtar: 'Tema oscuro',
+    temaIpucu: 'Haz clic o arrastra la luna sobre el sol',
   },
   alt: {
     tanitim:

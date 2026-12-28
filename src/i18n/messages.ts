@@ -42,6 +42,8 @@ const tr = {
     dilSecici: 'Dili değiştir',
     temaAcik: 'Açık temaya geç',
     temaKoyu: 'Koyu temaya geç',
+    temaAnahtar: 'Koyu tema',
+    temaIpucu: 'Tıklayın ya da ayı güneşin üstüne sürükleyin',
   },
   alt: {
     tanitim:
@@ -660,6 +662,8 @@ const en: Mesajlar = {
     dilSecici: 'Change language',
     temaAcik: 'Switch to light theme',
     temaKoyu: 'Switch to dark theme',
+    temaAnahtar: 'Dark theme',
+    temaIpucu: 'Click, or drag the moon over the sun',
   },
   alt: {
     tanitim:
@@ -1274,6 +1278,8 @@ const az: Mesajlar = {
     dilSecici: 'Dili dəyiş',
     temaAcik: 'Açıq temaya keç',
     temaKoyu: 'Tünd temaya keç',
+    temaAnahtar: 'Tünd tema',
+    temaIpucu: 'Klikləyin və ya Ayı Günəşin üstünə sürüşdürün',
   },
   alt: {
     tanitim:

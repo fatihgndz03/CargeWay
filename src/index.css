@@ -203,9 +203,20 @@ body {
 .sarj-dolum-kisa {
   animation: sarj-dolum 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+/* Tema düğmesi: açık temada güneşin ışığı hafifçe nabız atar (src/components/TemaDugmesi.tsx) */
+@keyframes gunes-nabiz {
+  50% {
+    filter: brightness(1.12) saturate(1.15);
+    scale: 1.08;
+  }
+}
+.gunes-nabiz {
+  animation: gunes-nabiz 2.6s ease-in-out infinite;
+}
 @media (prefers-reduced-motion: reduce) {
   .sarj-dolum,
-  .sarj-dolum-kisa {
+  .sarj-dolum-kisa,
+  .gunes-nabiz {
     animation: none;
   }
 }

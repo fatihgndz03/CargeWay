@@ -37,6 +37,8 @@ export const de: Mesajlar = {
     dilSecici: 'Sprache ändern',
     temaAcik: 'Zum hellen Design wechseln',
     temaKoyu: 'Zum dunklen Design wechseln',
+    temaAnahtar: 'Dunkles Design',
+    temaIpucu: 'Klicken oder den Mond über die Sonne ziehen',
   },
   alt: {
     tanitim:
