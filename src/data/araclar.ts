@@ -113,6 +113,8 @@ export const MODELLER: Model[] = [
   { marka: "nio", ad: "ET5" },
   { marka: "nio", ad: "ES9" },
   { marka: "nio", ad: "ES8" },
+  { marka: "nio", ad: "ES6" },
+  { marka: "nio", ad: "EC6" },
   { marka: "polestar", ad: "2 Long range Single motor" },
   { marka: "polestar", ad: "2 Standard range Single motor" },
   { marka: "polestar", ad: "2 Long range Dual motor" },

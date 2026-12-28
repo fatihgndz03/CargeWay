@@ -2199,6 +2199,50 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "nio",
+    model: "ES6",
+    slug: "nio-es6",
+    motorSayisi: 2,
+    bataryaKwh: 75,
+    kaynaklar: [
+      {
+        ad: "NIO — ES6 model sayfası (global İngilizce site, Çin sürümü)",
+        url: "https://www.nio.com/es6",
+        erisim: "2026-12-28",
+        alanlar: ["motorSayisi", "bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Çin pazarındaki sürüm: sayfaya göre çift motor standart. Batarya seçenekleri: standart menzil 75 kWh (burada esas alınan), uzun menzil 100 kWh ve sonradan yükseltme olarak sunulan ultra uzun menzil 150 kWh (brüt / net yazmıyor). Çekiş türü, AC ve DC şarj gücü sayfada yazmıyor; bu yüzden ev şarj süresi gösterilmiyor. NIO'nun Çin'deki batarya değiştirme ağıyla da kullanılıyor.",
+        en: "China-market version: according to the page, dual motors are standard. Battery options: standard range 75 kWh (used here), long range 100 kWh and an ultralong range 150 kWh offered as a flexible upgrade (gross / net not stated). Drivetrain, AC and DC charging power are not stated on the page, so no home charging time is shown. It also works with NIO's battery swapping network in China.",
+        az: "Çin bazarındakı versiya: səhifəyə görə iki mühərrik standartdır. Batareya seçimləri: standart məsafə 75 kWh (burada əsas götürülən), uzun məsafə 100 kWh və sonradan təkmilləşdirmə kimi təklif olunan ultra uzun məsafə 150 kWh (brüt / net yazılmayıb). Çəkiş növü, AC və DC şarj gücü səhifədə yazılmayıb; buna görə evdə şarj müddəti göstərilmir. NIO-nun Çindəki batareya dəyişdirmə şəbəkəsi ilə də istifadə olunur.",
+      },
+    ],
+  },
+  {
+    marka: "nio",
+    model: "EC6",
+    slug: "nio-ec6",
+    motorSayisi: 2,
+    bataryaKwh: 75,
+    kaynaklar: [
+      {
+        ad: "NIO — EC6 model sayfası (global İngilizce site, Çin sürümü)",
+        url: "https://www.nio.com/ec6",
+        erisim: "2026-12-28",
+        alanlar: ["motorSayisi", "bataryaKwh"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Çin pazarındaki sürüm: sayfaya göre çift motor standart. Batarya seçenekleri: standart menzil 75 kWh (burada esas alınan), uzun menzil 100 kWh ve sonradan yükseltme olarak sunulan ultra uzun menzil 150 kWh (brüt / net yazmıyor). Çekiş türü, AC ve DC şarj gücü sayfada yazmıyor; bu yüzden ev şarj süresi gösterilmiyor. NIO'nun Çin'deki batarya değiştirme ağıyla da kullanılıyor.",
+        en: "China-market version: according to the page, dual motors are standard. Battery options: standard range 75 kWh (used here), long range 100 kWh and an ultralong range 150 kWh offered as a flexible upgrade (gross / net not stated). Drivetrain, AC and DC charging power are not stated on the page, so no home charging time is shown. It also works with NIO's battery swapping network in China.",
+        az: "Çin bazarındakı versiya: səhifəyə görə iki mühərrik standartdır. Batareya seçimləri: standart məsafə 75 kWh (burada əsas götürülən), uzun məsafə 100 kWh və sonradan təkmilləşdirmə kimi təklif olunan ultra uzun məsafə 150 kWh (brüt / net yazılmayıb). Çəkiş növü, AC və DC şarj gücü səhifədə yazılmayıb; buna görə evdə şarj müddəti göstərilmir. NIO-nun Çindəki batareya dəyişdirmə şəbəkəsi ilə də istifadə olunur.",
+      },
+    ],
+  },
+  {
     marka: "polestar",
     model: "2 Long range Single motor",
     slug: "polestar-2",
