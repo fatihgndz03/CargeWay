@@ -447,5 +447,13 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 
 - [x] 99. (28 Aralık, canlı oturum — site sahibinin isteği) Karşılaştırma: araç ve ürün kartlarında / ayrıntı sayfalarında "Karşılaştır", alt çubuk, /araclar/karsilastir ve /urunler/karsilastir; menzil / kasa tipi alanları ve filtreleri.
 
+- [x] 100. (28 Aralık, canlı oturum — site sahibinin isteği) Tema düğmesi "güneş tutulması": ay güneşin üstüne sürüklenince koyu, çekilince açık tema; tıklama ve ←/→ her zaman çalışır (`TemaDugmesi.tsx`). Dil seçicide dönen küçük dünya küresi (`public/dunya.svg`, Natural Earth kamu malı, `scripts/dunya-haritasi.mjs`; ~4 KB, yalnızca CSS; fareyle üzerine gelince ve liste açıkken döner). Bayrak kullanılmaz (site sahibinin kararı).
+
+Site sahibinin kararı (28 Aralık 2026): tasarım kaynaklarından (Apple HIG, IBM Carbon, Google Material 3, Scrolltide) alınacaklar aşağıdaki sırayla yapılır. Scrolltide ücretli ve lisansı belirsiz: kod / prompt kopyalanmaz, yalnızca fikir alınır; three.js / shader gibi ağır efekt eklenmez (site akışı etkilenmemeli; 3D çalışması PR #5 bekliyor).
+- [ ] 101. Dokunma alanları ve kontrast (Apple HIG): telefonda tıklanabilir öğeler en az 44 × 44 px dokunma alanı (görünüşü değiştirmeden, ör. üst çubuk düğmeleri, tema düğmesindeki ay, dil seçici, alt çubuk, filtre çipleri, karşılaştır düğmeleri); açık ve koyu temada metin kontrastı ölçülür (WCAG AA: normal metin 4,5:1, büyük metin 3:1), düşük kalan gri / yeşil tonlar `tailwind.config.js` eşlemesinde düzeltilir. Playwright ile 390 px'te ölçüm betiği; sonuç ILERLEME'ye.
+- [ ] 102. Tablolar (IBM Carbon veri tablosu düzeni): araç / ürün karşılaştırma sayfaları ve ürün / araç teknik tabloları — kaydırınca sabit kalan başlık (ve karşılaştırmada ilk sütun), sağa hizalı sayılar, birim ayrı ve sönük, satır aralığı tutarlı, mobilde yatay kaydırma göstergesi. Boşluklar 2-4-8-12-16-24-32-48 ölçüsüne bağlanır (yeni bileşenlerde; eskiler dokunuldukça).
+- [ ] 103. Tablet düzeni (Google Material 3 pencere sınıfları: <600 / 600–839 / ≥840 px): 600–1023 px arasında alt çubuk yerine sol kenarda simgeli menü şeridi (navigation rail) değerlendirilir; Araçlar ve Ürünler'de geniş ekranda liste + ayrıntı düzeni (soldaki listede seçilen aracın / ürünün özeti sağda) denenir. 768 ve 1024 px ekran görüntüleriyle SORULAR'a "hangisi" sorusu.
+- [ ] 104. Kaydırınca beliren hafif efektler (Scrolltide'dan yalnızca fikir): bölümlerin yumuşak belirmesi, kartlarda fare üzerinde hafif derinlik; yalnızca CSS / IntersectionObserver, ek kütüphane yok, hazır HTML'de içerik görünür kalır (JS yoksa gizli içerik olmaz), hareketi azaltma ayarında kapalı.
+
 ## Bilgisayara aktarılacak
 (boş)
