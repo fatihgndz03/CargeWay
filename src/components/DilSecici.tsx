@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Check, ChevronDown, Globe } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { DILLER, adrestenDil, useDil, useT, yol } from '../i18n';
 
 /**
@@ -44,11 +44,14 @@ export default function DilSecici({ className = '' }: { className?: string }) {
         aria-expanded={acik}
         aria-label={`${t.ust.dilSecici}: ${gecerli.ad}`}
         title={t.ust.dilSecici}
-        className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+        className={`dil-dugmesi flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
           acik ? 'border-green-500/50 bg-green-500/10 text-green-400' : 'border-gray-800 text-gray-300 hover:border-gray-700 hover:text-white'
         }`}
       >
-        <Globe className="h-4 w-4" aria-hidden="true" />
+        {/* Küçük dünya küresi (site sahibinin isteği, 28 Aralık 2026): fareyle üzerine gelince ve liste açıkken döner */}
+        <span aria-hidden="true" className={`dunya${acik ? ' dunya-donuyor' : ''}`}>
+          <span className="dunya-serit" />
+        </span>
         <span>{gecerli.kisa}</span>
         <ChevronDown className={`h-3.5 w-3.5 transition-transform ${acik ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
