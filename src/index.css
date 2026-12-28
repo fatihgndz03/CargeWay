@@ -153,6 +153,15 @@ html.acik :is(.rounded-xl, .rounded-2xl, .rounded-3xl).border:is(.bg-gray-900, .
   border-color: rgb(34 197 94);
   box-shadow: 0 0 0 3px rgb(34 197 94 / 0.18), 0 10px 24px rgb(15 23 42 / 0.08);
 }
+/*
+ * Koyu temada da (site sahibinin isteği, 28 Aralık 2026): beyaz zeminli fotoğraf alanının yanında %40 yeşil çerçeve
+ * görünmüyordu → fare üzerindeki tıklanabilir kart tam yeşil çerçeve + dışta 1 px yeşil halka ve hafif parıltı.
+ */
+html:not(.acik) :is(.rounded-xl, .rounded-2xl, .rounded-3xl).border:is(.bg-gray-900, .bg-gray-950, .bg-zinc-900, .from-gray-900):not(button):is(a, :has(a)):hover,
+html:not(.acik) :is(.rounded-xl, .rounded-2xl, .rounded-3xl).border:is(.bg-gray-900, .bg-gray-950, .bg-zinc-900, .from-gray-900):not(button):is(a, :has(a)):focus-within {
+  border-color: rgb(34 197 94);
+  box-shadow: 0 0 0 1px rgb(34 197 94), 0 0 22px rgb(34 197 94 / 0.25);
+}
 html.acik .border:is([class*='border-green-500/'], [class*='border-green-400/']) {
   border-width: 2px;
   border-color: rgb(34 197 94 / 0.55);
