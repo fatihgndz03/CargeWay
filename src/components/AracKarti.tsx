@@ -1,7 +1,7 @@
 import { Link } from './DilLink';
 import { useState } from 'react';
 import { ExternalLink, Images, PlugZap } from 'lucide-react';
-import { bicim, useDil, useT } from '../i18n';
+import { bicim, useDil, useT, veriMetni } from '../i18n';
 import { isoTarihBicimle, sayiBicimle } from '../i18n/bicim';
 import type { AracDetayi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI as GORSELLER } from '../data/aracGorselleri';
@@ -125,7 +125,7 @@ export default function AracKarti({
         {detay?.notlar?.length ? (
           <details className="mt-3 text-xs text-gray-400">
             <summary className="cursor-pointer text-gray-300 hover:text-green-400">{a.kaynakNotu}</summary>
-            <p className="mt-2 leading-relaxed">{detay.notlar[0][dil]}</p>
+            <p className="mt-2 leading-relaxed">{veriMetni(detay.notlar[0], dil)}</p>
           </details>
         ) : null}
         {kaynak && (

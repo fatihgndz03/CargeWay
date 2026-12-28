@@ -3,6 +3,9 @@
  * AZ metinleri yayından önce ana dili Azerbaycan Türkçesi olan biri tarafından gözden geçirilmelidir.
  * Kalıplardaki {n} gibi alanlar bicim() ile doldurulur.
  */
+import { es } from './mesajlar-es';
+import { de } from './mesajlar-de';
+
 const tr = {
   dilAdi: 'Türkçe',
   seo: {
@@ -33,6 +36,10 @@ const tr = {
     menuAc: 'Menüyü aç',
     menuKapat: 'Menüyü kapat',
     gunes: 'Güneş Enerjisi',
+    gunesKisa: 'Güneş',
+    haritaKisa: 'Harita',
+    anaBolumler: 'Ana bölümler',
+    dilSecici: 'Dili değiştir',
   },
   alt: {
     tanitim:
@@ -573,6 +580,10 @@ const en: Mesajlar = {
     menuAc: 'Open menu',
     menuKapat: 'Close menu',
     gunes: 'Solar',
+    gunesKisa: 'Solar',
+    haritaKisa: 'Map',
+    anaBolumler: 'Main sections',
+    dilSecici: 'Change language',
   },
   alt: {
     tanitim:
@@ -1109,6 +1120,10 @@ const az: Mesajlar = {
     menuAc: 'Menyunu aç',
     menuKapat: 'Menyunu bağla',
     gunes: 'Günəş enerjisi',
+    gunesKisa: 'Günəş',
+    haritaKisa: 'Xəritə',
+    anaBolumler: 'Əsas bölmələr',
+    dilSecici: 'Dili dəyiş',
   },
   alt: {
     tanitim:
@@ -1615,4 +1630,4 @@ const az: Mesajlar = {
   },
 };
 
-export const MESAJLAR: Record<'tr' | 'en' | 'az', Mesajlar> = { tr, en, az };
+export const MESAJLAR: Record<'tr' | 'en' | 'az' | 'es' | 'de', Mesajlar> = { tr, en, az, es, de };

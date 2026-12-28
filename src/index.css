@@ -19,6 +19,19 @@
   font-display: swap;
   unicode-range: U+011E-011F, U+0130, U+015E-0161, U+018F, U+0259;
 }
+/* Telefon / tablet alt menü çubuğu yüksekliği (Header.tsx, 28 Aralık 2026): sayfa sonu çubuğun altında kalmasın */
+:root {
+  --alt-cubuk: calc(4rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  :root {
+    --alt-cubuk: 0px;
+  }
+}
+body {
+  padding-bottom: var(--alt-cubuk);
+}
+
 @layer base {
   h1,
   h2 {

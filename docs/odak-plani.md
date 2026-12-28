@@ -438,5 +438,7 @@ model sayfası 404), Cupra Tavascan (şarj gücü yok), Peugeot E-3008 (şarj g�
 - [x] 90. (27 Aralık: global.geely.com 404, Geely AU / NZ siteleri yerleşik tarayıcıda açılamadı.) Geely EX2 AC şarj gücü: Geely'nin başka bir resmi ülke sitesinde (global.geely.com, Geely Avustralya / BAE) teknik tabloda araç üstü şarj cihazı gücü açıkça yazıyorsa `acKw` doldur (ev şarj süresi ve ünite önerisi o zaman görünür). Geely EX5 için de aynı belge türü ("UK Specification Guide" PDF) varsa tarihli kaynak olarak ekle.
 - [x] 91. Ana sayfa / araç listesi: AC gücü kaynakta olmayan araçlarda (ör. Geely EX2, XPENG L03 soket) kartta "AC gücü kaynakta yok" küçük notu gösterilsin mi — SORULAR 77 yanıtına göre.
 
+- [x] 95. (28 Aralık, canlı oturum — site sahibinin isteği) Menü simgeli: 1024 px'ten itibaren üst çubukta (1024–1279 px kısa adlarla), telefonda ekranın altında 5 simgeli sabit çubuk; ☰ yalnızca TR'deki Haberler / Rehber için. Dil seçimi dünya simgeli açılır menü. İspanyolca (/es) ve Almanca (/de) eklendi: arayüz metinleri `src/i18n/mesajlar-es.ts` / `mesajlar-de.ts`; araç / ürün notları ve hukuki taslaklar ES / DE'de İngilizce. Sırada: ES / DE metinlerinin ana dili olan biri tarafından gözden geçirilmesi; istenirse veri notlarının ES / DE çevirisi.
+
 ## Bilgisayara aktarılacak
 (boş)

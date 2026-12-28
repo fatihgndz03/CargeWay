@@ -66,7 +66,7 @@ function MapRoute() {
   );
 }
 
-/** Bir dilin tüm sayfaları. Türkçe önek olmadan, İngilizce /en, Azerbaycanca /az altında sunulur. */
+/** Bir dilin tüm sayfaları. Türkçe önek olmadan, İngilizce /en, Azerbaycanca /az, İspanyolca /es, Almanca /de altında sunulur. */
 function DilSayfalari({ dil }: { dil: Dil }) {
   return (
     <DilSaglayici dil={dil}>
@@ -123,6 +123,8 @@ function App() {
     <Routes>
       <Route path="/en/*" element={<DilSayfalari dil="en" />} />
       <Route path="/az/*" element={<DilSayfalari dil="az" />} />
+      <Route path="/es/*" element={<DilSayfalari dil="es" />} />
+      <Route path="/de/*" element={<DilSayfalari dil="de" />} />
       <Route path="/*" element={<DilSayfalari dil="tr" />} />
     </Routes>
   );

@@ -9,7 +9,7 @@ import AracKucukFoto from '../components/galeri/AracKucukFoto';
 import { fotograflar } from '../data/fotograflar';
 import { fiyatIstemeYolu, teknikSatirlar, verimMetni } from '../components/magaza/ozellikler';
 import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
-import { bicim, useDil, useT } from '../i18n';
+import { bicim, useDil, useT, veriMetni } from '../i18n';
 import { isoTarihBicimle, sayiBicimle } from '../i18n/bicim';
 import { MAGAZA_SATIS_ACIK, magazaUrunuBul, type MagazaUrunu } from '../data/magaza';
 import { ARAC_DETAYLARI, aracAdi } from '../data/aracDetaylari';
@@ -160,7 +160,7 @@ export default function ProductDetailPage() {
                   <h3 className="flex items-center gap-2 font-semibold text-white">
                     <Sun className="w-4 h-4 text-amber-400" /> {m.alanlar.gunes}
                   </h3>
-                  <p className="mt-2 text-sm text-gray-300">{urun.gunes.not[dil]}</p>
+                  <p className="mt-2 text-sm text-gray-300">{veriMetni(urun.gunes.not, dil)}</p>
                   <p className="mt-2 text-xs text-gray-500">
                     <a href={urun.gunes.kaynakUrl} target="_blank" rel="noopener noreferrer" className="text-green-400 hover:underline inline-flex items-center gap-1">
                       {m.gunesKaynak} <ExternalLink className="w-3 h-3" />
@@ -186,7 +186,7 @@ export default function ProductDetailPage() {
                   <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-gray-400">{m.notlar}</h3>
                   <ul className="mt-2 space-y-1.5 text-sm text-gray-300 list-disc pl-5">
                     {urun.notlar.map((n) => (
-                      <li key={n.tr}>{n[dil]}</li>
+                      <li key={n.tr}>{veriMetni(n, dil)}</li>
                     ))}
                   </ul>
                 </>

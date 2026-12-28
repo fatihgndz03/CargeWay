@@ -5,5 +5,7 @@
 /istasyon/*     /app.html  200
 /en/istasyon/*  /app.html  200
 /az/istasyon/*  /app.html  200
+/es/istasyon/*  /app.html  200
+/de/istasyon/*  /app.html  200
 
 # Diğer bilinen adresler derlemede dosya olarak yazılır (scripts/on-uretim.mjs); olmayan adres 404.html (404) döner.

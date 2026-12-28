@@ -15,7 +15,7 @@
       "destination": "/app.html"
     },
     {
-      "source": "/:dil(en|az)/istasyon/:slug",
+      "source": "/:dil(en|az|es|de)/istasyon/:slug",
       "destination": "/app.html"
     }
   ],

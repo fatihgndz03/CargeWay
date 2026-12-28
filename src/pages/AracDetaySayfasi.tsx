@@ -11,7 +11,7 @@ import { fotograflar } from '../data/fotograflar';
 import { KURULUM_YOLU } from '../components/InstallCta';
 import { SITE_URL, useJsonLd, useSeo } from '../lib/seo';
 import { useHashKaydir } from '../lib/useHashKaydir';
-import { bicim, useDil, useT } from '../i18n';
+import { bicim, useDil, useT, veriMetni } from '../i18n';
 import { isoTarihBicimle, sayiBicimle } from '../i18n/bicim';
 import { ARAC_DETAYLARI, aracAdi, aracBul, digerSurumler, markaAdi, type AracDetayi } from '../data/aracDetaylari';
 import { ARAC_GORSELLERI } from '../data/aracGorselleri';
@@ -202,7 +202,7 @@ export default function AracDetaySayfasi() {
                   <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-gray-400">{d.notlar}</h3>
                   <ul className="mt-2 space-y-1.5 text-sm text-gray-300 list-disc pl-5">
                     {arac.notlar.map((n) => (
-                      <li key={n.tr}>{n[dil]}</li>
+                      <li key={n.tr}>{veriMetni(n, dil)}</li>
                     ))}
                   </ul>
                 </>

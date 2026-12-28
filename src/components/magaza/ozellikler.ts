@@ -1,4 +1,4 @@
-import { bicim, type Dil } from '../../i18n';
+import { bicim, veriMetni, type Dil } from '../../i18n';
 import { sayiBicimle } from '../../i18n/bicim';
 import { KURULUM_YOLU } from '../InstallCta';
 import type { Mesajlar } from '../../i18n/messages';
@@ -35,7 +35,7 @@ export function verimMetni(u: MagazaUrunu, dil: Dil): string | undefined {
 /** İnverterin uyumlu batarya metni (kaynaktaki adlar; açıklamalı olanlar dile göre) */
 export function bataryaMetni(u: MagazaUrunu, dil: Dil): string | undefined {
   if (!u.batarya) return undefined;
-  return typeof u.batarya === 'string' ? u.batarya : u.batarya[dil];
+  return typeof u.batarya === 'string' ? u.batarya : veriMetni(u.batarya, dil);
 }
 
 export function fazMetni(u: MagazaUrunu, m: M): string | undefined {
@@ -99,7 +99,7 @@ export function teknikSatirlar(u: MagazaUrunu, m: M, dil: Dil): [string, string]
     [a.yuk, u.yukYonetimi ? (u.yukYonetimi === 'dahil' ? d.dahil : d.opsiyonelHarici) : undefined],
     [a.olculer, u.olculer],
     [a.agirlik, u.agirlik],
-    [a.garanti, u.garanti?.[dil]],
+    [a.garanti, u.garanti ? veriMetni(u.garanti, dil) : undefined],
   ];
   return satirlar.filter((s): s is [string, string] => Boolean(s[1]));
 }

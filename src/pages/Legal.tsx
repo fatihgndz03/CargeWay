@@ -5,7 +5,7 @@ import Footer from '../components/Footer';
 import { useSeo } from '../lib/seo';
 import { useHashKaydir } from '../lib/useHashKaydir';
 import { KUNYE, KUNYE_TAMAM } from '../data/kunye';
-import { useDil, useT, type Dil } from '../i18n';
+import { useDil, useT, veriDili, type VeriDili } from '../i18n';
 import { YalnizTurkceNotu } from '../components/DilSecici';
 
 /**
@@ -14,7 +14,8 @@ import { YalnizTurkceNotu } from '../components/DilSecici';
  */
 const SON_GUNCELLEME = '21 Kasım 2026';
 
-const ETIKET: Record<Dil, { taslak: string; guncelleme: string; tarih: string; aciklama: string }> = {
+/** ES / DE sürümünde hukuki taslakların İngilizcesi gösterilir (hukukçu kontrolü öncesi yeni dilde hukuki metin yazılmaz). */
+const ETIKET: Record<VeriDili, { taslak: string; guncelleme: string; tarih: string; aciklama: string }> = {
   tr: {
     taslak: 'Taslak metin — hukuki kontrol sonrası kesinleşecektir.',
     guncelleme: 'Son güncelleme',
@@ -36,7 +37,7 @@ const ETIKET: Record<Dil, { taslak: string; guncelleme: string; tarih: string; a
 };
 
 function LegalLayout({ title, children, yalnizTurkce = false, tarih }: { title: string; children: ReactNode; yalnizTurkce?: boolean; tarih?: string }) {
-  const e = ETIKET[useDil()];
+  const e = ETIKET[veriDili(useDil())];
   useSeo(`${title} — CargeWay`, `CargeWay ${title}: ${e.aciklama}`);
   // Formlardaki "/kvkk#bolum" bağlantıları ilgili bölüme gitsin
   useHashKaydir();
@@ -69,7 +70,7 @@ const ILETISIM = KUNYE.eposta;
 
 export function KvkkPage() {
   const dil = useDil();
-  if (dil !== 'tr') return <PrivacyNoticeIntl dil={dil} />;
+  if (dil !== 'tr') return <PrivacyNoticeIntl dil={veriDili(dil) === 'az' ? 'az' : 'en'} />;
   return (
     <LegalLayout title="KVKK Aydınlatma Metni">
       <p>
@@ -287,7 +288,7 @@ export function TermsPage() {
 
 export function ContactPage() {
   const dil = useDil();
-  if (dil !== 'tr') return <ContactIntl dil={dil} />;
+  if (dil !== 'tr') return <ContactIntl dil={veriDili(dil) === 'az' ? 'az' : 'en'} />;
   return (
     <LegalLayout title="İletişim ve Künye">
       <p>

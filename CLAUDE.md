@@ -1,12 +1,14 @@
 # CargeWay — geliştirme kuralları
 
-## Diller (TR / EN / AZ)
-- Site üç dilde: Türkçe (önek yok), İngilizce `/en`, Azerbaycanca `/az`. Slug'lar tüm dillerde aynı.
-- Arayüzdeki her yeni metin `src/i18n/messages.ts` içine **üç dilde** eklenir (`tr` kaynak; `en`, `az` aynı yapı). Bileşende `const t = useT()` ile kullanılır; sabit Türkçe metin yazılmaz.
+## Diller (TR / EN / AZ / ES / DE)
+- Site beş dilde (site sahibinin kararı, 28 Aralık 2026: İspanyolca ve Almanca eklendi): Türkçe (önek yok), İngilizce `/en`, Azerbaycanca `/az`, İspanyolca `/es`, Almanca `/de`. Slug'lar tüm dillerde aynı. Dil seçimi üst çubuktaki dünya simgeli açılır menüden (`src/components/DilSecici.tsx`).
+- Arayüzdeki her yeni metin **beş dilde** eklenir: `src/i18n/messages.ts` (`tr` kaynak; `en`, `az` aynı yapı) + `src/i18n/mesajlar-es.ts` ve `src/i18n/mesajlar-de.ts`. Bileşende `const t = useT()` ile kullanılır; sabit Türkçe metin yazılmaz. ES / DE metinleri yayından önce ana dili İspanyolca / Almanca olan biri gözden geçirmeli.
+- Veri dosyalarındaki çeviriler (`Ceviri`: araç / ürün / güneş notları) yalnızca TR / EN / AZ yazılır; ES / DE'de İngilizcesi gösterilir (`veriMetni(c, dil)`, `c[dil]` yazılmaz). Hukuki taslaklar (KVKK, iletişim) ES / DE'de İngilizce sürümüyle gösterilir; hukukçu kontrolünden önce yeni dilde hukuki metin yazılmaz.
+- Menü (28 Aralık 2026): öğeler simgeli; 1024 px'ten itibaren üst çubukta (1024–1279 px kısa adlarla), telefonda ekranın altındaki sabit çubukta (`Header.tsx`, yükseklik `--alt-cubuk`); ☰ yalnızca TR'deki Haberler / Rehber için.
 - İç bağlantılar için `react-router-dom` yerine `src/components/DilLink` (`Link`, `Navigate`) ve `src/lib/useDilNavigate` kullanılır; aksi halde EN/AZ ziyaretçisi Türkçe sayfaya düşer.
-- Türkiye'ye özel içerik (haberler, rehberler, iş ortağı, harita/istasyon verisi) yalnızca Türkçe; EN/AZ'de `YalnizTurkceNotu` gösterilir ve menüde listelenmez.
-- Mağaza (`/urunler`, `/urunler/:slug`) ve kurulum sayfası üç dilde ve menüde önde (site sahibinin kararı, 9 Aralık 2026: site ürün satışına odaklı). Ürünlerin altındaki seçim kriterleri (`src/data/urunler.ts`) yalnızca Türkçe.
-- Site sahibinin kararı (10 Aralık 2026): ağırlık **araç modelleri, şarj üniteleri ve güneş enerjisi (GES)**. Menü sırası: Araçlar · Ürünler · Güneş Enerjisi · Kurulum · Şarj Haritası (+ TR'de Haberler · Rehber). Araç sayfaları (`/araclar/:slug`), güneş sayfası (`/gunes-enerjisi`) üç dilde. 3D araç çalışması (PR #5) bekletiliyor; dokunulmaz.
+- Türkiye'ye özel içerik (haberler, rehberler, iş ortağı, harita/istasyon verisi) yalnızca Türkçe; EN/AZ/ES/DE'de `YalnizTurkceNotu` gösterilir ve menüde listelenmez.
+- Mağaza (`/urunler`, `/urunler/:slug`) ve kurulum sayfası tüm dillerde ve menüde önde (site sahibinin kararı, 9 Aralık 2026: site ürün satışına odaklı). Ürünlerin altındaki seçim kriterleri (`src/data/urunler.ts`) yalnızca Türkçe.
+- Site sahibinin kararı (10 Aralık 2026): ağırlık **araç modelleri, şarj üniteleri ve güneş enerjisi (GES)**. Menü sırası: Araçlar · Ürünler · Güneş Enerjisi · Kurulum · Şarj Haritası (+ TR'de Haberler · Rehber). Araç sayfaları (`/araclar/:slug`), güneş sayfası (`/gunes-enerjisi`) tüm dillerde. 3D araç çalışması (PR #5) bekletiliyor; dokunulmaz.
 
 ## Mağaza
 - Ürünler `src/data/magaza.ts`: teknik değerler yalnızca üreticinin kendi sayfası / veri sayfasından (kaynak + erişim tarihi); kaynakta olmayan alan boş. Site sahibinin kararı (23 Aralık 2026): ürün fotoğrafları ve değerleri üreticinin resmi sitesinden — önce Türkiye, yoksa başka ülkedeki resmi sitesi (kaynak adında ülke; bayi / haber siteleri olmaz); kaynak `src/data/fotograflar.ts` → `FOTO_KAYNAKLARI`. Fotoğrafı olmayan üründe kodla çizilen markasız çizim kalır.
@@ -19,7 +21,7 @@
 - Araç verisi `src/data/aracDetaylari.ts`: yalnızca üreticinin resmi kaynağı — önce Türkiye, yoksa Avrupa / global / Çin sitesi; hangi ülkenin sayfası olduğu kaynak adında yazılır (kaynak + erişim tarihi); kaynakta olmayan alan boş, çıkarım yazılmaz (ör. motor sayısı ayrıca yazmıyorsa boş).
 - Araca uygun ünite önerisi `src/lib/uyum.ts`: aracın kaynaklı en yüksek AC gücü ↔ ünitenin kaynaklı güç seçenekleri; 7,4 kW üstü üç faz gerektirir.
 - Güneşle şarj işareti (`gunes`) yalnızca üreticinin kaynağında açıkça yazıyorsa; gereken ek donanım notta.
-- Marka sayfaları `/araclar/marka/<slug>` (üç dilde) `MARKALAR` listesinden kendiliğinden oluşur; marka bağlantıları oraya gider.
+- Marka sayfaları `/araclar/marka/<slug>` (tüm dillerde) `MARKALAR` listesinden kendiliğinden oluşur; marka bağlantıları oraya gider.
 
 ## Ana sayfa
 - Site sahibinin kararı (22 Aralık 2026): kısa ve ilgi çekici. Sıra: araç seçip evde şarj süresini görme · harita · araçlar · ürünler · güneş · kurulum teklifi (+ TR'de haberler). Parçalar `src/components/anasayfa/`.

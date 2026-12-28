@@ -8,7 +8,7 @@ import type { Dil } from './index';
  * virgül, binlik ayırıcı noktadır (Türkçe ile aynı), bu yüzden AZ sayılarında `tr-TR` biçimi kullanılır;
  * ay adları elle yazılır.
  */
-const SAYI_YERELI: Record<Dil, string> = { tr: 'tr-TR', en: 'en-GB', az: 'tr-TR' };
+const SAYI_YERELI: Record<Dil, string> = { tr: 'tr-TR', en: 'en-GB', az: 'tr-TR', es: 'es-ES', de: 'de-DE' };
 
 export function sayiBicimle(n: number, dil: Dil, secenek?: Intl.NumberFormatOptions): string {
   return n.toLocaleString(SAYI_YERELI[dil], secenek);
@@ -41,7 +41,7 @@ export function tarihBicimle(tarih: Date, dil: Dil, tur: 'gun' | 'ay' | 'uzun' =
     const iki = (n: number) => String(n).padStart(2, '0');
     return `${iki(tarih.getDate())}.${iki(tarih.getMonth() + 1)}.${tarih.getFullYear()}`;
   }
-  const yerel = dil === 'en' ? 'en-GB' : 'tr-TR';
+  const yerel = SAYI_YERELI[dil];
   if (tur === 'ay') return tarih.toLocaleDateString(yerel, { year: 'numeric', month: 'long' });
   if (tur === 'uzun') return tarih.toLocaleDateString(yerel, { day: 'numeric', month: 'long', year: 'numeric' });
   return tarih.toLocaleDateString(yerel);

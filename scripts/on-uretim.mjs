@@ -53,7 +53,7 @@ const { render } = await import(pathToFileURL(resolve(GECICI, 'entry-server.js')
 const kabuk = readFileSync('dist/app.html', 'utf8');
 const kacir = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const tamAdres = (p) => `${SITE}${p === '/' ? '/' : p.replace(/\/+$/, '')}`;
-const OG_DIL = { tr: 'tr_TR', en: 'en_US', az: 'az_AZ' };
+const OG_DIL = { tr: 'tr_TR', en: 'en_US', az: 'az_AZ', es: 'es_ES', de: 'de_DE' };
 /** Leaflet tarayıcı ister: harita sayfasının yalnızca başlığı / açıklaması yazılır, içeriği tarayıcıda oluşur. */
 const GOVDESIZ = new Set(['/sarj-haritasi']);
 

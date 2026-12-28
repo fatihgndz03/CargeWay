@@ -32,11 +32,11 @@ const MARKA_YOLLARI = [
   ...readFileSync(new URL('../src/data/araclar.ts', import.meta.url), 'utf8').matchAll(/^\s+\{ slug: "([a-z0-9-]+)", ad:/gm),
 ].map((m) => `/araclar/marka/${m[1]}`);
 const STATIC_PATHS = ['/', '/sarj-haritasi', '/araclar', '/araclar/sarj-tablosu', ...MARKA_YOLLARI, ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/is-ortagi-ol', '/rehber', ...REHBER_YOLLARI, '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim', '/gizlilik', '/cerezler', '/kullanim-kosullari'];
-// Sitenin bilinen tüm adresleri (üç dilde; sitemap'te olmayan EN / AZ sayfaları dahil). scripts/on-uretim.mjs bunları dosya
+// Sitenin bilinen tüm adresleri (beş dilde — ES / DE 28 Aralık 2026; sitemap'te olmayan EN / AZ sayfaları dahil). scripts/on-uretim.mjs bunları dosya
 // olarak yazar; dosyası olmayan adres 404 durum koduyla dist/404.html döner (27 Aralık 2026).
-const BILINEN_YOLLAR = ['', '/en', '/az'].flatMap((onek) => STATIC_PATHS.map((p) => (p === '/' ? onek || '/' : `${onek}${p}`)));
+const BILINEN_YOLLAR = ['', '/en', '/az', '/es', '/de'].flatMap((onek) => STATIC_PATHS.map((p) => (p === '/' ? onek || '/' : `${onek}${p}`)));
 // İngilizce ve Azerbaycanca sürümü olan sayfalar
-for (const dil of ['en', 'az']) {
+for (const dil of ['en', 'az', 'es', 'de']) {
   for (const p of ['/', '/araclar', '/araclar/sarj-tablosu', ...MARKA_YOLLARI, ...ARAC_YOLLARI, '/gunes-enerjisi', '/sarj-unitesi-kurulumu', '/urunler', ...URUN_YOLLARI, '/kvkk', '/iletisim']) STATIC_PATHS.push(p === '/' ? `/${dil}` : `/${dil}${p}`);
 }
 
@@ -79,7 +79,7 @@ function distAdresi(kaynakDosya) {
   return eslesen ? `${SITE}/assets/${eslesen.f}` : null;
 }
 function sayfaFotolari(path) {
-  const m = path.match(/^(?:\/(?:en|az))?\/(araclar|urunler)\/([a-z0-9-]+)$/);
+  const m = path.match(/^(?:\/(?:en|az|es|de))?\/(araclar|urunler)\/([a-z0-9-]+)$/);
   if (!m) return [];
   const [, tur, slug] = m;
   const klasor = fotoKlasoru(tur, slug);

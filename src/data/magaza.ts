@@ -13,9 +13,9 @@
  * - Aksesuarlar (23 Aralık 2026): kablo, taşınabilir şarj cihazı, adaptör, stand ve kablo askısı — değerler aynı kuralla.
  * - Stok / satış: ödeme altyapısı ve mesafeli satış belgeleri hazır olana kadar `MAGAZA_SATIS_ACIK = false`.
  */
-import type { Dil } from '../i18n';
+import type { VeriDili } from '../i18n';
 
-export type Ceviri = Record<Dil, string>;
+export type Ceviri = Record<VeriDili, string>;
 export type MagazaKategori = 'wallbox' | 'kablo' | 'inverter' | 'tasinabilir' | 'adaptor' | 'aksesuar';
 
 /** Online satış (sepet + ödeme) açık mı? Ödeme sağlayıcısı, fiyatlar ve yasal metinler gelene kadar kapalı. */

@@ -4,11 +4,11 @@
  * kaynakların nasıl okunduğu docs/arac-3d-plan.md → Deneme günlüğünde.
  * Bu dosya yalnızca tembel yüklenen detay sayfasında kullanılır (ana paket büyümesin).
  */
-import type { Dil } from '../i18n';
+import type { VeriDili } from '../i18n';
 import { MARKALAR } from './araclar';
 
 /** Üç dilde kısa metin (kaynak notları için). */
-export type Ceviri = Record<Dil, string>;
+export type Ceviri = Record<VeriDili, string>;
 
 /** Çekiş türü — 3D sahnedeki yerleşim varyantlarıyla aynı adlar (src/arac3d/bilesenler.ts → Cekis). */
 export type AracCekis = 'arka' | 'on' | 'dortCeker';
@@ -78,7 +78,7 @@ export interface AracDetayi {
  * Araç detay sayfasının uzun metinleri (kısa etiketler messages.ts → aracDetay).
  * Ana paket büyümesin diye burada: bu dosya yalnızca detay / deneme sayfasıyla yüklenir.
  */
-export const DETAY_METINLERI: Record<Dil, Record<'bilgiAciklama' | 'uc3dAciklama' | 'yerlesimKaynakli' | 'yerlesimGenel' | 'wallboxAc' | 'wallboxAcYok' | 'videoAciklama' | 'akisSurus' | 'akisAc' | 'akisDc' | 'akisKaynak', string>> = {
+export const DETAY_METINLERI: Record<VeriDili, Record<'bilgiAciklama' | 'uc3dAciklama' | 'yerlesimKaynakli' | 'yerlesimGenel' | 'wallboxAc' | 'wallboxAcYok' | 'videoAciklama' | 'akisSurus' | 'akisAc' | 'akisDc' | 'akisKaynak', string>> = {
   tr: {
     bilgiAciklama:
       'Yalnızca üreticinin kendi kaynağında yazan değerler. Kaynakta olmayan alanı boş bırakıyoruz.',

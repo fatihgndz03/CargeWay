@@ -494,8 +494,8 @@ export default function MapPage() {
   );
 
   return (
-    <div className="min-h-screen bg-black pt-18">
-      <div className="relative h-[calc(100dvh-4.5rem)] flex">
+    <div className="bg-black pt-18">
+      <div className="relative h-[calc(100dvh-4.5rem-var(--alt-cubuk))] flex">
         <aside className="hidden lg:flex w-96 shrink-0 flex-col border-r border-gray-800 bg-black">
           <div className="p-5 space-y-5 border-b border-gray-800">
             {searchForm}
