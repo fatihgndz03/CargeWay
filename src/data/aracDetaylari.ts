@@ -313,10 +313,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     // Kaynak (kılavuz) tüm Model Y'ler için; katalogdaki "Long Range" kaynakta geçmiyor (adım 16 kuralı)
     gorunenModel: "Model Y",
     slug: "tesla-model-y",
+    menzilKm: 534,
+    menzilOlcumu: "WLTP",
+    kasa: "suv",
     cekis: "arka",
     dcKw: 175,
     soketYeri: "arkaSol",
     kaynaklar: [
+      {
+        ad: "Tesla Türkiye — Model Y sayfası (“Elektrikli Orta Boyutlu SUV”; Model Y Özellikleri, Arkadan Çekiş: Menzil (WLTP) 534 km)",
+        url: "https://www.tesla.com/tr_TR/modely",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm", "kasa"],
+      },
       {
         ad: "Tesla Türkiye — Model Y sayfası, “Model Y Özellikleri” (Arkadan Çekiş)",
         url: "https://www.tesla.com/tr_TR/modely",
@@ -344,9 +353,18 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     // "Highland" kaynakta geçmiyor; Tesla Türkiye sayfası temel sürümü "Model 3" (Arkadan Çekiş) diye adlandırıyor
     gorunenModel: "Model 3",
     slug: "tesla-model-3",
+    menzilKm: 572,
+    menzilOlcumu: "WLTP",
+    kasa: "sedan",
     cekis: "arka",
     dcKw: 175,
     kaynaklar: [
+      {
+        ad: "Tesla Türkiye — Model 3 sayfası (“Spor Sedan”; Model 3 Özellikleri, Arkadan Çekiş: Menzil (WLTP) 572 km)",
+        url: "https://www.tesla.com/tr_TR/model3",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm", "kasa"],
+      },
       {
         ad: "Tesla Türkiye — Model 3 sayfası, “Model 3 Özellikleri” (Arkadan Çekiş)",
         url: "https://www.tesla.com/tr_TR/model3",
@@ -366,10 +384,18 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "hyundai",
     model: "Kona Electric",
     slug: "hyundai-kona-electric",
+    menzilKm: 380,
+    menzilOlcumu: "WLTP",
     cekis: "on",
     bataryaKwh: 48.6,
     acKw: [10.5],
     kaynaklar: [
+      {
+        ad: "Hyundai Türkiye — KONA Elektrik performans sayfası (48,6 kWh Standart Menzilli: WLTP'ye göre en yüksek birleşik menzil 380 km)",
+        url: "https://www.hyundai.com/tr/tr/modeller/kona-elektrik/performans.html",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm"],
+      },
       {
         ad: "Hyundai Türkiye — KONA Elektrik performans sayfası",
         url: "https://www.hyundai.com/tr/tr/modeller/kona-elektrik/performans.html",
@@ -589,11 +615,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     model: "EV6 GT-Line",
     gorunenModel: "EV6",
     slug: "kia-ev6",
+    menzilKm: 428,
+    menzilOlcumu: "WLTP",
     cekis: "arka",
     bataryaKwh: 63,
     acKw: [11],
     dcKw: 195,
     kaynaklar: [
+      {
+        ad: "Kia Türkiye — EV6 teknik özellikler, Performans / Tüketim (Elegance RWD: Menzil (km) (WLTP) 428)",
+        url: "https://www.kia.com/tr/modeller/ev6/teknik-ozellikler.html",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm"],
+      },
       {
         ad: "Kia Türkiye — Yeni EV6 teknik özellikler sayfası",
         url: "https://www.kia.com/tr/modeller/yeni-ev6/teknik-ozellikler.html",
@@ -614,10 +648,18 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     model: "EV9 Earth",
     gorunenModel: "EV9",
     slug: "kia-ev9",
+    menzilKm: 563,
+    menzilOlcumu: "WLTP",
     bataryaKwh: 99.8,
     acKw: [11],
     dcKw: 210,
     kaynaklar: [
+      {
+        ad: "Kia Türkiye — EV9 teknik özellikler, Performans / Tüketim (Prestige RWD: Kombine menzil (km) (WLTP) 563; GT-Line AWD 505)",
+        url: "https://www.kia.com/tr/modeller/ev9/teknik-ozellikler.html",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm"],
+      },
       {
         ad: "Kia Türkiye — EV9 teknik özellikler sayfası",
         url: "https://www.kia.com/tr/modeller/ev9/teknik-ozellikler.html",
@@ -1068,11 +1110,18 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "bmw",
     model: "iX1 eDrive20",
     slug: "bmw-ix1",
+    kasa: "suv",
     cekis: "on",
     bataryaKwh: 64.8,
     acKw: [11, 22],
     dcKw: 130,
     kaynaklar: [
+      {
+        ad: "BMW Türkiye — iX1 teknik veriler (sayfa başlığı “BMW iX1 SUV (U11)”; menzil donanıma göre 460–516 km WLTP aralığı olarak verildiği için yazılmadı)",
+        url: "https://www.bmw.com.tr/tr/all-models/i-series/ix1/bmw-ix1-technical-data.html",
+        erisim: "2026-12-29",
+        alanlar: ["kasa"],
+      },
       {
         ad: "BMW Türkiye — iX1 teknik veriler",
         url: "https://www.bmw.com.tr/tr/all-models/i-series/ix1/bmw-ix1-technical-data.html",
@@ -3079,10 +3128,18 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "kia",
     model: "Niro EV",
     slug: "kia-niro-ev",
+    menzilKm: 460,
+    menzilOlcumu: "WLTP",
     bataryaKwh: 64.8,
     acKw: [11],
     dcKw: 73,
     kaynaklar: [
+      {
+        ad: "Kia Türkiye — Niro EV teknik özellikler, Performans / Tüketim (Menzil (km) (WLTP) 460)",
+        url: "https://www.kia.com/tr/modeller/niro-ev/teknik-ozellikler.html",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm"],
+      },
       {
         ad: "Kia Türkiye — Niro EV teknik özellikler",
         url: "https://www.kia.com/tr/modeller/niro-ev/teknik-ozellikler.html",
