@@ -2399,6 +2399,61 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "omoda",
+    model: "5 EV",
+    slug: "omoda-5-ev",
+    cekis: "on",
+    bataryaKwh: 61,
+    acKw: [10.3],
+    dcKw: 130,
+    soket: "CCS Type 2",
+    menzilKm: 430,
+    menzilOlcumu: "WLTP",
+    kasa: "suv",
+    kaynaklar: [
+      {
+        ad: "OMODA & JAECOO İspanya — OMODA 5 EV teknik özellikler (ficha técnica)",
+        url: "https://www.omodajaecoo.es/modelos/omoda-5/ev-ficha-tecnica",
+        erisim: "2026-12-29",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket", "menzilKm", "kasa"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Chery grubunun OMODA markasının tam elektrikli SUV'u (bazı ülkelerde OMODA E5 adıyla satılıyor); değerler İspanya sitesindeki teknik tablodan. Önden çekiş, 61 kWh LFP batarya; şarj kapasitesi AC 10,3 kW, DC 130 kW (%30–80 28 dakika); şarj girişi CCS Type 2. Menzil 430 km WLTP birleşik (şehir içi WLTP 604 km). Motor sayısı tabloda ayrıca yazmıyor. Türkiye'de OMODA 5'in yalnızca hibrit / benzinli sürümleri listeleniyor.",
+        en: "Fully electric SUV of the Chery group's OMODA brand (sold as OMODA E5 in some countries); values from the technical table on the Spanish site. Front-wheel drive, 61 kWh LFP battery; charging capacity AC 10.3 kW, DC 130 kW (30–80% in 28 minutes); charging inlet CCS Type 2. Range 430 km WLTP combined (604 km WLTP city). The number of motors is not stated separately in the table.",
+        az: "Chery qrupunun OMODA markasının tam elektrikli SUV-u (bəzi ölkələrdə OMODA E5 adı ilə satılır); dəyərlər İspaniya saytındakı texniki cədvəldən. Ön təkər çəkişi, 61 kWh LFP batareya; şarj gücü AC 10,3 kW, DC 130 kW (30–80% 28 dəqiqə); şarj girişi CCS Type 2. Məsafə 430 km WLTP birləşmiş (şəhərdaxili WLTP 604 km). Mühərrik sayı cədvəldə ayrıca yazılmayıb.",
+      },
+    ],
+  },
+  {
+    marka: "jaecoo",
+    model: "5 EV",
+    slug: "jaecoo-5-ev",
+    cekis: "on",
+    bataryaKwh: 60.9,
+    acKw: [6.6, 11],
+    dcKw: 130,
+    menzilKm: 402,
+    menzilOlcumu: "WLTP",
+    kasa: "suv",
+    kaynaklar: [
+      {
+        ad: "OMODA & JAECOO İspanya — JAECOO 5 EV teknik özellikler (ficha técnica)",
+        url: "https://www.omodajaecoo.es/modelos/jaecoo-5/ev-ficha-tecnica",
+        erisim: "2026-12-29",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "menzilKm", "kasa"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Chery grubunun JAECOO markasının tam elektrikli kompakt SUV'u; değerler İspanya sitesindeki teknik tablodan. Önden çekiş, 60,9 kWh LFP batarya; AC tek faz en çok 6,6 kW, üç faz en çok 11 kW; DC en çok 130 kW (%30–80 28 dakika); araçtan dışarı (V2L) 3,3 kW. Menzil 402 km WLTP birleşik. Şarj soketi ve motor sayısı tabloda yazmıyor. Türkiye'de JAECOO 5 listelenmiyor.",
+        en: "Fully electric compact SUV of the Chery group's JAECOO brand; values from the technical table on the Spanish site. Front-wheel drive, 60.9 kWh LFP battery; AC up to 6.6 kW single-phase, up to 11 kW three-phase; DC up to 130 kW (30–80% in 28 minutes); vehicle-to-load (V2L) 3.3 kW. Range 402 km WLTP combined. The charging socket and number of motors are not stated in the table.",
+        az: "Chery qrupunun JAECOO markasının tam elektrikli kompakt SUV-u; dəyərlər İspaniya saytındakı texniki cədvəldən. Ön təkər çəkişi, 60,9 kWh LFP batareya; AC bir faza ən çox 6,6 kW, üç faza ən çox 11 kW; DC ən çox 130 kW (30–80% 28 dəqiqə); avtomobildən xaricə (V2L) 3,3 kW. Məsafə 402 km WLTP birləşmiş. Şarj soketi və mühərrik sayı cədvəldə yazılmayıb.",
+      },
+    ],
+  },
+  {
     marka: "polestar",
     model: "2 Long range Single motor",
     slug: "polestar-2",

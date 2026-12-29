@@ -548,6 +548,16 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.nio.com/ec6",
     erisim: '2026-12-28',
   },
+  'araclar/omoda-5-ev': {
+    ad: "OMODA & JAECOO İspanya — OMODA 5 model sayfası (EV görselleri) ve EV teknik özellikler sayfası",
+    url: "https://www.omodajaecoo.es/modelos/omoda-5",
+    erisim: '2026-12-29',
+  },
+  'araclar/jaecoo-5-ev': {
+    ad: "OMODA & JAECOO İspanya — JAECOO 5 EV teknik özellikler sayfası ve JAECOO 5 model sayfası",
+    url: "https://www.omodajaecoo.es/modelos/jaecoo-5/ev-ficha-tecnica",
+    erisim: '2026-12-29',
+  },
   'araclar/xiaomi-su7': {
     ad: "Xiaomi EV — yeni nesil SU7 sayfası (Çin)",
     url: "https://www.xiaomiev.com/su7",
