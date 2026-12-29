@@ -178,3 +178,8 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
 - Fronius yardım merkezi ürün sayfası (`fronius.com/en/help-center/solar-energy/products/e-mobility/wallbox/wattpilot-flex/<ürün>`): indirme listesinde "Picture Productimage ..." resmi ürün görseli (`~/downloads/Solar%20Energy/Pictures/...png`), aynı kökenden `fetch`.
 - Growatt ürün sayfası ana görseli `upload/image/<tarih>.png` (600 px kare); veri sayfasında metin eğri → sayfa `pdftoppm` ile okunur.
 - Wallbox Pulsar Plus veri sayfaları (support.wallbox.com) yalnızca çizim içeriyor; ürün fotoğrafı yok.
+
+## Ek not (29 Aralık 2026, 2. çalışma) — OMODA & JAECOO İspanya, Deye, XPENG PDF metni
+- OMODA & JAECOO İspanya (`omodajaecoo.es/modelos/<model>`): model sayfası hibrit + EV görsellerini birlikte gösteriyor; EV'yi kapalı ön ızgaradan ve "E5" / "J5 EV" plakasından ayırın. EV teknik sayfası `.../ev-ficha-tecnica` (metin tablo). Görseller `sanity.cdn.drivvn.tech/images/tol8quqm/production/<id>-<g>x<y>.jpg` (CORS kapalı): sekmeyi bir görsele götürüp aynı kökenden `?w=1600&fm=jpg&q=90`. Bir dönüşte iki 1600 px webp (~330 bin karakter) sorunsuz.
+- Deye (`deyeinverter.com/product/ev-charger/ev-charger.html`): teknik tablo sayfa metninde; ürün görselleri `/deyeinverter/<tarih>/<ad>.png` (4000 px, beyaz zemin, aynı köken).
+- PDF metni için görsel akışlarını sıfırlama sayfa JS'iyle tek adımda: `/Subtype /Image ... stream` ile `endstream` arasını `fill(0)`, sonra `CompressionStream('gzip')`; XPENG teknik belgeleri 0,35–1,1 MB'tan 115–190 KB'a iniyor, üç belge tek dönüşte alınabiliyor.
