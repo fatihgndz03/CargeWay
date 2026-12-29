@@ -94,6 +94,7 @@ const ERISIM6 = '2026-12-25';
 const ERISIM7 = '2026-12-26';
 const ERISIM8 = '2026-12-27';
 const ERISIM9 = '2026-12-28';
+const ERISIM10 = '2026-12-29';
 
 export const MAGAZA_URUNLERI: MagazaUrunu[] = [
   {
@@ -1304,6 +1305,37 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       tur: 'veriSayfasi',
       erisim: ERISIM5,
     },
+  },
+  // 29 Aralık 2026: Sigenergy EV AC Charger 2 (odak planı adım 72, farklı marka).
+  {
+    slug: 'sigen-ev-ac-charger-2',
+    kategori: 'wallbox',
+    marka: 'Sigenergy',
+    model: 'Sigen EV AC Charger 2',
+    gucKw: [7, 11, 22],
+    faz: '1/3',
+    baglanti: 'ikisi',
+    kabloM: '5 / 7,5',
+    ip: 'IP65',
+    yukYonetimi: 'opsiyonel',
+    agirlik: '4 kg (kapaklı Tip 2 soket) · 6,2 kg (5 m kablolu) · 7,4 kg (7,5 m kablolu)',
+    notlar: [
+      {
+        tr: 'Sigenergy ürün sayfası ve teknik özellikler sekmesi: nominal şarj gücü 7 / 11 / 22 kW; 7 kW 220–240 V tek faz (1W+N+PE), 11 / 22 kW 220–240 V / 380–415 V üç faz (3W+N+PE). Araç bağlantısı Tip 2 kablolu ya da kapaklı Tip 2 soket; kablo 5 ya da 7,5 m. Doğal soğutma, IP65. Dinamik yük yönetimi Sigen Power Sensor ile. Üretici ünitenin V2X\'e (V2H / V2G) hazır olduğunu yazıyor; V2X araç uyumuna, sistem yapılandırmasına ve yerel düzenlemelere bağlı. Teknik özellikler sayfasında IK sınıfı, DC kaçak akım koruması, bağlantı türleri (Wi-Fi / Ethernet / LTE), OCPP, ölçüler ve garanti yazmıyor (veri sayfası indirme merkezinde, açılmadı). Türkiye\'de satışı doğrulanmadı.',
+        en: 'Sigenergy product page and specifications tab: nominal charging power 7 / 11 / 22 kW; 7 kW at 220–240 V single-phase (1W+N+PE), 11 / 22 kW at 220–240 V / 380–415 V three-phase (3W+N+PE). Vehicle connection: tethered Type 2 connector or Type 2 socket with shutter; cable 5 or 7.5 m. Natural convection cooling, IP65. Dynamic load management with the Sigen Power Sensor. The manufacturer states the unit is V2X ready (V2H / V2G); V2X depends on vehicle compatibility, system configuration and local regulations. IK rating, DC residual current protection, connectivity (Wi-Fi / Ethernet / LTE), OCPP, dimensions and warranty are not listed on the specifications page (the datasheet is in the download centre and was not opened). Availability in Türkiye not verified.',
+        az: 'Sigenergy məhsul səhifəsi və texniki xüsusiyyətlər bölməsi: nominal şarj gücü 7 / 11 / 22 kW; 7 kW 220–240 V bir faza (1W+N+PE), 11 / 22 kW 220–240 V / 380–415 V üç faza (3W+N+PE). Avtomobil qoşulması: kabelli Tip 2 və ya qapaqlı Tip 2 soket; kabel 5 və ya 7,5 m. Təbii soyutma, IP65. Dinamik yük idarəetməsi Sigen Power Sensor ilə. İstehsalçı cihazın V2X-ə (V2H / V2G) hazır olduğunu yazır; V2X avtomobil uyğunluğundan, sistem konfiqurasiyasından və yerli qaydalardan asılıdır. Texniki xüsusiyyətlər səhifəsində IK sinfi, DC sızma cərəyanı qoruması, əlaqə növləri (Wi-Fi / Ethernet / LTE), OCPP, ölçülər və zəmanət yazılmayıb (məlumat vərəqi yükləmə mərkəzindədir, açılmadı). Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Üreticinin ev şarjı sayfasına göre "PV Surplus Charging": aracı güneş fazlasıyla şarj etme; ayrıca ev bataryasıyla hızlandırılmış şarj (Battery Boost) ve Sigen AI modu. Ünite Sigenergy ekosistemiyle (SigenStor) birlikte sunuluyor; güneş fazlası şarj için hangi inverter / sayacın şart olduğu ayrıca yazmıyor, kurulumda kontrol edilmeli.',
+        en: 'According to the manufacturer\'s home charging page, "PV Surplus Charging": charge the car with surplus solar power; also Battery Boost charging from the home battery and Sigen AI Mode. The unit is presented with the Sigenergy ecosystem (SigenStor); which inverter / meter is required for solar surplus charging is not stated separately, check during installation.',
+        az: 'İstehsalçının ev şarjı səhifəsinə görə "PV Surplus Charging": avtomobili günəş artığı ilə şarj etmək; həmçinin ev batareyası ilə sürətləndirilmiş şarj (Battery Boost) və Sigen AI rejimi. Cihaz Sigenergy ekosistemi (SigenStor) ilə birlikdə təqdim olunur; günəş artığı ilə şarj üçün hansı inverter / sayğacın tələb olunduğu ayrıca yazılmayıb, quraşdırmada yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://www.sigenergy.com/en/ev-ac-charger-2-home',
+      gerekli: { tur: 'belirsiz' },
+    },
+    kaynak: { url: 'https://www.sigenergy.com/en/products/ev-ac-charger-2/spec', tur: 'urunSayfasi', erisim: ERISIM10 },
   },
   {
     slug: 'huawei-sun2000-ktl-m1',

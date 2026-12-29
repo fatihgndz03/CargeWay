@@ -685,6 +685,7 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
   'urunler/sungrow-sh-t': { ad: 'Sungrow — SH5T–SH12T hibrit inverter ürün sayfası (Çin / uluslararası)', url: 'https://www.sungrowpower.com/en/products/residential-energy-storage-system/sht-5-6-8-10-12', erisim: '2026-12-27' },
   'urunler/sungrow-ac22e-01': { ad: 'Sungrow — AC22E-01 ürün sayfası (Çin / uluslararası)', url: 'https://www.sungrowpower.com/en/products/ev-charger/ac22-01', erisim: '2026-12-24' },
   'urunler/growatt-thor-s-ew1': { ad: 'Growatt — THOR 07/11/22AS-S-EW1 ürün sayfası (Çin / uluslararası)', url: 'https://en.growatt.com/products/thor-07-11-22as-s-ew1', erisim: '2026-12-25' },
+  'urunler/sigen-ev-ac-charger-2': { ad: 'Sigenergy — ürün kategorisi sayfası, Sigen EV AC Charger 2 ürün görseli (uluslararası)', url: 'https://www.sigenergy.com/en/products-category-smart-ev-chargers', erisim: '2026-12-29' },
   'urunler/growatt-thor-ew1': { ad: 'Growatt — THOR 07/11/22AS-P-EW1 veri sayfası (Çin / uluslararası, PDF, Ekim 2026)', url: 'https://en.growatt.com/upload/file/THOR_07-22AS-P-EW1_Datasheet_EN_202610.pdf', erisim: '2026-12-24' },
   'urunler/goodwe-et-plus': { ad: 'GoodWe — ET PLUS+ Series ürün sayfası (uluslararası)', url: 'https://en.goodwe.com/et-plus-series-three-phase-hybrid-solar-inverter', erisim: '2026-12-24' },
   'urunler/goodwe-hca-g3': { ad: 'GoodWe — HCA G3 Series ürün sayfası (uluslararası)', url: 'https://en.goodwe.com/hca-g3', erisim: '2026-12-23' },
