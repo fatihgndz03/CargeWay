@@ -476,6 +476,8 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 110,
     soket: "Tip 2 / CCS2",
+    menzilKm: 420,
+    menzilOlcumu: "WLTP",
     kaynaklar: [
       {
         ad: "BYD Türkiye — ATTO 3 teknik özellikler ve donanım tablosu",
@@ -483,6 +485,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         tarih: "2025-05-21",
         erisim: "2026-11-30",
         alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+      {
+        ad: "BYD Türkiye — ATTO 3 model sayfası",
+        url: "https://www.bydauto.com.tr/atto3",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm"],
       },
     ],
     notlar: [
@@ -535,6 +543,8 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 110,
     soket: "CCS2",
+    menzilKm: 460,
+    menzilOlcumu: "WLTP",
     kaynaklar: [
       {
         ad: "BYD Türkiye — SEAL teknik özellikler ve donanım tablosu",
@@ -542,6 +552,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         tarih: "2026-01-21",
         erisim: "2026-12-01",
         alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+      {
+        ad: "BYD Türkiye — SEAL (160 kW Design sütunu) model sayfası",
+        url: "https://www.bydauto.com.tr/seal",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm"],
       },
     ],
     notlar: [
@@ -561,6 +577,8 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 110,
     soket: "CCS2",
+    menzilKm: 427,
+    menzilOlcumu: "WLTP",
     kaynaklar: [
       {
         ad: "BYD Türkiye — DOLPHIN teknik özellikler ve donanım tablosu",
@@ -568,6 +586,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         tarih: "2026-01-27",
         erisim: "2026-12-01",
         alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+      {
+        ad: "BYD Türkiye — DOLPHIN model sayfası",
+        url: "https://www.bydauto.com.tr/dolphin",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm"],
       },
     ],
     notlar: [
@@ -740,6 +764,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 65,
     soket: "CCS2",
+    menzilKm: 312,
+    menzilOlcumu: "WLTP",
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "BYD Türkiye — ATTO 2 teknik özellikler ve donanım tablosu",
@@ -747,6 +774,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         erisim: "2026-12-10",
         alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
         tarih: "2026-12-01",
+      },
+      {
+        ad: "BYD Türkiye — ATTO 2 model sayfası",
+        url: "https://www.bydauto.com.tr/atto2",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm", "kasa"],
       },
     ],
     notlar: [
@@ -766,6 +799,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 140,
     soket: "CCS2",
+    menzilKm: 500,
+    menzilOlcumu: "WLTP",
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "BYD Türkiye — SEAL U EV teknik özellikler ve donanım tablosu",
@@ -773,6 +809,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         erisim: "2026-12-10",
         alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
         tarih: "2026-12-01",
+      },
+      {
+        ad: "BYD Türkiye — SEAL U EV model sayfası",
+        url: "https://www.bydauto.com.tr/sealu-ev",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm", "kasa"],
       },
     ],
     notlar: [
@@ -792,6 +834,7 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 180,
     soket: "CCS2",
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "BYD Türkiye — SEALION 7 teknik özellikler ve donanım tablosu",
@@ -799,6 +842,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         erisim: "2026-12-10",
         alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
         tarih: "2026-12-01",
+      },
+      {
+        ad: "BYD Türkiye — SEALION 7 model sayfası",
+        url: "https://www.bydauto.com.tr/sealion7",
+        erisim: "2026-12-29",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -1355,6 +1404,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 170,
     soket: "CCS2",
+    menzilKm: 530,
+    menzilOlcumu: "WLTP",
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "BYD Europe — TANG teknik özellikler belgesi (Avrupa, PDF \"TANG-0524-BPS-EN-V6-web\")",
@@ -1368,6 +1420,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         url: "https://www.byd.com/eu/electric-cars/tang",
         erisim: "2026-12-22",
         alanlar: ["cekis", "bataryaKwh", "dcKw"],
+      },
+      {
+        ad: "BYD Türkiye — TANG model sayfası",
+        url: "https://www.bydauto.com.tr/tang",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm", "kasa"],
       },
     ],
     notlar: [
@@ -1387,6 +1445,8 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [7],
     dcKw: 120,
     soket: "CCS2",
+    menzilKm: 521,
+    menzilOlcumu: "WLTP",
     kaynaklar: [
       {
         ad: "BYD Europe — HAN teknik özellikler belgesi (Avrupa, PDF \"HAN-0224-BPS-EN-V5-web\")",
@@ -1400,6 +1460,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         url: "https://www.byd.com/eu/electric-cars/han",
         erisim: "2026-12-22",
         alanlar: ["cekis"],
+      },
+      {
+        ad: "BYD Türkiye — HAN model sayfası",
+        url: "https://www.bydauto.com.tr/han",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm"],
       },
     ],
     notlar: [
@@ -1578,6 +1644,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 451,
     soket: "CCS2",
+    menzilKm: 525,
+    menzilOlcumu: "WLTP",
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "XPENG Deutschland — G6 Preise und technische Daten (Almanya / Avusturya, PDF)",
@@ -1591,6 +1660,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         url: "https://www.xpeng.com/ae/g6specs.html",
         erisim: "2026-12-22",
         alanlar: [],
+      },
+      {
+        ad: "XPENG Deutschland — G6 Preise und technische Daten (Almanya / Avusturya, PDF)",
+        url: "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf?name=Germany_Austria_G6_TechSpecs_112026",
+        tarih: "2026-11",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm"],
+      },
+      {
+        ad: "XPENG Deutschland — G6 (SUV-Coupé) model sayfası (Almanya)",
+        url: "https://www.xpeng.com/de/model/g6",
+        erisim: "2026-12-29",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -1611,6 +1693,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 525,
     soket: "CCS2",
+    menzilKm: 585,
+    menzilOlcumu: "WLTP",
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "XPENG Deutschland — G9 Preise und technische Daten (Almanya / Avusturya, PDF)",
@@ -1624,6 +1709,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         url: "https://www.xpeng.com/ae/g9specs.html",
         erisim: "2026-12-22",
         alanlar: [],
+      },
+      {
+        ad: "XPENG Deutschland — G9 Preise und technische Daten (Almanya / Avusturya, PDF)",
+        url: "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf?name=Germany_Austria_G9_TechSpecs_112026",
+        tarih: "2026-11",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm"],
+      },
+      {
+        ad: "XPENG Deutschland — G9 (SUV) model sayfası (Almanya)",
+        url: "https://www.xpeng.com/de/model/g9",
+        erisim: "2026-12-29",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -1644,6 +1742,7 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 446,
     soket: "CCS2",
+    kasa: "sedan",
     kaynaklar: [
       {
         ad: "XPENG Deutschland — P7+ Preisliste und technische Daten (Almanya, PDF)",
@@ -1651,6 +1750,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         tarih: "2026-11",
         erisim: "2026-12-23",
         alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+      {
+        ad: "XPENG Deutschland — P7+ (Fastback-Limousine) model sayfası (Almanya)",
+        url: "https://www.xpeng.com/de/model/p7plus",
+        erisim: "2026-12-29",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -1670,6 +1775,8 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     bataryaTuru: "net",
     acKw: [11],
     dcKw: 542,
+    menzilKm: 615,
+    menzilOlcumu: "WLTP",
     kaynaklar: [
       {
         ad: "XPENG Deutschland — X9 Preisliste und technische Daten (Almanya, PDF)",
@@ -1677,6 +1784,13 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         tarih: "2026-11",
         erisim: "2026-12-23",
         alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "XPENG Deutschland — X9 Preisliste und technische Daten (Almanya, PDF)",
+        url: "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/862978fe309a4f8992a54160720278b9.pdf?name=Germany_X9_TechSpecs_112026",
+        tarih: "2026-11",
+        erisim: "2026-12-29",
+        alanlar: ["menzilKm"],
       },
     ],
     notlar: [
