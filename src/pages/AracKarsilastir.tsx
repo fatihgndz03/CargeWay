@@ -107,7 +107,8 @@ export default function AracKarsilastir() {
       degerler: araclar.map((x) =>
         x.kaynaklar.length ? (
           <ul className="space-y-1">
-            {x.kaynaklar.map((kk) => (
+            {/* Aynı belge farklı tarihlerde okunduysa (ayrı kaynak girdisi) bir kez listelenir. */}
+            {x.kaynaklar.filter((kk, i, l) => l.findIndex((o) => o.url === kk.url) === i).map((kk) => (
               <li key={kk.url}>
                 <a href={kk.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-start gap-1 text-xs text-green-400 hover:underline">
                   <ExternalLink className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" /> {kk.ad}

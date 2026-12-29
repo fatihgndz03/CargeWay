@@ -15,6 +15,7 @@ import { MAGAZA_SATIS_ACIK, magazaUrunuBul, type MagazaUrunu } from '../data/mag
 import { ARAC_DETAYLARI, aracAdi } from '../data/aracDetaylari';
 import { sureParcalari, uniteIleSure, uniteyeUygunAraclar } from '../lib/uyum';
 import NotFoundPage from './NotFound';
+import SayiBirim from '../components/tablo/SayiBirim';
 import KarsilastirDugmesi from '../components/karsilastirma/KarsilastirDugmesi';
 
 /**
@@ -215,8 +216,8 @@ export default function ProductDetailPage() {
                   <thead className="bg-gray-950 text-gray-400">
                     <tr>
                       <th scope="col" className="sticky left-0 bg-gray-950 px-4 py-3 font-semibold">{m.sureArac}</th>
-                      <th scope="col" className="px-4 py-3 font-semibold">{m.sureBatarya}</th>
-                      <th scope="col" className="px-4 py-3 font-semibold">{d.sureAracGucu}</th>
+                      <th scope="col" className="px-4 py-3 text-right font-semibold">{m.sureBatarya}</th>
+                      <th scope="col" className="px-4 py-3 text-right font-semibold">{d.sureAracGucu}</th>
                       <th scope="col" className="px-4 py-3 font-semibold">
                         <span className="inline-flex items-center gap-1.5">
                           <Clock className="h-4 w-4 text-green-400" /> {d.sureSure}
@@ -244,10 +245,12 @@ export default function ProductDetailPage() {
                             </Link>
                           )}
                         </th>
-                        <td className="px-4 py-3 text-gray-300">
-                          {a.bataryaKwh ? `${sayi(a.bataryaKwh)} kWh${a.bataryaTuru ? ` (${t.araclarSayfa[a.bataryaTuru]})` : ''}` : '—'}
+                        <td className="px-4 py-3 text-right text-gray-300">
+                          {a.bataryaKwh ? <SayiBirim deger={`${sayi(a.bataryaKwh)} kWh${a.bataryaTuru ? ` (${t.araclarSayfa[a.bataryaTuru]})` : ''}`} /> : '—'}
                         </td>
-                        <td className="px-4 py-3 text-gray-300">{sayi(s.aracKw)} kW</td>
+                        <td className="px-4 py-3 text-right text-gray-300">
+                          <SayiBirim deger={`${sayi(s.aracKw)} kW`} />
+                        </td>
                         <td className="px-4 py-3">
                           {s.saat !== undefined ? (
                             <span className="font-semibold text-green-400">≈ {sureMetni(s.saat)}</span>

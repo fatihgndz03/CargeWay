@@ -607,6 +607,7 @@ export const es: Mesajlar = {
     urunEkle: 'Añadir producto',
     secin: 'Seleccione…',
     enIyi: 'Mejor valor en verde',
+    kaydirIpucu: 'Desplaza la tabla hacia los lados',
     sadeceFarklar: 'Solo filas diferentes',
     evdeSure: 'Carga en casa ({kw} kW)',
     paylas: 'Copiar enlace',

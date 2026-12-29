@@ -213,8 +213,8 @@ export default function AracDetaySayfasi() {
 
               <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-gray-400">{d.kaynaklar}</h3>
               <ul className="mt-2 space-y-2 text-sm">
-                {arac.kaynaklar.map((k) => (
-                  <li key={k.url}>
+                {arac.kaynaklar.map((k, i) => (
+                  <li key={`${k.url}-${i}`}>
                     <a
                       href={k.url}
                       target="_blank"

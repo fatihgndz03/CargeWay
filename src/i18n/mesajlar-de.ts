@@ -607,6 +607,7 @@ export const de: Mesajlar = {
     urunEkle: 'Produkt hinzufügen',
     secin: 'Auswählen…',
     enIyi: 'Bester Wert in Grün',
+    kaydirIpucu: 'Tabelle seitlich scrollen',
     sadeceFarklar: 'Nur unterschiedliche Zeilen',
     evdeSure: 'Laden zu Hause ({kw} kW)',
     paylas: 'Link kopieren',
