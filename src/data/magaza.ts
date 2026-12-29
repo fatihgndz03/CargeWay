@@ -1337,6 +1337,40 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     },
     kaynak: { url: 'https://www.sigenergy.com/en/products/ev-ac-charger-2/spec', tur: 'urunSayfasi', erisim: ERISIM10 },
   },
+  // 29 Aralık 2026 (2. çalışma): Deye Smart EV Charger (odak planı adım 72, yeni marka; Çinli inverter üreticisi).
+  {
+    slug: 'deye-sun-evse-eu-ac',
+    kategori: 'wallbox',
+    marka: 'Deye',
+    model: 'Smart EV Charger SUN-EVSE11K01 / 22K01-EU-AC',
+    gucKw: [7, 11, 22],
+    faz: '1/3',
+    baglanti: 'kablolu',
+    kabloM: '4,2',
+    ip: 'IP66',
+    dc6ma: true,
+    wifi: true,
+    bluetooth: true,
+    olculer: '104 × 264 × 57,5 mm (G × Y × D)',
+    agirlik: '3,7 kg',
+    notlar: [
+      {
+        tr: 'Deye ürün sayfasındaki teknik tablo: SUN-EVSE11K01-EU-AC üç faz (3L+N+PE, 230 / 400 V, 16 A) en çok 11 kW; SUN-EVSE22K01-EU-AC tek faz (L+N+PE, 230 V) 7 kW ya da üç faz (3L+N+PE, 230 / 400 V, 32 A) 22 kW. Tek şarj tabancası, kablo 4,2 m; IP66; 6 mA DC kaçak akım koruması; Tip II aşırı gerilim koruması; çalışma sıcaklığı −40 … +55 °C; haberleşme LoRa / Wi-Fi / BLE. Üreticiye göre ünite inverterin AC çıkışına doğrudan bağlanabiliyor ve inverter tarafından LoRa ile yönetiliyor; şarj "tak ve şarj et" ya da zamanlanmış. Araç tarafındaki fiş türü, OCPP, IK sınıfı ve garanti sayfada yazmıyor. Türkiye\'de satışı doğrulanmadı.',
+        en: 'Technical table on the Deye product page: SUN-EVSE11K01-EU-AC three-phase (3L+N+PE, 230 / 400 V, 16 A) up to 11 kW; SUN-EVSE22K01-EU-AC single-phase (L+N+PE, 230 V) 7 kW or three-phase (3L+N+PE, 230 / 400 V, 32 A) 22 kW. One charging gun, 4.2 m cable; IP66; 6 mA DC leakage protection; Type II surge protection; operating temperature −40 … +55 °C; communication LoRa / Wi-Fi / BLE. According to the manufacturer the unit can be connected directly to an AC port of the inverter and is controlled by the inverter via LoRa; charging is plug and play or scheduled. Vehicle plug type, OCPP, IK rating and warranty are not stated on the page. Availability in Türkiye not verified.',
+        az: 'Deye məhsul səhifəsindəki texniki cədvəl: SUN-EVSE11K01-EU-AC üç faza (3L+N+PE, 230 / 400 V, 16 A) ən çox 11 kW; SUN-EVSE22K01-EU-AC bir faza (L+N+PE, 230 V) 7 kW və ya üç faza (3L+N+PE, 230 / 400 V, 32 A) 22 kW. Bir şarj tapançası, kabel 4,2 m; IP66; 6 mA DC sızma cərəyanı qoruması; II tip ifrat gərginlik qoruması; iş temperaturu −40 … +55 °C; əlaqə LoRa / Wi-Fi / BLE. İstehsalçıya görə cihaz inverterin AC çıxışına birbaşa qoşula bilir və inverter tərəfindən LoRa ilə idarə olunur; şarj "qoş və şarj et" və ya planlaşdırılmış. Avtomobil tərəfindəki fiş növü, OCPP, IK sinfi və zəmanət səhifədə yazılmayıb. Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Üreticinin sayfasında "Solar Energy Only" (yalnızca güneş enerjisiyle şarj) ve zamanlı şarj modları var; ünite inverterin AC çıkışına bağlanıp inverter tarafından LoRa ile yönetiliyor ve Deye Cloud ile izleniyor. Hangi inverter modellerinin desteklendiği sayfada yazmıyor; kurulumda kontrol edilmeli.',
+        en: 'The manufacturer\'s page lists "Solar Energy Only" and time-of-charge modes; the unit is connected to the inverter\'s AC port, controlled by the inverter via LoRa and monitored with Deye Cloud. Which inverter models are supported is not stated on the page; check during installation.',
+        az: 'İstehsalçının səhifəsində "Solar Energy Only" (yalnız günəş enerjisi ilə şarj) və vaxta görə şarj rejimləri var; cihaz inverterin AC çıxışına qoşulur, inverter tərəfindən LoRa ilə idarə olunur və Deye Cloud ilə izlənir. Hansı inverter modellərinin dəstəkləndiyi səhifədə yazılmayıb; quraşdırmada yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://www.deyeinverter.com/product/ev-charger/ev-charger.html',
+      gerekli: { tur: 'inverter', ad: 'Inverter (LoRa)' },
+    },
+    kaynak: { url: 'https://www.deyeinverter.com/product/ev-charger/ev-charger.html', tur: 'urunSayfasi', erisim: ERISIM10 },
+  },
   {
     slug: 'huawei-sun2000-ktl-m1',
     kategori: 'inverter',
