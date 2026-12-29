@@ -91,9 +91,10 @@ html.acik {
   --m-zinc-600: 100 110 125;
   --z-green-950: 220 252 231;
   --m-green-100: 20 83 45;
-  --m-green-300: 21 128 61;
-  --m-green-400: 21 128 61;
-  --m-green-500: 22 145 70;
+  /* Adım 101: açık zeminde WCAG AA (4,5:1) için yeşil metin tonları bir kademe koyu (önceden 21 128 61 / 22 145 70) */
+  --m-green-300: 20 118 56;
+  --m-green-400: 20 118 56;
+  --m-green-500: 21 122 58;
   --m-amber-100: 120 53 15;
   --m-amber-200: 146 64 14;
   --m-amber-300: 146 64 14;
@@ -303,4 +304,31 @@ body {
 
 .leaflet-container {
   background: #0b0f0c;
+}
+
+/*
+ * Dokunma alanı (odak planı adım 101, Apple HIG / WCAG 2.5.8): dokunmatik ekranlarda tıklanabilir her öğenin
+ * dokunma alanı en az 44 × 44 px. Görünüş değişmez: alan, öğenin ortasına yerleşen görünmez ::after ile büyür.
+ * Paragraf ve tablo içindeki metin bağlantıları (satır içi) dışarıda; konumu zaten absolute / fixed / sticky olan
+ * öğelerin konumuna dokunulmaz. Ölçüm: scripts/kontrol/dokunma-kontrast.mjs
+ */
+@media (pointer: coarse) {
+  :is(a[href], button, summary, [role='button']):not(.absolute, .fixed, .sticky, p a, td a) {
+    position: relative;
+  }
+  :is(a[href], button, summary, [role='button']):not(p a, td a)::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+@media (pointer: coarse) {
+  select,
+  input:is([type='text'], [type='search'], [type='email'], [type='tel'], [type='number'], :not([type])) {
+    min-height: 44px;
+  }
 }
