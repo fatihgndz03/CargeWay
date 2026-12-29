@@ -2251,6 +2251,62 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   },
   {
     marka: "nio",
+    model: "ET7",
+    slug: "nio-et7",
+    motorSayisi: 2,
+    cekis: "dortCeker",
+    kasa: "sedan",
+    kaynaklar: [
+      {
+        ad: "NIO — ET7 model sayfası (global İngilizce site, Çin sürümü)",
+        url: "https://www.nio.com/et7",
+        erisim: "2026-12-29",
+        alanlar: ["motorSayisi", "cekis", "kasa"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Çin pazarındaki 2024 ET7 (sayfaya göre şimdilik yalnızca Çin'de satılıyor): \"Premium Smart Electric Executive Sedan\"; çift motorlu akıllı dört çeker standart (SiC elektrikli sürüş sistemi, 850 Nm). Sayfadaki 1.000 km üstü menzil (CLTC) 150 kWh bataryayla yapılmış bir hesap; bu batarya ileride esnek yükseltme olarak sunulacak, bu yüzden menzil ve batarya yazılmadı. Standart batarya kapasitesi, AC ve DC şarj gücü sayfada yazmıyor; bu yüzden ev şarj süresi gösterilmiyor.",
+        en: "China-market 2024 ET7 (according to the page currently only available in China): \"Premium Smart Electric Executive Sedan\"; smart dual-motor all-wheel drive is standard (SiC electric drive system, 850 Nm). The 1,000+ km range (CLTC) on the page is an estimate with a 150 kWh battery that will be offered as a flexible upgrade in the future, so range and battery are not listed. Standard battery capacity, AC and DC charging power are not stated on the page, so no home charging time is shown.",
+        az: "Çin bazarındakı 2024 ET7 (səhifəyə görə hələlik yalnız Çində satılır): \"Premium Smart Electric Executive Sedan\"; iki mühərrikli ağıllı dörd təkər çəkişi standartdır (SiC elektrik ötürmə sistemi, 850 Nm). Səhifədəki 1.000 km-dən çox məsafə (CLTC) 150 kWh batareya ilə hesablanıb; bu batareya gələcəkdə çevik təkmilləşdirmə kimi təklif olunacaq, buna görə məsafə və batareya yazılmayıb. Standart batareya tutumu, AC və DC şarj gücü səhifədə yazılmayıb; buna görə evdə şarj müddəti göstərilmir.",
+      },
+    ],
+  },
+  {
+    marka: "nio",
+    model: "Firefly",
+    slug: "nio-firefly",
+    cekis: "arka",
+    acKw: [7, 11],
+    dcKw: 100,
+    soket: "CCS",
+    menzilKm: 330,
+    menzilOlcumu: "WLTP",
+    kasa: "hatchback",
+    kaynaklar: [
+      {
+        ad: "firefly (NIO'nun markası) — model sayfası (global İngilizce site)",
+        url: "https://www.firefly.world/firefly",
+        erisim: "2026-12-29",
+        alanlar: ["cekis", "acKw", "dcKw", "menzilKm", "kasa"],
+      },
+      {
+        ad: "firefly — kullanım kılavuzu (FY25 User Manual, global İngilizce)",
+        url: "https://cdn-up-public.firefly.world/www-firefly/user-instructions/FIREFLY/index.html",
+        erisim: "2026-12-29",
+        alanlar: ["soket"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "NIO'nun küçük araç markası firefly'ın 4 metrelik hatchback'i (global site). Arkadan itiş; araç üstü şarj cihazı 7 kW AC tek faz ya da 11 kW AC üç faz (sayfaya göre bölgeye / sürüme göre değişebilir); DC en çok 100 kW, %10–80 şarj 29 dakika; menzil 330 km WLTP (birleşik). Kullanım kılavuzu şarj girişini CCS (Combined Charging System) olarak anıyor. Batarya kapasitesi (kWh) sayfada ve kılavuzda yazmıyor (kılavuzda yalnızca LFP batarya gerilimi ve Ah değeri var); bu yüzden ev şarj süresi gösterilmiyor.",
+        en: "Hatchback of firefly, NIO's small-car brand, 4 metres long (global site). Rear-wheel drive; on-board charger 7 kW AC single-phase or 11 kW AC three-phase (according to the page this may vary by region / version); DC up to 100 kW, 10–80% in 29 minutes; range 330 km WLTP (combined). The user manual names the charging inlet CCS (Combined Charging System). Battery capacity (kWh) is not stated on the page or in the manual (the manual only gives the LFP battery's voltage and Ah rating), so no home charging time is shown.",
+        az: "NIO-nun kiçik avtomobil markası firefly-ın 4 metrlik hetçbeki (qlobal sayt). Arxa təkər çəkişi; bort şarj cihazı 7 kW AC bir faza və ya 11 kW AC üç faza (səhifəyə görə regiona / versiyaya görə dəyişə bilər); DC ən çox 100 kW, 10–80% şarj 29 dəqiqə; məsafə 330 km WLTP (birləşmiş). İstifadə təlimatı şarj girişini CCS (Combined Charging System) adlandırır. Batareya tutumu (kWh) səhifədə və təlimatda yazılmayıb (təlimatda yalnız LFP batareyanın gərginliyi və Ah dəyəri var); buna görə evdə şarj müddəti göstərilmir.",
+      },
+    ],
+  },
+  {
+    marka: "nio",
     model: "ES6",
     slug: "nio-es6",
     motorSayisi: 2,
