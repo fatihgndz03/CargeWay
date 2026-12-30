@@ -114,7 +114,7 @@ export default function ProductsPage() {
                 {m.filtreler}
                 {filtreSayisi > 0 && <span className="rounded-full bg-green-500 px-2 text-xs font-bold text-black">{filtreSayisi}</span>}
               </span>
-              <div className="relative min-w-0 flex-1 sm:max-w-xs">
+              <div className="relative w-full min-w-0 sm:w-auto sm:flex-1 sm:max-w-xs">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" aria-hidden="true" />
                 <input
                   type="search"

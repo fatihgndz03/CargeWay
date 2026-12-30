@@ -119,26 +119,29 @@ export default function TemaDugmesi({ className = '' }: { className?: string }) 
       onPointerMove={pointerMove}
       onPointerUp={pointerBitir}
       onPointerCancel={pointerBitir}
-      className={`relative h-8 w-[60px] shrink-0 touch-none select-none overflow-hidden rounded-full border border-gray-800 transition-colors hover:border-gray-700 ${className}`}
+      className={`relative h-8 w-[60px] shrink-0 touch-none select-none rounded-full border border-gray-800 transition-colors hover:border-gray-700 ${className}`}
     >
-      {/* Güneş: solda sabit */}
-      <span
-        aria-hidden="true"
-        className={`absolute left-[7px] top-1/2 h-4 w-4 -translate-y-1/2 rounded-full ${isik > 0.9 ? 'gunes-nabiz' : ''} ${gecis}`}
-        style={gunesStili}
-      />
-      {/* Ay: sürüklenebilir; koyu temada güneşin tam üstünde */}
-      <span
-        aria-hidden="true"
-        className={`absolute left-[6px] top-1/2 -mt-[9px] h-[18px] w-[18px] cursor-grab rounded-full active:cursor-grabbing ${gecis}`}
-        style={ayStili}
-      >
-        {isik >= 0.5 && (
-          <>
-            <span className="absolute left-[4px] top-[5px] h-[3px] w-[3px] rounded-full bg-slate-400/60" />
-            <span className="absolute left-[10px] top-[10px] h-[4px] w-[4px] rounded-full bg-slate-400/50" />
-          </>
-        )}
+      {/* Kırpma içteki katmanda: düğmenin kendisi kırpılmaz ki dokunmatik ekranda görünmez 44 px dokunma alanı (index.css) çalışsın (odak planı adım 105). */}
+      <span aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-full">
+        {/* Güneş: solda sabit */}
+        <span
+          aria-hidden="true"
+          className={`absolute left-[7px] top-1/2 h-4 w-4 -translate-y-1/2 rounded-full ${isik > 0.9 ? 'gunes-nabiz' : ''} ${gecis}`}
+          style={gunesStili}
+        />
+        {/* Ay: sürüklenebilir; koyu temada güneşin tam üstünde */}
+        <span
+          aria-hidden="true"
+          className={`absolute left-[6px] top-1/2 -mt-[9px] h-[18px] w-[18px] cursor-grab rounded-full active:cursor-grabbing ${gecis}`}
+          style={ayStili}
+        >
+          {isik >= 0.5 && (
+            <>
+              <span className="absolute left-[4px] top-[5px] h-[3px] w-[3px] rounded-full bg-slate-400/60" />
+              <span className="absolute left-[10px] top-[10px] h-[4px] w-[4px] rounded-full bg-slate-400/50" />
+            </>
+          )}
+        </span>
       </span>
     </button>
   );
