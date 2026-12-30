@@ -472,6 +472,11 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.leapmotor.net/models/c10",
     erisim: '2026-12-22',
   },
+  'araclar/leapmotor-c10-promax-awd': {
+    ad: "Leapmotor International — C10 ProMax AWD model sayfası (global)",
+    url: "https://www.leapmotor.net/models/c10-promax-awd",
+    erisim: '2026-12-30',
+  },
   'araclar/mg-mg4': {
     ad: "MG Birleşik Krallık — MG4 EV model sayfası",
     url: "https://www.mg.co.uk/model/mg4-ev",
