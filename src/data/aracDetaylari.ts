@@ -384,12 +384,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "hyundai",
     model: "Kona Electric",
     slug: "hyundai-kona-electric",
+    kasa: "suv",
     menzilKm: 380,
     menzilOlcumu: "WLTP",
     cekis: "on",
     bataryaKwh: 48.6,
     acKw: [10.5],
     kaynaklar: [
+      {
+        ad: "Hyundai Türkiye — KONA Elektrik sayfası (“tamamen elektrikli SUV”)",
+        url: "https://www.hyundai.com/tr/tr/modeller/kona-elektrik.html",
+        erisim: "2026-12-30",
+        alanlar: ["kasa"],
+      },
       {
         ad: "Hyundai Türkiye — KONA Elektrik performans sayfası (48,6 kWh Standart Menzilli: WLTP'ye göre en yüksek birleşik menzil 380 km)",
         url: "https://www.hyundai.com/tr/tr/modeller/kona-elektrik/performans.html",
@@ -416,10 +423,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     model: "Ioniq 6",
     gorunenModel: "IONIQ 6",
     slug: "hyundai-ioniq-6",
+    menzilKm: 680,
+    menzilOlcumu: "WLTP",
+    kasa: "sedan",
     cekis: "arka",
     bataryaKwh: 84,
     acKw: [11],
     kaynaklar: [
+      {
+        ad: "Hyundai Türkiye — IONIQ 6 sayfası (“elektrikli sedan”; 84,0 kWh batarya, 2WD: WLTP birleşik en yüksek menzil 680 km)",
+        url: "https://www.hyundai.com/tr/tr/modeller/ioniq-6.html",
+        erisim: "2026-12-30",
+        alanlar: ["menzilKm", "kasa"],
+      },
       {
         ad: "Hyundai Türkiye — IONIQ 6 broşürü (teknik özellikler tablosu)",
         url: "https://dmassets.hyundai.com/is/content/hyundaiautoever/ioniq-6-digital-brosurpdf",
@@ -1921,6 +1937,8 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "leapmotor",
     model: "B03X ProMax",
     slug: "leapmotor-b03x",
+    menzilKm: 382,
+    menzilOlcumu: "WLTP",
     surumGrubu: "leapmotor-b03x",
     motorSayisi: 1,
     cekis: "on",
@@ -1928,6 +1946,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 133,
     kaynaklar: [
+      {
+        ad: "Leapmotor global — B03X model sayfası (ProMax, 53,0 kWh: Electric WLTP range 382 km)",
+        url: "https://www.leapmotor.net/models/b03x",
+        erisim: "2026-12-30",
+        alanlar: ["menzilKm"],
+      },
       {
         ad: "Leapmotor International — B03X broşürü (uluslararası, Kasım 2026 güncellemesi, PDF)",
         url: "https://www.leapmotor.net/docs/default-source/b03x-documents/b03x_brochure_international_update_nov2026.pdf",
@@ -1954,6 +1978,8 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "leapmotor",
     model: "B03X Pro",
     slug: "leapmotor-b03x-pro",
+    menzilKm: 292,
+    menzilOlcumu: "WLTP",
     surumGrubu: "leapmotor-b03x",
     motorSayisi: 1,
     cekis: "on",
@@ -1961,6 +1987,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 100,
     kaynaklar: [
+      {
+        ad: "Leapmotor global — B03X model sayfası (Pro, 39,8 kWh: Electric WLTP range 292 km)",
+        url: "https://www.leapmotor.net/models/b03x",
+        erisim: "2026-12-30",
+        alanlar: ["menzilKm"],
+      },
       {
         ad: "Leapmotor International — B03X broşürü (uluslararası, Kasım 2026 güncellemesi, PDF)",
         url: "https://www.leapmotor.net/docs/default-source/b03x-documents/b03x_brochure_international_update_nov2026.pdf",
@@ -1987,11 +2019,20 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "leapmotor",
     model: "B05 ProMax",
     slug: "leapmotor-b05",
+    menzilKm: 482,
+    menzilOlcumu: "WLTP",
+    kasa: "coupe",
     motorSayisi: 1,
     cekis: "arka",
     bataryaKwh: 67.1,
     acKw: [11],
     kaynaklar: [
+      {
+        ad: "Leapmotor global — B05 model sayfası (“electric sport coupé”; ProMax, 67,1 kWh: Electric WLTP range 482 km)",
+        url: "https://www.leapmotor.net/models/b05",
+        erisim: "2026-12-30",
+        alanlar: ["menzilKm", "kasa"],
+      },
       {
         ad: "Leapmotor International — B05 broşürü (global, PDF)",
         url: "https://www.leapmotor.net/docs/default-source/b05-library/leapmotor_brochure_b05final_compressed.pdf",
@@ -2023,11 +2064,20 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "leapmotor",
     model: "C10 ProMax",
     slug: "leapmotor-c10",
+    menzilKm: 510,
+    menzilOlcumu: "WLTP",
+    kasa: "suv",
     cekis: "arka",
     bataryaKwh: 81.9,
     acKw: [11],
     dcKw: 180,
     kaynaklar: [
+      {
+        ad: "Leapmotor global — C10 model sayfası (“Electric SUV”; ProMax, 81,9 kWh: Electric WLTP range 510 km)",
+        url: "https://www.leapmotor.net/models/c10",
+        erisim: "2026-12-30",
+        alanlar: ["menzilKm", "kasa"],
+      },
       {
         ad: "Leapmotor Global — C10 broşürü (PDF)",
         url: "https://www.leapmotor.net/docs/default-source/c10---documents/1768399695593_leapmotor_brochure_c10_compressed-1.pdf?sfvrsn=b7004d94_1",
@@ -2768,12 +2818,20 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "smart",
     model: "#1 Premium",
     slug: "smart-1",
+    menzilKm: 440,
+    menzilOlcumu: "WLTP",
     cekis: "arka",
     bataryaKwh: 62,
     bataryaTuru: "net",
     acKw: [22],
     dcKw: 150,
     kaynaklar: [
+      {
+        ad: "smart Almanya — #1 teknik veriler (Premium: WLTP kombinierte Reichweite 440 km)",
+        url: "https://de.smart.com/de/models/hashtag-one/specifications/",
+        erisim: "2026-12-30",
+        alanlar: ["menzilKm"],
+      },
       {
         ad: "smart UK — smart #1 teknik özellikler (Birleşik Krallık)",
         url: "https://uk.smart.com/en/models/hashtag-one/specifications/",
@@ -2793,12 +2851,20 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "smart",
     model: "#3 Premium",
     slug: "smart-3",
+    menzilKm: 455,
+    menzilOlcumu: "WLTP",
     cekis: "arka",
     bataryaKwh: 62,
     bataryaTuru: "net",
     acKw: [22],
     dcKw: 150,
     kaynaklar: [
+      {
+        ad: "smart Almanya — #3 teknik veriler (Premium: WLTP kombinierte Reichweite 455 km)",
+        url: "https://de.smart.com/de/models/hashtag-three/specifications/",
+        erisim: "2026-12-30",
+        alanlar: ["menzilKm"],
+      },
       {
         ad: "smart UK — smart #3 teknik özellikler (Birleşik Krallık)",
         url: "https://uk.smart.com/en/models/hashtag-three/specifications/",
@@ -2818,12 +2884,20 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "smart",
     model: "#5 Premium",
     slug: "smart-5",
+    menzilKm: 590,
+    menzilOlcumu: "WLTP",
     cekis: "arka",
     bataryaKwh: 94,
     bataryaTuru: "net",
     acKw: [22],
     dcKw: 400,
     kaynaklar: [
+      {
+        ad: "smart Almanya — #5 teknik veriler (Premium, RWD: WLTP kombinierte Reichweite 590 km)",
+        url: "https://de.smart.com/de/models/hashtag-five/specifications/",
+        erisim: "2026-12-30",
+        alanlar: ["menzilKm"],
+      },
       {
         ad: "smart UK — smart #5 teknik özellikler (Birleşik Krallık)",
         url: "https://uk.smart.com/en/models/hashtag-five/specifications/",
