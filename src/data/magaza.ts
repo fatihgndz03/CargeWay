@@ -95,6 +95,7 @@ const ERISIM7 = '2026-12-26';
 const ERISIM8 = '2026-12-27';
 const ERISIM9 = '2026-12-28';
 const ERISIM10 = '2026-12-29';
+const ERISIM11 = '2026-12-30';
 
 export const MAGAZA_URUNLERI: MagazaUrunu[] = [
   {
@@ -1370,6 +1371,46 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       gerekli: { tur: 'inverter', ad: 'Inverter (LoRa)' },
     },
     kaynak: { url: 'https://www.deyeinverter.com/product/ev-charger/ev-charger.html', tur: 'urunSayfasi', erisim: ERISIM10 },
+  },
+  // 30 Aralık 2026: Fox ESS A Series (odak planı adım 72, yeni marka; Çinli inverter / batarya üreticisi FoxESS).
+  {
+    slug: 'foxess-a-series',
+    kategori: 'wallbox',
+    marka: 'Fox ESS',
+    model: 'A Series (A7300 / A011K / A022K)',
+    gucKw: [7.3, 11, 22],
+    faz: '1/3',
+    baglanti: 'ikisi',
+    kabloM: '6',
+    ip: 'IP65 (gövde) / IP55 (soket)',
+    ik: 'IK08',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    lte: 'opsiyonel',
+    bluetooth: true,
+    ocpp: '1.6J / 2.0.1',
+    rfid: true,
+    yukYonetimi: 'opsiyonel',
+    olculer: '190 × 320 × 130 mm (kablolu) / 190 × 320 × 144 mm (soketli) (G × Y × D)',
+    agirlik: '≤ 6,3 kg (kablolu) / ≤ 3,2 kg (soketli)',
+    notlar: [
+      {
+        tr: 'Fox ESS veri sayfası (V1.4, 5 Haziran 2026): A7300 tek faz (L/N/PE, 230 V, 32 A) 7,3 kW; A011K üç faz (400 V, 16 A) 11 kW; A022K üç faz (400 V, 32 A) 22 kW. Kablolu (P1, Tip 2 kablo 6 m), soketli (S1) ve kapaklı soketli (S-T2S) sürümler; gövde IP65, soket IP55, IK08; AC 30 mA + DC 6 mA kaçak akım algılama (dışarıda RCCB gerekir); Bluetooth, Wi-Fi, Ethernet, 4G isteğe bağlı (SIM dahil değil); OCPP 1.6 JSON ya da 2.0.1, açık MODBUS arayüzü; RFID; araçla haberleşme isteğe bağlı (ISO 15118 hazır); duvar ya da ayak montajı; çalışma sıcaklığı −30 … +50 °C. Fox ESS İngiltere sayfasına göre dinamik yük dengeleme ve güneş bağlantısı uyumlu ekipman ve uygun yapılandırma gerektirir. Türkiye\'de satışı doğrulanmadı.',
+        en: 'Fox ESS datasheet (V1.4, 5 June 2026): A7300 single-phase (L/N/PE, 230 V, 32 A) 7.3 kW; A011K three-phase (400 V, 16 A) 11 kW; A022K three-phase (400 V, 32 A) 22 kW. Tethered (P1, 6 m Type 2 cable), socket (S1) and shuttered socket (S-T2S) versions; body IP65, socket IP55, IK08; AC 30 mA + DC 6 mA residual current detection (external RCCB required); Bluetooth, Wi-Fi, Ethernet, optional 4G (SIM not included); OCPP 1.6 JSON or 2.0.1, open MODBUS interface; RFID; optional vehicle communication (ISO 15118 ready); wall or post mount; operating temperature −30 … +50 °C. According to the Fox ESS UK page, dynamic load balancing and solar linkage require compatible equipment and appropriate configuration. Availability in Türkiye not verified.',
+        az: 'Fox ESS məlumat vərəqi (V1.4, 5 iyun 2026): A7300 bir faza (L/N/PE, 230 V, 32 A) 7,3 kW; A011K üç faza (400 V, 16 A) 11 kW; A022K üç faza (400 V, 32 A) 22 kW. Kabelli (P1, 6 m Tip 2 kabel), rozetkalı (S1) və qapaqlı rozetkalı (S-T2S) versiyalar; gövdə IP65, rozetka IP55, IK08; AC 30 mA + DC 6 mA sızma cərəyanı aşkarlanması (xaricdə RCCB lazımdır); Bluetooth, Wi-Fi, Ethernet, istəyə görə 4G (SIM daxil deyil); OCPP 1.6 JSON və ya 2.0.1, açıq MODBUS interfeysi; RFID; avtomobillə əlaqə istəyə görə (ISO 15118 hazır); divar və ya dayaq montajı; iş temperaturu −30 … +50 °C. Fox ESS Böyük Britaniya səhifəsinə görə dinamik yük balanslaşdırması və günəş bağlantısı uyğun avadanlıq və düzgün konfiqurasiya tələb edir. Türkiyədə satışı təsdiqlənməyib.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Fox ESS İngiltere sayfasında "PV linkage": uyumlu bir sistemde fazla güneş enerjisiyle şarj; "Green Mode" yalnızca fazla güneşi kullanır ve yetmediğinde şarjı duraklatır, "Economic Mode" güneşi şebekeyle birleştirir. Veri sayfasında "Direct surplus solar power for EV charging". Üreticiye göre özellik sistem uyumluluğuna, ölçüme (sayaç) ve uygun kurulum / yapılandırmaya bağlı; gereken donanım model adıyla yazmıyor, kurulumda kontrol edilmeli.',
+        en: 'The Fox ESS UK page lists "PV linkage": charging with surplus solar on a compatible setup; "Green Mode" uses surplus solar only and pauses when it is insufficient, "Economic Mode" combines solar with grid power. The datasheet says "Direct surplus solar power for EV charging". According to the manufacturer the feature depends on system compatibility, metering and appropriate installation / configuration; the required equipment is not named by model, so check during installation.',
+        az: 'Fox ESS Böyük Britaniya səhifəsində "PV linkage": uyğun sistemdə artıq günəş enerjisi ilə şarj; "Green Mode" yalnız artıq günəşdən istifadə edir və çatmadıqda şarjı dayandırır, "Economic Mode" günəşi şəbəkə ilə birləşdirir. Məlumat vərəqində "Direct surplus solar power for EV charging". İstehsalçıya görə funksiya sistem uyğunluğundan, ölçmədən (sayğac) və düzgün quraşdırma / konfiqurasiyadan asılıdır; lazım olan avadanlıq model adı ilə yazılmayıb, quraşdırmada yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://fox-ess.uk/ev-chargers/',
+      gerekli: { tur: 'belirsiz' },
+    },
+    kaynak: { url: 'https://www.fox-ess.com/Public/Uploads/uploadfile/files/20260612/ENAV2.0EVChargerAEBDatasheetV1.420260605.pdf', tur: 'veriSayfasi', erisim: ERISIM11 },
   },
   {
     slug: 'huawei-sun2000-ktl-m1',
