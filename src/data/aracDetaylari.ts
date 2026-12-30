@@ -2152,9 +2152,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
     notlar: [
       {
-        tr: "ProMax sürümü. Pro 69,9 kWh ve 84 kW DC; ProMax AWD dört çeker. Hibrit sürüm buradaki değerlere dahil değil.",
-        en: "ProMax version. Pro has 69.9 kWh and 84 kW DC; ProMax AWD is all-wheel drive. The hybrid version is not covered by these values.",
-        az: "ProMax versiyası. Pro 69,9 kWh və 84 kW DC; ProMax AWD dörd təkər çəkişlidir. Hibrid versiya bu dəyərlərə daxil deyil.",
+        tr: "ProMax sürümü. Pro 69,9 kWh ve 84 kW DC; ProMax AWD dört çeker. Hibrit sürüm buradaki değerlere dahil değil. WLTP menzil 510 km model sayfasında ve Kasım 2026 broşürünün teknik tablosunda; aynı broşürün tanıtım sayfası 519 km yazıyor (çelişki, tablo / sayfa değeri esas alındı).",
+        en: "ProMax version. Pro has 69.9 kWh and 84 kW DC; ProMax AWD is all-wheel drive. The hybrid version is not covered by these values. The WLTP range of 510 km is from the model page and the technical table of the November 2026 brochure; the brochure's overview page states 519 km (conflict; the table / page value is used).",
+        az: "ProMax versiyası. Pro 69,9 kWh və 84 kW DC; ProMax AWD dörd təkər çəkişlidir. Hibrid versiya bu dəyərlərə daxil deyil. WLTP məsafəsi 510 km model səhifəsində və noyabr 2026 broşürünün texniki cədvəlindədir; eyni broşürün təqdimat səhifəsi 519 km yazır (ziddiyyət, cədvəl / səhifə dəyəri əsas götürülüb).",
       },
     ],
   },
