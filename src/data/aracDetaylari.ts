@@ -2017,6 +2017,70 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   },
   {
     marka: "leapmotor",
+    model: "B03 ProMax",
+    slug: "leapmotor-b03",
+    surumGrubu: "leapmotor-b03",
+    motorSayisi: 1,
+    cekis: "on",
+    bataryaKwh: 53,
+    acKw: [11],
+    dcKw: 133,
+    kaynaklar: [
+      {
+        ad: "Leapmotor International — B03 broşürü (uluslararası, PDF)",
+        url: "https://www.leapmotor.net/docs/default-source/b03-documents/leapmotor_b03-_brochure_international.pdf",
+        erisim: "2026-12-30",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Leapmotor International — B03 model sayfası (global)",
+        url: "https://www.leapmotor.net/models/b03",
+        erisim: "2026-12-30",
+        alanlar: ["bataryaKwh", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "ProMax sürümü (broşürün teknik tablosundaki \"B03 Design (ProMax)\" sütunu): tek elektrik motoru (sabit mıknatıslı senkron, 145 kW), önden çekiş (FWD), 53 kWh, araç üstü şarj cihazı (OBC) 11 kW, DC en çok 133 kW (%10–80 21 dk). Broşüre göre 11 kW AC şarj istasyonu / wallbox ile %0–100 yaklaşık 7 saat; Mode 3 Tip 2 şarj kablosu iki donanımda da var; araçtan dışarı (V2L) 3,3 kW. Model sayfası WLTP menzili 390 km yazıyor ama \"homologasyon sürüyor\" notuyla; bu yüzden menzil alanı boş. Brüt / net yazmıyor. Pro sürümü (39,8 kWh, DC 100 kW) ayrı sayfada. Broşür PDF'i 30 Kasım 2026'da oluşturulmuş.",
+        en: "ProMax version (the \"B03 Design (ProMax)\" column of the brochure's technical table): single electric motor (permanent magnet synchronous, 145 kW), front-wheel drive (FWD), 53 kWh, on-board charger (OBC) 11 kW, DC up to 133 kW (10–80% in 21 min). According to the brochure, 0–100% takes about 7 hours on an 11 kW AC charging station / wallbox; a Mode 3 Type 2 charging cable comes with both trims; vehicle-to-load (V2L) 3.3 kW. The model page gives a WLTP range of 390 km but marked \"data under homologation\", so the range field is left empty. Gross / net is not stated. The Pro version (39.8 kWh, DC 100 kW) has its own page. The brochure PDF was created on 30 November 2026.",
+        az: "ProMax versiyası (broşürün texniki cədvəlindəki \"B03 Design (ProMax)\" sütunu): tək elektrik mühərriki (daimi maqnitli sinxron, 145 kW), ön təkər çəkişli (FWD), 53 kWh, bort şarj cihazı (OBC) 11 kW, DC ən çox 133 kW (10–80% 21 dəq). Broşürə görə 11 kW AC şarj stansiyası / wallbox ilə 0–100% təxminən 7 saat; Mode 3 Tip 2 şarj kabeli hər iki komplektasiyada var; avtomobildən xaricə (V2L) 3,3 kW. Model səhifəsi WLTP məsafəsini 390 km yazır, lakin \"homoloqasiya davam edir\" qeydi ilə; buna görə məsafə sahəsi boşdur. Brüt / net yazılmayıb. Pro versiyası (39,8 kWh, DC 100 kW) ayrı səhifədədir. Broşür PDF-i 30 noyabr 2026-da yaradılıb.",
+      },
+    ],
+  },
+  {
+    marka: "leapmotor",
+    model: "B03 Pro",
+    slug: "leapmotor-b03-pro",
+    surumGrubu: "leapmotor-b03",
+    motorSayisi: 1,
+    cekis: "on",
+    bataryaKwh: 39.8,
+    acKw: [11],
+    dcKw: 100,
+    kaynaklar: [
+      {
+        ad: "Leapmotor International — B03 broşürü (uluslararası, PDF)",
+        url: "https://www.leapmotor.net/docs/default-source/b03-documents/leapmotor_b03-_brochure_international.pdf",
+        erisim: "2026-12-30",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Leapmotor International — B03 model sayfası (global)",
+        url: "https://www.leapmotor.net/models/b03",
+        erisim: "2026-12-30",
+        alanlar: ["bataryaKwh", "dcKw"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Pro sürümü (broşürün teknik tablosundaki \"B03 Look (Pro)\" sütunu): tek elektrik motoru (sabit mıknatıslı senkron, 130 kW), önden çekiş (FWD), 39,8 kWh, araç üstü şarj cihazı (OBC) 11 kW, DC en çok 100 kW (%10–80 21 dk). Broşüre göre 11 kW AC şarj istasyonu / wallbox ile %0–100 yaklaşık 5 saat. Model sayfası WLTP menzili 300 km yazıyor ama \"homologasyon sürüyor\" notuyla; bu yüzden menzil alanı boş. Brüt / net yazmıyor. ProMax sürümü (53 kWh, DC 133 kW) ayrı sayfada.",
+        en: "Pro version (the \"B03 Look (Pro)\" column of the brochure's technical table): single electric motor (permanent magnet synchronous, 130 kW), front-wheel drive (FWD), 39.8 kWh, on-board charger (OBC) 11 kW, DC up to 100 kW (10–80% in 21 min). According to the brochure, 0–100% takes about 5 hours on an 11 kW AC charging station / wallbox. The model page gives a WLTP range of 300 km but marked \"data under homologation\", so the range field is left empty. Gross / net is not stated. The ProMax version (53 kWh, DC 133 kW) has its own page.",
+        az: "Pro versiyası (broşürün texniki cədvəlindəki \"B03 Look (Pro)\" sütunu): tək elektrik mühərriki (daimi maqnitli sinxron, 130 kW), ön təkər çəkişli (FWD), 39,8 kWh, bort şarj cihazı (OBC) 11 kW, DC ən çox 100 kW (10–80% 21 dəq). Broşürə görə 11 kW AC şarj stansiyası / wallbox ilə 0–100% təxminən 5 saat. Model səhifəsi WLTP məsafəsini 300 km yazır, lakin \"homoloqasiya davam edir\" qeydi ilə; buna görə məsafə sahəsi boşdur. Brüt / net yazılmayıb. ProMax versiyası (53 kWh, DC 133 kW) ayrı səhifədədir.",
+      },
+    ],
+  },
+  {
+    marka: "leapmotor",
     model: "B05 ProMax",
     slug: "leapmotor-b05",
     menzilKm: 482,
