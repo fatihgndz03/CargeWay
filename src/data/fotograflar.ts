@@ -735,6 +735,17 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
   'urunler/sungrow-ac22e-01': { ad: 'Sungrow — AC22E-01 ürün sayfası (Çin / uluslararası)', url: 'https://www.sungrowpower.com/en/products/ev-charger/ac22-01', erisim: '2026-12-24' },
   'urunler/growatt-thor-s-ew1': { ad: 'Growatt — THOR 07/11/22AS-S-EW1 ürün sayfası (Çin / uluslararası)', url: 'https://en.growatt.com/products/thor-07-11-22as-s-ew1', erisim: '2026-12-25' },
   'urunler/foxess-a-series': { ad: 'Fox ESS İngiltere — EV şarj üniteleri sayfası, A Series ürün görselleri', url: 'https://fox-ess.uk/ev-chargers/', erisim: '2026-12-30' },
+  'urunler/foxess-a-lite': {
+    ad: 'Fox ESS İngiltere — EV şarj üniteleri sayfası, A Lite ürün görseli (iki ünitenin yan yana fotoğrafından kırpıldı)',
+    url: 'https://fox-ess.uk/ev-chargers/',
+    erisim: '2026-12-30',
+    ek: {
+      onek: 'v',
+      ad: 'Fox ESS — L MAX (A Lite) veri sayfası, ürün görseli (Çin / uluslararası, PDF, V1.3)',
+      url: 'https://www.fox-ess.com/Public/Uploads/uploadfile/files/20260214/ENLMAXEVChargerDatasheetV1.320260121.pdf',
+      erisim: '2026-12-30',
+    },
+  },
   'urunler/deye-sun-evse-eu-ac': { ad: 'Deye — Smart EV Charger ürün sayfası, ürün görselleri (Çin / uluslararası İngilizce site)', url: 'https://www.deyeinverter.com/product/ev-charger/ev-charger.html', erisim: '2026-12-29' },
   'urunler/sigen-ev-ac-charger-2': { ad: 'Sigenergy — ürün kategorisi sayfası, Sigen EV AC Charger 2 ürün görseli (uluslararası)', url: 'https://www.sigenergy.com/en/products-category-smart-ev-chargers', erisim: '2026-12-29' },
   'urunler/growatt-thor-ew1': { ad: 'Growatt — THOR 07/11/22AS-P-EW1 veri sayfası (Çin / uluslararası, PDF, Ekim 2026)', url: 'https://en.growatt.com/upload/file/THOR_07-22AS-P-EW1_Datasheet_EN_202610.pdf', erisim: '2026-12-24' },
