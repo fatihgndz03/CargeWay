@@ -187,3 +187,8 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
 ## Ek not (30 Aralık 2026) — Lynk & Co Almanya, Fox ESS
 - Lynk & Co (`lynkco.com/de-de/cars/<model>`): görseller ve PDF'ler `fde-web-prd-001-gdegamg8eeebbuf9.z01.azurefd.net/-/jssmedia/lynkco-global-portal/media-library-2025/...` (CORS kapalı). PDF adresine **gitmeyin** (indirme penceresi açılır); sekmeyi bir görsele götürüp aynı kökenden `fetch`. Model sayfasının HTML'inde adresler `\u002F` kaçışlı; `?mw=640` küçük, parametresiz tam boy. `-exterior-front-l` / `-back-l` görsellerinde ölçü işaretleri (A, B, C) var → seçilmedi.
 - Fox ESS: global sitenin ürün sayfasında teknik tablo yok, indirme sayfası filtreyi uygulamıyor; Fox ESS İngiltere (`fox-ess.uk/ev-chargers/`) veri sayfası bağlantısını ve saydam ürün PNG'lerini veriyor. Adı "ChatGPT-Image" olan görseller yapay → kullanmayın.
+
+## Ek not (30 Aralık 2026, 2. oturum) — Leapmotor B03 / C10 AWD, go-e kablo askısı
+- Leapmotor model sayfası görselleri sayfa HTML'inde `/images/default-source/<model>/...` (C10 MY27 için `c10-my27/`); `.tmb-0` küçük resimleri ve `b03-mobile-view` dikey kırpımları atlayın. 12 görsellik kontak sayfası tek çağrıda 45 sn'yi aşabiliyor: `__kontak(...).then(r=>window.__k=r)` ile arka planda başlatıp sonucu ayrı çağrıda okuyun.
+- Leapmotor broşürleri (5–12 MB): görsel akışları sıfırlanıp gzip'lenince 280–550 KB; 370 bin karakterlik parçalar tek tek alınıp PyMuPDF ile okundu (`pip install pymupdf`).
+- go-e mağaza görselleri `shop.go-e.com/wp-content/uploads/shop/articles/<makale no>_<n>_en.jpg` (aynı köken, 562 × 1000).
