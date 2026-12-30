@@ -192,3 +192,8 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
 - Leapmotor model sayfası görselleri sayfa HTML'inde `/images/default-source/<model>/...` (C10 MY27 için `c10-my27/`); `.tmb-0` küçük resimleri ve `b03-mobile-view` dikey kırpımları atlayın. 12 görsellik kontak sayfası tek çağrıda 45 sn'yi aşabiliyor: `__kontak(...).then(r=>window.__k=r)` ile arka planda başlatıp sonucu ayrı çağrıda okuyun.
 - Leapmotor broşürleri (5–12 MB): görsel akışları sıfırlanıp gzip'lenince 280–550 KB; 370 bin karakterlik parçalar tek tek alınıp PyMuPDF ile okundu (`pip install pymupdf`).
 - go-e mağaza görselleri `shop.go-e.com/wp-content/uploads/shop/articles/<makale no>_<n>_en.jpg` (aynı köken, 562 × 1000).
+
+## Ek not (30 Aralık 2026, 3. çalışma) — Zeekr Avrupa, Fox ESS A Lite
+- Zeekr Avrupa (`zeekr.eu/en-nl/models/<model>`): görseller ve ürün föyleri `www.datocms-assets.com/128969/<id>-<ad>` (CORS açık, imgix: `?w=1600&fm=jpg&q=90`; kontak için `?w=300`). Model sayfası HTML'inde 70+ görsel var; `still_0xx_web.jpg` (ortam) ve `1mb_..._cc1e_int_...` (iç, stüdyo) iyi adaylar; `cc1e_ext_3qf_<renk>` yapılandırıcı stüdyo görselleri. Föyler (1–5 MB) görsel akışları sıfırlanıp gzip'lenince 80–300 KB.
+- Fox ESS veri sayfaları `fox-ess.com/Public/Uploads/...pdf`: sekmeyi `fox-ess.com`'a götürüp aynı kökenden `fetch`. 480 KB'lık PDF iki 330 bin karakterlik base64 parçayla tümüyle alınıp `pdfimages -list` + PyMuPDF (`Pixmap` + `extract_image(xref)['smask']`) ile ürün görseli beyaz zemine çıkarıldı (310 × 464 px, küçük). İngiltere sayfasındaki `Fox-ESS-wall-chargers-side-by-side.png` (A Lite + A Series) kare kırpıldı.
+
