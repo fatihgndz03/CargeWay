@@ -183,6 +183,15 @@ html.acik .border:is([class*='border-green-500/'], [class*='border-green-400/'])
 body {
   padding-bottom: var(--alt-cubuk);
 }
+/* Tablet deneme düzeni (adım 103, Header.tsx → ?duzen=ray): 640–1023 px'te alt çubuk yerine sol menü şeridi */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  html.ray-duzen {
+    --alt-cubuk: 0px;
+  }
+  html.ray-duzen body {
+    padding-left: 5rem;
+  }
+}
 
 @layer base {
   h1,

@@ -68,6 +68,25 @@ export default function Header() {
   }, []);
   useEffect(() => setAramaAcik(false), [pathname]);
 
+  // Odak planı adım 103 (30 Aralık 2026) — tablet düzeni denemesi: 640–1023 px'te alt çubuk yerine sol kenarda simgeli
+  // menü şeridi (Material 3 "navigation rail"). Varsayılan değişmez; site sahibi karar verene kadar yalnızca
+  // ?duzen=ray ile açılır (bu tarayıcıda hatırlanır), ?duzen=alt ile kapanır.
+  const [ray, setRay] = useState(false);
+  useEffect(() => {
+    const istenen = new URLSearchParams(window.location.search).get('duzen');
+    let secim: string | null = istenen;
+    try {
+      if (istenen === 'ray') localStorage.setItem('cw-duzen', 'ray');
+      else if (istenen === 'alt') localStorage.removeItem('cw-duzen');
+      secim = localStorage.getItem('cw-duzen');
+    } catch {
+      // depolama kapalıysa yalnızca bu adres için geçerli
+    }
+    const acik = secim === 'ray';
+    setRay(acik);
+    document.documentElement.classList.toggle('ray-duzen', acik);
+  }, [pathname]);
+
   const ustBaglanti = (item: MenuOgesi, ekSinif = '') => {
     const aktif = aktifMi(ic, item.href);
     const sinif = `flex items-center gap-1.5 px-2.5 py-2 text-sm whitespace-nowrap rounded-lg transition-all duration-200 font-medium ${
@@ -185,7 +204,7 @@ export default function Header() {
       {/* Telefon / tablet: ana bölümler ekranın altında, simgeli sabit çubuk (28 Aralık 2026) */}
       <nav
         aria-label={t.ust.anaBolumler}
-        className="lg:hidden fixed bottom-0 inset-x-0 z-50 border-t border-green-500/20 bg-black/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
+        className={`lg:hidden ${ray ? 'sm:hidden' : ''} fixed bottom-0 inset-x-0 z-50 border-t border-green-500/20 bg-black/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]`}
       >
         <ul className="grid grid-cols-5">
           {anaOgeler.map((item) => {
@@ -211,6 +230,35 @@ export default function Header() {
           })}
         </ul>
       </nav>
+
+      {/* Tablet (640–1023 px) deneme düzeni: sol kenarda simgeli menü şeridi (adım 103) */}
+      {ray && (
+        <nav
+          aria-label={t.ust.anaBolumler}
+          className="hidden sm:flex lg:hidden fixed left-0 top-18 bottom-0 z-40 w-20 flex-col items-stretch gap-1 border-r border-green-500/20 bg-black/95 backdrop-blur-md pt-4"
+        >
+          {anaOgeler.map((item) => {
+            const aktif = aktifMi(ic, item.href);
+            return (
+              <Link
+                key={item.href}
+                to={item.href}
+                aria-current={aktif ? 'page' : undefined}
+                className={`flex flex-col items-center gap-1 px-1 py-2 text-[11px] font-medium leading-tight transition-colors ${
+                  aktif ? 'text-green-400' : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                <span
+                  className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors ${aktif ? 'bg-green-500/15' : ''}`}
+                >
+                  <item.simge className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="max-w-full truncate">{item.kisa}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      )}
     </>
   );
 }
