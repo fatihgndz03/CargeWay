@@ -2568,6 +2568,32 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "lynk-co",
+    model: "02 Core",
+    slug: "lynk-co-02",
+    cekis: "arka",
+    bataryaKwh: 66,
+    acKw: [11],
+    dcKw: 150,
+    menzilKm: 435,
+    menzilOlcumu: "WLTP",
+    kaynaklar: [
+      {
+        ad: "Lynk & Co Almanya — 02 Fahrzeugfunktionen und Technische Daten, Modelljahr 2027 (PDF)",
+        url: "https://www.lynkco.com/de-de/cars/02/specifications",
+        erisim: "2026-12-30",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "menzilKm"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Geely grubunun Lynk & Co markasının tam elektrikli crossover coupé'si; değerler Lynk & Co Almanya sitesindeki 2027 model yılı teknik veri belgesinden, temel donanım Core için. Arkadan itiş, 200 kW (272 PS); NCM batarya, 400 V (belgede kapasite birimi \"66 kW\" olarak yazılmış); AC araç içi şarj cihazı 11 kW (0–100% 7,5 saat), DC en çok 150 kW (%10–80 30 dakika); şarj kablosu Mod 3, Tip 2; V2L 3,3 kW (adaptörle). Menzil 435 km WLTP birleşik. Üst donanım More'da AC 22 kW (0–100% 4 saat) ve 445 km WLTP. Motor sayısı ayrıca yazmıyor; belgede kasa \"Crossover Coupé\" olarak geçtiği için kasa tipi boş. Türkiye'de satılmıyor.",
+        en: "Fully electric crossover coupé from the Geely group's Lynk & Co brand; values from the model year 2027 technical data document on the Lynk & Co Germany site, for the base Core trim. Rear-wheel drive, 200 kW (272 PS); NCM battery, 400 V (the document gives the capacity unit as \"66 kW\"); on-board AC charger 11 kW (0–100% in 7.5 hours), DC up to 150 kW (10–80% in 30 minutes); charging cable Mode 3, Type 2; V2L 3.3 kW (with adapter). Range 435 km WLTP combined. The upper More trim has 22 kW AC (0–100% in 4 hours) and 445 km WLTP. The number of motors is not stated separately; the body is described as a \"crossover coupé\", so the body type is left blank.",
+        az: "Geely qrupunun Lynk & Co markasının tam elektrikli krossover kupesi; dəyərlər Lynk & Co Almaniya saytındakı 2027 model ili texniki məlumat sənədindən, baza Core komplektasiyası üçün. Arxa təkər çəkişi, 200 kW (272 PS); NCM batareya, 400 V (sənəddə tutum vahidi \"66 kW\" kimi yazılıb); AC bort şarj cihazı 11 kW (0–100% 7,5 saat), DC ən çox 150 kW (10–80% 30 dəqiqə); şarj kabeli Mod 3, Tip 2; V2L 3,3 kW (adapterlə). Məsafə 435 km WLTP birləşmiş. Yuxarı More komplektasiyasında AC 22 kW (0–100% 4 saat) və 445 km WLTP. Mühərrik sayı ayrıca yazılmayıb; sənəddə kuzov \"krossover kupe\" kimi keçdiyi üçün kuzov tipi boşdur.",
+      },
+    ],
+  },
+  {
     marka: "polestar",
     model: "2 Long range Single motor",
     slug: "polestar-2",

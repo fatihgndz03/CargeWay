@@ -558,6 +558,11 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.omodajaecoo.es/modelos/jaecoo-5/ev-ficha-tecnica",
     erisim: '2026-12-29',
   },
+  'araclar/lynk-co-02': {
+    ad: "Lynk & Co Almanya — 02 model sayfası",
+    url: "https://www.lynkco.com/de-de/cars/02",
+    erisim: '2026-12-30',
+  },
   'araclar/xiaomi-su7': {
     ad: "Xiaomi EV — yeni nesil SU7 sayfası (Çin)",
     url: "https://www.xiaomiev.com/su7",
