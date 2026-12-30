@@ -368,6 +368,23 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.zeekrlife.com/en-am/models/001",
     erisim: '2026-12-22',
   },
+  'araclar/zeekr-7gt': {
+    ad: "Zeekr Avrupa — 7GT model sayfası (Hollanda, İngilizce)",
+    url: "https://www.zeekr.eu/en-nl/models/7gt",
+    erisim: '2026-12-30',
+  },
+  'araclar/zeekr-7gt-core': {
+    ad: "Zeekr Avrupa — 7GT model sayfası (Hollanda, İngilizce)",
+    url: "https://www.zeekr.eu/en-nl/models/7gt",
+    erisim: '2026-12-30',
+    klasor: 'araclar/zeekr-7gt',
+  },
+  'araclar/zeekr-7gt-privilege-awd': {
+    ad: "Zeekr Avrupa — 7GT model sayfası (Hollanda, İngilizce)",
+    url: "https://www.zeekr.eu/en-nl/models/7gt",
+    erisim: '2026-12-30',
+    klasor: 'araclar/zeekr-7gt',
+  },
   'araclar/leapmotor-t03': {
     ad: "Leapmotor Global — T03 model sayfası",
     url: "https://www.leapmotor.net/models/t03",
