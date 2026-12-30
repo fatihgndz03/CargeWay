@@ -770,6 +770,20 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     kaynak: { url: 'https://shop.go-e.com/en/accessories/pedestal-with-cable-holder-mb-anthracite/', tur: 'urunSayfasi', erisim: ERISIM7 },
   },
   {
+    slug: 'go-e-kablo-askisi-standfuss-mb',
+    kategori: 'aksesuar',
+    marka: 'go-e',
+    model: 'Kablo askısı (ayaklı stand MB için)',
+    notlar: [
+      {
+        tr: 'go-e resmi mağazasındaki ürün sayfası (makale no. CH-20-22): go-e ayaklı stand MB (antrasit) üzerine takılan, hava koşullarına dayanıklı şarj kablosu askısı; çelik, antrasit renk, toz boya (yüksek korozyon ve darbe dayanımı). Kutu içeriği: kablo askısı. Menşei Almanya. Stand ve şarj ünitesi dahil değil; kablo askılı stand (MB) ayrıca satılıyor. Ölçü ve ağırlık kaynakta yok.',
+        en: 'Product page in the official go-e shop (article no. CH-20-22): a weatherproof charging-cable holder that mounts on the go-e pedestal MB (anthracite); steel, anthracite colour, powder coating (high corrosion and impact resistance). In the box: cable holder. Made in Germany. Pedestal and charger not included; a pedestal MB with the cable holder fitted is sold separately. Dimensions and weight are not given in the source.',
+        az: 'go-e rəsmi mağazasındakı məhsul səhifəsi (məqalə no. CH-20-22): go-e ayaqlı stend MB (antrasit) üzərinə taxılan, hava şəraitinə davamlı şarj kabeli asqısı; polad, antrasit rəng, toz boya (yüksək korroziya və zərbə davamlılığı). Qutunun tərkibi: kabel asqısı. Mənşəyi Almaniya. Stend və şarj cihazı daxil deyil; kabel asqılı stend (MB) ayrıca satılır. Ölçü və çəki mənbədə yoxdur.',
+      },
+    ],
+    kaynak: { url: 'https://shop.go-e.com/en/accessories/cable-holder-pedestal-mb-anthracite/', tur: 'urunSayfasi', erisim: ERISIM11 },
+  },
+  {
     slug: 'go-e-ikiz-standfuss-kablo-askili',
     kategori: 'aksesuar',
     marka: 'go-e',
