@@ -219,6 +219,8 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     bataryaTuru: "brut",
     acKw: [11],
     dcKw: 180,
+    menzilKm: 523,
+    menzilOlcumu: "WLTP",
     kaynaklar: [
       {
         ad: "Togg — T10X katalog (Teknik Veriler)",
@@ -239,12 +241,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         erisim: "2026-11-30",
         alanlar: ["dcKw"],
       },
+      {
+        ad: "Togg — T10X katalog (Teknik Veriler, menzil)",
+        url: "https://trumore-cdn.togg.cloud/ToggT10XKatalog.pdf",
+        tarih: "2026-06-15",
+        erisim: "2026-12-30",
+        alanlar: ["menzilKm"],
+      },
     ],
     notlar: [
       {
-        tr: "Değerler katalogdaki \"V2 RWD Uzun Menzil\" sütununa ait; çekiş aynı satırda \"Arkadan itiş\". Katalogun diğer sütunları: \"V1 RWD Standart Menzil\" (52,4 kWh), \"V1 RWD Uzun Menzil\" ve \"V2 4More Obsidiyen\" (ayrı sayfada). Batarya değeri katalog dipnotuna göre brüt. AC değeri \"Dahili AC Şarj (OBC) Gücü\" satırı; katalogun şarj bölümündeki \"22 kW\" ve ürün sayfasındaki \"22kW AC\" ifadesi Trugo şarj ağının kapasitesiyle birlikte geçtiği için aracın AC sınırı olarak kullanılmadı. DC değeri %20–80 şarj süresi satırının koşulu (\"DC (180 kW)\") ve \"Maksimum seviyelerdir\" notlu \"180 kW\". Motor sayısı, soket türü ve yeri katalogda yok.",
-        en: "Values are from the catalogue's \"V2 RWD Long Range\" column; the same column gives the drive as \"rear-wheel drive\". The other columns are \"V1 RWD Standard Range\" (52.4 kWh), \"V1 RWD Long Range\" and \"V2 4More Obsidiyen\" (separate page). The battery figure is gross, per the catalogue footnote. The AC figure is the \"on-board AC charger (OBC) power\" row; the \"22 kW\" in the catalogue's charging section and \"22kW AC\" on the product page appear alongside the Trugo charging network, so they are not used as the car's AC limit. The DC figure is the condition of the 20–80% charging-time row (\"DC (180 kW)\") and the \"180 kW\" marked \"maximum levels\". Motor count, connector type and port location are not in the catalogue.",
-        az: "Dəyərlər kataloqdakı \"V2 RWD Uzun Menzil\" sütununa aiddir; çəkiş eyni sütunda \"Arxa çəkiş\" kimi verilib. Kataloqun digər sütunları: \"V1 RWD Standart Menzil\" (52,4 kWh), \"V1 RWD Uzun Menzil\" və \"V2 4More Obsidiyen\" (ayrı səhifədə). Batareya dəyəri kataloqun qeydinə görə brütdür. AC dəyəri \"Daxili AC şarj (OBC) gücü\" sətiridir; kataloqun şarj bölməsindəki \"22 kW\" və məhsul səhifəsindəki \"22kW AC\" ifadəsi Trugo şarj şəbəkəsinin tutumu ilə birlikdə keçdiyi üçün avtomobilin AC həddi kimi istifadə olunmayıb. DC dəyəri %20–80 şarj müddəti sətirinin şərti (\"DC (180 kW)\") və \"Maksimum səviyyələrdir\" qeydli \"180 kW\"-dır. Mühərrik sayı, soket növü və yeri kataloqda yoxdur.",
+        tr: "Değerler katalogdaki \"V2 RWD Uzun Menzil\" sütununa ait; çekiş aynı satırda \"Arkadan itiş\". Katalogun diğer sütunları: \"V1 RWD Standart Menzil\" (52,4 kWh), \"V1 RWD Uzun Menzil\" ve \"V2 4More Obsidiyen\" (ayrı sayfada). Batarya değeri katalog dipnotuna göre brüt. AC değeri \"Dahili AC Şarj (OBC) Gücü\" satırı; katalogun şarj bölümündeki \"22 kW\" ve ürün sayfasındaki \"22kW AC\" ifadesi Trugo şarj ağının kapasitesiyle birlikte geçtiği için aracın AC sınırı olarak kullanılmadı. DC değeri %20–80 şarj süresi satırının koşulu (\"DC (180 kW)\") ve \"Maksimum seviyelerdir\" notlu \"180 kW\". Motor sayısı, soket türü ve yeri katalogda yok. Menzil: katalogun \"Karma Menzil (km’ye varan) (WLTP)\" satırında \"V2 RWD Uzun Menzil\" sütunu 523 km (30 Aralık 2026 okuması).",
+        en: "Values are from the catalogue's \"V2 RWD Long Range\" column; the same column gives the drive as \"rear-wheel drive\". The other columns are \"V1 RWD Standard Range\" (52.4 kWh), \"V1 RWD Long Range\" and \"V2 4More Obsidiyen\" (separate page). The battery figure is gross, per the catalogue footnote. The AC figure is the \"on-board AC charger (OBC) power\" row; the \"22 kW\" in the catalogue's charging section and \"22kW AC\" on the product page appear alongside the Trugo charging network, so they are not used as the car's AC limit. The DC figure is the condition of the 20–80% charging-time row (\"DC (180 kW)\") and the \"180 kW\" marked \"maximum levels\". Motor count, connector type and port location are not in the catalogue. Range: 523 km in the \"V2 RWD Long Range\" column of the catalogue's \"combined range (up to, km) (WLTP)\" row (read 30 December 2026).",
+        az: "Dəyərlər kataloqdakı \"V2 RWD Uzun Menzil\" sütununa aiddir; çəkiş eyni sütunda \"Arxa çəkiş\" kimi verilib. Kataloqun digər sütunları: \"V1 RWD Standart Menzil\" (52,4 kWh), \"V1 RWD Uzun Menzil\" və \"V2 4More Obsidiyen\" (ayrı səhifədə). Batareya dəyəri kataloqun qeydinə görə brütdür. AC dəyəri \"Daxili AC şarj (OBC) gücü\" sətiridir; kataloqun şarj bölməsindəki \"22 kW\" və məhsul səhifəsindəki \"22kW AC\" ifadəsi Trugo şarj şəbəkəsinin tutumu ilə birlikdə keçdiyi üçün avtomobilin AC həddi kimi istifadə olunmayıb. DC dəyəri %20–80 şarj müddəti sətirinin şərti (\"DC (180 kW)\") və \"Maksimum səviyyələrdir\" qeydli \"180 kW\"-dır. Mühərrik sayı, soket növü və yeri kataloqda yoxdur. Məsafə: kataloqun \"Qarışıq məsafə (km-ə qədər) (WLTP)\" sətirində \"V2 RWD Uzun Menzil\" sütunu 523 km (30 dekabr 2026 oxunuşu).",
       },
     ],
   },
@@ -259,6 +268,8 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     bataryaTuru: "brut",
     acKw: [11],
     dcKw: 180,
+    menzilKm: 468,
+    menzilOlcumu: "WLTP",
     kaynaklar: [
       {
         ad: "Togg — T10X katalog (Teknik Veriler)",
@@ -267,12 +278,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         erisim: "2026-12-08",
         alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
       },
+      {
+        ad: "Togg — T10X katalog (Teknik Veriler, menzil)",
+        url: "https://trumore-cdn.togg.cloud/ToggT10XKatalog.pdf",
+        tarih: "2026-06-15",
+        erisim: "2026-12-30",
+        alanlar: ["menzilKm"],
+      },
     ],
     notlar: [
       {
-        tr: "Değerler katalogdaki \"V2 4More Obsidiyen\" sütununa ait; \"Çekiş sistemi\" satırında \"4 tekerden çekiş\" yazıyor. Batarya değeri katalog dipnotuna göre brüt. AC değeri \"Dahili AC Şarj (OBC) Gücü\" satırı; DC değeri %20–80 şarj süresi satırının koşulu (\"DC (180 kW)\") ve \"Maksimum seviyelerdir\" notlu \"180 kW\". Katalogda motor sayısını veren bir satır yok; 3D görünümdeki iki motor dört tekerden çekişin temsili yerleşimidir. Soket türü ve yeri katalogda yok. Eski kataloğumuzdaki \"T10X AWD\" adı kaynakta geçmediği için başlıkta katalogdaki sürüm adı kullanılıyor.",
-        en: "Values are from the catalogue's \"V2 4More Obsidiyen\" column; the \"drive system\" row says \"all-wheel drive\". The battery figure is gross, per the catalogue footnote. The AC figure is the \"on-board AC charger (OBC) power\" row; the DC figure is the condition of the 20–80% charging-time row (\"DC (180 kW)\") and the \"180 kW\" marked \"maximum levels\". No row in the catalogue gives the motor count; the two motors in the 3D view are a representative all-wheel-drive layout. Connector type and port location are not in the catalogue. Our earlier catalogue name \"T10X AWD\" does not appear in the source, so the title uses the catalogue's version name.",
-        az: "Dəyərlər kataloqdakı \"V2 4More Obsidiyen\" sütununa aiddir; \"Çəkiş sistemi\" sətirində \"dörd təkər çəkişi\" yazılıb. Batareya dəyəri kataloqun qeydinə görə brütdür. AC dəyəri \"Daxili AC şarj (OBC) gücü\" sətiridir; DC dəyəri %20–80 şarj müddəti sətirinin şərti (\"DC (180 kW)\") və \"Maksimum səviyyələrdir\" qeydli \"180 kW\"-dır. Kataloqda mühərrik sayını verən sətir yoxdur; 3D görünüşdəki iki mühərrik dörd təkər çəkişinin təmsili yerləşməsidir. Soket növü və yeri kataloqda yoxdur. Köhnə kataloqumuzdakı \"T10X AWD\" adı mənbədə keçmədiyi üçün başlıqda kataloqdakı versiya adı istifadə olunur.",
+        tr: "Değerler katalogdaki \"V2 4More Obsidiyen\" sütununa ait; \"Çekiş sistemi\" satırında \"4 tekerden çekiş\" yazıyor. Batarya değeri katalog dipnotuna göre brüt. AC değeri \"Dahili AC Şarj (OBC) Gücü\" satırı; DC değeri %20–80 şarj süresi satırının koşulu (\"DC (180 kW)\") ve \"Maksimum seviyelerdir\" notlu \"180 kW\". Katalogda motor sayısını veren bir satır yok; 3D görünümdeki iki motor dört tekerden çekişin temsili yerleşimidir. Soket türü ve yeri katalogda yok. Eski kataloğumuzdaki \"T10X AWD\" adı kaynakta geçmediği için başlıkta katalogdaki sürüm adı kullanılıyor. Menzil: katalogun \"Karma Menzil (km’ye varan) (WLTP)\" satırında \"V2 4More Obsidiyen\" sütunu 468 km (30 Aralık 2026 okuması).",
+        en: "Values are from the catalogue's \"V2 4More Obsidiyen\" column; the \"drive system\" row says \"all-wheel drive\". The battery figure is gross, per the catalogue footnote. The AC figure is the \"on-board AC charger (OBC) power\" row; the DC figure is the condition of the 20–80% charging-time row (\"DC (180 kW)\") and the \"180 kW\" marked \"maximum levels\". No row in the catalogue gives the motor count; the two motors in the 3D view are a representative all-wheel-drive layout. Connector type and port location are not in the catalogue. Our earlier catalogue name \"T10X AWD\" does not appear in the source, so the title uses the catalogue's version name. Range: 468 km in the \"V2 4More Obsidiyen\" column of the catalogue's \"combined range (up to, km) (WLTP)\" row (read 30 December 2026).",
+        az: "Dəyərlər kataloqdakı \"V2 4More Obsidiyen\" sütununa aiddir; \"Çəkiş sistemi\" sətirində \"dörd təkər çəkişi\" yazılıb. Batareya dəyəri kataloqun qeydinə görə brütdür. AC dəyəri \"Daxili AC şarj (OBC) gücü\" sətiridir; DC dəyəri %20–80 şarj müddəti sətirinin şərti (\"DC (180 kW)\") və \"Maksimum səviyyələrdir\" qeydli \"180 kW\"-dır. Kataloqda mühərrik sayını verən sətir yoxdur; 3D görünüşdəki iki mühərrik dörd təkər çəkişinin təmsili yerləşməsidir. Soket növü və yeri kataloqda yoxdur. Köhnə kataloqumuzdakı \"T10X AWD\" adı mənbədə keçmədiyi üçün başlıqda kataloqdakı versiya adı istifadə olunur. Məsafə: kataloqun \"Qarışıq məsafə (km-ə qədər) (WLTP)\" sətirində \"V2 4More Obsidiyen\" sütunu 468 km (30 dekabr 2026 oxunuşu).",
       },
     ],
   },
@@ -1825,6 +1843,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     cekis: "arka",
     bataryaKwh: 100,
     bataryaTuru: "brut",
+    acKw: [22],
+    dcKw: 420,
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "Zeekr Ermenistan — 7X model sayfası",
@@ -1832,12 +1853,25 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         erisim: "2026-12-22",
         alanlar: ["motorSayisi", "cekis", "bataryaKwh"],
       },
+      {
+        ad: "Zeekr Avrupa — 7X ürün föyü (Product Specifications, PDF)",
+        url: "https://www.datocms-assets.com/128969/1791796294-zeekr-7x-a1-a4-product-lealfet-08-10-26-eng.pdf",
+        tarih: "2026-10",
+        erisim: "2026-12-30",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Zeekr Avrupa — 7X model sayfası (Hollanda, İngilizce)",
+        url: "https://www.zeekr.eu/en-nl/models/7x",
+        erisim: "2026-12-30",
+        alanlar: ["kasa"],
+      },
     ],
     notlar: [
       {
-        tr: "Long Range RWD sürümü. Core RWD brüt 75 kWh; Privilege AWD iki motorlu, brüt 100 kWh. Sayfa şarj için yalnızca süre veriyor, güç yazmıyor.",
-        en: "Long Range RWD version. Core RWD has 75 kWh gross; Privilege AWD has two motors and 100 kWh gross. The page gives only charging times, not power.",
-        az: "Long Range RWD versiyası. Core RWD brüt 75 kWh; Privilege AWD iki mühərrikli, brüt 100 kWh. Səhifə şarj üçün yalnız müddət verir, güc yazmır.",
+        tr: "Long Range RWD sürümü. Core RWD brüt 75 kWh; Privilege AWD iki motorlu, brüt 100 kWh. Ermenistan sayfası şarj için yalnızca süre veriyor; AC / DC gücü Zeekr Avrupa ürün föyünden (Ekim 2026): araç üstü AC şarj cihazı 22 kW, DC en çok 420 kW (Long Range RWD, NMC; Core RWD LFP 450 kW). Föy WLTP menzilini 627 km yazıyor ama dipnotu değerlerin ön test verisi olduğunu ve WLTP homologasyonuna tabi olduğunu söylediği için menzil alanı boş. Kasa tipi Zeekr Avrupa model sayfasından (\"electric SUV\").",
+        en: "Long Range RWD version. Core RWD has 75 kWh gross; Privilege AWD has two motors and 100 kWh gross. The Armenian page gives only charging times; AC / DC power is from the Zeekr Europe product leaflet (October 2026): on-board AC charger 22 kW, DC up to 420 kW (Long Range RWD, NMC; Core RWD LFP 450 kW). The leaflet gives a WLTP range of 627 km, but its footnote says the figures are preliminary test data subject to WLTP homologation, so the range field is left empty. Body type from the Zeekr Europe model page (\"electric SUV\").",
+        az: "Long Range RWD versiyası. Core RWD brüt 75 kWh; Privilege AWD iki mühərrikli, brüt 100 kWh. Ermənistan səhifəsi şarj üçün yalnız müddət verir; AC / DC gücü Zeekr Avropa məhsul vərəqəsindən (oktyabr 2026): bort AC şarj cihazı 22 kW, DC ən çox 420 kW (Long Range RWD, NMC; Core RWD LFP 450 kW). Vərəqə WLTP məsafəsini 627 km yazır, lakin qeydi dəyərlərin ilkin test məlumatı olduğunu və WLTP homoloqasiyasına tabe olduğunu dediyi üçün məsafə sahəsi boşdur. Kuza tipi Zeekr Avropa model səhifəsindən (\"electric SUV\").",
       },
     ],
   },
@@ -1848,6 +1882,7 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     motorSayisi: 1,
     cekis: "arka",
     bataryaKwh: 66,
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "Zeekr Ermenistan — X model sayfası",
@@ -1855,12 +1890,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         erisim: "2026-12-22",
         alanlar: ["motorSayisi", "cekis", "bataryaKwh"],
       },
+      {
+        ad: "Zeekr Avrupa — X ürün föyü (Product Specifications, Model Year 2026, PDF)",
+        url: "https://www.datocms-assets.com/128969/1773048205-zeekr-x-a2-a4-product-leaflet-en-master.pdf",
+        tarih: "2026-02",
+        erisim: "2026-12-30",
+        alanlar: ["kasa"],
+      },
     ],
     notlar: [
       {
-        tr: "Long Range RWD sürümü. Privilege AWD iki motorlu ve dört çeker. Şarj gücü sayfada araç değeri olarak yazmıyor.",
-        en: "Long Range RWD version. Privilege AWD has two motors and all-wheel drive. Charging power is not given as a vehicle value.",
-        az: "Long Range RWD versiyası. Privilege AWD iki mühərrikli və dörd təkər çəkişlidir. Şarj gücü səhifədə avtomobil dəyəri kimi yazılmayıb.",
+        tr: "Long Range RWD sürümü. Privilege AWD iki motorlu ve dört çeker. Şarj gücü sayfada araç değeri olarak yazmıyor. Çelişki: Zeekr Avrupa ürün föyü (2026 model yılı, Şubat 2026) Long Range RWD için brüt 61 kWh, araç üstü AC 11 kW, DC 230 kW ve 405 km WLTP yazıyor (Ermenistan sayfası 66 kWh); hangi pazarın sürümü olduğu belli olmadığından değerler değiştirilmedi, menzil boş. Kasa tipi Avrupa föyünden (\"Luxury Urban SUV\").",
+        en: "Long Range RWD version. Privilege AWD has two motors and all-wheel drive. Charging power is not given as a vehicle value. Conflict: the Zeekr Europe product leaflet (model year 2026, February 2026) gives 61 kWh gross, on-board AC 11 kW, DC 230 kW and 405 km WLTP for Long Range RWD (Armenian page: 66 kWh); since it is unclear which market's version applies, the values were not changed and range is left empty. Body type from the European leaflet (\"Luxury Urban SUV\").",
+        az: "Long Range RWD versiyası. Privilege AWD iki mühərrikli və dörd təkər çəkişlidir. Şarj gücü səhifədə avtomobil dəyəri kimi yazılmayıb. Ziddiyyət: Zeekr Avropa məhsul vərəqəsi (2026 model ili, fevral 2026) Long Range RWD üçün brüt 61 kWh, bort AC 11 kW, DC 230 kW və 405 km WLTP yazır (Ermənistan səhifəsi 66 kWh); hansı bazarın versiyası olduğu bəlli olmadığından dəyərlər dəyişdirilmədi, məsafə boşdur. Kuza tipi Avropa vərəqəsindən (\"Luxury Urban SUV\").",
       },
     ],
   },
@@ -1871,6 +1913,11 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     motorSayisi: 1,
     cekis: "arka",
     bataryaKwh: 100,
+    bataryaTuru: "brut",
+    acKw: [22],
+    dcKw: 200,
+    menzilKm: 620,
+    menzilOlcumu: "WLTP",
     kaynaklar: [
       {
         ad: "Zeekr Ermenistan — 001 model sayfası",
@@ -1878,12 +1925,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         erisim: "2026-12-22",
         alanlar: ["motorSayisi", "cekis", "bataryaKwh"],
       },
+      {
+        ad: "Zeekr Avrupa — 001 ürün föyü (Product Specifications, PDF)",
+        url: "https://www.datocms-assets.com/128969/1782894473-zeekr-001-a4-product-leaflet-12-05-26-1.pdf",
+        tarih: "2026-05",
+        erisim: "2026-12-30",
+        alanlar: ["motorSayisi", "cekis", "bataryaKwh", "acKw", "dcKw", "menzilKm"],
+      },
     ],
     notlar: [
       {
-        tr: "Long Range RWD sürümü. Performance ve Privilege AWD iki motorlu ve dört çeker. Şarj gücü sayfada araç değeri olarak yazmıyor.",
-        en: "Long Range RWD version. Performance and Privilege AWD have two motors and all-wheel drive. Charging power is not given as a vehicle value.",
-        az: "Long Range RWD versiyası. Performance və Privilege AWD iki mühərrikli və dörd təkər çəkişlidir. Şarj gücü səhifədə avtomobil dəyəri kimi yazılmayıb.",
+        tr: "Long Range RWD sürümü. Performance ve Privilege AWD iki motorlu ve dört çeker. Ermenistan sayfası şarj gücünü araç değeri olarak yazmıyor; Zeekr Avrupa ürün föyüne (Mayıs 2026) göre brüt 100 kWh (NMC, 400 V), araç üstü AC şarj cihazı 22 kW (%10–100 ≈5,5 saat), DC en çok 200 kW (%10–80 ≈30 dk), WLTP menzili 620 km'ye kadar (föyün dipnotuna göre WLTP homologasyonuna dayanıyor). Model sayfası aracı \"shooting brake\" olarak tanıtıyor; listemizdeki kasa tiplerinden birine birebir denk gelmediği için kasa boş.",
+        en: "Long Range RWD version. Performance and Privilege AWD have two motors and all-wheel drive. The Armenian page does not give charging power as a vehicle value; according to the Zeekr Europe product leaflet (May 2026): 100 kWh gross (NMC, 400 V), on-board AC charger 22 kW (10–100% ≈5.5 h), DC up to 200 kW (10–80% ≈30 min), WLTP range up to 620 km (per the leaflet's footnote, based on WLTP homologation). The model page calls the car a \"shooting brake\"; as this does not match one of our body types exactly, the body type is left empty.",
+        az: "Long Range RWD versiyası. Performance və Privilege AWD iki mühərrikli və dörd təkər çəkişlidir. Ermənistan səhifəsi şarj gücünü avtomobil dəyəri kimi yazmır; Zeekr Avropa məhsul vərəqəsinə (may 2026) görə brüt 100 kWh (NMC, 400 V), bort AC şarj cihazı 22 kW (10–100% ≈5,5 saat), DC ən çox 200 kW (10–80% ≈30 dəq), WLTP məsafəsi 620 km-ə qədər (vərəqənin qeydinə görə WLTP homoloqasiyasına əsaslanır). Model səhifəsi avtomobili \"shooting brake\" kimi təqdim edir; siyahımızdakı kuza tiplərindən birinə tam uyğun gəlmədiyi üçün kuza boşdur.",
       },
     ],
   },
@@ -2328,12 +2382,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 144,
     soket: "Tip 2 / CCS",
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "MG Avrupa — MGS6 EV broşürü (PDF)",
         url: "https://cdn.mgmotor.eu/files/MGS6_Brochure_EU_Digital_Nov-compressed.pdf",
         erisim: "2026-12-22",
         alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+      {
+        ad: "MG Deutschland — MGS6 EV (\"vollelektrisches SUV\") model sayfası (Almanya)",
+        url: "https://www.mgmotor.de/model/mgs6-ev",
+        erisim: "2026-12-30",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -2381,6 +2442,7 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 396,
     soket: "Tip 2 / CCS",
+    kasa: "sedan",
     kaynaklar: [
       {
         ad: "MG Birleşik Krallık — MG IM5 broşürü (PDF, Eylül 2026)",
@@ -2388,6 +2450,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         tarih: "2026-06",
         erisim: "2026-12-23",
         alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+      {
+        ad: "MG Deutschland — IM5 (\"Limousine mit Business und Klasse\") model sayfası (Almanya)",
+        url: "https://www.mgmotor.de/model/im5",
+        erisim: "2026-12-30",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -2549,6 +2617,7 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [11],
     dcKw: 396,
     soket: "Tip 2 / CCS",
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "MG Birleşik Krallık — MG IM6 broşürü (PDF, Aralık 2026)",
@@ -2556,6 +2625,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         tarih: "2026-12",
         erisim: "2026-12-24",
         alanlar: ["motorSayisi", "cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+      {
+        ad: "MG Deutschland — IM6 (\"Das Smart- und Lässig-SUV\") model sayfası (Almanya)",
+        url: "https://www.mgmotor.de/model/im6",
+        erisim: "2026-12-30",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
