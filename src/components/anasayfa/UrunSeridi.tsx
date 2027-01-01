@@ -8,7 +8,7 @@ import UrunKarti from '../magaza/UrunKarti';
 export default function UrunSeridi() {
   const t = useT();
   return (
-    <section id="urunler" className="scroll-mt-16 border-t border-gray-800 bg-black py-16 sm:py-24">
+    <section id="urunler" data-belir className="scroll-mt-16 border-t border-gray-800 bg-black py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

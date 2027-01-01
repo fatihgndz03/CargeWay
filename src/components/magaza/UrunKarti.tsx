@@ -22,7 +22,7 @@ export default function UrunKarti({ urun, gunesBaglantisi = false }: { urun: Mag
   const fotolar = fotograflar('urunler', urun.slug, `${urun.marka} ${urun.model}`);
   const kapla = kartKapla('urunler', urun.slug);
   return (
-    <article className="group flex flex-col rounded-2xl border border-gray-800 bg-gray-950 overflow-hidden hover:border-green-500/40 transition-colors">
+    <article className="kart-derinlik group flex flex-col rounded-2xl border border-gray-800 bg-gray-950 overflow-hidden hover:border-green-500/40 transition-colors">
       {fotolar.length > 0 ? (
         // Gerçek fotoğraf (src/data/fotograflar.ts): tıklayınca büyür, diğer fotoğraflar gezilebilir
         <button

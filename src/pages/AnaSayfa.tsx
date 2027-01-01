@@ -10,6 +10,7 @@ import GunesVeKurulum from '../components/anasayfa/GunesVeKurulum';
 import Haberler from '../components/anasayfa/Haberler';
 import { useDil, useT } from '../i18n';
 import { useSeo } from '../lib/seo';
+import { useBelirme } from '../lib/useBelirme';
 
 /**
  * Ana sayfa. Bölüm sırası site sahibinin onayıyla (22 Aralık 2026): araç seçimi, harita, araçlar, ürünler,
@@ -20,6 +21,8 @@ export default function AnaSayfa() {
   const t = useT();
   const dil = useDil();
   useSeo(t.seo.anaBaslik, t.seo.anaAciklama);
+  // Adım 104: aşağıdaki bölümler kaydırınca yumuşakça belirir (dil değişince yeniden kurulur)
+  useBelirme(dil);
   // Başka bir sayfadan /#bolum bağlantısıyla gelindiğinde ilgili bölüme kaydır
   useEffect(() => {
     if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();

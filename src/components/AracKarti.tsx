@@ -48,7 +48,7 @@ export default function AracKarti({
   const fotolar = detay ? fotograflar('araclar', detay.slug, `${markaAd} ${detay.gorunenModel ?? model}`) : [];
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-gray-800 bg-gray-950">
+    <article className="kart-derinlik flex flex-col overflow-hidden rounded-2xl border border-gray-800 bg-gray-950">
       <div className="relative">
         {fotolar.length > 0 ? (
           // Gerçek fotoğraf (src/data/fotograflar.ts): tıklayınca büyür, diğer fotoğraflar gezilebilir

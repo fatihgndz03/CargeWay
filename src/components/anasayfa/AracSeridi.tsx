@@ -22,7 +22,7 @@ export default function AracSeridi() {
   const serit = useRef<HTMLUListElement>(null);
   const kay = (yon: 1 | -1) => serit.current?.scrollBy({ left: yon * serit.current.clientWidth * 0.8, behavior: 'smooth' });
   return (
-    <section id="araclar" className="scroll-mt-16 border-t border-gray-800 bg-black py-16 sm:py-24">
+    <section id="araclar" data-belir className="scroll-mt-16 border-t border-gray-800 bg-black py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-6">
           <h2 className="text-balance text-3xl font-black text-white sm:text-5xl">

@@ -17,7 +17,7 @@ export default function HaritaBolumu() {
     navigate(q.trim() ? sehirYolu(q.trim()) : '/sarj-haritasi');
   };
   return (
-    <section id="harita" className="scroll-mt-16 overflow-hidden bg-black py-16 sm:py-24">
+    <section id="harita" data-belir className="scroll-mt-16 overflow-hidden bg-black py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-12">
           <div>

@@ -6,7 +6,7 @@ import { HABERLER, formatTarih } from '../../data/haberler';
 export default function Haberler() {
   if (HABERLER.length === 0) return null;
   return (
-    <section id="haberler" className="scroll-mt-16 bg-black py-16 sm:py-24">
+    <section id="haberler" data-belir className="scroll-mt-16 bg-black py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-14 lg:px-8">
         <div>
           <h2 className="text-3xl font-black text-white sm:text-4xl">Türkiye'den haberler</h2>
