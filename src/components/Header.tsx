@@ -118,12 +118,12 @@ export default function Header() {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-md border-b border-green-500/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-3 h-18 py-4">
+          <div className="flex items-center justify-between gap-2 sm:gap-3 h-18 py-4">
             <Link to="/" className="flex items-center gap-2 group shrink-0">
               <div className="w-9 h-9 bg-green-500 rounded-lg flex items-center justify-center group-hover:bg-green-400 transition-colors">
                 <Zap className="w-5 h-5 text-black" fill="currentColor" />
               </div>
-              <span className="text-white text-xl font-bold tracking-tight">
+              <span className="text-white text-lg sm:text-xl font-bold tracking-tight max-[389px]:sr-only">
                 Carge<span className="text-green-500">Way</span>
               </span>
             </Link>
@@ -133,7 +133,7 @@ export default function Header() {
               {ekOgeler.map((item) => ustBaglanti(item, 'hidden xl:flex'))}
             </nav>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 sm:gap-2">
               <button
                 type="button"
                 onClick={() => setAramaAcik(true)}
