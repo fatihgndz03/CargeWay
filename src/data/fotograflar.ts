@@ -740,6 +740,7 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
   'urunler/sungrow-ac22e-01': { ad: 'Sungrow — AC22E-01 ürün sayfası (Çin / uluslararası)', url: 'https://www.sungrowpower.com/en/products/ev-charger/ac22-01', erisim: '2026-12-24' },
   'urunler/growatt-thor-s-ew1': { ad: 'Growatt — THOR 07/11/22AS-S-EW1 ürün sayfası (Çin / uluslararası)', url: 'https://en.growatt.com/products/thor-07-11-22as-s-ew1', erisim: '2026-12-25' },
   'urunler/foxess-a-series': { ad: 'Fox ESS İngiltere — EV şarj üniteleri sayfası, A Series ürün görselleri', url: 'https://fox-ess.uk/ev-chargers/', erisim: '2026-12-30' },
+  'urunler/solax-smart-ev-charger-g2': { ad: 'SolaX Türkiye — Akıllı EV Şarj Cihazı G2 ürün sayfası, ürün görselleri (kablolu, soketli, ayaklı stand)', url: 'https://tr.solaxpower.com/products/smart-ev-charger-g2.html', erisim: '2027-01-01' },
   'urunler/foxess-a-lite': {
     ad: 'Fox ESS İngiltere — EV şarj üniteleri sayfası, A Lite ürün görseli (iki ünitenin yan yana fotoğrafından kırpıldı)',
     url: 'https://fox-ess.uk/ev-chargers/',

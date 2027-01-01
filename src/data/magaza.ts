@@ -96,6 +96,7 @@ const ERISIM8 = '2026-12-27';
 const ERISIM9 = '2026-12-28';
 const ERISIM10 = '2026-12-29';
 const ERISIM11 = '2026-12-30';
+const ERISIM12 = '2027-01-01';
 
 export const MAGAZA_URUNLERI: MagazaUrunu[] = [
   {
@@ -1463,6 +1464,43 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       gerekli: { tur: 'belirsiz' },
     },
     kaynak: { url: 'https://www.fox-ess.com/Public/Uploads/uploadfile/files/20260214/ENLMAXEVChargerDatasheetV1.320260121.pdf', tur: 'veriSayfasi', erisim: ERISIM11 },
+  },
+  // 1 Ocak 2027: SolaX Smart EV Charger G2 (odak planı adım 72, yeni marka; Çinli inverter / batarya üreticisi SolaX Power, Hangzhou).
+  {
+    slug: 'solax-smart-ev-charger-g2',
+    kategori: 'wallbox',
+    marka: 'SolaX',
+    model: 'Smart EV Charger G2 (X1-HAC-4 / X1-HAC-7 / X3-HAC-11 / X3-HAC-22)',
+    gucKw: [4.6, 7.2, 11, 22],
+    faz: '1/3',
+    baglanti: 'ikisi',
+    ip: 'IP65 (kablolu) / IP54 (soketli)',
+    ik: 'IK10 (gövde) / IK08 (ekran)',
+    dc6ma: true,
+    wifi: true,
+    ethernet: true,
+    lte: 'opsiyonel',
+    rfid: true,
+    olculer: '206 × 390 × 139 mm (G × Y × D)',
+    agirlik: '3 kg (soketli) / 5 kg (kablolu, tek faz) / 6,5 kg (kablolu, üç faz)',
+    notlar: [
+      {
+        tr: 'SolaX Türkiye ürün sayfasındaki parametre tablosu: X1-HAC-4 ve X1-HAC-7 tek faz (230 V) 1,4–4,6 kW ve 1,4–7,2 kW; X3-HAC-11 ve X3-HAC-22 üç faz (400 V) 1,4–11 kW ve 1,4–22 kW; şebeke tipi TN, TT, IT. Şarj çıkışı Tip 2 fiş (kablolu) ya da Tip 2 soket (IEC 62196); IP65 (kablolu) / IP54 (soketli), IK10 gövde / IK08 ekran; doğal soğutma; iç ve dış mekân; duvar ya da (isteğe bağlı) dikili tip montaj. Haberleşme Wi-Fi / Ethernet / 4G (isteğe bağlı) / 2 × RS485. Kaçak akım koruması 30 mA AC ve 6 mA DC; akıllı dinamik yük dengeleme; RFID yönetimi ve SolaXCloud uygulamasıyla uzaktan kontrol. Kablo uzunluğu, OCPP ve garanti sayfada yazmıyor. Sayfadaki A1-HAC (7,6 / 9,6 / 11,5 kW, SAE J1772 / NACS) Kuzey Amerika sürümü, burada yok.',
+        en: 'Parameter table on the SolaX Türkiye product page: X1-HAC-4 and X1-HAC-7 single-phase (230 V) 1.4–4.6 kW and 1.4–7.2 kW; X3-HAC-11 and X3-HAC-22 three-phase (400 V) 1.4–11 kW and 1.4–22 kW; earthing systems TN, TT, IT. Charging outlet Type 2 plug (tethered) or Type 2 socket (IEC 62196); IP65 (plug type) / IP54 (socket type), IK10 housing / IK08 screen; natural cooling; indoor and outdoor; wall or (optional) pedestal mounting. Communication Wi-Fi / Ethernet / 4G (optional) / 2 × RS485. Residual current protection 30 mA AC and 6 mA DC; smart dynamic load balancing; RFID management and remote control via the SolaXCloud app. Cable length, OCPP and warranty are not stated on the page. The A1-HAC (7.6 / 9.6 / 11.5 kW, SAE J1772 / NACS) on the page is the North American version and is not listed here.',
+        az: 'SolaX Türkiyə məhsul səhifəsindəki parametr cədvəli: X1-HAC-4 və X1-HAC-7 bir faza (230 V) 1,4–4,6 kW və 1,4–7,2 kW; X3-HAC-11 və X3-HAC-22 üç faza (400 V) 1,4–11 kW və 1,4–22 kW; şəbəkə tipi TN, TT, IT. Şarj çıxışı Tip 2 ştepsel (kabelli) və ya Tip 2 rozetka (IEC 62196); IP65 (kabelli) / IP54 (rozetkalı), IK10 korpus / IK08 ekran; təbii soyutma; daxili və xarici məkan; divar və ya (istəyə görə) dayaq montajı. Əlaqə Wi-Fi / Ethernet / 4G (istəyə görə) / 2 × RS485. Sızma cərəyanı qoruması 30 mA AC və 6 mA DC; ağıllı dinamik yük balanslaşdırması; RFID idarəetməsi və SolaXCloud tətbiqi ilə uzaqdan idarə. Kabel uzunluğu, OCPP və zəmanət səhifədə yazılmayıb. Səhifədəki A1-HAC (7,6 / 9,6 / 11,5 kW, SAE J1772 / NACS) Şimali Amerika versiyasıdır, burada yoxdur.',
+      },
+    ],
+    gunes: {
+      not: {
+        tr: 'Üreticinin sayfasına göre G2 "%100 yeşil enerji şarjını" ve tek faz ile üç faz arasında otomatik geçişi destekliyor; sıfır ihracatlı (şebekeye enerji vermeyen) sistemlerde fazla güneş enerjisinin kullanımını artırıyor. Hangi inverter / sayaç gerektiği sayfada model adıyla yazmıyor; kurulumda kontrol edilmeli.',
+        en: 'According to the manufacturer\'s page, the G2 supports "100% green energy charging" and automatic switching between single and three phases; it maximises the use of surplus solar energy in zero-export systems. Which inverter / meter is required is not named by model on the page; check during installation.',
+        az: 'İstehsalçının səhifəsinə görə G2 "100% yaşıl enerji şarjını" və bir faza ilə üç faza arasında avtomatik keçidi dəstəkləyir; sıfır ixraclı (şəbəkəyə enerji verməyən) sistemlərdə artıq günəş enerjisindən istifadəni artırır. Hansı inverter / sayğacın lazım olduğu səhifədə model adı ilə yazılmayıb; quraşdırmada yoxlanmalıdır.',
+      },
+      kaynakUrl: 'https://tr.solaxpower.com/products/smart-ev-charger-g2.html',
+      gerekli: { tur: 'belirsiz' },
+      fazGecisi: true,
+    },
+    kaynak: { url: 'https://tr.solaxpower.com/products/smart-ev-charger-g2.html', tur: 'urunSayfasi', erisim: ERISIM12 },
   },
   {
     slug: 'huawei-sun2000-ktl-m1',
