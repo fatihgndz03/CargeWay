@@ -6,6 +6,8 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import InstallCta from '../components/InstallCta';
 import UrunKarti from '../components/magaza/UrunKarti';
+import ListeAyrinti from '../components/ListeAyrinti';
+import { fotograflar } from '../data/fotograflar';
 import { useSeo } from '../lib/seo';
 import { bicim, useDil, useT } from '../i18n';
 import { sayiBicimle } from '../i18n/bicim';
@@ -56,7 +58,27 @@ export default function ProductsPage() {
     }
     return true;
   });
-  const temizle = () => setParams(new URLSearchParams(), { replace: true });
+  // Odak planı adım 106: liste + ayrıntı denemesi yalnızca ?gorunum=liste ile (geniş ekran); filtre temizlenince de korunur
+  const listeDuzeni = params.get('gorunum') === 'liste';
+  const temizle = () =>
+    setParams(listeDuzeni ? new URLSearchParams({ gorunum: 'liste' }) : new URLSearchParams(), { replace: true });
+  const listeOgeleri = !listeDuzeni
+    ? []
+    : urunler.map((u) => {
+        const foto = fotograflar('urunler', u.slug, `${u.marka} ${u.model}`)[0];
+        return {
+          anahtar: u.slug,
+          ust: `${u.marka} · ${m.kategoriler[u.kategori]}`,
+          baslik: u.model,
+          alt: u.gucKw?.length ? `${u.gucKw.map((g) => sayiBicimle(g, dil)).join(' / ')} kW` : undefined,
+          resim: foto ? (foto.kucuk ?? foto.src) : undefined,
+          resimKapsa: true,
+        };
+      });
+  const listeAyrinti = (slug: string) => {
+    const u = MAGAZA_URUNLERI.find((x) => x.slug === slug);
+    return u ? <UrunKarti urun={u} /> : null;
+  };
   const cip = (aktif: boolean) =>
     `px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors ${
       aktif ? 'bg-green-500 text-black' : 'bg-gray-900 border border-gray-800 text-gray-300 hover:border-green-500/50'
@@ -207,7 +229,22 @@ export default function ProductsPage() {
           <h2 className="sr-only">{m.urunListesi}</h2>
           <p className="mt-6 text-sm text-gray-500" aria-live="polite">{bicim(m.urunSayisi, { n: urunler.length })}</p>
           {urunler.length === 0 && <p className="mt-6 text-center text-gray-400">{m.bos}</p>}
-          <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {listeDuzeni && urunler.length > 0 && (
+            <div className="hidden min-[840px]:block">
+              <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
+                {t.listeAyrinti.deneme}
+                <button type="button" onClick={() => paramAyarla('gorunum', null)} className="text-green-400 hover:underline">
+                  {t.listeAyrinti.kartlaraDon}
+                </button>
+              </p>
+              <div className="mt-3">
+                <ListeAyrinti ogeler={listeOgeleri} ayrinti={listeAyrinti} />
+              </div>
+            </div>
+          )}
+          <div
+            className={`mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${listeDuzeni ? 'min-[840px]:hidden' : ''}`}
+          >
             {urunler.map((u) => (
               <UrunKarti key={u.slug} urun={u} />
             ))}

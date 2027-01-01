@@ -623,6 +623,12 @@ const tr = {
     ozellik: 'Özellik',
     sureNotu: 'Evde şarj süresi: boştan doluya yaklaşık, batarya ÷ aracın alacağı güç; şarj kayıpları hariç.',
   },
+  listeAyrinti: {
+    liste: 'Liste',
+    ayrinti: 'Seçilenin özeti',
+    deneme: 'Deneme görünümü (geniş ekran): solda liste, sağda seçilenin özeti.',
+    kartlaraDon: 'Kart görünümüne dön',
+  },
 };
 
 export type Mesajlar = typeof tr;
@@ -1242,6 +1248,12 @@ const en: Mesajlar = {
     ozellik: 'Specification',
     sureNotu: 'Home charging time: approximately empty to full, battery ÷ power the car accepts; charging losses not included.',
   },
+  listeAyrinti: {
+    liste: 'List',
+    ayrinti: 'Summary of the selected item',
+    deneme: 'Trial view (wide screens): list on the left, summary of the selected item on the right.',
+    kartlaraDon: 'Back to card view',
+  },
 };
 
 const az: Mesajlar = {
@@ -1858,6 +1870,12 @@ const az: Mesajlar = {
     kategori: 'Kateqoriya',
     ozellik: 'Xüsusiyyət',
     sureNotu: 'Evdə şarj müddəti: boşdan doluya təxmini, batareya ÷ avtomobilin qəbul etdiyi güc; şarj itkiləri daxil deyil.',
+  },
+  listeAyrinti: {
+    liste: 'Siyahı',
+    ayrinti: 'Seçilənin xülasəsi',
+    deneme: 'Sınaq görünüşü (geniş ekran): solda siyahı, sağda seçilənin xülasəsi.',
+    kartlaraDon: 'Kart görünüşünə qayıt',
   },
 };
 

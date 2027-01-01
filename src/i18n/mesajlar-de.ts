@@ -616,4 +616,10 @@ export const de: Mesajlar = {
     ozellik: 'Merkmal',
     sureNotu: 'Ladezeit zu Hause: ungefähr von leer bis voll, Batterie ÷ Leistung, die das Auto aufnimmt; ohne Ladeverluste.',
   },
+  listeAyrinti: {
+    liste: 'Liste',
+    ayrinti: 'Zusammenfassung der Auswahl',
+    deneme: 'Testansicht (breite Bildschirme): links die Liste, rechts die Zusammenfassung der Auswahl.',
+    kartlaraDon: 'Zurück zur Kartenansicht',
+  },
 };

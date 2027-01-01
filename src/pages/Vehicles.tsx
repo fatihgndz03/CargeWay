@@ -5,14 +5,16 @@ import { ArrowLeft, Clock, MapPin, Search, SlidersHorizontal, X } from 'lucide-r
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useSeo } from '../lib/seo';
-import { bicim, useT } from '../i18n';
+import { bicim, useDil, useT } from '../i18n';
+import { sayiBicimle } from '../i18n/bicim';
 import InstallCta from '../components/InstallCta';
 import IlgiliRehberler from '../components/IlgiliRehberler';
 import { MARKALAR, MODELLER } from '../data/araclar';
 import { ARAC_DETAYLARI, ARAC_KASALARI, teknikBilgiVar, type AracCekis, type AracDetayi } from '../data/aracDetaylari';
 import AracKarti from '../components/AracKarti';
+import ListeAyrinti, { type ListeOgesi } from '../components/ListeAyrinti';
 import MarkaKartlari from '../components/MarkaKartlari';
-import { fotografiVar } from '../data/fotograflar';
+import { fotografiVar, fotograflar } from '../data/fotograflar';
 import { AC_SINIFLARI, aracAcSinifindaMi, type AcSinifi } from '../lib/uyum';
 
 const detayBul = (marka: string, model: string) => ARAC_DETAYLARI.find((d) => d.marka === marka && d.model === model);
@@ -57,6 +59,7 @@ const normalize = (s: string) => s.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i'
 
 export default function VehiclesPage() {
   const t = useT();
+  const dil = useDil();
   const a = t.araclarSayfa;
   useSeo(
     a.seoBaslik,
@@ -97,13 +100,15 @@ export default function VehiclesPage() {
   };
   const filtreSayisi = [ac, bat, dc, cekis, menzil, kasa].filter(Boolean).length + (yalnizKaynakli ? 1 : 0) + (yalnizFotografli ? 1 : 0);
   const filtreVar = filtreSayisi > 0 || sira !== 'marka' || marka !== 'tumu' || !!arama;
+  // Odak planı adım 106: liste + ayrıntı denemesi yalnızca ?gorunum=liste ile (geniş ekran); filtre temizlenince de korunur
+  const listeDuzeni = params.get('gorunum') === 'liste';
   const temizle = () => {
     setArama('');
-    setParams(new URLSearchParams(), { replace: true });
+    setParams(listeDuzeni ? new URLSearchParams({ gorunum: 'liste' }) : new URLSearchParams(), { replace: true });
   };
 
   // Süzgeç, arama ya da sıralama yokken tüm model kartları (MODELLER.length) yerine marka kartları (site sahibinin onayı, 22 Aralık 2026)
-  const markaGorunumu = !filtreVar;
+  const markaGorunumu = !filtreVar && !listeDuzeni;
   // Marka dışındaki filtrelerden geçen modeller (marka düğmelerindeki sayılar bunlardan)
   const filtreli = useMemo(() => {
     const q = normalize(arama.trim());
@@ -182,6 +187,34 @@ export default function VehiclesPage() {
   );
 
   const toplam = secili.length;
+
+  // Liste + ayrıntı denemesi için düz liste (sayfadaki sırayla: marka grupları ya da değere göre)
+  const listeOgeleri: ListeOgesi[] = !listeDuzeni
+    ? []
+    : (sira !== 'marka'
+        ? degerSirali
+        : gruplar.flatMap((g) => g.modeller.map((v) => ({ v, detay: detayBul(v.marka, v.ad), markaAd: g.marka.ad })))
+      ).map(({ v, detay, markaAd }) => {
+        const ozet = [
+          detay?.bataryaKwh ? `${sayiBicimle(detay.bataryaKwh, dil)} kWh` : null,
+          detay?.acKw?.length ? `AC ${detay.acKw.map((k) => sayiBicimle(k, dil)).join(' / ')} kW` : null,
+          detay?.dcKw ? `DC ${sayiBicimle(detay.dcKw, dil)} kW` : null,
+        ].filter(Boolean);
+        const foto = detay ? fotograflar('araclar', detay.slug, `${markaAd} ${detay.gorunenModel ?? v.ad}`)[0] : undefined;
+        return {
+          anahtar: `${v.marka}-${v.ad}`,
+          ust: markaAd,
+          baslik: detay?.gorunenModel ?? v.ad,
+          alt: ozet.length ? ozet.join(' · ') : undefined,
+          resim: foto ? (foto.kucuk ?? foto.src) : undefined,
+        };
+      });
+  const listeAyrinti = (anahtar: string) => {
+    const v = MODELLER.find((m) => `${m.marka}-${m.ad}` === anahtar);
+    if (!v) return null;
+    const markaAd = MARKALAR.find((b) => b.slug === v.marka)?.ad ?? v.marka;
+    return <AracKarti markaAd={markaAd} model={v.ad} detay={detayBul(v.marka, v.ad)} sira={0} />;
+  };
 
   return (
     <div className="bg-black min-h-screen flex flex-col">
@@ -365,6 +398,20 @@ export default function VehiclesPage() {
           </p>
           <p className="mt-2 text-xs text-gray-500 max-w-3xl">{a.temsiliNot}</p>
 
+          {listeDuzeni && toplam > 0 && (
+            <div className="hidden min-[840px]:block">
+              <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
+                {t.listeAyrinti.deneme}
+                <button type="button" onClick={() => paramAyarla('gorunum', null)} className="text-green-400 hover:underline">
+                  {t.listeAyrinti.kartlaraDon}
+                </button>
+              </p>
+              <div className="mt-4">
+                <ListeAyrinti ogeler={listeOgeleri} ayrinti={listeAyrinti} />
+              </div>
+            </div>
+          )}
+          <div className={listeDuzeni ? 'min-[840px]:hidden' : undefined}>
           {toplam === 0 ? (
             <div className="mt-10 text-center text-gray-400">{a.bos}</div>
           ) : markaGorunumu ? (
@@ -392,6 +439,7 @@ export default function VehiclesPage() {
               ))}
             </div>
           )}
+          </div>
 
           <div className="mt-16 flex flex-col sm:flex-row items-start sm:items-center gap-4 p-6 rounded-2xl border border-green-500/20 bg-green-500/5">
             <p className="text-gray-300 flex-1">{a.haritaCta}</p>

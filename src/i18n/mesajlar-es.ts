@@ -616,4 +616,10 @@ export const es: Mesajlar = {
     ozellik: 'Característica',
     sureNotu: 'Tiempo de carga en casa: aproximado de vacío a lleno, batería ÷ potencia que admite el coche; sin pérdidas de carga.',
   },
+  listeAyrinti: {
+    liste: 'Lista',
+    ayrinti: 'Resumen del elemento seleccionado',
+    deneme: 'Vista de prueba (pantallas anchas): lista a la izquierda, resumen del elemento seleccionado a la derecha.',
+    kartlaraDon: 'Volver a la vista de tarjetas',
+  },
 };
