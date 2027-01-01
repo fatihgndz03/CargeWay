@@ -2698,6 +2698,44 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   },
   {
     marka: "nio",
+    model: "ONVO L60",
+    slug: "nio-onvo-l60",
+    cekis: "arka",
+    bataryaKwh: 60,
+    menzilKm: 560,
+    menzilOlcumu: "CLTC",
+    kasa: "suv",
+    kaynaklar: [
+      {
+        ad: "ONVO (NIO'nun markası) — L60 ayrıntılı donanım / parametre tablosu (Çin resmi sitesi)",
+        url: "https://configuration.onvo.cn/index?model_code=L60&scene=office",
+        erisim: "2027-01-01",
+        alanlar: ["cekis", "bataryaKwh", "menzilKm"],
+      },
+      {
+        ad: "ONVO — L60 kullanım kılavuzu (Çince, PDF; teknik özellikler bölümü)",
+        url: "https://cdn-up-public.onvo.cn/www-alps-cn/user-instructions/L60/20261015/L60_User_Manual.pdf",
+        tarih: "2026-10-15",
+        erisim: "2027-01-01",
+        alanlar: ["cekis", "bataryaKwh", "menzilKm"],
+      },
+      {
+        ad: "ONVO — L60 model sayfası (Çin resmi sitesi)",
+        url: "https://www.onvo.cn/l60",
+        erisim: "2027-01-01",
+        alanlar: ["kasa"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "NIO'nun markası ONVO'nun (乐道) orta boy SUV'u (Çin resmi sitesindeki sürüm). Sayfadaki değerler giriş donanımı Pro'nun arkadan itişli sürümüne ait: 240 kW, 900 V yüksek gerilim platformu, 60 kWh batarya paketiyle 560 km CLTC. Aynı sürüm 85 kWh paketle de sunuluyor (740 km CLTC); Ultra+ donanımları dört çeker (340 kW; 60 kWh ile 525 km, 85 kWh ile 700 km CLTC). Üreticiye göre %10–80 hızlı şarj 25 dakika ve NIO / ONVO batarya değiştirme istasyonlarında paket değişimi 3 dakika. AC ve DC şarj gücü (kW) tabloda ve kılavuzda yazmıyor; bu yüzden ev şarj süresi gösterilmiyor. Kılavuza göre şarj girişi aracın sol tarafında, şarj ekipmanı Çin ulusal standardına (GB/T 2015) uygun olmalı ve DC şarj için en az 750 V'luk istasyon gerekiyor. Motor sayısı sürüm bazında ayrıca yazmadığı için boş.",
+        en: "Mid-size SUV of ONVO (乐道), a NIO brand (version on the official Chinese site). The values on this page belong to the rear-wheel-drive entry trim Pro: 240 kW, 900 V high-voltage platform, 560 km CLTC with the 60 kWh battery pack. The same version is also offered with an 85 kWh pack (740 km CLTC); the Ultra+ trims are all-wheel drive (340 kW; 525 km with 60 kWh, 700 km with 85 kWh CLTC). According to the manufacturer, 10–80% fast charging takes 25 minutes and a pack swap at NIO / ONVO battery swap stations takes 3 minutes. AC and DC charging power (kW) are not stated in the table or the manual, so no home charging time is shown. According to the manual, the charging inlet is on the left side of the car, charging equipment must comply with the Chinese national standard (GB/T 2015) and DC charging needs a station rated at least 750 V. The number of motors is not stated per version, so it is left empty.",
+        az: "NIO-nun markası ONVO-nun (乐道) orta ölçülü SUV-u (Çin rəsmi saytındakı versiya). Bu səhifədəki dəyərlər giriş donanımı Pro-nun arxa təkər çəkişli versiyasına aiddir: 240 kW, 900 V yüksək gərginlik platforması, 60 kWh batareya paketi ilə 560 km CLTC. Eyni versiya 85 kWh paketlə də təklif olunur (740 km CLTC); Ultra+ donanımları dörd təkər çəkişlidir (340 kW; 60 kWh ilə 525 km, 85 kWh ilə 700 km CLTC). İstehsalçıya görə 10–80% sürətli şarj 25 dəqiqə, NIO / ONVO batareya dəyişdirmə stansiyalarında paket dəyişimi isə 3 dəqiqədir. AC və DC şarj gücü (kW) cədvəldə və təlimatda yazılmayıb; buna görə evdə şarj müddəti göstərilmir. Təlimata görə şarj girişi avtomobilin sol tərəfindədir, şarj avadanlığı Çin milli standartına (GB/T 2015) uyğun olmalıdır və DC şarj üçün ən azı 750 V-luq stansiya lazımdır. Mühərrik sayı versiya üzrə ayrıca yazılmadığı üçün boşdur.",
+      },
+    ],
+  },
+  {
+    marka: "nio",
     model: "ES9",
     slug: "nio-es9",
     motorSayisi: 2,

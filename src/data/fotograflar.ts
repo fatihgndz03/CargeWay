@@ -561,6 +561,11 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.firefly.world/firefly",
     erisim: '2026-12-29',
   },
+  'araclar/nio-onvo-l60': {
+    ad: "ONVO (NIO'nun markası) — L60 model sayfası (Çin resmi sitesi)",
+    url: "https://www.onvo.cn/l60",
+    erisim: '2027-01-01',
+  },
   'araclar/nio-es9': {
     ad: "NIO — ES9 model sayfası (global İngilizce site)",
     url: "https://www.nio.com/es9",
