@@ -123,6 +123,7 @@ export const MODELLER: Model[] = [
   { marka: "nio", ad: "EC6" },
   { marka: "nio", ad: "ONVO L60" },
   { marka: "nio", ad: "ONVO L80" },
+  { marka: "nio", ad: "ONVO L90" },
   { marka: "omoda", ad: "5 EV" },
   { marka: "jaecoo", ad: "5 EV" },
   { marka: "lynk-co", ad: "02 Core" },

@@ -2767,6 +2767,37 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
   },
   {
     marka: "nio",
+    model: "ONVO L90",
+    slug: "nio-onvo-l90",
+    cekis: "arka",
+    bataryaKwh: 85,
+    menzilKm: 600,
+    menzilOlcumu: "CLTC",
+    kasa: "suv",
+    kaynaklar: [
+      {
+        ad: "ONVO (NIO'nun markası) — L90 ayrıntılı donanım / parametre tablosu (Çin resmi sitesi)",
+        url: "https://configuration.onvo.cn/index?model_code=L90&scene=office",
+        erisim: "2027-01-02",
+        alanlar: ["cekis", "bataryaKwh", "menzilKm"],
+      },
+      {
+        ad: "ONVO — L90 model sayfası (Çin resmi sitesi)",
+        url: "https://www.onvo.cn/l90",
+        erisim: "2027-01-02",
+        alanlar: ["kasa"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "NIO'nun markası ONVO'nun (乐道) altı / yedi koltuklu büyük SUV'u (Çin resmi sitesindeki sürüm; model sayfasının başlığı \"geniş iç hacimli amiral gemisi SUV\"). Bu sayfadaki değerler altı koltuklu giriş donanımı Pro'ya ait: arkadan itiş, arka sabit mıknatıslı motor, 340 kW, 900 V yüksek gerilim platformu, 85 kWh NMC (üçlü lityum) batarya, 600 km CLTC, tüketim 14,6 kWh / 100 km. Max+ (altı ya da yedi koltuk) aynı aktarma ve menzile sahip; Ultra+ dört çeker (önde 100 kW asenkron + arkada 340 kW motor, toplam 440 kW; 570 km CLTC). Üreticiye göre %10–80 hızlı şarj 25 dakika, batarya değiştirme istasyonunda paket değişimi 3 dakika. AC ve DC şarj gücü (kW) tabloda yazmıyor; bu yüzden ev şarj süresi gösterilmiyor. Dış ölçüleri beş koltuklu ONVO L80 ile aynı.",
+        en: "Six / seven-seat large SUV of ONVO (乐道), a NIO brand (version on the official Chinese site; the model page title calls it a \"spacious flagship SUV\"). The values on this page belong to the six-seat entry trim Pro: rear-wheel drive, rear permanent-magnet motor, 340 kW, 900 V high-voltage platform, 85 kWh NMC (ternary lithium) battery, 600 km CLTC, consumption 14.6 kWh / 100 km. Max+ (six or seven seats) has the same drivetrain and range; Ultra+ is all-wheel drive (100 kW front induction + 340 kW rear motor, 440 kW in total; 570 km CLTC). According to the manufacturer, 10–80% fast charging takes 25 minutes and a pack swap at a battery swap station takes 3 minutes. AC and DC charging power (kW) are not stated in the table, so no home charging time is shown. Its exterior dimensions are the same as the five-seat ONVO L80.",
+        az: "NIO-nun markası ONVO-nun (乐道) altı / yeddi oturacaqlı böyük SUV-u (Çin rəsmi saytındakı versiya; model səhifəsinin başlığı \"geniş salonlu flaqman SUV\"). Bu səhifədəki dəyərlər altı oturacaqlı giriş donanımı Pro-ya aiddir: arxa təkər çəkişi, arxa daimi maqnitli mühərrik, 340 kW, 900 V yüksək gərginlik platforması, 85 kWh NMC (üçlü litium) batareya, 600 km CLTC, sərfiyyat 14,6 kWh / 100 km. Max+ (altı və ya yeddi oturacaq) eyni ötürücü və məsafəyə malikdir; Ultra+ dörd təkər çəkişlidir (öndə 100 kW asinxron + arxada 340 kW mühərrik, cəmi 440 kW; 570 km CLTC). İstehsalçıya görə 10–80% sürətli şarj 25 dəqiqə, batareya dəyişdirmə stansiyasında paket dəyişimi isə 3 dəqiqədir. AC və DC şarj gücü (kW) cədvəldə yazılmayıb; buna görə evdə şarj müddəti göstərilmir. Xarici ölçüləri beş oturacaqlı ONVO L80 ilə eynidir.",
+      },
+    ],
+  },
+  {
+    marka: "nio",
     model: "ES9",
     slug: "nio-es9",
     motorSayisi: 2,
