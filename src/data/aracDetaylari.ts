@@ -899,12 +899,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     bataryaKwh: 58.3,
     acKw: [11],
     dcKw: 101,
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "Kia Türkiye — EV3 teknik özellikler",
         url: "https://www.kia.com/tr/modeller/ev3/teknik-ozellikler.html",
         erisim: "2026-12-10",
         alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: 'Kia Birleşik Krallık — EV3 model sayfası ("compact SUV")',
+        url: "https://www.kia.com/uk/new-cars/ev3/",
+        erisim: "2027-01-02",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -945,12 +952,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     cekis: "on",
     bataryaKwh: 81.4,
     acKw: [11],
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "Kia Birleşik Krallık — EV5 teknik özellikler",
         url: "https://www.kia.com/uk/new-cars/ev5/specification/",
         erisim: "2026-12-23",
         alanlar: ["cekis", "bataryaKwh", "acKw"],
+      },
+      {
+        ad: 'Kia Birleşik Krallık — EV5 model sayfası ("all-electric family SUV")',
+        url: "https://www.kia.com/uk/new-cars/ev5/",
+        erisim: "2027-01-02",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -2415,6 +2429,7 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     acKw: [7],
     dcKw: 139,
     soket: "Tip 2 / CCS",
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "MG Birleşik Krallık — MGS5 EV broşürü (PDF, Temmuz 2026)",
@@ -2422,6 +2437,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         tarih: "2026-06",
         erisim: "2026-12-23",
         alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket"],
+      },
+      {
+        ad: 'MG Birleşik Krallık — MGS5 EV model sayfası ("versatile SUV")',
+        url: "https://www.mg.co.uk/model/mgs5-ev",
+        erisim: "2027-01-02",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -3120,12 +3141,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     cekis: "arka",
     bataryaKwh: 92,
     dcKw: 310,
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "Polestar UK — Polestar 3 teknik özellikler (Birleşik Krallık)",
         url: "https://www.polestar.com/uk/polestar-3/specifications/",
         erisim: "2026-12-24",
         alanlar: ["motorSayisi", "cekis", "bataryaKwh", "dcKw"],
+      },
+      {
+        ad: 'Polestar Almanya — Polestar 3 model sayfası (başlık: "Performance Elektro-SUV")',
+        url: "https://www.polestar.com/de/polestar-3/",
+        erisim: "2027-01-02",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -3407,12 +3435,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     model: "bZ4X",
     slug: "toyota-bz4x",
     bataryaKwh: 73.1,
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "Toyota Birleşik Krallık — bZ4X model sayfası",
         url: "https://www.toyota.co.uk/new-cars/bz4x",
         erisim: "2026-12-22",
         alanlar: ["bataryaKwh"],
+      },
+      {
+        ad: 'Toyota Birleşik Krallık — bZ4X model sayfası (başlık: "The All-Electric SUV")',
+        url: "https://www.toyota.co.uk/new-cars/bz4x",
+        erisim: "2027-01-02",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
