@@ -741,6 +741,7 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     bataryaTuru: "net",
     acKw: [11],
     dcKw: 150,
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "Renault Türkiye — Scenic E-Tech teknik broşür (EV87 220 hp)",
@@ -748,6 +749,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         tarih: "2026-04",
         erisim: "2026-12-02",
         alanlar: ["bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Renault Türkiye — Scenic E-Tech elektrikli model sayfası (\"tamamen elektrikli SUV\")",
+        url: "https://www.renault.com.tr/elektrikli-araclar/scenic-e-tech-elektrikli.html",
+        erisim: "2027-01-02",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -765,6 +772,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     slug: "peugeot-e-2008",
     bataryaKwh: 54,
     acKw: [7.4, 11],
+    menzilKm: 406,
+    menzilOlcumu: "WLTP",
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "Peugeot Türkiye — E-2008 teknik broşür (Model Broşürü ve Teknik Föy)",
@@ -778,6 +788,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         url: "https://www.peugeot.com.tr/peugeot-modelleri/2008.html",
         erisim: "2026-12-07",
         alanlar: ["bataryaKwh"],
+      },
+      {
+        ad: "Peugeot Türkiye — 2008 SUV model sayfası (E-2008: 115 kW / 156 hp, 54 kWsa, \"Menzil (WLTP): 406 km\")",
+        url: "https://www.peugeot.com.tr/peugeot-modelleri/2008.html",
+        erisim: "2027-01-02",
+        alanlar: ["menzilKm", "kasa"],
       },
     ],
     notlar: [
@@ -1310,12 +1326,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     marka: "bmw",
     model: "i4 eDrive40",
     slug: "bmw-i4",
+    kasa: "coupe",
     kaynaklar: [
       {
         ad: "BMW Türkiye — BMW i4 eDrive40 Gran Coupé model sayfası",
         url: "https://www.bmw.com.tr/tr/all-models/i-series/i4/i4-gran-coupe-2024-g26bev.html",
         erisim: "2026-12-22",
         alanlar: [],
+      },
+      {
+        ad: "BMW Türkiye — BMW i4 Gran Coupé model sayfası (model adı \"Gran Coupé\")",
+        url: "https://www.bmw.com.tr/tr/all-models/i-series/i4/i4-gran-coupe-2024-g26bev.html",
+        erisim: "2027-01-02",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -3266,12 +3289,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     bataryaKwh: 100,
     acKw: [11],
     dcKw: 200,
+    kasa: "coupe",
     kaynaklar: [
       {
         ad: "Polestar UK — Polestar 4 coupé teknik özellikler (Birleşik Krallık)",
         url: "https://www.polestar.com/uk/polestar-4-models/polestar-4-coupe/specifications/",
         erisim: "2026-12-23",
         alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw"],
+      },
+      {
+        ad: "Polestar UK — Polestar 4 coupé teknik özellikler (Birleşik Krallık; model adı \"coupé\", ayrı bir \"Polestar 4 SUV\" modeli de var)",
+        url: "https://www.polestar.com/uk/polestar-4-models/polestar-4-coupe/specifications/",
+        erisim: "2027-01-02",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -3432,12 +3462,19 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     cekis: "arka",
     bataryaKwh: 92,
     acKw: [11],
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "Volvo Birleşik Krallık — EX90 teknik özellikler (Single Motor)",
         url: "https://www.volvocars.com/uk/cars/ex90-electric/specifications/",
         erisim: "2026-12-22",
         alanlar: ["cekis", "bataryaKwh", "acKw"],
+      },
+      {
+        ad: "Volvo Birleşik Krallık — EX90 model sayfası (\"Large fully electric 7-seater SUV\")",
+        url: "https://www.volvocars.com/uk/cars/ex90-electric/",
+        erisim: "2027-01-02",
+        alanlar: ["kasa"],
       },
     ],
     notlar: [
@@ -3767,6 +3804,9 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     bataryaKwh: 73,
     acKw: [11],
     dcKw: 160,
+    menzilKm: 500,
+    menzilOlcumu: "WLTP",
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "Peugeot Türkiye — 3008 teknik broşür (\"Elektrik 210 hp\" sütunu)",
@@ -3780,6 +3820,12 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         tarih: "2024-09-06",
         erisim: "2026-12-11",
         alanlar: ["bataryaKwh", "dcKw"],
+      },
+      {
+        ad: "Peugeot Türkiye — 3008 SUV model sayfası (157 kW / 210 hp, 73 kWsa, \"Birleşik Menzil: 500 km\" WLTP)",
+        url: "https://www.peugeot.com.tr/peugeot-modelleri/3008.html",
+        erisim: "2027-01-02",
+        alanlar: ["menzilKm", "kasa"],
       },
     ],
     notlar: [
