@@ -2818,6 +2818,68 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     ],
   },
   {
+    marka: "gac",
+    model: "AION V",
+    slug: "gac-aion-v",
+    cekis: "on",
+    bataryaKwh: 75.26,
+    acKw: [11],
+    dcKw: 180,
+    soket: "Tip 2 / CCS2",
+    menzilKm: 510,
+    menzilOlcumu: "WLTP",
+    kasa: "suv",
+    kaynaklar: [
+      {
+        ad: "GAC Avrupa — AION V teknik özellikler (Specification) sayfası (Avrupa resmi sitesi)",
+        url: "https://www.gacgroup.com/en-eu/configuration/aion-v/2024",
+        erisim: "2027-01-02",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket", "menzilKm"],
+      },
+      {
+        ad: "GAC Avrupa — AION V model sayfası (Avrupa resmi sitesi)",
+        url: "https://www.gacgroup.com/en-eu/suv/aion-v",
+        erisim: "2027-01-02",
+        alanlar: ["kasa"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Çinli GAC grubunun elektrikli markası AION'un orta boy SUV'u (Avrupa sürümü; model sayfasının başlığı \"Rugged & Smart SUV\"). Avrupa'daki iki donanım (Premium, Luxury) aynı aktarmaya sahip: 150 kW, 210 Nm, önden çekiş, 75,26 kWh LFP (\"Magazine\") batarya, 510 km WLTP, tüketim 16,7 kWh / 100 km (WLTP). Avrupa standardı şarj girişi (AC Tip 2, DC CCS2); en yüksek AC şarj gücü 11 kW, DC 180 kW, %10–80 hızlı şarj 24 dakika; araçtan cihaza güç verme (V2L) var. Motor sayısı tabloda ayrıca yazmadığı için boş; batarya değerinin brüt / net olduğu belirtilmiyor.",
+        en: "Mid-size SUV of AION, the electric brand of China's GAC group (European version; the model page title is \"Rugged & Smart SUV\"). The two European trims (Premium, Luxury) share the same drivetrain: 150 kW, 210 Nm, front-wheel drive, 75.26 kWh LFP (\"Magazine\") battery, 510 km WLTP, consumption 16.7 kWh / 100 km (WLTP). European-standard charging inlet (AC Type 2, DC CCS2); maximum AC charging power 11 kW, DC 180 kW, 10–80% fast charging in 24 minutes; vehicle-to-load (V2L) is available. The number of motors is not stated separately in the table, so it is left empty; the battery figure is not marked as gross or net.",
+        az: "Çinin GAC qrupunun elektrik markası AION-un orta ölçülü SUV-u (Avropa versiyası; model səhifəsinin başlığı \"Rugged & Smart SUV\"). Avropadakı iki donanım (Premium, Luxury) eyni ötürücüyə malikdir: 150 kW, 210 Nm, ön təkər çəkişi, 75,26 kWh LFP (\"Magazine\") batareya, 510 km WLTP, sərfiyyat 16,7 kWh / 100 km (WLTP). Avropa standartlı şarj girişi (AC Tip 2, DC CCS2); ən yüksək AC şarj gücü 11 kW, DC 180 kW, 10–80% sürətli şarj 24 dəqiqə; avtomobildən cihaza enerji vermə (V2L) var. Mühərrik sayı cədvəldə ayrıca yazılmadığı üçün boşdur; batareya dəyərinin brüt / xalis olduğu göstərilmir.",
+      },
+    ],
+  },
+  {
+    marka: "gac",
+    model: "AION UT",
+    slug: "gac-aion-ut",
+    cekis: "on",
+    bataryaKwh: 60,
+    bataryaTuru: "net",
+    acKw: [11],
+    dcKw: 87,
+    soket: "Tip 2 / CCS2",
+    menzilKm: 430,
+    menzilOlcumu: "WLTP",
+    kaynaklar: [
+      {
+        ad: "GAC Avrupa — AION UT teknik özellikler (Specification) sayfası (Avrupa resmi sitesi)",
+        url: "https://www.gacgroup.com/en-eu/configuration/AION%20UT/2024",
+        erisim: "2027-01-02",
+        alanlar: ["cekis", "bataryaKwh", "acKw", "dcKw", "soket", "menzilKm"],
+      },
+    ],
+    notlar: [
+      {
+        tr: "Çinli GAC grubunun elektrikli markası AION'un kompakt modeli (Avrupa sürümü; model sayfasına göre tasarımı GAC'ın Milano'daki Avrupa tasarım ekibinden, araç Avusturya'da birleştiriliyor). Avrupa'daki iki donanım (Premium, Luxury) aynı aktarmaya sahip: sabit mıknatıslı senkron motor, 150 kW, 210 Nm, önden çekiş, tek vitesli otomatik; LFP (\"Magazine 2.0\") batarya net 60 kWh (brüt 62 kWh), 430 km WLTP karma (şehir içi 620 km), tüketim 16,4 kWh / 100 km. AC şarj 11 kW (üç faz; %0–100 6 saat 50 dakika), DC 87 kW (%10–80 32 dakika, %30–80 24 dakika); şarj soketi CCS2, wallbox ve genel istasyon için Tip 2 mod 3 kablosu standart; V2L en fazla 3,3 kW. Sayfa adresinde \"suv\" geçse de metinde kasa tipi yazmadığı için kasa boş; motor sayısı ayrıca yazmıyor.",
+        en: "Compact model of AION, the electric brand of China's GAC group (European version; according to the model page it was designed by GAC's European design team in Milan and is assembled in Austria). The two European trims (Premium, Luxury) share the same drivetrain: permanent-magnet synchronous motor, 150 kW, 210 Nm, front-wheel drive, single-speed automatic; LFP (\"Magazine 2.0\") battery with 60 kWh net (62 kWh gross), 430 km WLTP combined (620 km city), consumption 16.4 kWh / 100 km. AC charging 11 kW (three-phase; 0–100% in 6 hours 50 minutes), DC 87 kW (10–80% in 32 minutes, 30–80% in 24 minutes); CCS2 charging connector, Type 2 mode 3 cable for wallboxes and public points as standard; V2L up to 3.3 kW. Although the page address contains \"suv\", the text does not state a body type, so it is left empty; the number of motors is not stated separately.",
+        az: "Çinin GAC qrupunun elektrik markası AION-un kompakt modeli (Avropa versiyası; model səhifəsinə görə dizaynı GAC-ın Milandakı Avropa dizayn komandasına aiddir, avtomobil Avstriyada yığılır). Avropadakı iki donanım (Premium, Luxury) eyni ötürücüyə malikdir: daimi maqnitli sinxron mühərrik, 150 kW, 210 Nm, ön təkər çəkişi, tək pilləli avtomat; LFP (\"Magazine 2.0\") batareya xalis 60 kWh (brüt 62 kWh), 430 km WLTP qarışıq (şəhərdə 620 km), sərfiyyat 16,4 kWh / 100 km. AC şarj 11 kW (üç faz; 0–100% 6 saat 50 dəqiqə), DC 87 kW (10–80% 32 dəqiqə, 30–80% 24 dəqiqə); şarj yuvası CCS2, wallbox və ictimai stansiya üçün Tip 2 mod 3 kabeli standartdır; V2L ən çox 3,3 kW. Səhifə ünvanında \"suv\" keçsə də, mətndə kuzov tipi yazılmadığı üçün kuzov boşdur; mühərrik sayı ayrıca yazılmır.",
+      },
+    ],
+  },
+  {
     marka: "nio",
     model: "ES9",
     slug: "nio-es9",

@@ -576,6 +576,16 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.onvo.cn/l90",
     erisim: '2027-01-02',
   },
+  'araclar/gac-aion-v': {
+    ad: "GAC Avrupa — AION V model sayfası (Avrupa resmi sitesi)",
+    url: "https://www.gacgroup.com/en-eu/suv/aion-v",
+    erisim: '2027-01-02',
+  },
+  'araclar/gac-aion-ut': {
+    ad: "GAC Avrupa — AION UT model sayfası (Avrupa resmi sitesi)",
+    url: "https://www.gacgroup.com/en-eu/suv/aion-ut",
+    erisim: '2027-01-02',
+  },
   'araclar/nio-es9': {
     ad: "NIO — ES9 model sayfası (global İngilizce site)",
     url: "https://www.nio.com/es9",
