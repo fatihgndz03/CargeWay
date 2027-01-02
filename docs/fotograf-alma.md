@@ -201,3 +201,7 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
 ## Ek not (1 Ocak 2027) — ONVO (NIO), SolaX Türkiye
 - ONVO (`onvo.cn/l60`): görseller `cdn-up-public.onvo.cn/www-alps-cn/www/l60/g1.6/soo/<bölüm>/<ad>-desktop.jpg` (CORS açık, 2232–2880 px); `-mobile` dikey kırpımları atlayın. Parametre tablosu `configuration.onvo.cn/index?model_code=L60&scene=office` (metin). Kılavuz PDF 51 MB: tarayıcıda `fetch`, görsel akışları sıfırlanıp gzip → 1,5 MB; 300 KB'lık 5 base64 parça (her biri ~400 bin karakter, araç çıktısı dosyaya düşer), `pdftotext -layout` Çince metni okur.
 - SolaX Türkiye (`tr.solaxpower.com/products/<ürün>.html`; küresel sitede `our-products/`): ürün görselleri `/uploadfile/16/<tarih>/<ad>.png` (516 px saydam PNG, aynı köken). Sayfa üst menüsündeki görseller (logolar, inverterler) ilk `img` listesinde; ürün görselleri sayfanın ortasında.
+
+## Ek not (2 Ocak 2027) — ONVO L80 / L90, go-e taban plakası
+- ONVO L80 / L90 model sayfaları L60 ile aynı düzen: görseller `cdn-up-public.onvo.cn/www-alps-cn/www/l80/<bölüm>/...-desktop.jpg` (L90'da `l90/g1.3/...`); bazıları `admin-file-upload/<n>/<tarih>/<id>/...` altında. Parametre tablosu `configuration.onvo.cn` sekmesinden `onvo.cn` sayfalarına `fetch` CORS hatası verir → sekmeyi model sayfasına götürün. Kontak sayfası `fetch` + `OffscreenCanvas`; arka planda başlatılan `Promise` bu sitede sonuç yazmadı, doğrudan `await` ile çalıştı (çıktı dosyaya düşer).
+- go-e mağaza ürün görselleri `CH-xx-xx_<n>_en.jpg`; olmayan numaralar 500 döner.
