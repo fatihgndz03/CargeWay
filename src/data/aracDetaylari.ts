@@ -1397,6 +1397,7 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
     slug: "volkswagen-id4",
     bataryaKwh: 52,
     bataryaTuru: "net",
+    kasa: "suv",
     kaynaklar: [
       {
         ad: "Volkswagen Türkiye — ID.4 model sayfası, “Elektrikli Motor ve Batarya”",
@@ -1404,12 +1405,23 @@ export const ARAC_DETAYLARI: AracDetayi[] = [
         erisim: "2026-12-22",
         alanlar: ["bataryaKwh"],
       },
+      {
+        ad: "Volkswagen Birleşik Krallık — ID.4 model sayfası (\"The All Electric Family SUV\"; ID.4 Pure Essential / Pure Match 52 kWh 170PS)",
+        url: "https://www.volkswagen.co.uk/en/electric-and-hybrid/electric-cars/id4.html",
+        erisim: "2027-01-02",
+        alanlar: ["bataryaKwh", "kasa"],
+      },
     ],
     notlar: [
       {
         tr: "Volkswagen Türkiye sayfasındaki tek donanım seviyesi \"Pure\": \"net 52 kWh batarya kapasitesi\", 125 kW motor. DC için yalnızca yaklaşık süre var (%10–80, 25 dakika); AC ve DC şarj gücü, çekiş ve soket okunan bölümlerde yazmıyor, boş bırakıldı.",
         en: "The only trim on Volkswagen Turkey's page is \"Pure\": \"net 52 kWh battery capacity\", 125 kW motor. For DC only an approximate time is given (10–80%, 25 minutes); AC and DC charging power, drivetrain and connector are not stated in the sections read and are left blank.",
         az: "Volkswagen Türkiyə səhifəsindəki yeganə komplektasiya \"Pure\"dur: \"net 52 kWh batareya tutumu\", 125 kW mühərrik. DC üçün yalnız təxmini müddət var (%10–80, 25 dəqiqə); AC və DC şarj gücü, çəkiş və soket oxunan bölmələrdə yazılmayıb, boş saxlanıldı.",
+      },
+      {
+        tr: "2 Ocak 2027: Volkswagen Türkiye'nin ID.4 sayfası artık model listesine yönleniyor ve listede ID.4 yok (model Türkiye'de satıştan kalkmış olabilir). Volkswagen Birleşik Krallık sayfası aynı giriş sürümünü (ID.4 Pure, 52 kWh, 170 PS) ve SUV kasa tipini veriyor; Birleşik Krallık'ta ayrıca 77 / 79 kWh Pro ve GTX sürümleri var.",
+        en: "2 January 2027: Volkswagen Turkey's ID.4 page now redirects to the model list and the list no longer includes the ID.4 (the model may have been withdrawn from sale in Türkiye). Volkswagen UK's page gives the same entry version (ID.4 Pure, 52 kWh, 170 PS) and the SUV body type; the UK also offers 77 / 79 kWh Pro and GTX versions.",
+        az: "2 yanvar 2027: Volkswagen Türkiyənin ID.4 səhifəsi artıq model siyahısına yönləndirir və siyahıda ID.4 yoxdur (model Türkiyədə satışdan çıxarılmış ola bilər). Volkswagen Böyük Britaniya səhifəsi eyni giriş versiyasını (ID.4 Pure, 52 kWh, 170 PS) və SUV kuzov tipini verir; Böyük Britaniyada həmçinin 77 / 79 kWh Pro və GTX versiyaları var.",
       },
     ],
   },
