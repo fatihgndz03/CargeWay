@@ -800,6 +800,22 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
     ],
     kaynak: { url: 'https://shop.go-e.com/en/accessories/base-plate-pedestal-mb/', tur: 'urunSayfasi', erisim: ERISIM13 },
   },
+  // 2 Ocak 2027 (2. çalışma): go-e ayaklı stand MB çatısı (odak planı adım 72).
+  {
+    slug: 'go-e-cati-standfuss-mb',
+    kategori: 'aksesuar',
+    marka: 'go-e',
+    model: 'Çatı (ayaklı stand MB için)',
+    olculer: 'Çatı 40 × 25 cm',
+    notlar: [
+      {
+        tr: 'go-e resmi mağazasındaki ürün sayfası (makale no. CH-20-23): go-e ayaklı stand MB (antrasit) üzerine takılan çatı. Malzeme çelik, renk antrasit, toz boya (yüksek korozyon ve darbe dayanımı, hava koşullarına dayanıklı); çatı ölçüsü 40 × 25 cm. Kutu içeriği: çatı ve standa montaj malzemesi. Stand, kablo askısı ve şarj ünitesi dahil değil. Menşe: Almanya.',
+        en: 'Product page in the official go-e shop (article no. CH-20-23): a roof that mounts on the go-e pedestal MB (anthracite). Material steel, colour anthracite, powder coating (high corrosion and impact resistance, weather resistant); roof dimensions 40 × 25 cm. In the box: roof and fixing material for mounting it on the pedestal. Pedestal, cable holder and charger not included. Country of origin: Germany.',
+        az: 'go-e rəsmi mağazasındakı məhsul səhifəsi (məqalə no. CH-20-23): go-e ayaqlı stend MB (antrasit) üzərinə taxılan dam. Material polad, rəng antrasit, toz boya (yüksək korroziya və zərbə davamlılığı, hava şəraitinə davamlı); dam ölçüsü 40 × 25 sm. Qutunun tərkibi: dam və stendə montaj materialı. Stend, kabel asqısı və şarj cihazı daxil deyil. Mənşə: Almaniya.',
+      },
+    ],
+    kaynak: { url: 'https://shop.go-e.com/en/accessories/roof-top-pedestal-mb-anthracite/', tur: 'urunSayfasi', erisim: ERISIM13 },
+  },
   {
     slug: 'go-e-ikiz-standfuss-kablo-askili',
     kategori: 'aksesuar',
