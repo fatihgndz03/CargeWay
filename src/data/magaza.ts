@@ -97,6 +97,7 @@ const ERISIM9 = '2026-12-28';
 const ERISIM10 = '2026-12-29';
 const ERISIM11 = '2026-12-30';
 const ERISIM12 = '2027-01-01';
+const ERISIM13 = '2027-01-02';
 
 export const MAGAZA_URUNLERI: MagazaUrunu[] = [
   {
@@ -783,6 +784,21 @@ export const MAGAZA_URUNLERI: MagazaUrunu[] = [
       },
     ],
     kaynak: { url: 'https://shop.go-e.com/en/accessories/cable-holder-pedestal-mb-anthracite/', tur: 'urunSayfasi', erisim: ERISIM11 },
+  },
+  {
+    slug: 'go-e-taban-plakasi-standfuss-mb',
+    kategori: 'aksesuar',
+    marka: 'go-e',
+    model: 'Taban plakası (ayaklı stand MB için)',
+    olculer: 'Plaka 20 × 15 cm, yükseklik 40 cm',
+    notlar: [
+      {
+        tr: 'go-e resmi mağazasındaki ürün sayfası (makale no. CH-20-21): go-e ayaklı stand MB (antrasit) için betona gömülen taban plakası; beton temele dökülür, plakadaki 4 cıvatayla stand hızlıca sabitlenir. Boş boru (spiral) ile kablo girişi plakanın içinden yapılabilir; böylece elektrikçi şarj ünitesinin bağlantısını önceden hazırlayabilir. 10 mm kalınlıkta çelik plaka, antrasit renk, toz boya (yüksek korozyon ve darbe dayanımı); kablo girişi / boru çapı 5 cm. Kutu içeriği: taban plakası. Stand ve şarj ünitesi dahil değil.',
+        en: 'Product page in the official go-e shop (article no. CH-20-21): a base plate for casting into concrete, for the go-e pedestal MB (anthracite); it is poured into a concrete foundation and the 4 bolts in the plate allow quick mounting of the pedestal. Cable entry through the plate is possible via an empty conduit, so an electrician can prepare the charger connection in advance. 10 mm thick steel plate, anthracite colour, powder coating (high corrosion and impact resistance); diameter for cable entry / conduit 5 cm. In the box: base plate. Pedestal and charger not included.',
+        az: 'go-e rəsmi mağazasındakı məhsul səhifəsi (məqalə no. CH-20-21): go-e ayaqlı stend MB (antrasit) üçün betona tökülən dayaq lövhəsi; beton bünövrəyə tökülür, lövhədəki 4 boltla stend tez bərkidilir. Boş boru ilə kabel girişi lövhənin içindən edilə bilər; beləliklə elektrik ustası şarj cihazının qoşulmasını əvvəlcədən hazırlaya bilər. 10 mm qalınlıqda polad lövhə, antrasit rəng, toz boya (yüksək korroziya və zərbə davamlılığı); kabel girişi / boru diametri 5 sm. Qutunun tərkibi: dayaq lövhəsi. Stend və şarj cihazı daxil deyil.',
+      },
+    ],
+    kaynak: { url: 'https://shop.go-e.com/en/accessories/base-plate-pedestal-mb/', tur: 'urunSayfasi', erisim: ERISIM13 },
   },
   {
     slug: 'go-e-ikiz-standfuss-kablo-askili',
