@@ -566,6 +566,11 @@ export const FOTO_KAYNAKLARI: Record<string, FotoKaynagi> = {
     url: "https://www.onvo.cn/l60",
     erisim: '2027-01-01',
   },
+  'araclar/nio-onvo-l80': {
+    ad: "ONVO (NIO'nun markası) — L80 model sayfası (Çin resmi sitesi)",
+    url: "https://www.onvo.cn/l80",
+    erisim: '2027-01-02',
+  },
   'araclar/nio-es9': {
     ad: "NIO — ES9 model sayfası (global İngilizce site)",
     url: "https://www.nio.com/es9",
