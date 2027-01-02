@@ -205,3 +205,8 @@ değerinden okunur, `endstream`'e kadar alınırsa açma hatası verir). Bir ça
 ## Ek not (2 Ocak 2027) — ONVO L80 / L90, go-e taban plakası
 - ONVO L80 / L90 model sayfaları L60 ile aynı düzen: görseller `cdn-up-public.onvo.cn/www-alps-cn/www/l80/<bölüm>/...-desktop.jpg` (L90'da `l90/g1.3/...`); bazıları `admin-file-upload/<n>/<tarih>/<id>/...` altında. Parametre tablosu `configuration.onvo.cn` sekmesinden `onvo.cn` sayfalarına `fetch` CORS hatası verir → sekmeyi model sayfasına götürün. Kontak sayfası `fetch` + `OffscreenCanvas`; arka planda başlatılan `Promise` bu sitede sonuç yazmadı, doğrudan `await` ile çalıştı (çıktı dosyaya düşer).
 - go-e mağaza ürün görselleri `CH-xx-xx_<n>_en.jpg`; olmayan numaralar 500 döner.
+
+## Ek not (2 Ocak 2027, 2. çalışma) — GAC Avrupa, go-e çatı, Sigenergy
+- GAC Avrupa (`gacgroup.com/en-eu/suv/<model>`): görseller `eu-www-resouce-cdn.gacgroup.com/static/EU/tenant/cms/common/<ay>/<ad>.webp`. **Sekmeyi bu CDN'e götürmeyin:** sunucu dosyayı indirme olarak gönderiyor (kullanıcıya kaydet penceresi açıldı). `fetch` CORS hatası verir, ama `new Image()` + `crossOrigin='anonymous'` + adrese `?cw=1` eklenince görsel yükleniyor ve tuvale çizilebiliyor (önbellekteki CORS'suz kopyayı atlamak için sorgu parametresi şart). Sayfa görsellerin bir kısmını tembel yüklüyor: önce sayfayı aşağı kaydırıp HTML'deki adresleri toplayın; `-m` adlı mobil / `-pe` kırpımları atlayın. Teknik tablo `/en-eu/configuration/<model>/2024` (metin).
+- Sigenergy `wwwstatic.sigenergy.com` görselleri: `fetch` ve `crossOrigin` görsel ikisi de CORS hatası → bu yöntemle alınamadı.
+- go-e mağazası: ürün görselleri yine `CH-xx-xx_<n>_en.jpg` (562 × 1000), kareye beyaz kenar PIL ile.
